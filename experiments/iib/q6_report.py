@@ -72,7 +72,7 @@ def compare(base):
     output = []
     for name, (cap, mode) in CASES.items():
         db = base / "q6" / (name + ".sqlite")
-        if not db.exists():
+        if not db.exists() or not db.with_suffix(".timing").is_file():
             continue
         history = events(db)
         require(history[: len(parent)] == parent, "different author history")

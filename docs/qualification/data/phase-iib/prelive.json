@@ -1,0 +1,43 @@
+{
+  "discovery": 6,
+  "matched": 5,
+  "matched-9191": 5,
+  "branch": 3,
+  "concurrency": 10,
+  "load": 1,
+  "scale": {
+    "trial": 0,
+    "slots": 16,
+    "peak": 16,
+    "turns": 512,
+    "duration_s": 23.691,
+    "turns_s": 21.612,
+    "p50_ms": 637.0,
+    "p95_ms": 783,
+    "verify_ms": 118.38,
+    "events": 5533,
+    "size": 6320128,
+    "inputs": "4b674b2c56c22d5335136b35578c9c2fbdc40e351b9a55ea6519fad9dc7ba44a"
+  },
+  "probes": 3,
+  "wheel": 4,
+  "phase_i_turns_excluding_branch": 2036,
+  "rust": 17,
+  "integration": 56,
+  "integration_s": 83.675,
+  "provenance": {
+    "arch": "x86_64",
+    "binary": "babbe4164bc9d93b3a9570873e63b5f7fba54344b2e866a5d5394abe3d18400d",
+    "cargo": "ad0b51551667158cd60576f10e09ae21bc9d72df25bf7ea43545a1987753bba9",
+    "npm": "19f40b5c57aca26e81d53281b367b4b780d12dbaec3fb9d5dee50adc18be27c4",
+    "os": "linux",
+    "pi": {
+      "pi-ai": "1.10.0",
+      "pi-coding-agent": "1.10.0",
+      "pi-schema": "1.10.0"
+    },
+    "sqlite": "3.50.2",
+    "version": "0.1.0",
+    "worker": "8972956a339c44fde3badf98eeebba9e881a776de7ea777833d115c961e5a91b"
+  }
+}

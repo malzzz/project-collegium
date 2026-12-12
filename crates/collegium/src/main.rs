@@ -4,6 +4,7 @@ mod communication;
 mod computation;
 mod config;
 mod engine;
+mod evidence_support;
 mod fixture;
 mod fixture_lab;
 mod fixture_wheel;

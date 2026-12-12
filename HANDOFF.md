@@ -2,7 +2,7 @@
 
 ## Phase II-B in progress
 
-Local branch phase-ii-b based on published phase-ii-a at b97a720. Read ADRs 004 and 005, docs/research/phase-iib.md and the journal. Only runs/phase-iib may contain the new live campaign ledger and delivery journal. Do not reopen II-A ledger. The private user service is running. No inference in M0. The Phase II-B ledger has been initialized. Use phase-status and preserve all historical admissions. Do not re-initialize.
+Local branch phase-ii-b based on published phase-ii-a at b97a720. Read ADRs 004 and 005, docs/research/phase-iib.md and the journal. Only runs/phase-iib may contain the new live campaign ledger and delivery journal. Do not reopen II-A ledger. The private user service is running. No inference in M0. The Phase II-B ledger has been initialized. Q6 is complete at 20 attempts. The remaining work is M2–M6. Do not repeat Q6. The forward is private at .lab/iib/q4.sock, process ID in .lab/iib/forward.pid. The sidecar uses the existing isolated CLI and runs/phase-iib/delivery.sqlite. Use phase-status and preserve all historical admissions. Do not re-initialize.
 
 
 ## Current state

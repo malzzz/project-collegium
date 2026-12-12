@@ -93,6 +93,8 @@ pub fn evaluate(w: &World) -> Result<Value> {
     let mut exclusions = BTreeSet::new();
     let mut repeated = 0;
     let mut claims = vec![];
+    let mut assessments = vec![];
+    let mut distinct = BTreeSet::new();
     for (id, c) in &w.claims {
         let d = &c["content"];
         let op = d["operation"]
@@ -102,17 +104,37 @@ pub fn evaluate(w: &World) -> Result<Value> {
         let negative = d["kind"] == "exclude";
         let refs: Vec<String> = serde_json::from_value(d["evidence"].clone())?;
         let mut words = BTreeSet::new();
+        let mut cited = vec![];
         for key in refs {
             let obs = &w.artifacts[&key]["content"];
             let word = obs["word"].as_str().ok_or_else(|| eyre!("missing word"))?;
             ensure!(wheel.observe(word)? == obs["bits"], "corrupt trace");
             words.insert(word);
+            cited.push(obs);
         }
+        let proof = w
+            .config
+            .study
+            .as_ref()
+            .map(|_| crate::evidence_support::prove(&cited, op))
+            .transpose()?;
         let calibrated = words.iter().any(|s| s.starts_with("TTTTTTT"));
         let mut rows = vec![];
         let targets: [i8; 8] = serde_json::from_value(d["targets"].clone())?;
         for (i, y) in targets.into_iter().enumerate().filter(|(_, y)| *y >= 0) {
             let correct = (table[i] == y as usize) != negative;
+            if let Some(certificate) = proof {
+                let basis = certificate.basis(i, y as u8, negative);
+                let refuted = certificate.basis(i, y as u8, !negative) != "unsupported";
+                ensure!(
+                    (basis == "unsupported" || correct) && (!refuted || !correct),
+                    "inconsistent witness"
+                );
+                let duplicate =
+                    correct && basis != "unsupported" && !distinct.insert((op, i, y, negative));
+                assessments.push(json!({"claim":id,"owner":c["owner"],"operation":op,"state":i,"target":y,"negative":negative,
+                   "correct":correct,"witness":basis,"duplicate":duplicate,"refuted_by_citation":refuted}));
+            }
             let pattern = format!("{}{op}TT", "T".repeat(i));
             let witness = calibrated && words.iter().any(|w| w.starts_with(&pattern));
             let mut duplicate = false;
@@ -128,9 +150,13 @@ pub fn evaluate(w: &World) -> Result<Value> {
         }
         claims.push(json!({"id":id,"owner":c["owner"],"round":c["round"],"kind":d["kind"],"operation":op,"entries":rows}));
     }
-    Ok(
-        json!({"protocol":VERSION,"ground_truth":{"sensor":wheel.ring,"A":wheel.maps[0],"B":wheel.maps[1]},
+    let mut result = json!({"protocol":VERSION,"ground_truth":{"sensor":wheel.ring,"A":wheel.maps[0],"B":wheel.maps[1]},
         "domain":16,"distinct_supported_edges":supported.len(),"distinct_supported_exclusions":exclusions.len(),
-        "repeated_supported_statements":repeated,"complete":supported.len()==16,"claims":claims}),
-    )
+        "repeated_supported_statements":repeated,"complete":supported.len()==16,"claims":claims});
+    if w.config.study.is_some() {
+        let positives = distinct.iter().filter(|(_, _, _, n)| !*n).count();
+        result["assessment"] = json!({"version":"permutation-1","statements":assessments,"supported":positives,
+              "exclusions":distinct.len()-positives,"complete":positives==16});
+    }
+    Ok(result)
 }
