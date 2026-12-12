@@ -1,5 +1,11 @@
 # Collegium contributor guide
 
-This is a private scientific instrument. Keep all test subjects synthetic, endpoints opt-in and artifacts local. Never use ambient provider credentials or install global services. Keep worker sandbox failures fatal. Do not grant shell, generic file access, external extensions or arbitrary network to a model.
+This is a private scientific instrument. Keep all test subjects synthetic, endpoints opt-in and artifacts local. Never use ambient provider credentials or install global services. The dedicated user unit on the designated RTX 3090 has its own [operator runbook](deploy/qwen4/README.md). Keep worker sandbox failures fatal. Do not grant shell, generic file access, external extensions or arbitrary network to a model.
 
 Read HANDOFF.md and the ADRs. Record consequential changes and negative evidence in docs/engineering-journal.md. Preserve independent communication stages, causal IDs and the ledger invariant. Add regression tests with policy, runtime and recovery changes. Validate with npm ci --ignore-scripts, npm run probe, cargo fmt --check, cargo clippy --all-targets -- -D warnings, cargo test, cargo build and python3 -m unittest discover -s tests. Exclude databases, transcripts and scratch from commits.
+
+## Phase II-A
+
+Keep the permission boundary between fixture tests, live inference and tracing. The qualification campaign ended after 109 attempts. Preserve its ledger, delivery journal and private event databases. Do not continue it, reset quotas on forks, start a replacement series, use other machines or send traces to other destinations without specific authorization. The Mac Pro is outside this deployment. Read [the provider contract](docs/architecture/provider.md) and [the scientific sandbox](docs/architecture/computation.md). Only the isolated sidecar may load project tracing keys. Never mount the repository in a research worker.
+
+For complete local acceptance run scripts/qualify-iia.sh with a fresh destination. It includes the original probes, all Rust and CLI tests, release and debug builds, the Phase I experiments and controls, and independent comparison. Ordinary tests must never make trained-model or live telemetry calls. A change to an experimental design, model, template, serving engine or worker should preserve existing evidence and describe which version was actually exercised. Review all staged files for sensitive data before committing.

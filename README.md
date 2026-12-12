@@ -2,7 +2,17 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
-Phase I runs locally on Linux. **The results here use a deterministic fixture through the real Pi SDK.** No trained model, API keys, PostgreSQL, Redis, container daemon or observability service are needed.
+**Phase II-A is qualified for bounded synthetic research on the pinned Qwen4 deployment.** The eight-agent institution produced two independently verified submissions of one law. Three participants hit their output caps. Withholding a peer measurement changed the recipient's evidence source in a matched branch. Read the [engineering and scientific report](docs/qualification/phase-iia.md) before drawing conclusions. The trained series is closed. The committed counters contain no raw transcripts.
+
+The Phase I quick start below still runs locally on Linux with a deterministic fixture through the actual Pi SDK. It requires no trained model, API key, production database or observability service. Live inference is separately enabled by the operator.
+
+## Phase II-A reading guide
+
+* [Review the measured inference contract](docs/architecture/provider.md) and [recover an interrupted run](docs/architecture/recovery.md).
+* [Inspect or stop the dedicated RTX 3090 user unit](deploy/qwen4/README.md) and [review its manifest](deploy/qwen4/manifest.json).
+* [Audit local evidence and reproduce the design](docs/research/phase-iia-runbook.md). The [research protocol](docs/research/phase-iia.md) covers Q0–Q5.
+* [Inspect bounded Python execution](docs/architecture/computation.md), [wheel-8-v1](docs/research/wheel.md) and [Langfuse tracing](docs/architecture/tracing.md).
+* [Check the compact evidence](docs/qualification/data/phase-iia/). Private databases, samples and credentials stay outside Git.
 
 ## Run the eleven-agent institution
 
@@ -48,6 +58,9 @@ To hold the aggregate request opportunities constant across H0–H4, run `python
 
 | Intent | Command after `"$BIN" --db FILE` |
 | --- | --- |
+| Render a first wave privately with no inference | `preview` on a fresh run |
+| Re-execute an existing computation with no state change | `reproduce ARTIFACT_ID` |
+| Inspect a shared series ledger in place of an experiment | `phase-status` |
 | Validate and create exclusively | `create SPEC.json` |
 | Start or resume for at most N additional logical rounds | `run --rounds N` |
 | Request a run boundary from another terminal | `signal suspend` or `signal stop` |
@@ -63,6 +76,14 @@ To hold the aggregate request opportunities constant across H0–H4, run `python
 Control requests are durable and applied at a wave boundary. A temporary rest or idle response never declares a scientific objective complete. See [interventions and recovery](docs/architecture/recovery.md) for edit syntax, interruption semantics and the limits of restoration.
 
 ## Qualification
+
+The complete offline Phase II-A regression suite includes the original acceptance, 512-turn load test, matched controls at two seeds and four wheel controls.
+
+```sh
+scripts/qualify-iia.sh runs/fresh-acceptance
+```
+
+It also needs the Ubuntu 24.04 amd64 scientific runtime including system Python 3.12, NumPy, SymPy, mpmath, libseccomp2, BLAS, LAPACK and util-linux. See [exact environment and limits](docs/architecture/computation.md). The shorter script below runs the original six-round experiments and branch alongside the current unit and integration tests.
 
 ```sh
 scripts/qualify.sh runs/acceptance --bench

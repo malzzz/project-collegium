@@ -1,16 +1,25 @@
 # Roadmap
 
-## Phase I baseline
+## Established controls
 
-The SDK, RPC and Durable experiments, isolated Pi worker, institutional policies, durable state, counterfactual branches, synthetic discovery apparatus and automated qualification are implemented. Preserve the fixture baselines when adding new mechanisms.
+Phase I at 5644b74 provides the fixture-qualified upstream Pi SDK, Rust scheduler and policy engine, SQLite event history, persistent identities, communications, scoped memory, branching and bilinear device. See [the original report](docs/qualification/phase-i.md). Keep those controls and their request and accounting checks intact.
 
-## Phase II priorities
+Phase II-A adds an operator-controlled Qwen4 deployment, measured HTTP contract, externally enforced phase ledger, bounded scientific Python, verified self-hosted Langfuse delivery, live researcher and management trajectories, pre-exposure branches and a harder partially observed system. See [the qualification report](docs/qualification/phase-iia.md). The live series is closed and the data do not support institutional rankings.
 
-1. **Establish a real-model measurement contract.** With explicit authorization, run one synthetic researcher against a dedicated local OpenAI-compatible endpoint. Pin model revision, tokenizer, chat template, quantization, sampling settings and server build. Compare the actual server input and billed prompt, output, cache and reasoning tokens with the broker record. Try interrupted and malformed tool output. Require a defensible admission bound before scaling. Determine whether the provider can enforce context plus output ceilings or needs a colocated tokenizer.
-2. **Separate the scientific factors.** Cross checkpoint identity with organizational role and counterbalance the roster. Predeclare replication, stochastic seeds, inference and wall-time budgets, spillover checks, stopping conditions and an independent blinded review protocol. Match actual consumption or report its divergence. Run placebo interventions including unchanged replacement text. Use the whole institution as a cluster.
-3. **Make communication experiments harder.** Require complementary evidence under partial observability, delayed negative results and competing plausible rules. Measure uncertainty, verification failures and time to correction. In a Pub Night treatment, make attendance an explicit voluntary decision. Record non-participation and distinguish eligibility, attendance, hearing and later recall.
-4. **Compare memory systems.** Implement an Alchemical Rabbit adapter behind the scoped memory, context and consolidation interfaces. Enforce reader and writer permissions before retrieval. Capture backend snapshot/version, provenance, associative paths, decay clock and derived updates for branching. Compare against the existing lexical store and disabled memory.
-5. **Qualify learned attention separately.** Add CLEF behind AttentionPolicy with eligible candidates only. Record scores, selection probabilities, model version, randomness and any inference charge. Retain the width cap and protected-fund checks outside the learned model. Begin with shadow scoring against FIFO without affecting exposure.
-6. **Scale only on evidence.** Profile long-context memory and history growth. Consider incremental verification, transactional command receipts, content-addressed branch prefixes and per-identity warm workers after testing clean resets. Consider PostgreSQL when several hosts must share one run. Require fencing and failure tests before introducing multiple writers. Validate authenticated, filtered Langfuse ingestion against a disposable authorized project.
+## Phase II-B · Measurement and scheduling
 
-No production infrastructure, real-model campaign, external publishing or service activation is part of the baseline.
+1. Predeclare a small response-cap and tool-budget study. Quantify incomplete calls, malformed batches, successful recovery and cost per verified statement. Separate instructions for citing evidence from inference of the law. Include contradictory and false-yet-plausible claims. Assess the source-ID and group-pool descriptions used in management calls.
+2. Keep synchronous waves as a control. Specify the causal boundary, eligible attention set, deterministic tie-breaks and accounting contract for any scheduling comparison. Report ready-to-settlement latency by role. Replay traces to estimate idle costs before proposing a live comparison.
+3. Counterbalance order in direct and institutional latency tests. Include repeated contexts, fixed output controls, measured prompt caching and multiple pressure levels. Test worker initialization improvements only with clean-reset, cross-agent data isolation and restart regressions.
+4. Exercise ledger and outbox recovery with more interrupted processes and long histories. Evaluate incremental verification, checkpoint storage and archive retention. Additional services or a multi-writer database require evidence that a bounded local owner is insufficient.
+5. Independently review the restricted execution environment. Correlate library identities with official package hashes. Measure long-running memory pressure before increasing limits. Use stronger isolation before expanding beyond controlled synthetic subjects.
+
+## Phase II-C · Institutional research
+
+* Pre-register independent institutional replicates, blinded graders, matched resource ceilings, inference seeds and stopping rules. Counterbalance initial evidence, reporting depth, model assignment, publication opportunity and attention. Include placebo, delayed, withheld and unchanged treatments and monitor alternate paths.
+* Extend wheel grading with indirect evidence such as elimination from permutation constraints. Analyze distinct positives, exclusions, corrected errors, unsupported true guesses, discovery timing and persistence through compaction.
+* Introduce each custom Qwen4 checkpoint as a pinned manifest and requalify tokenizer, parser, use of tools, counters and context. Do not assume portability from matching file names or tokenizer vocabulary.
+* Compare Alchemical Rabbit with personal and scoped baselines through the memory and retrieval interfaces. Capture visibility, provenance, consolidation cost and branchable snapshots. Preserve disabled and asymmetric controls.
+* Evaluate CLEF first through offline or shadow attention decisions over eligible records. Charge any model calls. Keep access gates, exposure width, protected resources and request admission in Rust.
+
+Fully asynchronous scheduling, dynamic or leaderless organization, Pub Night participation and large-scale comparisons remain open research. These are proposals for subsequent authorization.

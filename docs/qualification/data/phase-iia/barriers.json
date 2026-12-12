@@ -1,0 +1,30 @@
+[
+  {
+    "round": 0,
+    "agents": 8,
+    "last_finish_ms": 20237,
+    "first_to_last_ms": 13037,
+    "median_wait_ms": 5497.5
+  },
+  {
+    "round": 1,
+    "agents": 8,
+    "last_finish_ms": 37217,
+    "first_to_last_ms": 27664,
+    "median_wait_ms": 15185.5
+  },
+  {
+    "round": 2,
+    "agents": 8,
+    "last_finish_ms": 45915,
+    "first_to_last_ms": 32602,
+    "median_wait_ms": 18123.0
+  },
+  {
+    "round": 3,
+    "agents": 7,
+    "last_finish_ms": 42661,
+    "first_to_last_ms": 27057,
+    "median_wait_ms": 11000
+  }
+]

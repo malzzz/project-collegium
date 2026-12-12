@@ -1,5 +1,7 @@
 # The instrument
 
+The original execution and budget baseline follows. Phase II-A adds [measured provider admission](provider.md) and [controlled scientific computing](computation.md). The byte estimate below is diagnostic on the measured path.
+
 ## Execution boundary
 
 ```mermaid
@@ -68,7 +70,7 @@ A manager can transfer only unreserved regular funds from itself or a direct rep
 
 The cadence prefers protected exploration every Nth successful turn. Protected exploration also remains usable if the regular purse cannot fit a full request. The engine labels an exploratory grant in context. It cannot guarantee intellectual novelty. A protected group pool still requires an authorized allocation. A manager can leave it idle. A request must fit a single fund, so small residuals can remain stranded. Model assignment changes future grant sizes.
 
-Before dispatch the engine reserves input cap plus output cap. Admission estimates input by rounding serialized UTF-8 byte length up after division by four. This is a heuristic. Unknown usage consumes the full grant after dispatch, otherwise the ledger debits provider counts or explicitly labeled fixture estimates and refunds the rest. Observed overruns halt further dispatch. Already issued requests may finish. Every committed transition checks
+Before dispatch the engine reserves input cap plus output cap. The fixture and legacy loopback controls estimate input by rounding serialized UTF-8 byte length up after division by four. This is a heuristic. Unknown usage consumes the full grant after dispatch, otherwise the ledger debits provider counts or explicitly labeled fixture estimates and refunds the rest. Observed overruns halt further dispatch. Already issued requests may finish. Every committed transition checks
 
 ```text
 unassigned + current balances + pending grants + debits = initial treasury + observed excess

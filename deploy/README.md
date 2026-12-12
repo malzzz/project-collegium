@@ -1,6 +1,8 @@
-# Single-node deployment example
+# Phase I single-node fixture example
 
-This repository does not install or modify services. The example unit runs a single already-created fixture database and exits on a terminal or suspended boundary. Static verification used systemd-analyze with a temporary copy pointing at the locally compiled release binary. No system service was installed or launched.
+See [the separate Qwen4 runbook](qwen4/README.md) for the running Phase II-A user service.
+
+The Phase I example unit runs a single already-created fixture database and exits on a terminal or suspended boundary. Static verification used systemd-analyze with a temporary copy pointing at the locally compiled release binary. No system service was installed or launched.
 
 For an authorized test deployment, use a dedicated unprivileged account. The unit assumes these local paths.
 
