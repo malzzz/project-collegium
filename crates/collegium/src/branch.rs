@@ -101,7 +101,9 @@ pub fn fork(
     );
     let mut w = Store::project(&history)?;
     ensure!(
-        w.pending.is_empty() && matches!(w.status.as_str(), "created" | "suspended" | "running"),
+        w.pending.is_empty()
+            && w.drain.is_none()
+            && matches!(w.status.as_str(), "created" | "suspended" | "running"),
         "select an earlier, resumable checkpoint"
     );
     let mut before = serde_json::to_value(&w)?;

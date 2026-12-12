@@ -50,6 +50,15 @@ pub struct Agent {
     pub last_input: u64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub next_output: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ready: Option<crate::scheduler::Ready>,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub priority: u32,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub unfunded: bool,
+}
+fn is_zero(n: &u32) -> bool {
+    *n == 0
 }
 impl Agent {
     pub fn inactive(&self) -> bool {
@@ -79,6 +88,8 @@ pub struct World {
     pub memories: Vec<crate::memory::Record>,
     pub unassigned: u64,
     pub control: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub drain: Option<String>,
     pub lineage: Value,
     pub provenance: Value,
 }
@@ -146,11 +157,38 @@ impl World {
             memories: vec![],
             artifacts,
             control: 0,
+            drain: None,
             lineage: Value::Null,
             provenance,
         })
     }
+    pub fn asynchronous(&self) -> bool {
+        self.config
+            .study
+            .as_ref()
+            .is_some_and(|s| s.schedule != crate::study::Schedule::S0)
+    }
     pub fn check(&self) -> Result<()> {
+        let mut actors = std::collections::BTreeSet::new();
+        for t in &self.pending {
+            ensure!(
+                self.agents.contains_key(&t.actor)
+                    && actors.insert(&t.actor)
+                    && t.cap == crate::study::cap(self, &t.actor)
+                    && self.agents[&t.actor].ready.is_none(),
+                "invalid pending grant"
+            );
+        }
+        if self.asynchronous() {
+            ensure!(
+                self.pending.len() <= 2 * self.config.limits.parallelism
+                    && self
+                        .agents
+                        .values()
+                        .all(|a| a.turns <= self.config.limits.rounds),
+                "asynchronous cap exceeded"
+            );
+        }
         let mut total = self.unassigned;
         let mut debt = 0;
         for agent in self.agents.values() {
@@ -164,7 +202,8 @@ impl World {
             "ledger conservation violated"
         );
         ensure!(
-            self.requests <= self.config.limits.requests && self.round <= self.config.limits.rounds,
+            self.requests <= self.config.limits.requests
+                && (self.asynchronous() || self.round <= self.config.limits.rounds),
             "execution limits exceeded"
         );
         Ok(())

@@ -13,6 +13,7 @@ mod phase;
 mod policy;
 mod provider;
 mod runtime;
+mod scheduler;
 mod science;
 mod state;
 mod store;
@@ -86,6 +87,11 @@ enum Action {
     Signal {
         action: Control,
         agent: Option<String>,
+    },
+    /// Stop new async admissions, wait for authorized work, return a verified checkpoint.
+    Drain {
+        #[arg(long, default_value_t = 120_000)]
+        wait_ms: u64,
     },
     /// Extract recent private notes without an inference call.
     Consolidate,
@@ -246,12 +252,6 @@ async fn main() -> Result<()> {
                 allow_loopback || w.config.models.values().all(|m| m.loopback_port.is_none()),
                 "local inference requires --allow-loopback"
             );
-            if let Some(study) = &w.config.study {
-                ensure!(
-                    study.schedule == study::Schedule::S0,
-                    "async treatment unavailable"
-                );
-            }
             let mut pi = runtime::Pi::new(&root(), allow_loopback)?;
             if w.config.models.values().any(|m| m.llama.is_some()) {
                 let p = phase::Phase::open(
@@ -294,6 +294,7 @@ async fn main() -> Result<()> {
             db.commit(&mut before, &w, log)?;
             value
         }
+        Action::Drain { wait_ms } => scheduler::drain(path, wait_ms).await?,
         Action::Signal { action, agent } => {
             let db = Store::open(path)?;
             let w = db.replay(None)?;

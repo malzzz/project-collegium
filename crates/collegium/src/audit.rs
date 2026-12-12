@@ -1,4 +1,5 @@
 //! Cross-check independent semantic records against the event-sourced projection.
+mod cuts;
 use crate::{
     state::World,
     store::{Event, Store, hash},
@@ -29,6 +30,9 @@ pub fn load(path: &Path) -> Result<Vec<Event>> {
 }
 pub fn verify(events: &[Event]) -> Result<World> {
     let w = Store::project(events)?;
+    if w.config.study.is_some() {
+        cuts::verify(events)?;
+    }
     let mut grants = BTreeMap::new();
     let mut wires = BTreeMap::new();
     let mut charged = BTreeSet::new();

@@ -202,7 +202,7 @@ fn run(job: &Value) -> Result<Value> {
         "elapsed_ms":start.elapsed().as_millis() as u64,"stdout":stdout,"stderr":stderr}),
     )
 }
-pub fn compute(w: &mut World, t: &Ticket, args: &Value, log: &mut Log) -> Result<Value> {
+pub fn prepare(w: &World, t: &Ticket, args: &Value) -> Result<Value> {
     let script = args["script"]
         .as_str()
         .ok_or_else(|| eyre!("missing script"))?;
@@ -229,7 +229,13 @@ pub fn compute(w: &mut World, t: &Ticket, args: &Value, log: &mut Log) -> Result
         serde_json::to_vec(&job)?.len() <= 16_384,
         "combined experiment input exceeds 16 KiB"
     );
-    let result = run(&job).wrap_err(BoundaryFault)?;
+    run(&job).wrap_err(BoundaryFault)
+}
+pub fn compute(w: &mut World, t: &Ticket, args: &Value, log: &mut Log) -> Result<Value> {
+    let result = prepare(w, t, args)?;
+    commit(w, t, result, log)
+}
+pub fn commit(w: &mut World, t: &Ticket, result: Value, log: &mut Log) -> Result<Value> {
     let key = archive(w, t, "computation", result.clone(), log)?;
     let receipt = json!({"artifact":key,"input_sha256":result["input_sha256"],
         "termination":result["termination"],"exit_code":result["exit_code"],"truncated":result["truncated"],

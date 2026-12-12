@@ -115,7 +115,7 @@ fn reserve(w: &mut World, log: &mut Log) {
     }
 }
 
-fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<'a> {
+pub(crate) fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<'a> {
     let started = std::time::Instant::now();
     let id = &t.actor;
     let a = &w.agents[id];
@@ -173,90 +173,8 @@ pub async fn preview(mut w: World, pi: &crate::runtime::Pi) -> Result<serde_json
 
 fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
     assert_eq!(w.pending.len(), results.len());
-    for (t, mut outcome) in std::mem::take(&mut w.pending).into_iter().zip(results) {
-        let id = &t.actor;
-        let a = w.agents.get_mut(id).unwrap();
-        let spent = outcome
-            .usage
-            .map(|(i, o)| i + o)
-            .unwrap_or(if outcome.sent { t.cap } else { 0 });
-        let overshoot = spent.saturating_sub(t.cap);
-        let refund = t.cap.saturating_sub(spent);
-        *a.wallet.balance(t.fund) += refund;
-        a.wallet.spent += spent;
-        a.wallet.overshoot += overshoot;
-        let source = if !outcome.sent {
-            "undispatched"
-        } else if outcome.usage.is_none() {
-            "reserved_upper_estimate"
-        } else if w.config.model(id).loopback_port.is_none() {
-            "fixture_estimate"
-        } else {
-            "provider_reported"
-        };
-        log.record(id,"budget.consumed",&t.id,json!({"spent":spent,"fund":t.fund,"source":source,"usage":outcome.usage,
-            "refund":refund,"overshoot":overshoot,"elapsed_ms":outcome.elapsed_ms,"communication":!t.selected.is_empty()}));
-        if outcome.mismatch {
-            log.record(
-                id,
-                "budget.measurement_mismatch",
-                &t.id,
-                json!({"reported":outcome.usage,"excess":overshoot}),
-            );
-        }
-        if overshoot > 0 || outcome.mismatch {
-            w.status = "overrun".into();
-        }
-        if let Some(mut result) = outcome.result.take() {
-            if w.config.limits.compact_every != 0
-                && a.turns > 0
-                && a.turns.is_multiple_of(w.config.limits.compact_every)
-            {
-                log.record(
-                    id,
-                    "context.compacted",
-                    &t.id,
-                    json!({"mode":"journal_extract","model_tokens":0}),
-                );
-            }
-            a.entries = serde_json::from_value(result["entries"].take()).unwrap();
-            a.last_input = outcome.usage.unwrap_or_default().0;
-            a.turns += 1;
-            a.failures = 0;
-            a.next_output = None;
-            a.next_round = w.round + 1;
-            a.receipts.clear();
-            log.record(
-                id,
-                "agent.response",
-                &t.id,
-                json!({"response":result,"exposures":t.selected}),
-            );
-            communication::acknowledge(w, id, &t.selected, &t.id, log);
-            for intent in outcome.intents {
-                policy::apply(w, &t, log, intent)?;
-            }
-        } else {
-            a.failures += 1;
-            let mut retry = a.failures <= w.config.limits.retries;
-            if outcome.length
-                && let Some(s) = &w.config.study
-            {
-                let current = t.cap - w.config.model(id).input;
-                let next = s.allowances.on_length(current);
-                retry &= next.is_some() && !outcome.mismatch;
-                if retry {
-                    a.next_output = next;
-                }
-                log.record(id,"allowance.limited",&t.id,json!({"previous":current,"next":if retry{next}else{None},"policy":s.allowances.recovery,
-                    "discarded_batch":true,"retry":retry}));
-            }
-            log.record(id,"attempt.failed",&t.id,json!({"error":outcome.error,"retry":retry,"staged_discarded":outcome.intents.len()}));
-            if !retry {
-                a.failed = true;
-                log.record(id, "agent.failed", &t.id, json!({}));
-            }
-        }
+    for (ticket, outcome) in std::mem::take(&mut w.pending).into_iter().zip(results) {
+        settle_one(w, ticket, outcome, log, None, Default::default())?;
     }
     if w.agents
         .values()
@@ -268,6 +186,120 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
     Ok(())
 }
 
+pub(crate) fn settle_one(
+    w: &mut World,
+    t: Ticket,
+    mut outcome: Outcome,
+    log: &mut Log,
+    mut view: Option<&mut World>,
+    mut prepared: std::collections::VecDeque<Result<serde_json::Value>>,
+) -> Result<()> {
+    let id = &t.actor;
+    let a = w.agents.get_mut(id).unwrap();
+    let spent = outcome
+        .usage
+        .map(|(i, o)| i + o)
+        .unwrap_or(if outcome.sent { t.cap } else { 0 });
+    let overshoot = spent.saturating_sub(t.cap);
+    let refund = t.cap.saturating_sub(spent);
+    *a.wallet.balance(t.fund) += refund;
+    a.wallet.spent += spent;
+    a.wallet.overshoot += overshoot;
+    let source = if !outcome.sent {
+        "undispatched"
+    } else if outcome.usage.is_none() {
+        "reserved_upper_estimate"
+    } else if w.config.model(id).loopback_port.is_none() {
+        "fixture_estimate"
+    } else {
+        "provider_reported"
+    };
+    log.record(id,"budget.consumed",&t.id,json!({"spent":spent,"fund":t.fund,"source":source,"usage":outcome.usage,
+            "refund":refund,"overshoot":overshoot,"elapsed_ms":outcome.elapsed_ms,"communication":!t.selected.is_empty()}));
+    if outcome.mismatch {
+        log.record(
+            id,
+            "budget.measurement_mismatch",
+            &t.id,
+            json!({"reported":outcome.usage,"excess":overshoot}),
+        );
+    }
+    if overshoot > 0 || outcome.mismatch {
+        w.status = "overrun".into();
+    }
+    if a.cancelled {
+        log.record(
+            id,
+            "attempt.failed",
+            &t.id,
+            json!({"error":"cancelled","retry":false,"staged_discarded":outcome.intents.len()}),
+        );
+    } else if let Some(mut result) = outcome.result.take() {
+        if w.config.limits.compact_every != 0
+            && a.turns > 0
+            && a.turns.is_multiple_of(w.config.limits.compact_every)
+        {
+            log.record(
+                id,
+                "context.compacted",
+                &t.id,
+                json!({"mode":"journal_extract","model_tokens":0}),
+            );
+        }
+        a.entries = serde_json::from_value(result["entries"].take()).unwrap();
+        a.last_input = outcome.usage.unwrap_or_default().0;
+        a.turns += 1;
+        a.failures = 0;
+        a.next_output = None;
+        a.next_round = w.round.saturating_add(1);
+        a.receipts.clear();
+        log.record(
+            id,
+            "agent.response",
+            &t.id,
+            json!({"response":result,"exposures":t.selected}),
+        );
+        communication::acknowledge(w, id, &t.selected, &t.id, log);
+        for intent in outcome.intents {
+            if let Some(ref mut view) = view {
+                let ready = if intent["name"] == "compute" {
+                    prepared.pop_front()
+                } else {
+                    None
+                };
+                policy::apply_at(w, &t, log, intent, Some(view), ready)?;
+            } else {
+                policy::apply(w, &t, log, intent)?;
+            }
+        }
+    } else {
+        a.failures += 1;
+        let mut retry = a.failures <= w.config.limits.retries;
+        if outcome.length
+            && let Some(s) = &w.config.study
+        {
+            let current = t.cap - w.config.model(id).input;
+            let next = s.allowances.on_length(current);
+            retry &= next.is_some() && !outcome.mismatch;
+            if retry {
+                a.next_output = next;
+            }
+            log.record(id,"allowance.limited",&t.id,json!({"previous":current,"next":if retry{next}else{None},"policy":s.allowances.recovery,
+                    "discarded_batch":true,"retry":retry}));
+        }
+        log.record(
+            id,
+            "attempt.failed",
+            &t.id,
+            json!({"error":outcome.error,"retry":retry,"staged_discarded":outcome.intents.len()}),
+        );
+        if !retry {
+            a.failed = true;
+            log.record(id, "agent.failed", &t.id, json!({}));
+        }
+    }
+    Ok(())
+}
 pub(crate) fn record_view(db: &Store, w: &World, job: &Job<'_>, cut: i64) -> Result<()> {
     let t = job.ticket;
     let study = w.config.study.as_ref().unwrap();
@@ -317,6 +349,9 @@ async fn wave(db: &Store, w: &World, runtime: &impl Runtime, cut: i64) -> Result
 
 pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Result<World> {
     let mut w = db.replay(None)?;
+    if w.asynchronous() {
+        return crate::scheduler::run(db, runtime, w, rounds).await;
+    }
     ensure!(
         matches!(w.status.as_str(), "created" | "suspended" | "running"),
         "run is terminal"
@@ -335,31 +370,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
     w.status = "running".into();
     if !w.pending.is_empty() {
         let events = db.events(None)?;
-        let lost = w
-            .pending
-            .iter()
-            .map(|t| Outcome {
-                sent: events
-                    .iter()
-                    .any(|e| e.kind == "provider.dispatch" && e.cause.as_ref() == Some(&t.id)),
-                mismatch: events.iter().any(|e| {
-                    e.kind == "provider.response"
-                        && e.cause.as_ref() == Some(&t.id)
-                        && e.data["mismatch"] == true
-                }),
-                usage: events
-                    .iter()
-                    .find(|e| e.kind == "provider.response" && e.cause.as_ref() == Some(&t.id))
-                    .and_then(|e| serde_json::from_value(e.data["usage"].clone()).ok()),
-                intents: events
-                    .iter()
-                    .filter(|e| e.kind == "tool.staged" && e.cause.as_ref() == Some(&t.id))
-                    .map(|e| e.data.clone())
-                    .collect(),
-                error: Some("interrupted wave".into()),
-                ..Default::default()
-            })
-            .collect();
+        let lost = interrupted(&w, &events);
         settle(&mut w, lost, &mut log)?;
         log.system("run.recovered", json!({}));
     }
@@ -451,4 +462,36 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
         settle(&mut w, results, &mut log)?;
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
     }
+}
+
+pub(crate) fn interrupted(w: &World, events: &[crate::store::Event]) -> Vec<Outcome> {
+    w.pending
+        .iter()
+        .map(|t| Outcome {
+            length: events.iter().any(|e| {
+                e.kind == "provider.response"
+                    && e.cause.as_ref() == Some(&t.id)
+                    && e.data["metrics"]["finish"] == "length"
+            }),
+            sent: events
+                .iter()
+                .any(|e| e.kind == "provider.dispatch" && e.cause.as_ref() == Some(&t.id)),
+            mismatch: events.iter().any(|e| {
+                e.kind == "provider.response"
+                    && e.cause.as_ref() == Some(&t.id)
+                    && e.data["mismatch"] == true
+            }),
+            usage: events
+                .iter()
+                .find(|e| e.kind == "provider.response" && e.cause.as_ref() == Some(&t.id))
+                .and_then(|e| serde_json::from_value(e.data["usage"].clone()).ok()),
+            intents: events
+                .iter()
+                .filter(|e| e.kind == "tool.staged" && e.cause.as_ref() == Some(&t.id))
+                .map(|e| e.data.clone())
+                .collect(),
+            error: Some("interrupted wave".into()),
+            ..Default::default()
+        })
+        .collect()
 }

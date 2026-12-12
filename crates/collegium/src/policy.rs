@@ -167,7 +167,7 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
                 .as_u64()
                 .unwrap_or(0)
                 .min(w.config.limits.rounds as u64) as u32;
-            let wake = w.round + count + 1;
+            let wake = w.round.saturating_add(count).saturating_add(1);
             w.agents.get_mut(id).unwrap().next_round = wake;
             log.record(id, "agent.resting", &t.id, json!({"until":wake}));
             Ok(json!({"until":wake}))
@@ -175,10 +175,95 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
         _ => bail!("unavailable tool"),
     }
 }
+/// Freeze read access. Only the owner's live copy can perform writes.
+fn checked_effect(
+    w: &mut World,
+    t: &Ticket,
+    log: &mut Log,
+    intent: &Value,
+    view: &mut World,
+    computed: Option<Result<Value>>,
+) -> Result<Value> {
+    let name = intent["name"].as_str().unwrap_or_default();
+    ensure!(
+        view.config
+            .profile(&t.actor)
+            .tools
+            .iter()
+            .any(|v| v == name),
+        "tool disabled in view"
+    );
+    let args = &intent["args"];
+    let id = &t.actor;
+    if name == "compute" {
+        let output = computed.ok_or_else(|| eyre::eyre!("missing prepared result"))??;
+        return crate::computation::commit(w, t, output, log);
+    }
+    if matches!(name, "recall" | "retrieve") {
+        return crate::memory::apply(view, t, name, args, log);
+    }
+    if name == "search" {
+        return communication::search_at(
+            w,
+            id,
+            &t.id,
+            args["query"].as_str().unwrap_or_default(),
+            view.round,
+            log,
+        );
+    }
+    if name == "attend" {
+        let key = args["id"].as_str().unwrap_or_default();
+        ensure!(
+            view.messages
+                .get(key)
+                .and_then(|m| m.routes.get(id))
+                .is_some_and(|r| matches!(
+                    r.status,
+                    communication::Status::Delivered
+                        | communication::Status::Stored
+                        | communication::Status::Seen
+                )),
+            "mail absent at admission"
+        );
+    }
+    for field in ["refs", "evidence"] {
+        for value in args[field].as_array().into_iter().flatten() {
+            ensure!(
+                communication::can_read(view, id, value.as_str().unwrap_or_default()),
+                "reference absent at admission"
+            );
+        }
+    }
+    if name == "review" {
+        ensure!(
+            communication::can_read(view, id, args["claim"].as_str().unwrap_or_default()),
+            "claim absent at admission"
+        );
+    }
+    execute(w, t, name, args, log)
+}
+
 pub fn apply(w: &mut World, t: &Ticket, log: &mut Log, intent: Value) -> Result<()> {
+    apply_at(w, t, log, intent, None, None)
+}
+
+pub fn apply_at(
+    w: &mut World,
+    t: &Ticket,
+    log: &mut Log,
+    intent: Value,
+    view: Option<&mut World>,
+    computed: Option<Result<Value>>,
+) -> Result<()> {
     let name = intent["name"].as_str().unwrap_or_default();
     let id = &t.actor;
-    let receipt = match execute(w, t, name, &intent["args"], log) {
+    let effect = if let Some(view) = view {
+        checked_effect(w, t, log, &intent, view, computed)
+    } else {
+        execute(w, t, name, &intent["args"], log)
+    };
+    let receipt = match effect {
         Ok(result) => json!({"tool":name,"call":intent["call"],"ok":true,"result":result}),
         Err(e)
             if e.downcast_ref::<crate::computation::BoundaryFault>()

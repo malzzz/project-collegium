@@ -347,6 +347,16 @@ pub fn acknowledge(w: &mut World, id: &str, selected: &[String], ticket: &str, l
     }
 }
 pub fn search(w: &mut World, id: &str, ticket: &str, query: &str, log: &mut Log) -> Result<Value> {
+    search_at(w, id, ticket, query, w.round, log)
+}
+pub fn search_at(
+    w: &mut World,
+    id: &str,
+    ticket: &str,
+    query: &str,
+    frontier: u32,
+    log: &mut Log,
+) -> Result<Value> {
     let channel = w.config.communication.channel;
     ensure!(
         matches!(
@@ -357,7 +367,8 @@ pub fn search(w: &mut World, id: &str, ticket: &str, query: &str, log: &mut Log)
     );
     let mut found = vec![];
     for m in w.messages.values_mut() {
-        if m.to != "exchange" || m.sender == id || m.round >= w.round || m.routes.contains_key(id) {
+        if m.to != "exchange" || m.sender == id || m.round >= frontier || m.routes.contains_key(id)
+        {
             continue;
         }
         if channel == Channel::Federated && !linked(&w.config, &m.sender, id) {
@@ -366,14 +377,14 @@ pub fn search(w: &mut World, id: &str, ticket: &str, query: &str, log: &mut Log)
         if !m.text.to_lowercase().contains(&query.to_lowercase()) {
             continue;
         }
-        let mut route = Route::new(w.round + 1);
+        let mut route = Route::new(w.round.saturating_add(1));
         route.requested = true;
         m.routes.insert(id.into(), route);
         log.record(
             id,
             "message.routed",
             &m.id,
-            json!({"exchange":true,"request":ticket,"ready":w.round+1}),
+            json!({"exchange":true,"request":ticket,"ready":w.round.saturating_add(1)}),
         );
         found.push(m.id.clone());
         if found.len() >= w.config.communication.width.max(1) {
