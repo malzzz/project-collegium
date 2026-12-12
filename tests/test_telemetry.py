@@ -138,6 +138,20 @@ class Telemetry(Harness):
         self.assertIn("langfuse.observation.metadata.parent_head", str(fork))
         self.assertEqual(self.box.readback(fork)["generations"], 3)
 
+    def test_duration_equivalence_is_exact(self):
+        s = next(s for s in self.spans if s["name"] == "pi.chat")
+        s["attributes"].append(
+            projection.attr("langfuse.observation.metadata.predicted_ms", "3086.0")
+        )
+        self.box.publish([s])
+        session = sidecar.values(s)["langfuse.session.id"]
+        row = next(self.client.observations(session))
+        k = sidecar.key(s)
+        row["metadata"]["predicted_ms"] = 3086
+        self.assertEqual(sidecar.compare({k: s}, {k: row})["mismatch"], 0)
+        row["metadata"]["predicted_ms"] = 3086.001
+        self.assertEqual(sidecar.compare({k: s}, {k: row})["mismatch"], 1)
+
     def test_measurement_detail_only_exports_numbers(self):
         event = {
             "kind": "experiment.measured",

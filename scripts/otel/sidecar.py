@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from contextlib import closing
+from decimal import Decimal
 import fcntl
 import http.client
 import json
@@ -288,7 +289,15 @@ def compare(expected, rows):
         for k, v in fields.items():
             if k.startswith("langfuse.observation.metadata."):
                 tag = k.rsplit(".", 1)[1]
-                check("meta." + tag, str(meta.get(tag)) == v)
+                stored = meta.get(tag)
+                same = str(stored) == v
+                if tag in ("predicted_ms", "prompt_ms") and type(stored) in (
+                    int,
+                    float,
+                ):
+                    # v4 parses JSON scalars, e.g. the string 3086.0 returns as integer 3086.
+                    same = Decimal(str(stored)) == Decimal(v)
+                check("meta." + tag, same)
         sessions.add(item.get("sessionId"))
         branches.add(meta.get("branch"))
         if obs == "generation":

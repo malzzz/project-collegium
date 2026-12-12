@@ -38,3 +38,7 @@ On the original workstation, ignored runs/phase-i contains 20 verified databases
 ## II-A operator notes
 
 The deployed user unit and private socket are described in [deploy/qwen4](deploy/qwen4/README.md). The original qualification ledger is runs/phase-iia/phase.sqlite. Inspect with `collegium --db runs/phase-iia/phase.sqlite phase-status`. Preserve this file across direct tests, runs and branches. A live invocation needs the configured socket, --phase and --allow-loopback. No implicit inference in design generators. Initial Q0 data are local to runs/phase-iia/q0.
+
+Q0–Q3 have been run on the 3090 with real Pi sessions. Q0 readback matched 91 observations. The Langfuse delivery journal is runs/phase-iia/delivery.sqlite. See docs/architecture/tracing.md. The Q3 pre-exposure boundary is sequence 78. Q4 is the federated run, followed by Q5 per docs/research/phase-iia.md. The performance comparison is a separate cold-prefix control.
+
+The Q4 parent was stopped after independent verification. Q5 completed four branches at the saved Q3 boundary. See the journal for failed agents and control variance. Three performance batches archived in runs/phase-iia/performance exercised 24 submissions. At this point the shared meter holds 106 attempts. Do not repeat already completed inference to regenerate a report.

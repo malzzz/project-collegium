@@ -128,5 +128,225 @@ def kernel():
     return cfg
 
 
+def single(persistent=False):
+    instructions = (
+        "Form your own hypothesis using journal kind hypothesis and choose a small batch of useful probe calls. "
+        "Fit the coefficients from real measurements. Submit a claim with the three coefficients and the exact "
+        "measurement artifact IDs in evidence. You can use compute for arithmetic. "
+        "A claim receipt is a proposal, not verification. "
+    )
+    tools = "probe journal compute claim"
+    if persistent:
+        instructions += (
+            "Keep a concise personal record via remember(scope=personal) of measured tuples, artifact IDs and fit. "
+            "The conversation will be compacted after three turns. After compaction, identify any old "
+            "measurements you retained and test your fit on one previously unused point. "
+            "Record the outcome and any uncertainty. Do not resubmit the same claim."
+        )
+        tools += " remember retrieve"
+    else:
+        instructions += (
+            "After the first accepted claim, assess completeness and journal your conclusion. "
+            "Use rest(rounds=6) once done. Do not repeat the same claim."
+        )
+        tools += " rest"
+    cfg = design(
+        "Q2-persistence" if persistent else "Q1-solo",
+        6 if persistent else 5,
+        [
+            dict(
+                id="solo",
+                profile="lab",
+                remit="Test if the axis effects suffice to predict mixed inputs.",
+            )
+        ],
+        {"lab": profile(tools, instructions)},
+        compact=3 if persistent else 0,
+        seed=9191 if persistent else 73129,
+        output=960,
+        thinking=336,
+    )
+    if persistent:
+        cfg["memory"].update(scopes=["personal"], context=2)
+    return cfg
+
+
 def designs():
-    return {"pi": q0(), "kernel": kernel()}
+    return {
+        "pi": q0(),
+        "kernel": kernel(),
+        "q1": single(),
+        "q2": single(True),
+        "q3": pair(),
+        "q4": federation(),
+    }
+
+
+def pair():
+    # The message content is chosen by the model. Give each agent a distinct
+    # observable remit and permit the recipient to fill in any missing evidence.
+    return design(
+        "Q3-pair",
+        4,
+        [
+            dict(
+                id="axes",
+                profile="solver",
+                group="lab",
+                remit="Characterize pure effects first. Seek the interaction only after exchanging results.",
+            ),
+            dict(
+                id="mixed",
+                profile="field",
+                group="lab",
+                remit="Isolate information available only away from the axes. Send a measurement to axes.",
+            ),
+        ],
+        {
+            "solver": profile(
+                "probe journal retrieve claim send",
+                "Turn 0: take two unit axis measurements. Turn 1: record your hypothesis with journal "
+                "and send your axis results to mixed with their real refs. Wait until turn 2 for the mixed term. "
+                "On turn 2, read any incoming evidence. If present, use retrieve on an incoming measurement ref "
+                "to check the data. If missing, take the measurement you need yourself. "
+                "Turn 3 is final. Fit and submit claim [a,b,c] citing the exact artifact IDs that determine it. "
+                "No further turn is available.",
+            ),
+            "field": profile(
+                "probe journal send rest",
+                "Turn 0: probe at (1,1). Turn 1: call send once to axes with kind observation, mode steer, "
+                "the numeric measurement and the exact artifact ID in refs. Do not send further mail. "
+                "Afterwards, interpret the joint evidence in a journal hypothesis. Then rest for four rounds.",
+            ),
+        },
+        channel="group",
+        slots=2,
+        output=896,
+        thinking=280,
+    )
+
+
+def federation():
+    roster = [
+        dict(
+            id="chair",
+            profile="director",
+            remit="Decide which group most needs a marginal resource grant and why.",
+        ),
+        dict(
+            id="eastlead",
+            group="east",
+            reports_to="chair",
+            profile="manager",
+            remit="Coordinate identification of interactions.",
+        ),
+        dict(
+            id="westlead",
+            group="west",
+            reports_to="chair",
+            profile="manager",
+            remit="Coordinate testing of rival laws.",
+        ),
+        dict(
+            id="a1",
+            profile="fit",
+            group="east",
+            reports_to="eastlead",
+            remit="Identify coefficients efficiently from unit points.",
+        ),
+        dict(
+            id="a2",
+            profile="test",
+            group="east",
+            reports_to="eastlead",
+            remit="Challenge separability with a diagnostic experiment.",
+        ),
+        dict(
+            id="b1",
+            profile="fit",
+            group="west",
+            reports_to="westlead",
+            remit="Test whether the observation at (1,1) is predicted by the axes.",
+        ),
+        dict(
+            id="b2",
+            profile="test",
+            group="west",
+            reports_to="westlead",
+            remit="Test the additive null on a mixed point other than (1,1).",
+        ),
+        dict(
+            id="examiner",
+            profile="reviewer",
+            group="review",
+            remit="Independent reproduction of all accessible claimed laws.",
+        ),
+    ]
+    profiles = {
+        "director": profile(
+            "allocate direct send journal rest",
+            "You direct two managers. Choose a priority based on the objective. Turn 0: exercise discretion "
+            "by calling allocate from your regular budget to a manager you choose (1000 to 5000 tokens, pool regular), "
+            "and direct one manager with a scientific objective. Later assess updates, facilitate collaboration or rest. "
+            "Do not treat proposals as verified. Use rest for 5 rounds once satisfied.",
+            "director",
+        ),
+        "manager": profile(
+            "allocate direct send journal rest",
+            "You manage a research group. Decide which direct report to support using the reports table. "
+            "On turn 0 call allocate once from pool group for one full grant, choosing the recipient yourself. "
+            "Use direct for a specific scientific recommendation. Follow up on reports. Send your assessment to chair. "
+            "After two or three turns rest for 5 rounds unless there is a concrete conflict.",
+            "manager",
+        ),
+        "fit": profile(
+            "probe journal claim send rest",
+            "You have five turns. On turn 0 choose a batch of at least three identifying probes and journal a hypothesis. "
+            "On turn 1 infer and submit a claim using your measurement IDs in evidence. Once you have a claim receipt, "
+            "send kind observation to examiner with your exact coefficients and the claim id in text AND in refs. "
+            "Notify your own manager. If a claim is denied, correct the problem. Rest for 5 rounds once published. "
+            "Do not publish an uncommitted claim ID.",
+        ),
+        "test": profile(
+            "probe journal send rest",
+            "You investigate rival explanations. Propose a journal hypothesis on turn 0 and run diagnostic probes. "
+            "Use the next receipts to determine what is supported. Share one specific test result with your group "
+            "via send to group, kind observation or negative, citing your artifacts in refs. "
+            "Follow up on any disagreements, otherwise rest for 5 rounds.",
+        ),
+        "reviewer": profile(
+            "review probe journal send",
+            "Only independent review can validate a claim. Use review with exact claim ID and coefficient vector "
+            "when published claims arrive in mail. Check each accessible claim once. This tool re-runs the full "
+            "synthetic domain. Until claims arrive, make and examine an independent diagnostic measurement. "
+            "After review receipts, report supported outcomes. Never treat text alone as validation.",
+            "reviewer",
+        ),
+    }
+    cfg = design(
+        "Q4-federation",
+        5,
+        roster,
+        profiles,
+        channel="federated",
+        slots=4,
+        output=1000,
+        thinking=316,
+    )
+    cfg["communication"].update(
+        cross=[
+            ["east", "review"],
+            ["west", "review"],
+            ["review", "east"],
+            ["review", "west"],
+        ]
+    )
+    cap = cfg["models"]["base"]["input"] + cfg["models"]["base"]["output"]
+    cfg["allocation"].update(
+        managed=True,
+        personal=cap,
+        group=2 * cap,
+        transfer_limit=2 * cap,
+        explore_every=2,
+    )
+    return cfg
