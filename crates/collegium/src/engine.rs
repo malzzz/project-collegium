@@ -77,7 +77,7 @@ fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
     let model = w.config.model(id);
     let l = &w.config.limits;
     let prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
-        "objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
+        "protocol":w.config.evaluation,"objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
         "workspace":memory::index(w,id),"receipts":a.receipts,"available":a.wallet,"institution":policy::supervision(w,id),
         "purpose":if t.fund==Fund::Regular{"research"}else{"protected independent exploration"}});
     let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,

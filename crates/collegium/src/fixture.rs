@@ -66,6 +66,13 @@ fn plan(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             ));
         }
     }
+    if prompt["protocol"] == "bilinear-101-v1" {
+        let extra = crate::fixture_lab::actions(prompt, body);
+        calls.extend(extra.into_iter().filter(|(name, _)| enabled(name)));
+        if prompt["role"] == "researcher" || prompt["role"] == "reviewer" {
+            return calls;
+        }
+    }
     if enabled("journal") {
         let mail = body["messages"]
             .as_array()

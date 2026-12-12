@@ -264,3 +264,32 @@ fn asymmetric_memory_and_private_workspace() {
     );
     assert!(Workspace.retrieve(&w, "a3", key).is_err());
 }
+
+#[test]
+fn evidence_must_be_available_and_review_independent() {
+    let mut w = lab();
+    w.config.evaluation = science::VERSION.into();
+    w.config
+        .profiles
+        .get_mut("researcher")
+        .unwrap()
+        .tools
+        .extend(["probe", "claim", "review"].map(String::from));
+    let sample = act(&mut w, "a1", "probe", json!({"x":1,"y":0}));
+    assert_eq!(
+        act(&mut w, "a1", "probe", json!({"x":101,"y":0}))["ok"],
+        false
+    );
+    let draft =
+        json!({"coeff":[0,0,0],"text":"unsupported","evidence":[sample["result"]["artifact"]]});
+    assert_eq!(act(&mut w, "a2", "claim", draft.clone())["ok"], false);
+    let c = act(&mut w, "a1", "claim", draft);
+    let claim = &c["result"]["claim"];
+    let v = json!({"claim":claim,"coeff":[0,0,0],"text":"accept"});
+    assert_eq!(act(&mut w, "a1", "review", v.clone())["ok"], false);
+    w.config.profiles.get_mut("researcher").unwrap().role = Role::Reviewer;
+    assert_eq!(act(&mut w, "a1", "review", v.clone())["ok"], false);
+    assert_eq!(act(&mut w, "a2", "review", v.clone())["ok"], false);
+    assert_eq!(w.claims["c00000001"]["status"], "proposed");
+    assert_eq!(science::evaluate(&w).unwrap()["claims"][0]["exact"], false);
+}

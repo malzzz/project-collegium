@@ -1,6 +1,8 @@
 mod audit;
 mod branch;
+mod fixture_lab;
 mod memory;
+mod science;
 mod telemetry;
 use memory::Consolidator;
 mod communication;
@@ -60,6 +62,8 @@ enum Action {
     },
     /// List valid transaction boundaries (choose a nonterminal one).
     Checkpoints,
+    /// Grade claims against the entire generated device domain.
+    Evaluate,
     /// Copy a verified prefix. Repeat --edit for each JSON intervention.
     Branch {
         destination: PathBuf,
@@ -208,6 +212,7 @@ async fn main() -> Result<()> {
             }
             return Ok(());
         }
+        Action::Evaluate => science::evaluate(&Store::open(path)?.replay(None)?)?,
         Action::Checkpoints => branch::checkpoints(&Store::open(path)?.events(None)?),
         Action::Branch {
             destination,
