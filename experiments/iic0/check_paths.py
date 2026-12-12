@@ -5,7 +5,7 @@ import unittest
 
 from diagnostics import recoverable
 from hidden_wheel import trace
-from paths import Circuit, cycles, resolve, truth
+from paths import Circuit, cycles, explicit_output, pair_count, resolve, truth
 from provenance import critical
 
 
@@ -63,6 +63,22 @@ class Evidence(unittest.TestCase):
             for i, possibilities in enumerate(expected):
                 self.assertEqual(computed["A", i], tuple(sorted(possibilities)))
                 self.assertEqual(len(computed["B", i]), 8)
+
+    def test_candidate_lines_and_bounded_pair_count(self):
+        device = truth(123)
+        rows = records(
+            device, ["TTTTTTT"] + ["T" * i + op + "TT" for op in "AB" for i in range(7)]
+        )
+        self.assertEqual(pair_count(rows), 1)
+        self.assertIsNone(pair_count((), 2))
+        printed = (
+            "pairs: 1\nA forced: " + str(dict(enumerate(device["A"]))) + "\nB excl: {}"
+        )
+        self.assertEqual(
+            [d["agrees"] for d in explicit_output(printed, rows)], [True] * 3
+        )
+        self.assertFalse(explicit_output("pairs: 2", rows)[0]["agrees"])
+        self.assertFalse(explicit_output("A forced: {}", rows)[0]["agrees"])
 
     def test_invalid_or_contradictory_observations(self):
         for rows in (

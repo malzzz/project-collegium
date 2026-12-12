@@ -1,7 +1,9 @@
 """Exploratory exact trace consistency. Never used in prompts, grant policy or primary grades."""
 
 import argparse
+import ast
 import itertools
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -128,7 +130,109 @@ def examine(records, actual):
     return result
 
 
-def per_run(path):
+@lru_cache(maxsize=128)
+def pair_count(paths, limit=8192):
+    # Project onto ordered A/B tables, so even multiple compatible sensors
+    # count only once for the same pair. No guessing when enumeration is too large.
+    with Circuit() as c:
+        for word, bits in paths:
+            c.add(word, bits)
+        for n in range(limit + 1):
+            if not c.solver.solve():
+                return n
+            active = set(c.solver.get_model())
+            selected = [
+                x
+                for matrix in c.maps.values()
+                for row in matrix
+                for x in row
+                if x in active
+            ]
+            require(len(selected) == 16, "incomplete permutation witness")
+            c.solver.add_clause([-x for x in selected])
+    return None
+
+
+def explicit_output(text, paths):
+    """Exploratory, narrow line-level protocol inspired by the first pilot."""
+    cases = []
+    for line in text.strip().splitlines():
+        match = re.fullmatch(
+            r"(?:consistent\s*\(A,\s*B\)\s*)?pairs\s*[:=]\s*([0-9]{1,12})",
+            line.strip(),
+            re.I,
+        )
+        if match:
+            stated = int(match[1])
+            actual = pair_count(paths)
+            cases.append(
+                dict(
+                    metric="pairs",
+                    printed=stated,
+                    reference=actual,
+                    agrees=None if actual is None else actual == stated,
+                )
+            )
+            continue
+        match = re.fullmatch(
+            r"([AB])\s+(forced|excl)\s*:\s*(\{.{0,1024}\})", line.strip()
+        )
+        if not match:
+            continue
+        try:
+            printed = ast.literal_eval(match[3])
+        except (ValueError, SyntaxError, RecursionError):
+            continue
+        if not isinstance(printed, dict) or not all(
+            type(i) is int and i in STATES for i in printed
+        ):
+            continue
+        possible = resolve(paths)
+        allowed = [possible[match[1], i] for i in STATES]
+        if match[2] == "forced":
+            if not all(type(t) is int and t in STATES for t in printed.values()):
+                continue
+            ref = {i: v[0] for i, v in enumerate(allowed) if len(v) == 1}
+            valid = sum(ref.get(i) == v for i, v in printed.items())
+            cases.append(
+                dict(
+                    metric=match[1] + "_forced",
+                    printed=len(printed),
+                    entailed=valid,
+                    reference=len(ref),
+                    agrees=printed == ref,
+                )
+            )
+        else:
+            if not all(
+                isinstance(ts, (list, tuple, set))
+                and all(type(t) is int and t in STATES for t in ts)
+                for ts in printed.values()
+            ):
+                continue
+            excluded = {(i, t) for i, ts in printed.items() for t in ts}
+            ref = {
+                (i, t)
+                for i, v in enumerate(allowed)
+                if len(v) > 1
+                for t in STATES
+                if t not in v
+            }
+            valid = sum(t not in allowed[i] for i, t in excluded)
+            cases.append(
+                dict(
+                    metric=match[1] + "_excl",
+                    printed=len(excluded),
+                    entailed=valid,
+                    reference=len(ref),
+                    agrees=ref == {(i, t) for i, t in excluded if len(allowed[i]) > 1}
+                    and valid == len(excluded),
+                )
+            )
+    return cases
+
+
+def per_run(path, programs=None):
     state = cli(path, "inspect", "state")
     cfg = state["config"]
     if cfg["evaluation"] != "wheel-8-v1":
@@ -157,6 +261,27 @@ def per_run(path):
         turns[actor] += 1
         turn = turns[actor]
         records = reading[actor]
+        if programs is not None and e["seq"] > prefix:
+            prior = tuple(sorted({(v["word"], v["bits"]) for v in records.values()}))
+            for item in bucket["experiment.computed"]:
+                if (
+                    item["termination"] != "exited"
+                    or item["exit_code"] != 0
+                    or item["truncated"]
+                ):
+                    continue
+                for result in explicit_output(item["stdout"].get("text", ""), prior):
+                    programs.append(
+                        dict(
+                            run=path.stem,
+                            actor=actor,
+                            entry=entry,
+                            turn=turn,
+                            words=len(prior),
+                            artifact=item["artifact"],
+                            **result,
+                        )
+                    )
         for trial in bucket["experiment.trajectory"]:
             records[trial["artifact"]] = trial["trajectory"]
         for item in bucket["artifact.retrieved"]:
@@ -224,11 +349,16 @@ def per_run(path):
 def assess(base):
     rows = []
     filings = []
+    programs = []
     for path in sorted((base / "research").glob("*.sqlite")):
-        a, b = per_run(path)
+        a, b = per_run(path, programs)
         rows.extend(a)
         filings.extend(b)
-    return {"path-availability.csv": table(rows), "path-claims.csv": table(filings)}
+    return {
+        "path-availability.csv": table(rows),
+        "path-claims.csv": table(filings),
+        "programs.csv": table(programs),
+    }
 
 
 if __name__ == "__main__":
@@ -249,4 +379,4 @@ if __name__ == "__main__":
                 (a.check / filename).read_bytes() == text.encode(),
                 "path diagnostic changed",
             )
-    print(compact({k: len(v.splitlines()) - 1 for k, v in result.items()}))
+    print(compact({k: max(0, len(v.splitlines()) - 1) for k, v in result.items()}))

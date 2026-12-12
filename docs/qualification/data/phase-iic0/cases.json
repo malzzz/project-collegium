@@ -1,0 +1,96 @@
+{
+  "field": {
+    "accepted_raw_measurements": 14,
+    "correct_before_denial": true,
+    "denial_exposed_next": true,
+    "denied_refs": 12,
+    "head": "417f1900f6b8a2f5f09c8b4ec47a6b361f7b59448c19a3fec3934a17da6b1f26",
+    "program": {
+      "artifact": "art-28c57d1879b60b639b361c3a",
+      "entry": 56,
+      "input_sha256": "010c855c0be8a4538b96504565ff5916bb422b7042b65c571141856abad6dec1",
+      "reproduced": true,
+      "ticket": "q2"
+    },
+    "same_after": true
+  },
+  "first_high": {
+    "corrected_before_filing": true,
+    "discrepancy_exposed": true,
+    "formal_refutations": 0,
+    "head": "d96908fc70c88241e6203d8399ae4b7bffd8295684146d24ea7358253dc10202",
+    "programs": [
+      {
+        "artifact": "art-8a6943a5887615afa6403abe",
+        "entry": 83,
+        "input_sha256": "7bdacf8604ceecbcfdf989807f0d2062051d11bc1a43107b2410139371888d53",
+        "literal_inputs": true,
+        "mismatches": 2,
+        "n_obs": 22,
+        "observation_digest": "b66ecd6972a38eeb5b3353309fda74f522043582f5b3ec3028719215841c621f",
+        "reproduced": true,
+        "ticket": "q10",
+        "wrong_sources": [
+          [
+            "A",
+            4
+          ],
+          [
+            "A",
+            5
+          ]
+        ]
+      },
+      {
+        "artifact": "art-daaa2d40f9775f12f9c9f122",
+        "entry": 84,
+        "input_sha256": "4ba2d0dc940f965b65999fccc0a62aecf7dd59d4ea6c5bba1814fc0219903495",
+        "literal_inputs": true,
+        "mismatches": 0,
+        "n_obs": 22,
+        "observation_digest": "b66ecd6972a38eeb5b3353309fda74f522043582f5b3ec3028719215841c621f",
+        "reproduced": true,
+        "ticket": "q11",
+        "wrong_sources": []
+      }
+    ],
+    "same_observations": true,
+    "verified_edges": 16
+  },
+  "first_low": {
+    "candidate_counts": [
+      1728,
+      576,
+      288
+    ],
+    "forced_at_ten_received": true,
+    "head": "d55c28a21cf0306380862ea9d50139c98221d409c611feb7a31a92c30db4a897",
+    "last_program_was_terminal": true,
+    "matches_all_complete_labelled_lines": true,
+    "primary_supported": 0,
+    "programs": [
+      {
+        "artifact": "art-6c69b116593d4fa3df6f4dcd",
+        "entry": 67,
+        "input_sha256": "a03c77d8d2607fc7cfa7b60051c9fcd58ef5ee04ef45c3bccae30a7bb883af90",
+        "reproduced": true,
+        "ticket": "q8"
+      },
+      {
+        "artifact": "art-fbf275d57901c3ebce357ad4",
+        "entry": 71,
+        "input_sha256": "ca122eed2d9f9412f0a98550a2c4acf7107c68c1daac6c4008df4b1b110fc8b3",
+        "reproduced": true,
+        "ticket": "q12"
+      },
+      {
+        "artifact": "art-ce5f0515996d1b9a9a2009f7",
+        "entry": 73,
+        "input_sha256": "11e952db69c3b9e055dcf68d96c6281f145ae61001348c58d3b3fe70834dbc0f",
+        "reproduced": true,
+        "ticket": "q14"
+      }
+    ],
+    "unfiled_full_path": 1
+  }
+}

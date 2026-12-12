@@ -1,0 +1,100 @@
+# Scientific calibration · operator and analyst guide
+
+The [protocol](phase-iic0.md), [scoring rules](phase-iic0-scoring.md), [context and pricing contract](../architecture/calibration.md) and [Mac operator guide](../../deploy/mac/README.md) define the experiment. The II-A and II-B ledgers are closed. Use the corresponding private evidence directories only when authorized. Never substitute a ledger on recovery. This guide separates reproducible fixture acceptance, local analysis and live operations.
+
+## Offline verification
+
+Use the repository's supported Linux amd64 environment with Rust, Node, Python, Bubblewrap and the [computation dependencies](../architecture/computation.md). Build with locked versions. No credentials, model socket or trained research database are necessary. Use a fresh path under ignored runs.
+
+```sh
+umask 077
+scripts/qualify-iic0.sh runs/new-fixtures
+```
+
+This runs the original Pi probes, unit and CLI tests, earlier qualification scripts, clean comparison, synthetic reservation and history tests, new design previews and separate full-path controls. The last controls use an analyst-side Python wheel. The script can install that dependency just in its output directory. For an offline wheel cache set PIP_NO_INDEX=1 and PIP_FIND_LINKS to an absolute path containing the matching python-sat and six wheels. Rust and npm also need their build dependencies cached or available. No subject gets access to the analyst environment.
+
+With the private series and a matching release executable, set up read-only analysis.
+
+```sh
+export COLLEGIUM_ROOT="$PWD"
+target=$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys;print(json.load(sys.stdin)["target_directory"])')
+export COLLEGIUM_BIN="$target/release/collegium"
+B="$COLLEGIUM_BIN"
+R="$PWD/runs/phase-iic0"
+L="$R/phase.sqlite"
+"$B" --db "$R/research/field.sqlite" verify
+"$B" --db "$R/research/field.sqlite" trace q3
+"$B" --db "$R/research/field.sqlite" evaluate
+"$B" --db "$R/research/w660041-low.sqlite" inspect usage
+```
+
+The trace command can show private material. Keep it local. The registry of original binaries, worker and dependency digests comes from the stored experiment provenance. A later executable must reproduce the earlier grant-view hashes. Never rerun a trained trajectory to replace negative or missing evidence.
+
+The following analysis is local. No endpoints or API keys. The reproduction option deliberately reruns subject programs inside the same bounded synthetic computation sandbox, without model inference. The complete check requires the original delivery receipts, private template captures and readback evidence. For an interim report at an idle boundary, omit --final and run only the first command. Archive directories must be fresh.
+
+```sh
+python3 experiments/iic0/campaign.py "$R" --final --reproduce --private "$R/new-audit" --write "$R/new-tables"
+python3 experiments/iic0/blocks.py "$R" "$R/new-tables"
+python3 experiments/iic0/physical.py "$R" >"$R/new-physical.json"
+# Run in the analyst environment used for check_paths.py
+python3 experiments/iic0/paths.py "$R" --write "$R/new-paths"
+```
+
+Use --check instead of --write with a reference directory to compare exact bytes. blocks.py instead accepts --check after its two positional arguments. The availability assay uses labelled successful script outputs only in the supplemental comparison. No arbitrary program text becomes an approved statement. A reproduction mismatch counts as a finding to investigate. Wall time is from the original attempts. New verification latency is not attributed to subjects.
+
+### File semantics
+
+* trajectories.csv has one row per institution or branch. Cost and event counts refer to the new segment. Final supported and recoverable sets include ancestry. A shared historical prefix is recorded once by the external ledger.
+* curves.csv is longitudinal. Each accepted or failed dispatched grant has a position in settlement order. The segment flag is zero for inherited rows. Never sum this table across branches. activity.csv and performance.csv contain unique attempts. A missing event count in an activity row denotes zero occurrences. Unreported token fields must remain unknown.
+* edges.csv joins indexed research events to actors, publications, exposures, artifacts, filings and supported facts. Use run name and entry or local ticket, never a local ticket alone. The unabridged per-run graph and its event hashes are in the private archive. A receipt can reference an observation without it having entered any other agent's context.
+* errors.csv records typed false claims. Corrections require a later supported contradiction by the same actor. proofs.csv identifies the cited references critical under the original proof test. Excluding a cited explanation or removing redundant evidence cannot establish a causal effect.
+* retention.csv measures uses of pre-fork materials in new grants. Check context.projected, message.exposed, memory.exposed, explicit retrieval and the actual template capture separately. A reference can persist via the current workspace index after a history intervention.
+* path-availability.csv and path-claims.csv are exploratory. The latter does not change official filings. programs.csv checks specific printed quantities against independently reconstructed paths. Artifact identifiers link to immutable execution records. Tables without applicable rows may be absent.
+* tool_schema.csv replays complete tool arguments against the pinned Pi validator. A valid argument in a discarded batch still has no effect. Unparseable fragments have no invented tool name. Structured and ordinary visible output are different categories.
+* The primary discovery coordinate is inclusive reported completion. A cached prompt counts again as logical exposure. Fresh positions, elapsed time and cost per supported result require different denominators. No monetary cost is assigned.
+
+## Operator process for a separately authorized campaign
+
+A manual operator can inspect the generated policy without contacting the provider.
+
+```sh
+python3 experiments/iic0/treatments.py w660041-high
+```
+
+The recorded campaign used its own directories for transport, private probes, research, renders and verification under runs/phase-iic0. An authorized independent reproduction requires a different clean operator root. Do not initialize a second ledger for a live or closed campaign. The one-time command is `"$B" --db "$L" phase-init deploy/mac/manifest.json --ii-c0`. Use phase-status between generating invocations, which take an exclusive lock. Use the pinned operator sockets under the campaign transport directory, named deep.sock, mac0.sock through mac3.sock and rtx.sock. The deep profile and the individual replicas must run at different times. Preserve the instrument's resource accounting on all hosts.
+
+Provider calibration requires explicit flags. controls.py render and effort perform only non-generating checks. History replay sends the exact private body to the same authorized engine and stores the render and token IDs as private gzip JSON. The diagnostic routes cannot generate. Compare service counters before and after. A typical authorized calibration sequence includes
+
+```sh
+python3 experiments/iic0/controls.py "$R" mac render 8 32 64 128 256
+python3 experiments/iic0/controls.py "$R" mac effort
+python3 experiments/iic0/controls.py "$R" mac parallel 2 --authorize-local-generation
+python3 experiments/iic0/controls.py "$R" mac depth 8 2 --authorize-local-generation
+```
+
+Use the live runner only after checking the sealed baseline, stage allocation, service occupancy, profile properties and earlier fixture tests. The runner refuses duplicate pristine trial names. Use --resume for suspended existing institutions and prepared branch destinations. --rounds limits successful progress for each actor in one invocation. The configured overall horizon still applies. A fresh process reconstructs each Pi session even during uninterrupted runs.
+
+```sh
+python3 experiments/iic0/execute.py "$R" w660041-high --authorize-local-generation
+python3 experiments/iic0/history_audit.py "$R" mac --workers 0 --authorize-render
+```
+
+To prepare a context experiment on a suspended full-history solo run, use `python3 experiments/iic0/fork_history.py "$R" PARENT PREFIX`. It creates no generations. Every destination carries the same source hash, immutable evidence, roles, memory, budgets and eligibility. It records the intended order in PREFIX.cuts. M4 is omitted when there are no records. Live branch calls spend the common external limits and never restore caches or RNG state.
+
+On interruption inspect the service state, session and pending grants. Use phase-recover --backend mac --allow-loopback only with all expected sockets after expiry and a verified idle deployment. This retains conservative charges. Reconcile the original institution before more inference. Any mismatch between the measured and reported count, unaudited history or unexplained loss requires investigation. Use phase-seal only at a quiescent, verified end. Closing the ledger does not make a backend readback unnecessary.
+
+## Dedicated tracing
+
+Only the isolated [sidecar](../../scripts/otel/sidecar.py) can read the ignored, operator-only tracing settings. Follow the [delivery contract](../architecture/tracing.md) with the pinned CLI. Use only the self-hosted collegium project and environment collegium-ii-c0. Keep the original delivery.sqlite. Do not use --measurements for this study. Only push sends research observations.
+
+```sh
+python3 scripts/otel/sidecar.py check "$R"/research/*.sqlite --direct --phase "$L"
+# Explicit operator readback with original private state
+python3 scripts/otel/sidecar.py reconcile "$R"/research/*.sqlite \
+  --direct --phase "$L" --outbox "$R/delivery.sqlite" \
+  --cli .lab/iia/cli/node_modules/.bin/langfuse --strict-sessions --cycles 3
+```
+
+For a new authorized study the sidecar's bounded push uses the same paths and flags. It skips delivered, verified and uncertain records. Never repair a delayed read by blindly replaying ingestion. Record the final strict API result in verification/strict.json for the independent offline audit. A fresh checkout has compact evidence only.
+
+Reproduce the three exploratory checks with `python3 experiments/iic0/cases.py "$R" --reproduce` in the same analyst environment. That command inspects the first-world literal simulation assignments as data and runs only the registered reproductions in the scientific sandbox. Compare with the [compact record](../qualification/data/phase-iic0/cases.json). These examples were chosen after behavior was observed. They have no role in treatment selection.
