@@ -13,7 +13,7 @@ IIB_EVENTS = set(
 scheduler.decision agent.ready inference.view allowance.selected allowance.limited allowance.recommended
 treatment.changed worker.started institution.settled scheduler.idle study.checkpoint management.decision
 priority.changed priority.denied message.wake message.fanout manager.triggered relationship.changed
-relationship.denied membership.changed intervention.applied science.started science.finished
+discovery.assessed message.route_denied agent.deferred relationship.denied membership.changed intervention.applied science.started science.finished
 """.split()
 )
 EVENTS = set(
@@ -32,6 +32,7 @@ tool.staged worker.finished provider.measured experiment.trajectory discovery.pr
 """.split()
 )
 TYPES = {
+    "discovery.assessed": "evaluator",
     "tool.executed": "tool",
     "tool.denied": "tool",
     "claim.reviewed": "evaluator",
@@ -241,6 +242,24 @@ def event_fields(e, people, details):
         )
         if k == "scheduler.decision":
             meta["eligible_count"] = len(d.get("eligible", []))
+        if k == "discovery.assessed":
+            meta.update(
+                numeric(
+                    d,
+                    "direct indirect unsupported_true false_claims repeated supported excluded refuted",
+                )
+            )
+            meta["validation"] = e["hash"]
+        if k == "management.decision":
+            meta["tool"] = identity(
+                d.get("tool"),
+                r"journal|rest|manage|send|direct|allocate|relate|attend|search",
+            )
+            meta["accepted"] = int(d.get("ok") is True)
+            meta["redundant"] = int(d.get("redundant") is True)
+            meta["management_mail"] = identity(d.get("message"), r"m\d+")
+        if k == "message.wake":
+            meta["wake_granted"] = int(d.get("granted") is True)
         for f in ("action", "reason", "trigger", "treatment"):
             if d.get(f) in (
                 "admit",
@@ -255,6 +274,14 @@ def event_fields(e, people, details):
                 "advertise",
                 "recommend",
                 "form",
+                "review_request",
+                "request_review",
+                "collaborate",
+                "terminate",
+                "inactive",
+                "active",
+                "ready",
+                "unfunded",
                 "leave",
                 "join",
                 "priority",
@@ -287,7 +314,9 @@ def event_fields(e, people, details):
             meta[f] = people[d[f]]["agent"]
     mid = identity(e.get("cause"), r"m\d+")
     if k.startswith("message."):
-        mid = identity(d.get("id"), r"m\d+") or mid
+        mid = (
+            identity(d.get("id"), r"m\d+") or identity(d.get("message"), r"m\d+") or mid
+        )
     meta["message"] = mid
     if k == "message.exposed":
         meta.update(exposure=e["hash"], position=number(d.get("position")))

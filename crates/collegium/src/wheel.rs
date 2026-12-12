@@ -9,6 +9,14 @@ use eyre::{Result, ensure, eyre};
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
+#[derive(Debug)]
+pub struct AssessmentFault;
+impl std::fmt::Display for AssessmentFault {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "invalid measurement certificate")
+    }
+}
+
 pub const VERSION: &str = "wheel-8-v1";
 struct Wheel {
     ring: [u8; 8],
@@ -84,6 +92,42 @@ pub fn apply(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log)
         "hash":hash(serde_json::to_vec(&content)?),"status":"proposed"});
     log.record(&t.actor, "discovery.proposed", &t.id, record.clone());
     w.claims.insert(id.clone(), record);
+    if w.config.study.is_some() {
+        // No evaluator output is returned to the actor or projected into its context.
+        // Grading failure aborts the owning transaction rather than silently retaining the claim.
+        let grade = eyre::WrapErr::wrap_err(evaluate(w), AssessmentFault)?;
+        let mut counts = json!({"claim":id,"direct":0,"indirect":0,"unsupported_true":0,"false_claims":0,
+             "repeated":0,"supported":0,"excluded":0,"refuted":0});
+        for r in grade["assessment"]["statements"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|r| r["claim"] == id)
+        {
+            let category = if r["correct"] == false {
+                "false_claims"
+            } else if r["witness"] == "unsupported" {
+                "unsupported_true"
+            } else if r["duplicate"] == true {
+                "repeated"
+            } else {
+                r["witness"].as_str().unwrap()
+            };
+            counts[category] = json!(counts[category].as_u64().unwrap() + 1);
+            if matches!(category, "direct" | "indirect") {
+                let key = if r["negative"] == true {
+                    "excluded"
+                } else {
+                    "supported"
+                };
+                counts[key] = json!(counts[key].as_u64().unwrap() + 1);
+            }
+            if r["refuted_by_citation"] == true {
+                counts["refuted"] = json!(counts["refuted"].as_u64().unwrap() + 1);
+            }
+        }
+        log.record(&t.actor, "discovery.assessed", &t.id, counts);
+    }
     Ok(json!({"claim":id,"status":"proposed"}))
 }
 

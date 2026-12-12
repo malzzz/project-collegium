@@ -294,7 +294,8 @@ pub fn apply_at(
         Ok(result) => json!({"tool":name,"call":intent["call"],"ok":true,"result":result}),
         Err(e)
             if e.downcast_ref::<crate::computation::BoundaryFault>()
-                .is_some() =>
+                .is_some()
+                || e.downcast_ref::<crate::wheel::AssessmentFault>().is_some() =>
         {
             return Err(e);
         }
