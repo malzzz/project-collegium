@@ -1,0 +1,11 @@
+{
+  "name":"slice","objective":"Investigate a possible additive law.","seed":23,"evaluation":"inspect journal",
+  "models":{"fixture":{"id":"fixture","input":6000,"output":512,"temperature":0}},
+  "profiles":{"lab":{"role":"researcher","instruction":"Keep a research journal.","tools":["journal"],"model":"fixture"}},
+  "population":[{"id":"ada","profile":"lab","remit":"Look at x"},{"id":"ben","profile":"lab","remit":"Look at y"}],
+  "limits":{"rounds":3,"requests":8,"parallelism":2,"timeout_ms":10000,"retries":1,"total_tokens":50000,
+    "tools_per_request":4,"compact_every":2,"messages":0,"per_sender":0},
+  "communication":{"channel":"isolated","cross":[],"attention":"manual","width":0,"delay":0},
+  "allocation":{"managed":false,"transfer_limit":0,"personal":0,"group":0,"explore_every":0},
+  "memory":{"scopes":[],"consolidate":false,"context":0},"initial":{}
+}

@@ -1,0 +1,258 @@
+use crate::{
+    runtime::{Job, Outcome, Runtime},
+    state::*,
+    store::{Log, Store},
+};
+use eyre::{Result, ensure};
+use futures::{StreamExt, stream};
+use serde_json::{Value, json};
+
+fn reserve(w: &mut World, log: &mut Log) {
+    let l = &w.config.limits;
+    let cadence = w.config.allocation.explore_every;
+    for member in &w.config.population {
+        if w.requests >= l.requests {
+            break;
+        }
+        let id = &member.id;
+        let a = w.agents.get_mut(id).unwrap();
+        if a.cancelled || a.suspended || a.next_round > w.round {
+            continue;
+        }
+        let cap = w.config.model(id).cap();
+        let p = &mut a.wallet;
+        let preferred = cadence != 0 && (a.turns + 1).is_multiple_of(cadence);
+        let fund = if (preferred || p.regular < cap) && p.exploration >= cap {
+            Fund::Exploration
+        } else if (preferred || p.regular < cap) && p.personal >= cap {
+            Fund::Personal
+        } else if p.regular >= cap {
+            Fund::Regular
+        } else {
+            log.push(
+                Some(id),
+                "budget.exhausted",
+                None,
+                json!({"cap":cap,"wallet":p}),
+            );
+            a.next_round = w.round + 1;
+            continue;
+        };
+        *p.balance(fund) -= cap;
+        w.requests += 1;
+        let ticket = Ticket {
+            id: format!("q{}", w.requests),
+            actor: id.clone(),
+            cap,
+            fund,
+            selected: vec![],
+        };
+        log.record(
+            id,
+            "budget.reserved",
+            &ticket.id,
+            json!({"fund":fund,"cap":cap,"round":w.round,"retry":a.failures}),
+        );
+        w.pending.push(ticket);
+    }
+}
+fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
+    let id = &t.actor;
+    let a = &w.agents[id];
+    let profile = w.config.profile(id);
+    let model = w.config.model(id);
+    let l = &w.config.limits;
+    let prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
+        "objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
+        "receipts":a.receipts,"available":a.wallet});
+    let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,
+        "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":[]});
+    if l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every) {
+        input["compact"] = json!({"summary":format!("Recent personal journal: {}",serde_json::to_string(&a.journal.iter().rev().take(3).collect::<Vec<_>>()).unwrap()),"tokens":a.last_input});
+    }
+    Job {
+        ticket: t,
+        model,
+        input,
+        timeout_ms: l.timeout_ms,
+        max_tools: l.tools_per_request,
+    }
+}
+fn apply(w: &mut World, t: &Ticket, log: &mut Log, intent: Value) {
+    let id = &t.actor;
+    let a = w.agents.get_mut(id).unwrap();
+    let allowed = w
+        .config
+        .profile(id)
+        .tools
+        .iter()
+        .any(|name| *name == intent["name"]);
+    if allowed && intent["name"] == "journal" {
+        let note = json!({"id":format!("n{}",a.journal.len()+1),"entry":intent["args"]});
+        a.journal.push(note.clone());
+        log.record(id, "journal.recorded", &t.id, note.clone());
+        a.receipts.push(note);
+    } else {
+        log.record(id, "tool.denied", &t.id, intent);
+    }
+}
+fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
+    assert_eq!(w.pending.len(), results.len());
+    for (t, mut outcome) in std::mem::take(&mut w.pending).into_iter().zip(results) {
+        let id = &t.actor;
+        let a = w.agents.get_mut(id).unwrap();
+        let spent = outcome
+            .usage
+            .map(|(i, o)| i + o)
+            .unwrap_or(if outcome.sent { t.cap } else { 0 });
+        let overshoot = spent.saturating_sub(t.cap);
+        let refund = t.cap.saturating_sub(spent);
+        *a.wallet.balance(t.fund) += refund;
+        a.wallet.spent += spent;
+        a.wallet.overshoot += overshoot;
+        let source = if !outcome.sent {
+            "undispatched"
+        } else if outcome.usage.is_none() {
+            "reserved_upper_estimate"
+        } else if w.config.model(id).loopback_port.is_none() {
+            "fixture_estimate"
+        } else {
+            "provider_reported"
+        };
+        log.record(id,"budget.consumed",&t.id,json!({"spent":spent,"fund":t.fund,"source":source,"usage":outcome.usage,
+            "refund":refund,"overshoot":overshoot,"elapsed_ms":outcome.elapsed_ms,"communication":!t.selected.is_empty()}));
+        if overshoot > 0 {
+            w.status = "overrun".into();
+        }
+        if let Some(mut result) = outcome.result.take() {
+            if w.config.limits.compact_every != 0
+                && a.turns > 0
+                && a.turns.is_multiple_of(w.config.limits.compact_every)
+            {
+                log.record(
+                    id,
+                    "context.compacted",
+                    &t.id,
+                    json!({"mode":"journal_extract","model_tokens":0}),
+                );
+            }
+            a.entries = serde_json::from_value(result["entries"].take()).unwrap();
+            a.last_input = outcome.usage.unwrap_or_default().0;
+            a.turns += 1;
+            a.failures = 0;
+            a.next_round = w.round + 1;
+            a.receipts.clear();
+            log.record(
+                id,
+                "agent.response",
+                &t.id,
+                json!({"response":result,"exposures":t.selected}),
+            );
+            for intent in outcome.intents {
+                apply(w, &t, log, intent);
+            }
+        } else {
+            a.failures += 1;
+            let retry = a.failures <= w.config.limits.retries;
+            log.record(id,"attempt.failed",&t.id,json!({"error":outcome.error,"retry":retry,"staged_discarded":outcome.intents.len()}));
+            if !retry {
+                a.cancelled = true;
+                log.record(id, "agent.failed", &t.id, json!({}));
+            }
+        }
+    }
+    if w.agents
+        .values()
+        .all(|a| a.cancelled || a.suspended || a.next_round > w.round)
+    {
+        w.round += 1;
+        log.system("round.closed", json!({"round":w.round}));
+    }
+}
+
+pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Result<World> {
+    let mut w = db.replay(None)?;
+    ensure!(
+        matches!(w.status.as_str(), "created" | "suspended" | "running"),
+        "run is terminal"
+    );
+    let mut before = serde_json::to_value(&w)?;
+    let mut log = Log::default();
+    if !w.pending.is_empty() {
+        let events = db.events(None)?;
+        let lost = w
+            .pending
+            .iter()
+            .map(|t| Outcome {
+                sent: events
+                    .iter()
+                    .any(|e| e.kind == "provider.dispatch" && e.cause.as_ref() == Some(&t.id)),
+                error: Some("interrupted wave".into()),
+                ..Default::default()
+            })
+            .collect();
+        settle(&mut w, lost, &mut log);
+        log.system("run.recovered", json!({}));
+    }
+    let until = w.round.saturating_add(rounds.unwrap_or(u32::MAX));
+    log.system("run.started", json!({"from":w.status}));
+    w.status = "running".into();
+    loop {
+        for (key, action, id) in db.controls(w.control)? {
+            w.control = key;
+            log.push(
+                id.as_deref(),
+                "control.applied",
+                None,
+                json!({"action":action,"id":key}),
+            );
+            match action.as_str() {
+                "suspend" => w.status = "suspended".into(),
+                "stop" => w.status = "stopped".into(),
+                _ => {
+                    if let Some(a) = id.and_then(|s| w.agents.get_mut(&s)) {
+                        match action.as_str() {
+                            "cancel" => a.cancelled = true,
+                            "pause" => a.suspended = true,
+                            "wake" => a.suspended = false,
+                            _ => unreachable!(),
+                        }
+                    }
+                }
+            }
+        }
+        if w.status == "running" {
+            if w.round >= w.config.limits.rounds || w.requests >= w.config.limits.requests {
+                w.status = "limit".into();
+            } else if w.agents.values().all(|a| a.cancelled) {
+                w.status = "inactive".into();
+            } else if w.round >= until || w.agents.values().all(|a| a.cancelled || a.suspended) {
+                w.status = "suspended".into();
+            }
+        }
+        if w.status != "running" {
+            log.system("run.boundary", json!({"status":w.status,"round":w.round}));
+            db.commit(&mut before, &w, log)?;
+            return Ok(w);
+        }
+        reserve(&mut w, &mut log);
+        if w.pending.is_empty() {
+            if w.agents
+                .values()
+                .any(|a| !a.cancelled && !a.suspended && a.next_round > w.round + 1)
+            {
+                w.round += 1;
+                continue;
+            }
+            w.status = "exhausted".into();
+            continue;
+        }
+        db.commit(&mut before, &w, std::mem::take(&mut log))?;
+        let results = stream::iter(w.pending.iter().map(|t| runtime.execute(db, job(&w, t))))
+            .buffered(w.config.limits.parallelism)
+            .collect::<Vec<_>>()
+            .await;
+        settle(&mut w, results, &mut log);
+        db.commit(&mut before, &w, std::mem::take(&mut log))?;
+    }
+}

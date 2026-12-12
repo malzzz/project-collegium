@@ -1,0 +1,152 @@
+mod config;
+mod engine;
+mod fixture;
+mod runtime;
+mod state;
+mod store;
+use clap::{Parser, Subcommand, ValueEnum};
+use eyre::{Result, ensure};
+use serde_json::{Value, json};
+use state::World;
+use std::{fs, path::PathBuf};
+use store::{Log, Store, hash};
+
+#[derive(Parser)]
+#[command(version, about = "Run a bounded synthetic Pi research institution")]
+struct Cli {
+    #[arg(long, global = true, default_value = "runs/local.sqlite")]
+    db: PathBuf,
+    #[command(subcommand)]
+    command: Action,
+}
+#[derive(Subcommand)]
+enum Action {
+    Create {
+        config: PathBuf,
+    },
+    #[command(alias = "resume", alias = "start")]
+    Run {
+        #[arg(long)]
+        rounds: Option<u32>,
+        #[arg(long)]
+        allow_loopback: bool,
+    },
+    Inspect {
+        #[arg(default_value = "summary")]
+        view: String,
+        agent: Option<String>,
+    },
+    Signal {
+        action: Control,
+        agent: Option<String>,
+    },
+    Export,
+    Verify,
+}
+#[derive(Clone, ValueEnum, Debug)]
+enum Control {
+    Suspend,
+    Stop,
+    Pause,
+    Cancel,
+    Wake,
+}
+fn summary(w: &World) -> Value {
+    json!({"name":w.config.name,"status":w.status,"round":w.round,"requests":w.requests,
+       "spent":w.agents.values().map(|a|a.wallet.spent).sum::<u64>(),"agents":w.agents.len(),
+       "turns":w.agents.values().map(|a|a.turns).sum::<u32>(),"pending":w.pending.len(),
+       "messages":w.messages.len(),"claims":w.claims.len(),"artifacts":w.artifacts.len()})
+}
+fn root() -> PathBuf {
+    std::env::var_os("COLLEGIUM_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."))
+}
+fn provenance() -> Result<Value> {
+    Ok(json!({"version":env!("CARGO_PKG_VERSION"),
+        "os":std::env::consts::OS,"arch":std::env::consts::ARCH,
+        "binary":hash(fs::read(std::env::current_exe()?)?),
+        "worker":hash(fs::read(root().join("dist/worker.js"))?),
+        "cargo":hash(include_bytes!("../../../Cargo.lock")),
+        "npm":hash(fs::read(root().join("package-lock.json"))?),
+        "pi":"1.10.0"}))
+}
+#[tokio::main(flavor = "current_thread")]
+async fn main() -> Result<()> {
+    let cli = Cli::parse();
+    let path = &cli.db;
+    let result = match cli.command {
+        Action::Create { config } => {
+            let mut log = Log::default();
+            let w = World::new(
+                serde_json::from_slice(&fs::read(config)?)?,
+                provenance()?,
+                &mut log,
+            )?;
+            let db = Store::create(path)?;
+            db.commit(&mut Value::Null, &w, log)?;
+            summary(&w)
+        }
+        Action::Run {
+            rounds,
+            allow_loopback,
+        } => {
+            let _guard = Store::lock(path)?;
+            let db = Store::open(path)?;
+            let w = db.replay(None)?;
+            ensure!(
+                allow_loopback || w.config.models.values().all(|m| m.loopback_port.is_none()),
+                "local inference requires --allow-loopback"
+            );
+            let pi = runtime::Pi::new(&root(), allow_loopback)?;
+            summary(&engine::run(&db, &pi, rounds).await?)
+        }
+        Action::Signal { action, agent } => {
+            let db = Store::open(path)?;
+            let w = db.replay(None)?;
+            ensure!(
+                match action {
+                    Control::Suspend | Control::Stop => agent.is_none(),
+                    _ => agent.as_ref().is_some_and(|id| w.agents.contains_key(id)),
+                },
+                "invalid control target"
+            );
+            json!({"queued":db.signal(&format!("{action:?}").to_lowercase(),agent.as_deref())?})
+        }
+        Action::Inspect { view, agent } => {
+            let w = Store::open(path)?.replay(None)?;
+            match view.as_str() {
+                "summary" => summary(&w),
+                "budget" => json!(
+                    w.agents
+                        .iter()
+                        .map(|(k, a)| (k, &a.wallet))
+                        .collect::<std::collections::BTreeMap<_, _>>()
+                ),
+                "agent" => json!(
+                    w.agents
+                        .get(&agent.unwrap_or_default())
+                        .ok_or_else(|| eyre::eyre!("unknown agent"))?
+                ),
+                "state" => json!(w),
+                _ => serde_json::to_value(w)?
+                    .get(view)
+                    .cloned()
+                    .ok_or_else(|| eyre::eyre!("unknown view"))?,
+            }
+        }
+        Action::Export => {
+            for e in Store::open(path)?.events(None)? {
+                println!("{}", serde_json::to_string(&e)?);
+            }
+            return Ok(());
+        }
+        Action::Verify => {
+            let events = Store::open(path)?.events(None)?;
+            let w = Store::project(&events)?;
+            json!({"verified":events.len(),"hash":events.last().unwrap().hash,"summary":summary(&w)})
+        }
+    };
+    println!("{}", serde_json::to_string_pretty(&result)?);
+    Ok(())
+}
