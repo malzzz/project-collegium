@@ -23,6 +23,7 @@ interface Grant {
   prompt: string;
   injections: string[];
   compact?: { summary: string; tokens: number };
+  projection?: { history: string; start: number; past: string[][]; clarified: boolean };
 }
 const lines = createInterface({ input: process.stdin, terminal: false })[Symbol.asyncIterator]();
 async function receive() {
@@ -109,6 +110,35 @@ const specs: Record<string, [string, Schema]> = {
     obj({ rounds: unsigned }),
   ],
 };
+// The context hook adds current exposures without modifying the Pi entry tree.
+// Replay earlier ones at the corresponding state, before that turn's assistant.
+// A recent-history treatment trims complete turns on the wire only.
+function restoreExposures(job: Grant, body: Record<string, unknown>) {
+  const p = job.projection;
+  if (!p) return;
+  let history = body.messages as { role: string; content: unknown }[];
+  const positions = history.flatMap((m, i) =>
+    m.role === "user" && Array.isArray(m.content) ? [i] : [],
+  );
+  if (p.history === "M1" || p.history === "M2") {
+    const first = positions[p.start];
+    if (first === undefined || positions.length !== p.start + p.past.length + 1)
+      throw Error("invalid recent window");
+    history = [history[0], ...history.slice(first)];
+  }
+  let turn = 0;
+  // Pi may also project an extractive summary as a user message. Count only the
+  // research state messages, in exact order, using the final N+1 user arrays.
+  const expanded = history.filter(m => m.role === "user" && Array.isArray(m.content));
+  const extra = expanded.length - p.past.length - 1;
+  if (extra < 0) throw Error("short Pi history");
+  body.messages = history.flatMap(m => {
+    if (m.role !== "user" || !Array.isArray(m.content)) return [m];
+    const i = turn++ - extra;
+    return [m, ...(p.past[i] ?? []).map(content => ({ role: "user", content }))];
+  });
+}
+
 const moduleReady = performance.now();
 async function main(job: Grant) {
   let restored = 0;
@@ -196,6 +226,7 @@ async function main(job: Grant) {
             temperature,
           } as Record<string, unknown>;
           delete body.max_completion_tokens;
+          restoreExposures(job, body);
           // Keep the generic SDK reasoning mapper off. Pin this serving template
           // explicitly and require the Rust grant to match every option.
           const q = job.model.llama;
@@ -226,7 +257,16 @@ async function main(job: Grant) {
   if (job.compact) manager.appendCompaction(job.compact.summary, null, job.compact.tokens);
   const intents: object[] = [];
   const customTools: ToolDefinition[] = job.tools.map((name) => {
-    const [description, parameters] = specs[name];
+    let [description, parameters] = specs[name];
+    if (job.projection?.clarified && name === "discover") {
+      description = "File a partial result, not a journal note. For operation A or B, kind map asserts targets and exclude rules them out. Give 8 entries in source order 0..7, -1 unknown. evidence requires actual trajectory artifact IDs from receipts, including calibration and support. Optional methods accepts successful computation artifact IDs whose raw input IDs all appear in evidence. A computation alone is insufficient. The receipt confirms filing only.";
+      parameters = obj({
+        operation: id, kind: id,
+        targets: arr(int({minimum:-1,maximum:7}),{minItems:8,maxItems:8}),
+        evidence: arr(id,{minItems:1,maxItems:24}),
+        methods: opt(arr(id,{maxItems:4})),
+      });
+    }
     return {
       name,
       label: name,

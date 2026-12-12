@@ -287,7 +287,7 @@ def compare(expected, rows):
                 bad.append(key)
 
         check("name", item.get("name") == s["name"])
-        if fields["langfuse.environment"] == "collegium-ii-b":
+        if fields["langfuse.environment"] in ("collegium-ii-b", "collegium-ii-c0"):
             check(
                 "environment", item.get("environment") == fields["langfuse.environment"]
             )
@@ -466,8 +466,11 @@ def main():
         with closing(
             sqlite3.connect(args.phase.resolve().as_uri() + "?mode=ro", uri=True)
         ) as ledger:
-            if ledger.execute("PRAGMA user_version").fetchone()[0] == 2:
+            version = ledger.execute("PRAGMA user_version").fetchone()[0]
+            if version == 2:
                 client.environment = "collegium-ii-b"
+            elif version == 3:
+                client.environment = "collegium-ii-c0"
     with args.outbox.open("ab") as file, closing(sqlite3.connect(args.outbox)) as db:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         box = Outbox(db, client)

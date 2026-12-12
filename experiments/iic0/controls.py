@@ -395,6 +395,9 @@ def submit(base, backend, label, cases, slots=1):
             env=child_env(base, backend),
         )
         new = status(base)
+        # Long generations can outlast the inspection connection keepalive.
+        for c in with_clients.values():
+            c.close()
         after = {i: c.counters() for i, c in with_clients.items()}
         save(path, dict(before=before, after=after, **result))
         require(

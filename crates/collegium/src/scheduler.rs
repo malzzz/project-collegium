@@ -42,9 +42,13 @@ async fn infer(
     mut view: World,
     cut: i64,
     halt: &Cell<bool>,
+    prices: crate::calibration::Sender,
 ) -> Result<Work> {
     let ticket = view.pending.last().unwrap().clone();
-    let job = engine::job(&view, &ticket, halt);
+    let mut job = engine::job(&view, &ticket, halt);
+    if crate::calibration::get(&view.config).is_some() {
+        job.price = Some(prices);
+    }
     engine::record_view(db, &view, &job, cut)?;
     let outcome = runtime.execute(db, job).await;
     ensure!(
@@ -348,6 +352,7 @@ pub async fn run(
     let policy = w.config.study.as_ref().unwrap().schedule;
     let halt = Cell::new(false);
     let mut jobs = Jobs::new();
+    let (prices, mut quotes) = tokio::sync::mpsc::unbounded_channel();
     let mut active = 0;
     loop {
         controls(db, &mut w, &mut log)?;
@@ -367,7 +372,18 @@ pub async fn run(
             if !ready.is_empty() && active < slots && jobs.len() < 2 * slots {
                 rank::grant(&mut w, &ready, active, &mut log, &policy)?;
                 let cut = db.commit(&mut before, &w, std::mem::take(&mut log))?;
-                jobs.push(infer(db, runtime, w.clone(), cut, &halt).boxed_local());
+                let copy = Instant::now();
+                let view = w.clone();
+                if crate::calibration::get(&w.config).is_some() {
+                    let t = w.pending.last().unwrap();
+                    db.raw(
+                        &t.actor,
+                        "view.copied",
+                        &t.id,
+                        json!({"elapsed_us":crate::provider::micros(copy)}),
+                    )?;
+                }
+                jobs.push(infer(db, runtime, view, cut, &halt, prices.clone()).boxed_local());
                 active += 1;
                 continue;
             }
@@ -386,8 +402,18 @@ pub async fn run(
             db.commit(&mut before, &w, std::mem::take(&mut log))?;
         }
         // Poll durable control requests even if no worker has finished.
-        let Ok(Some(done)) = timeout(Duration::from_millis(25), jobs.next()).await else {
-            continue;
+        let done = tokio::select! {
+            Some(p)=quotes.recv()=>{
+                if !p.answer.is_closed(){
+                    controls(db,&mut w,&mut log)?;
+                    crate::calibration::price(db,&mut w,&mut before,std::mem::take(&mut log),p)?;
+                }
+                continue;
+            }
+            result=timeout(Duration::from_millis(25),jobs.next())=>{
+                let Ok(Some(done))=result else {continue;};
+                done
+            }
         };
         let mut done = done?;
         controls(db, &mut w, &mut log)?;

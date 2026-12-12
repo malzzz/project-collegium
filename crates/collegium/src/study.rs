@@ -40,6 +40,8 @@ pub struct Allowances {
 #[serde(deny_unknown_fields)]
 pub struct Study {
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calibration: Option<crate::calibration::Calibration>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rules: Option<crate::institution::Rules>,
     pub stage: String,
     pub organization: String,
@@ -93,10 +95,14 @@ impl Allowances {
 }
 impl Study {
     pub fn validate(&self, c: &Config) -> Result<()> {
-        ensure!(
-            crate::phase::STAGES.iter().any(|s| s.0 == self.stage),
-            "unknown study stage"
-        );
+        if let Some(cal) = &self.calibration {
+            cal.validate(c)?;
+        } else {
+            ensure!(
+                crate::phase::STAGES.iter().any(|s| s.0 == self.stage),
+                "unknown study stage"
+            );
+        }
         ensure!(
             matches!(self.organization.as_str(), "O0" | "O1" | "O2" | "O3" | "O4"),
             "invalid organization"
@@ -145,7 +151,11 @@ impl Study {
             );
             let max = a.ceiling(model.output);
             ensure!(
-                max <= 4096 && model.input + max <= 12288,
+                if self.calibration.is_some() {
+                    max <= 16384 && model.input + max <= 1_048_576
+                } else {
+                    max <= 4096 && model.input + max <= 12288
+                },
                 "study context overflow"
             );
             let floor = model.llama.as_ref().map_or(0, |q| q.thinking_tokens);

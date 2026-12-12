@@ -256,7 +256,7 @@ fn checked_effect(
             "mail absent at admission"
         );
     }
-    for field in ["refs", "evidence"] {
+    for field in ["refs", "evidence", "methods"] {
         for value in args[field].as_array().into_iter().flatten() {
             ensure!(
                 communication::can_read(view, id, value.as_str().unwrap_or_default()),

@@ -8,6 +8,7 @@ import re
 import sqlite3
 from contextlib import closing
 
+C0_EVENTS = {"context.projected", "budget.priced", "view.copied"}
 IIB_EVENTS = set(
     """
 scheduler.decision agent.ready inference.view allowance.selected allowance.limited allowance.recommended
@@ -99,10 +100,11 @@ def span(
         "langfuse.environment": "collegium-qualification",
         **extra,
     }
-    if filtered.get("phase") == "ii-b":
-        fields["langfuse.environment"] = "collegium-ii-b"
+    if filtered.get("phase") in ("ii-b", "ii-c0"):
+        fields["langfuse.environment"] = "collegium-" + filtered["phase"]
         fields["langfuse.trace.name"] = (
-            "ii-b/"
+            filtered["phase"]
+            + "/"
             + filtered.get("stage", "study")
             + "/"
             + fields["langfuse.trace.name"]
@@ -183,6 +185,12 @@ def generation(
     )
     values.update(status="failed" if failed else "ok")
     if manifest:
+        if meta.get("phase") == "ii-c0":
+            values["server_sha256"] = identity(
+                manifest.get("server_sha256"), r"[0-9a-f]{64}"
+            )
+            values["model_manifest"] = digest(compact(manifest), 64)
+            values["deadline_ms"] = number(manifest.get("deadline_ms"))
         for k in (
             "weights_revision",
             "engine_revision",
@@ -233,6 +241,8 @@ def event_fields(e, people, details):
             "round retry cap refund spent overshoot amount ready until elapsed_ms elapsed_us input maximum",
         )
     )
+    if k in C0_EVENTS:
+        meta.update(numeric(d, "previous from_turn retained validated output worker"))
     if k in IIB_EVENTS:
         meta.update(
             numeric(
@@ -382,6 +392,22 @@ def event_fields(e, people, details):
 
 
 def study_meta(study):
+    cal = study.get("calibration")
+    if cal:
+        return dict(
+            phase="ii-c0",
+            organization=identity(study.get("organization"), r"O[01]"),
+            stage=identity(
+                study.get("stage"),
+                r"calibration|apparatus|sustained|history|community|reserve",
+            ),
+            schedule=identity(study.get("schedule"), r"S1"),
+            backend=identity(cal.get("backend"), r"deep|mac|rtx"),
+            history=identity(cal.get("history"), r"M[0-5]"),
+            scaffold=identity(cal.get("scaffold"), r"none|method|hint|procedure"),
+            social=identity(cal.get("social"), r"C[0-2]"),
+            interface="clarified" if cal.get("clarified") is True else "original",
+        )
     return dict(
         phase="ii-b",
         organization=identity(study.get("organization"), r"O[0-4]"),
@@ -408,6 +434,19 @@ def project(events, manifest=None, details=False):
     if initial:
         family.update(study_meta(initial))
         included = EVENTS | IIB_EVENTS
+        if family["phase"] == "ii-c0":
+            included = included | C0_EVENTS
+            config = first["data"]["patch"][0]["value"]["config"]
+            family.update(
+                apparatus=identity(
+                    config.get("evaluation"), r"wheel-8-v1|bilinear-101-v1"
+                ),
+                world_seed=number(config.get("seed")),
+                horizon=number(config["limits"]["rounds"]),
+                parallelism=number(config["limits"]["parallelism"]),
+            )
+            if manifest:
+                manifest = manifest["profiles"][family["backend"]]
     people = {}
     tickets = defaultdict(list)
     boundaries = []
@@ -476,6 +515,12 @@ def project(events, manifest=None, details=False):
                     by.get("inference.view", {}).get("data", {}).get("cut")
                 ),
                 treatment=identity(cap.get("treatment"), "fixed|retry|expand"),
+            )
+        if meta.get("phase") == "ii-c0":
+            cut = by.get("context.projected", {}).get("data", {})
+            meta.update(numeric(cut, "worker retained from_turn"))
+            meta["reserved"] = number(
+                by.get("budget.priced", {}).get("data", {}).get("cap")
             )
         failed = "attempt.failed" in by
         yield span(
@@ -564,8 +609,12 @@ def direct(ledger, manifest):
         sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro", uri=True)
     ) as db:
         db.row_factory = sqlite3.Row
+        c0 = db.execute("PRAGMA user_version").fetchone()[0] == 3
+        extra = ",backend,worker" if c0 else ""
         rows = db.execute(
-            "SELECT id,started,ended,body,digest,metrics,prompt,completion,measured,maximum,status FROM entries WHERE source='direct' ORDER BY id"
+            "SELECT id,started,ended,body,digest,metrics,prompt,completion,measured,maximum,status"
+            + extra
+            + " FROM entries WHERE source='direct' ORDER BY id"
         )
         session = None
         for row in rows:
@@ -592,6 +641,17 @@ def direct(ledger, manifest):
                 source="provider_reported" if usage else "unknown",
                 charged=sum(usage) if usage else row["measured"] + row["maximum"],
             )
+            deployment = manifest
+            if c0:
+                backend = identity(row["backend"], r"deep|mac|rtx")
+                deployment = manifest["profiles"][backend]
+                meta.update(
+                    phase="ii-c0",
+                    backend=backend,
+                    worker=number(row["worker"]),
+                    stage="direct",
+                    reserved=row["measured"] + row["maximum"],
+                )
             yield generation(
                 digest(seed, 32),
                 None,
@@ -602,6 +662,7 @@ def direct(ledger, manifest):
                 json.loads(row["body"]),
                 info,
                 usage,
-                row["status"] != "ok",
-                manifest,
+                row["status"] != "ok"
+                or (c0 and (info.get("finish") == "length" or usage is None)),
+                deployment,
             )

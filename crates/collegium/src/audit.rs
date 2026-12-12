@@ -56,6 +56,26 @@ pub fn verify(events: &[Event]) -> Result<World> {
                 measurements.insert(id, e).is_none(),
                 "duplicate measurement"
             ),
+            "budget.priced" => {
+                let measurement = measurements
+                    .get(id)
+                    .ok_or_else(|| eyre!("no measurement"))?;
+                let (owner, previous) =
+                    grants.get_mut(id).ok_or_else(|| eyre!("unfunded quote"))?;
+                ensure!(
+                    *owner == actor
+                        && *previous == d["previous"].as_u64()
+                        && measurement.data["input"] == d["input"]
+                        && measurement.data["sha256"] == d["sha256"]
+                        && d["output"].as_u64().and_then(|n| n.checked_add(1)) == *previous
+                        && d["input"]
+                            .as_u64()
+                            .and_then(|n| n.checked_add(d["output"].as_u64()?))
+                            == d["cap"].as_u64(),
+                    "invalid price"
+                );
+                *previous = d["cap"].as_u64();
+            }
             "provider.dispatch" => {
                 ensure!(
                     grants.get(id).is_some_and(|(a, _)| *a == actor),

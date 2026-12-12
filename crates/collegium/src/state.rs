@@ -45,6 +45,11 @@ pub struct Agent {
     pub journal: Vec<Value>,
     pub receipts: Vec<Value>,
     pub entries: Vec<Value>,
+    // Pi's context hook does not append transient mail or memory to FileEntry.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub injections: Vec<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub extraction_at: Option<u32>,
     pub wallet: Purse,
     pub sent: u32,
     pub last_input: u64,
@@ -98,6 +103,13 @@ pub struct World {
 impl World {
     pub fn new(config: Config, provenance: Value, log: &mut Log) -> Result<Self> {
         config.validate()?;
+        ensure!(
+            !crate::calibration::get(&config).is_some_and(|s| matches!(
+                s.history,
+                crate::calibration::History::M3 | crate::calibration::History::M4
+            )),
+            "extraction needs a nonempty branch"
+        );
         log.system(
             "experiment.created",
             json!({"config_hash":hash(serde_json::to_vec(&config)?),"provenance":provenance}),
@@ -177,9 +189,23 @@ impl World {
             ensure!(
                 self.agents.contains_key(&t.actor)
                     && actors.insert(&t.actor)
-                    && t.cap == crate::study::cap(self, &t.actor)
+                    && if crate::calibration::get(&self.config).is_some() {
+                        t.cap > crate::study::output(self, &t.actor)
+                            && t.cap <= crate::study::cap(self, &t.actor)
+                    } else {
+                        t.cap == crate::study::cap(self, &t.actor)
+                    }
                     && self.agents[&t.actor].ready.is_none(),
                 "invalid pending grant"
+            );
+        }
+        if crate::calibration::get(&self.config).is_some() {
+            ensure!(
+                self.agents
+                    .values()
+                    .all(|a| a.turns as usize == a.injections.len()
+                        && a.extraction_at.is_none_or(|t| t <= a.turns)),
+                "lost exposure history"
             );
         }
         if self.asynchronous() {

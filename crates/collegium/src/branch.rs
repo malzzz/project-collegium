@@ -86,6 +86,8 @@ pub struct Treatment {
     pub allowances: Option<crate::study::Allowances>,
     pub stage: Option<String>,
     pub typed_evidence: bool,
+    pub history: Option<crate::calibration::History>,
+    pub clarified: bool,
 }
 pub fn fork(
     db: &Store,
@@ -99,6 +101,8 @@ pub fn fork(
         allowances,
         stage,
         typed_evidence,
+        history: history_policy,
+        clarified,
     } = treatment;
     let history = db.events(at)?;
     let head = history.last().ok_or_else(|| eyre!("empty history"))?;
@@ -120,7 +124,12 @@ pub fn fork(
     let lineage = json!({"sequence":head.seq,"parent_head":head.hash,"base_digest":head.data["digest"],
         "sample":sample,"edits":edits,"parent_control_watermark":w.control});
     log.system("branch.created", lineage.clone());
-    if allowances.is_some() || stage.is_some() || typed_evidence {
+    if allowances.is_some()
+        || stage.is_some()
+        || typed_evidence
+        || history_policy.is_some()
+        || clarified
+    {
         let study = w
             .config
             .study
@@ -131,6 +140,30 @@ pub fn fork(
         }
         if typed_evidence {
             study.typed_evidence = true;
+        }
+        if clarified || history_policy.is_some() {
+            use crate::calibration::History;
+            let c = study
+                .calibration
+                .as_mut()
+                .ok_or_else(|| eyre!("not a calibration study"))?;
+            if clarified {
+                c.clarified = true;
+                study.typed_evidence = true;
+            }
+            if let Some(mode) = history_policy {
+                ensure!(
+                    c.history == History::M0,
+                    "intervene from a full-history prefix"
+                );
+                c.history = mode;
+                if matches!(mode, History::M3 | History::M4) {
+                    for a in w.agents.values_mut() {
+                        ensure!(a.turns > 0, "empty extraction");
+                        a.extraction_at = Some(a.turns);
+                    }
+                }
+            }
         }
         if let Some(policy) = allowances {
             ensure!(

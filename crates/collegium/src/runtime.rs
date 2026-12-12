@@ -22,6 +22,8 @@ use tokio::{
 };
 
 pub struct Job<'a> {
+    pub price: Option<crate::calibration::Sender>,
+    pub worker: usize,
     pub ticket: &'a Ticket,
     pub halt: &'a std::cell::Cell<bool>,
     pub model: Model,
@@ -53,7 +55,7 @@ pub trait Runtime {
 pub struct Pi {
     root: PathBuf,
     node: PathBuf,
-    client: reqwest::Client,
+    clients: std::collections::BTreeMap<usize, reqwest::Client>,
     pub allow_loopback: bool,
     phase: Option<Phase>,
     stage: String,
@@ -74,7 +76,7 @@ impl Pi {
         Ok(Self {
             node,
             root,
-            client,
+            clients: [(0, client)].into(),
             allow_loopback,
             phase: None,
             stage: "institution".to_string(),
@@ -158,8 +160,29 @@ impl Pi {
             .ok_or_else(|| eyre!("missing body"))?
             .to_owned())
     }
-    pub async fn bind_phase(&mut self, p: Phase, config: &crate::config::Config) -> Result<()> {
+    pub async fn bind_phase(&mut self, mut p: Phase, config: &crate::config::Config) -> Result<()> {
         ensure!(self.allow_loopback, "loopback disabled");
+        let calibration = crate::calibration::get(config);
+        ensure!(
+            p.c0 == calibration.is_some() && (p.iib || p.c0) == config.study.is_some(),
+            "study and phase series mismatch"
+        );
+        p.select(calibration.map(|c| c.backend.as_str()))?;
+        if let Some(c) = calibration {
+            ensure!(
+                config.limits.timeout_ms <= p.deadline(),
+                "worker deadline exceeds reservation"
+            );
+            let mut per_worker = std::collections::BTreeMap::new();
+            for &worker in c.workers.values() {
+                let count = per_worker.entry(worker).or_insert(0usize);
+                *count += 1;
+                ensure!(
+                    worker < p.workers() && (*count).min(config.limits.parallelism) <= p.slots(),
+                    "worker capacity exceeded"
+                );
+            }
+        }
         for m in config.models.values().filter(|m| m.loopback_port.is_some()) {
             let opts = m
                 .llama
@@ -173,10 +196,7 @@ impl Pi {
                 "model does not match pinned deployment"
             );
         }
-        ensure!(
-            !p.c0 && p.iib == config.study.is_some(),
-            "study and phase series mismatch"
-        );
+
         if let Some(study) = &config.study {
             self.stage = study.stage.clone();
             for member in &config.population {
@@ -188,8 +208,16 @@ impl Pi {
             }
         }
         p.check_slots(config.limits.parallelism)?;
-        self.client = provider::client(Some(&p))?;
-        provider::identify(&self.client, &p).await?;
+        p.begin()?;
+        self.clients.clear();
+        for member in &config.population {
+            let worker = calibration.map_or(0, |c| c.workers[&member.id]);
+            if let std::collections::btree_map::Entry::Vacant(slot) = self.clients.entry(worker) {
+                let client = provider::client_at(Some(&p), worker)?;
+                provider::identify(&client, &p).await?;
+                slot.insert(client);
+            }
+        }
         self.phase = Some(p);
         Ok(())
     }
@@ -201,6 +229,12 @@ impl Pi {
         out: &mut Outcome,
     ) -> Result<String> {
         let t = job.ticket;
+        let client = self
+            .clients
+            .get(&job.worker)
+            .ok_or_else(|| eyre!("unknown provider worker"))?;
+        let mut grant = t.cap;
+        let mut input_cap = job.model.input;
         ensure!(!out.sent, "duplicate inference");
         ensure!(!job.halt.get(), "dispatch revoked after overrun");
         let body: Value = serde_json::from_str(raw)?;
@@ -238,6 +272,11 @@ impl Pi {
                     .all(|(x, m)| m["role"] == "user" && m["content"] == *x),
             "injection drift"
         );
+        if let Some(c) = job.input.get("projection") {
+            let validated = crate::calibration::validate_wire(&job.input, messages)?;
+            db.raw(&t.actor,"context.projected",&t.id,json!({"history":c["history"],"from_turn":c["start"],"retained":c["past"].as_array().unwrap().len(),"worker":job.worker,
+            "validated":validated,"sha256":hash(raw)}))?;
+        }
         let prep = Instant::now();
         let mut measured = None;
         let mut entry = None;
@@ -286,7 +325,7 @@ impl Pi {
                     )),
                 "sampling outside grant"
             );
-            let count = provider::measure(&self.client, p.port(), raw).await?;
+            let count = provider::measure(client, p.port(), raw).await?;
             measured = Some(count);
             db.raw(
                 &t.actor,
@@ -299,10 +338,26 @@ impl Pi {
                 count <= job.model.input && count + job.model.output <= p.context(),
                 "measured input outside grant"
             );
+            if p.c0 {
+                let (answer, approved) = tokio::sync::oneshot::channel();
+                job.price
+                    .as_ref()
+                    .ok_or_else(|| eyre!("price authority unavailable"))?
+                    .send(crate::calibration::Price {
+                        ticket: t.id.clone(),
+                        count,
+                        digest: hash(raw),
+                        answer,
+                    })
+                    .map_err(|_| eyre!("unavailable owner"))?;
+                ensure!(approved.await?, "measured reservation denied");
+                input_cap = count;
+                grant = count + job.model.output;
+            }
             ensure!(!job.halt.get(), "dispatch revoked");
-            match p.reserve_at(&self.stage, &t.id, raw, count, job.model.output, 0) {
+            match p.reserve_at(&self.stage, &t.id, raw, count, job.model.output, job.worker) {
                 Ok(key) => entry = Some(key),
-                Err(err) if p.iib && err.downcast_ref::<rusqlite::Error>().is_none() => {
+                Err(err) if (p.iib || p.c0) && err.downcast_ref::<rusqlite::Error>().is_none() => {
                     out.series_limit = true;
                     job.halt.set(true);
                     db.raw(
@@ -321,7 +376,7 @@ impl Pi {
         db.raw(
             &t.actor,"provider.dispatch",&t.id,
             json!({"body":raw,"sha256":hash(raw),"estimated_input":estimate,"measured_input":measured,
-                "entry":entry,"preflight_us":preflight_us,"input_cap":job.model.input,"output_cap":job.model.output}),
+                "entry":entry,"preflight_us":preflight_us,"input_cap":input_cap,"output_cap":job.model.output}),
         )?;
         let dispatch_us = provider::micros(txn);
         out.sent = true;
@@ -334,7 +389,7 @@ impl Pi {
             }
             Some(port) => {
                 ensure!(self.allow_loopback, "loopback not authorized");
-                let reply = provider::send(&self.client, port, raw, true, false).await;
+                let reply = provider::send(client, port, raw, true, false).await;
                 info = reply.info;
                 out.usage = reply.usage;
                 if let (Some(p), Some(id)) = (&self.phase, entry) {
@@ -359,7 +414,7 @@ impl Pi {
             }
         };
         let mismatch = out.usage.is_some_and(|(i, o)| {
-            i + o > t.cap || measured.is_some_and(|n| i != n || o > job.model.output)
+            i + o > grant || measured.is_some_and(|n| i != n || o > job.model.output)
         });
         out.length = info["finish"] == "length";
         out.mismatch = mismatch;

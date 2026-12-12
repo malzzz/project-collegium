@@ -9,9 +9,17 @@ use eyre::{Result, ensure};
 use futures::{StreamExt, stream};
 use serde_json::json;
 
+pub(crate) fn hold(w: &World, id: &str) -> u64 {
+    if crate::calibration::get(&w.config).is_some() {
+        study::output(w, id) + 1
+    } else {
+        study::cap(w, id)
+    }
+}
+
 pub(crate) fn funding(w: &World, id: &str) -> Option<Fund> {
     let a = &w.agents[id];
-    let cap = study::cap(w, id);
+    let cap = hold(w, id);
     let cadence = w.config.allocation.explore_every;
     let p = &a.wallet;
     let preferred = cadence != 0 && (a.turns + 1).is_multiple_of(cadence);
@@ -28,7 +36,8 @@ pub(crate) fn funding(w: &World, id: &str) -> Option<Fund> {
 
 pub(crate) fn admit(w: &mut World, id: &str, fund: Fund, log: &mut Log) {
     crate::institution::on_admit(w, id, log);
-    let cap = study::cap(w, id);
+    let out = study::output(w, id);
+    let cap = hold(w, id);
     let a = w.agents.get_mut(id).unwrap();
     a.priority = 0;
     let p = &mut a.wallet;
@@ -49,8 +58,13 @@ pub(crate) fn admit(w: &mut World, id: &str, fund: Fund, log: &mut Log) {
         json!({"fund":fund,"cap":cap,"round":w.round,"retry":a.failures}),
     );
     if let Some(stage) = &w.config.study {
-        log.record(id,"allowance.selected",&ticket.id,json!({"stage":stage.stage,"input":w.config.model(id).input,
-                "output":cap-w.config.model(id).input,"retry":a.failures,"treatment":stage.allowances.recovery}));
+        log.record(
+            id,
+            "allowance.selected",
+            &ticket.id,
+            json!({"stage":stage.stage,"input":w.config.model(id).input,
+                "output":out,"retry":a.failures,"treatment":stage.allowances.recovery}),
+        );
     }
     ticket.selected =
         communication::choose(w, id, &ticket.id, &w.config.communication.attention, log);
@@ -125,7 +139,7 @@ pub(crate) fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<boo
     let a = &w.agents[id];
     let profile = w.config.profile(id);
     let mut model = w.config.model(id).clone();
-    model.output = t.cap - model.input;
+    model.output = study::output(w, id);
     let l = &w.config.limits;
     let mut prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
         "protocol":w.config.evaluation,"objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
@@ -145,10 +159,17 @@ pub(crate) fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<boo
     }
     let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,
         "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":t.selected.iter().map(|mid|w.messages[mid].render(id)).chain(t.retrieved.iter().cloned()).collect::<Vec<_>>()});
-    if l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every) {
+    if let Some(c) = crate::calibration::get(&w.config) {
+        crate::calibration::project(c, a, &mut input);
+    }
+    if (l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every))
+        || a.extraction_at == Some(a.turns)
+    {
         input["compact"] = json!({"summary":format!("Recent personal journal: {}",serde_json::to_string(&a.journal.iter().rev().take(3).collect::<Vec<_>>()).unwrap()),"tokens":a.last_input});
     }
     Job {
+        price: None,
+        worker: crate::calibration::get(&w.config).map_or(0, |s| s.workers[id]),
         prepare_us: crate::provider::micros(started),
         ticket: t,
         halt,
@@ -213,6 +234,7 @@ pub(crate) fn settle_one(
     mut prepared: std::collections::VecDeque<Result<serde_json::Value>>,
 ) -> Result<()> {
     let id = &t.actor;
+    let current = study::output(w, id);
     let a = w.agents.get_mut(id).unwrap();
     let spent = outcome
         .usage
@@ -256,9 +278,19 @@ pub(crate) fn settle_one(
             json!({"error":"cancelled","retry":false,"staged_discarded":outcome.intents.len()}),
         );
     } else if let Some(mut result) = outcome.result.take() {
-        if w.config.limits.compact_every != 0
-            && a.turns > 0
-            && a.turns.is_multiple_of(w.config.limits.compact_every)
+        if crate::calibration::get(&w.config).is_some() {
+            let injections = t
+                .selected
+                .iter()
+                .map(|mid| w.messages[mid].render(id))
+                .chain(t.retrieved.iter().cloned())
+                .collect::<Vec<_>>();
+            a.injections.push(injections);
+        }
+        if a.extraction_at == Some(a.turns)
+            || (w.config.limits.compact_every != 0
+                && a.turns > 0
+                && a.turns.is_multiple_of(w.config.limits.compact_every))
         {
             log.record(
                 id,
@@ -299,7 +331,6 @@ pub(crate) fn settle_one(
         if outcome.length
             && let Some(s) = &w.config.study
         {
-            let current = t.cap - w.config.model(id).input;
             let next = s.allowances.on_length(current);
             retry &= next.is_some() && !outcome.mismatch;
             if retry {

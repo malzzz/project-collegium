@@ -1,5 +1,6 @@
 mod audit;
 mod branch;
+mod calibration;
 mod communication;
 mod computation;
 mod config;
@@ -135,6 +136,12 @@ enum Action {
         /// Admit separately checked supplementary computation references on a wheel branch.
         #[arg(long)]
         typed_evidence: bool,
+        /// Prospective eligible-history projection, preserving the authoritative prefix.
+        #[arg(long)]
+        history: Option<calibration::History>,
+        /// Clarified discover schema. This does not change the evidence predicate.
+        #[arg(long)]
+        clarified: bool,
     },
     /// Verify the chain, replay projections and reconcile charges and exposures.
     Verify {
@@ -386,6 +393,8 @@ async fn main() -> Result<()> {
             allowances,
             stage,
             typed_evidence,
+            history,
+            clarified,
             sample,
         } => {
             let edits = edit
@@ -405,6 +414,8 @@ async fn main() -> Result<()> {
                     allowances: treatment,
                     stage,
                     typed_evidence,
+                    history,
+                    clarified,
                 },
             )?
         }

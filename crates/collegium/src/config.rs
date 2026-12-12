@@ -214,8 +214,20 @@ impl Config {
                 ensure!(
                     m.loopback_port.is_some()
                         && l.parallelism <= crate::phase::SLOTS
-                        && l.timeout_ms <= crate::phase::DEADLINE
-                        && m.output <= if self.study.is_some() { 4096 } else { 1536 }
+                        && l.timeout_ms
+                            <= if crate::calibration::get(self).is_some() {
+                                3_600_000
+                            } else {
+                                crate::phase::DEADLINE
+                            }
+                        && m.output
+                            <= if crate::calibration::get(self).is_some() {
+                                16384
+                            } else if self.study.is_some() {
+                                4096
+                            } else {
+                                1536
+                            }
                         && llama.manifest_sha256.len() == 64
                         && llama.manifest_sha256.bytes().all(|x| x.is_ascii_hexdigit())
                         && matches!(llama.effort.as_str(), "low" | "high" | "xhigh" | "off")

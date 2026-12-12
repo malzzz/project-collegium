@@ -139,7 +139,10 @@ pub fn context(
     backend: &dyn PersistentMemory,
     selector: &dyn ContextRetrieval,
 ) -> Vec<String> {
-    let limit = w.config.memory.context;
+    let limit = match crate::calibration::get(&w.config).map(|c| c.history) {
+        Some(crate::calibration::History::M4) | None => w.config.memory.context,
+        Some(_) => 0,
+    };
     if limit == 0 {
         return vec![];
     }
@@ -250,6 +253,11 @@ pub fn apply(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log)
     match name {
         "remember" => Scoped.store(w, t, scope.unwrap_or_default(), text, log),
         "recall" => {
+            ensure!(
+                !crate::calibration::get(&w.config)
+                    .is_some_and(|c| c.history == crate::calibration::History::M5),
+                "context retrieval disabled"
+            );
             let records = Scoped.retrieve(w, id, scope, args["query"].as_str().unwrap_or_default());
             let result = json!(records.into_iter().take(8).collect::<Vec<_>>());
             log.record(

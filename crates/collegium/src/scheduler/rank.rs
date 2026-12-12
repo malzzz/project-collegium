@@ -4,7 +4,6 @@ use crate::{
     engine::funding,
     state::{Fund, World},
     store::{Log, now},
-    study,
 };
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -75,7 +74,7 @@ pub(super) fn collect(
                     Some(id),
                     "budget.exhausted",
                     None,
-                    json!({"cap":study::cap(w,id),"wallet":a.wallet}),
+                    json!({"cap":crate::engine::hold(w,id),"wallet":a.wallet}),
                 );
                 w.agents.get_mut(id).unwrap().unfunded = true;
             }
@@ -152,7 +151,7 @@ pub(super) fn grant(
     let ticket = format!("q{}", w.requests + 1);
     let id = &choice.id;
     let options:Vec<Value>=pool.iter().map(|c|json!({
-        "id":c.id,"cost":study::cap(w,&c.id),"wallet":w.agents[&c.id].wallet,"fund":c.fund,
+        "id":c.id,"cost":crate::engine::hold(w,&c.id),"wallet":w.agents[&c.id].wallet,"fund":c.fund,
         "protected":c.fund!=Fund::Regular,"priority":c.priority,"age":c.age,"wait_ms":c.wait_ms,
         "reason":if c.id==*id{reason}else{"policy_queue"}
     })).collect();

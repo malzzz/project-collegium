@@ -14,6 +14,10 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
     let mut queued = BTreeSet::new();
     let mut decisions = BTreeMap::new();
     let mut frozen = BTreeMap::new();
+    let mut rendering = BTreeMap::new();
+    let mut prices: BTreeMap<&str, &Value> = BTreeMap::new();
+    let mut projections = BTreeMap::new();
+    let mut confirmed = BTreeSet::new();
     let mut viewed = BTreeSet::new();
     let mut started = BTreeSet::new();
     let mut settled = BTreeSet::new();
@@ -61,6 +65,10 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
                     );
                     if queued.remove(t.id.as_str()) {
                         let job = engine::job(&world, t, &halt);
+                        if job.input.get("projection").is_some() {
+                            ensure!(t.cap == job.model.output + 1, "wrong hold");
+                            rendering.insert(t.id.clone(), job.input.clone());
+                        }
                         frozen.insert(
                             t.id.clone(),
                             (
@@ -70,6 +78,13 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
                                 job.model.output,
                             ),
                         );
+                    }
+                    if let Some(price) = prices.get(t.id.as_str()) {
+                        ensure!(
+                            price["cap"] == t.cap && price["fund"] == json!(t.fund),
+                            "different committed reservation"
+                        );
+                        confirmed.insert(t.id.clone());
                     }
                 }
                 ensure!(queued.is_empty(), "uncommitted reservation");
@@ -91,6 +106,20 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
                     "invalid worker {q}"
                 );
             }
+            "context.projected" => {
+                ensure!(
+                    started.contains(q) && projections.insert(q, d).is_none(),
+                    "invalid projection"
+                );
+            }
+            "budget.priced" => {
+                ensure!(
+                    rendering.contains_key(q)
+                        && started.contains(q)
+                        && prices.insert(q, d).is_none(),
+                    "unattributed or duplicate quote"
+                );
+            }
             "provider.dispatch" => {
                 ensure!(
                     started.contains(q) && live.get(actor) == Some(&q),
@@ -101,6 +130,25 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
                 let messages = raw["messages"]
                     .as_array()
                     .ok_or_else(|| eyre!("missing messages"))?;
+                if let Some(input) = rendering.remove(q) {
+                    let checked = crate::calibration::validate_wire(&input, messages)?;
+                    let projection = projections
+                        .get(q)
+                        .ok_or_else(|| eyre!("unrecorded projection"))?;
+                    ensure!(
+                        confirmed.contains(q)
+                            && prices[q]["sha256"] == d["sha256"]
+                            && d["input_cap"] == d["measured_input"]
+                            && d["measured_input"] == prices[q]["input"]
+                            && projection["validated"] == checked
+                            && projection["sha256"] == d["sha256"]
+                            && projection["history"] == input["projection"]["history"]
+                            && projection["from_turn"] == input["projection"]["start"]
+                            && projection["retained"]
+                                == input["projection"]["past"].as_array().unwrap().len(),
+                        "unpriced or invalid history"
+                    );
+                }
                 let items = injections.as_array().unwrap();
                 ensure!(
                     raw["max_tokens"] == *output
@@ -122,6 +170,7 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
             }
             "budget.consumed" => {
                 ensure!(live.remove(actor) == Some(q), "settlement actor mismatch");
+                rendering.remove(q);
                 paid.insert(q);
             }
             "institution.settled" => {

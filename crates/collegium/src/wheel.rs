@@ -128,7 +128,22 @@ pub fn apply(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log)
         targets.iter().all(|&v| (-1..=7).contains(&v)) && targets.iter().any(|&v| v >= 0),
         "expected eight entries, -1 means unknown"
     );
-    let refs: Vec<String> = serde_json::from_value(args["evidence"].clone())?;
+    let mut refs: Vec<String> = serde_json::from_value(args["evidence"].clone())?;
+    if let Some(methods) = args.get("methods") {
+        ensure!(
+            crate::calibration::get(&w.config).is_some_and(|c| c.clarified),
+            "methods field disabled"
+        );
+        let extra: Vec<String> = serde_json::from_value(methods.clone())?;
+        ensure!(
+            extra.iter().all(|key| w
+                .artifacts
+                .get(key)
+                .is_some_and(|a| a["name"] == "computation")),
+            "methods requires computation IDs"
+        );
+        refs.extend(extra);
+    }
     let typed = w.config.study.as_ref().is_some_and(|s| s.typed_evidence);
     let (evidence, derivations) = separate(w, &t.actor, refs, typed)?;
     let id = format!("d{:08}", w.claims.len() + 1);
