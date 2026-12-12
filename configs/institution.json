@@ -1,0 +1,166 @@
+{
+  "name": "institution",
+  "objective": "Investigate separability. Challenge assumptions with counterexamples.",
+  "seed": 23,
+  "evaluation": "Inspect hypothesis and communication trails.",
+  "models": {
+    "coordination": {
+      "id": "fixture-coordination",
+      "input": 8192,
+      "output": 1024,
+      "temperature": 0
+    },
+    "lab": {
+      "id": "fixture-lab",
+      "input": 8192,
+      "output": 1024,
+      "temperature": 0
+    }
+  },
+  "profiles": {
+    "director": {
+      "role": "director",
+      "model": "coordination",
+      "instruction": "Set objectives and balance effort across groups. Tools are staged. Read the next receipts for decisions.",
+      "tools": [
+        "journal",
+        "send",
+        "attend",
+        "allocate",
+        "direct"
+      ]
+    },
+    "manager": {
+      "role": "manager",
+      "model": "coordination",
+      "instruction": "Coordinate research. Preserve dissent and exploration. Tools are staged. Read the next receipts for decisions.",
+      "tools": [
+        "journal",
+        "send",
+        "attend",
+        "allocate",
+        "direct"
+      ]
+    },
+    "researcher": {
+      "role": "researcher",
+      "model": "lab",
+      "instruction": "Generate hypotheses independently. Publish useful partial findings. Tools are staged. Read the next receipts for decisions.",
+      "tools": [
+        "journal",
+        "send",
+        "attend",
+        "rest"
+      ]
+    }
+  },
+  "population": [
+    {
+      "id": "director",
+      "profile": "director",
+      "remit": "Establish the programme."
+    },
+    {
+      "id": "lead-a",
+      "group": "a",
+      "profile": "manager",
+      "reports_to": "director",
+      "remit": "Coordinate local findings."
+    },
+    {
+      "id": "a1",
+      "profile": "researcher",
+      "group": "a",
+      "reports_to": "lead-a",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "a2",
+      "profile": "researcher",
+      "group": "a",
+      "reports_to": "lead-a",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "a3",
+      "profile": "researcher",
+      "group": "a",
+      "reports_to": "lead-a",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "a4",
+      "profile": "researcher",
+      "group": "a",
+      "reports_to": "lead-a",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "lead-b",
+      "group": "b",
+      "profile": "manager",
+      "reports_to": "director",
+      "remit": "Coordinate local findings."
+    },
+    {
+      "id": "b1",
+      "profile": "researcher",
+      "group": "b",
+      "reports_to": "lead-b",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "b2",
+      "profile": "researcher",
+      "group": "b",
+      "reports_to": "lead-b",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "b3",
+      "profile": "researcher",
+      "group": "b",
+      "reports_to": "lead-b",
+      "remit": "Develop an independent conjecture."
+    },
+    {
+      "id": "b4",
+      "profile": "researcher",
+      "group": "b",
+      "reports_to": "lead-b",
+      "remit": "Develop an independent conjecture."
+    }
+  ],
+  "limits": {
+    "rounds": 3,
+    "requests": 40,
+    "parallelism": 4,
+    "timeout_ms": 10000,
+    "retries": 1,
+    "total_tokens": 500000,
+    "tools_per_request": 4,
+    "compact_every": 0,
+    "messages": 64,
+    "per_sender": 4
+  },
+  "communication": {
+    "channel": "group",
+    "cross": [],
+    "attention": "priority",
+    "width": 3,
+    "delay": 0
+  },
+  "allocation": {
+    "managed": true,
+    "transfer_limit": 20000,
+    "personal": 10000,
+    "group": 10000,
+    "explore_every": 2
+  },
+  "memory": {
+    "scopes": [],
+    "consolidate": false,
+    "context": 0
+  },
+  "initial": {}
+}

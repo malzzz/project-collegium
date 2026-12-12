@@ -42,15 +42,57 @@ pub fn reply(body: &Value, input: u64) -> Result<String> {
     Ok(sse + "data: [DONE]\n\n")
 }
 fn plan(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
-    if body["tools"]
-        .as_array()
-        .is_some_and(|ts| ts.iter().any(|t| t["function"]["name"] == "journal"))
+    let enabled = |name: &str| {
+        body["tools"]
+            .as_array()
+            .is_some_and(|ts| ts.iter().any(|tool| tool["function"]["name"] == name))
+    };
+    let turn = prompt["turn"].as_u64().unwrap();
+    let org = &prompt["institution"];
+    let mut calls = vec![];
+    if turn == 0
+        && let Some(report) = org["reports"][0]["id"].as_str()
     {
-        let turn = prompt["turn"].as_u64().unwrap();
-        return vec![(
-            "journal",
-            json!({"kind":if turn==0{"hypothesis"}else{"note"},"text":format!("Check additive structure, turn {turn}")}),
-        )];
+        if enabled("allocate") && org["managed"] == true {
+            let group = prompt["role"] == "manager"
+                && prompt["available"]["pool"].as_u64().unwrap_or(0) > 0;
+            calls.push(("allocate",json!({"target":report,"amount":if group{org["reports"][0]["grant"].as_u64().unwrap()}else{1000},
+                      "pool":if group{"group"}else{"regular"}})));
+        }
+        if enabled("direct") {
+            calls.push((
+                "direct",
+                json!({"target":report,"text":"Test interaction effects independently."}),
+            ));
+        }
     }
-    vec![]
+    if enabled("journal") {
+        let mail = body["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .rev()
+            .take_while(|m| m["content"].is_string())
+            .filter_map(|m| m["content"].as_str())
+            .collect::<Vec<_>>();
+        let text = if mail.is_empty() {
+            format!("Check additive structure, turn {turn}")
+        } else {
+            format!("Reconsider after {}", mail[0])
+        };
+        calls.push(("journal",json!({"kind":if turn==0{"hypothesis"}else{"note"},"text":text.chars().take(1500).collect::<String>()})));
+    }
+    if turn == 0
+        && prompt["role"] == "researcher"
+        && enabled("send")
+        && org["channel"] != "isolated"
+    {
+        let to = if org["channel"] == "hierarchy" {
+            org["manager"].clone()
+        } else {
+            json!("group")
+        };
+        calls.push(("send",json!({"key":"proposal","to":to,"kind":"hypothesis","text":"The sum may need a mixed term."})));
+    }
+    calls
 }

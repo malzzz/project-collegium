@@ -64,3 +64,44 @@ class Lab(unittest.TestCase):
             for sql in ["UPDATE event SET data='{}'", "DELETE FROM event"]:
                 with self.assertRaises(sqlite3.IntegrityError):
                     con.execute(sql)
+
+    def test_delivery_is_not_exposure(self):
+        c = json.loads((ROOT / "configs/institution.json").read_text())
+        c["population"] = [m for m in c["population"] if m["id"] in ("a1", "a2")]
+        for m in c["population"]:
+            del m["reports_to"]
+        c["communication"]["attention"] = "manual"
+        c["limits"]["rounds"] = 2
+        self.config = c
+        self.create()
+        self.assertEqual(self.call("run")["turns"], 4)
+        self.assertEqual(len(self.events("message.delivered")), 2)
+        self.assertEqual(self.events("message.exposed"), [])
+        self.assertEqual(len(self.events("attention.decision")), 2)
+        for e in self.events("provider.dispatch"):
+            # Each agent retains its own previous tool call in history. No mail
+            # injection appears even when the metadata lists a mailbox handle.
+            wire = json.loads(e["data"]["body"])
+            self.assertFalse(any(m["role"] == "user" and isinstance(m["content"], str)
+                                 and '"mail"' in m["content"] for m in wire["messages"]))
+        self.assertEqual(len(self.events("attempt.failed")), 0)
+
+    def test_institution(self):
+        self.config = json.loads((ROOT / "configs/institution.json").read_text())
+        self.create()
+        result = self.call("run")
+        self.assertEqual((result["agents"], result["turns"]), (11, 33))
+        self.assertEqual(len(self.events("budget.transferred")), 3)
+        self.assertEqual(len(self.events("objective.assigned")), 3)
+        self.assertEqual(len(self.events("message.delivered")), 35)
+        requests = {e["cause"]: e for e in self.events("provider.dispatch")}
+        exposures = self.events("message.exposed")
+        self.assertEqual(len(exposures), 35)
+        for e in exposures:
+            req = requests[e["cause"]]
+            self.assertEqual(e["actor"], req["actor"])
+            messages = json.loads(req["data"]["body"])["messages"]
+            self.assertEqual(messages[e["data"]["position"]]["content"], e["data"]["rendered"])
+        funds = {e["data"]["fund"] for e in self.events("budget.consumed")}
+        self.assertEqual(funds, {"regular", "exploration", "personal"})
+        self.assertFalse(self.events("attempt.failed"))

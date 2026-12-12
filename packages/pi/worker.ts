@@ -35,7 +35,7 @@ const specs:Record<string,[string,Schema]> = {
   claim:["Propose three coefficients in objective order. Cite your experimental artifact ids.",obj({coeff,evidence:arr(id),text})],
   review:["Reproduce a claim from a message using its claim id and coefficients. Supply a verdict and explanation.",obj({claim:id,coeff,text})],
   send:["Publish an observation, hypothesis, negative, contradiction, request, experiment or validation. Target agent, group, all or exchange. Mode steer, deferred or passive. Unique key per logical submission.",obj({key:id,to:id,kind:id,text,mode:opt(id),priority:opt(unsigned),refs:opt(arr(id))})],
-  allocate:["Request a token transfer from your discretionary funds to a direct report, or from your group pool to a local researcher.",obj({target:id,amount:unsigned,pool:opt(id)})],
+  allocate:["Request a token transfer from your discretionary funds to a direct report, or from your group pool to a local researcher.",obj({target:id,amount:unsigned,pool:opt(id),from:opt(id)})],
   direct:["Set a new assigned objective for a direct report. Does not change its funds.",obj({target:id,text})],
   remember:["Store a personal, group or institution memory.",obj({scope:id,text})],
   recall:["Search accessible memory by substring, optionally by scope.",obj({query:str(),scope:opt(id)})],

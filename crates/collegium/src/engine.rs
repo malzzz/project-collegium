@@ -1,13 +1,15 @@
 use crate::{
+    communication, policy,
     runtime::{Job, Outcome, Runtime},
     state::*,
     store::{Log, Store},
 };
 use eyre::{Result, ensure};
 use futures::{StreamExt, stream};
-use serde_json::{Value, json};
+use serde_json::json;
 
 fn reserve(w: &mut World, log: &mut Log) {
+    communication::deliver(w, log);
     let l = &w.config.limits;
     let cadence = w.config.allocation.explore_every;
     for member in &w.config.population {
@@ -40,7 +42,7 @@ fn reserve(w: &mut World, log: &mut Log) {
         };
         *p.balance(fund) -= cap;
         w.requests += 1;
-        let ticket = Ticket {
+        let mut ticket = Ticket {
             id: format!("q{}", w.requests),
             actor: id.clone(),
             cap,
@@ -53,6 +55,8 @@ fn reserve(w: &mut World, log: &mut Log) {
             &ticket.id,
             json!({"fund":fund,"cap":cap,"round":w.round,"retry":a.failures}),
         );
+        ticket.selected =
+            communication::choose(w, id, &ticket.id, &w.config.communication.attention, log);
         w.pending.push(ticket);
     }
 }
@@ -64,9 +68,10 @@ fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
     let l = &w.config.limits;
     let prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
         "objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
-        "receipts":a.receipts,"available":a.wallet});
+        "receipts":a.receipts,"available":a.wallet,"institution":policy::supervision(w,id),
+        "purpose":if t.fund==Fund::Regular{"research"}else{"protected independent exploration"}});
     let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,
-        "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":[]});
+        "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":t.selected.iter().map(|mid|w.messages[mid].render(id)).collect::<Vec<_>>()});
     if l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every) {
         input["compact"] = json!({"summary":format!("Recent personal journal: {}",serde_json::to_string(&a.journal.iter().rev().take(3).collect::<Vec<_>>()).unwrap()),"tokens":a.last_input});
     }
@@ -76,24 +81,6 @@ fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
         input,
         timeout_ms: l.timeout_ms,
         max_tools: l.tools_per_request,
-    }
-}
-fn apply(w: &mut World, t: &Ticket, log: &mut Log, intent: Value) {
-    let id = &t.actor;
-    let a = w.agents.get_mut(id).unwrap();
-    let allowed = w
-        .config
-        .profile(id)
-        .tools
-        .iter()
-        .any(|name| *name == intent["name"]);
-    if allowed && intent["name"] == "journal" {
-        let note = json!({"id":format!("n{}",a.journal.len()+1),"entry":intent["args"]});
-        a.journal.push(note.clone());
-        log.record(id, "journal.recorded", &t.id, note.clone());
-        a.receipts.push(note);
-    } else {
-        log.record(id, "tool.denied", &t.id, intent);
     }
 }
 fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
@@ -148,8 +135,9 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
                 &t.id,
                 json!({"response":result,"exposures":t.selected}),
             );
+            communication::acknowledge(w, id, &t.selected, &t.id, log);
             for intent in outcome.intents {
-                apply(w, &t, log, intent);
+                policy::apply(w, &t, log, intent);
             }
         } else {
             a.failures += 1;

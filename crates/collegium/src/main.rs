@@ -1,6 +1,8 @@
+mod communication;
 mod config;
 mod engine;
 mod fixture;
+mod policy;
 mod runtime;
 mod state;
 mod store;
@@ -150,3 +152,6 @@ async fn main() -> Result<()> {
     println!("{}", serde_json::to_string_pretty(&result)?);
     Ok(())
 }
+
+#[cfg(test)]
+mod tests;

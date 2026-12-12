@@ -63,7 +63,7 @@ pub struct World {
     pub requests: u32,
     pub agents: Map<Agent>,
     pub pending: Vec<Ticket>,
-    pub messages: Map<Value>,
+    pub messages: Map<crate::communication::Message>,
     pub artifacts: Map<Value>,
     pub claims: Map<Value>,
     pub memories: Vec<Value>,
