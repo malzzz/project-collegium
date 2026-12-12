@@ -1,0 +1,22 @@
+{
+  "agents": 64,
+  "rounds": 8,
+  "fixture": true,
+  "binary": "ae96de598b73804bd59ec57fd7211bfc8f7247a579eed9b1132b827c71487200",
+  "rows": [
+    {
+      "trial": 0,
+      "slots": 16,
+      "peak": 16,
+      "turns": 512,
+      "duration_s": 23.701,
+      "turns_s": 21.602,
+      "p50_ms": 647.0,
+      "p95_ms": 785,
+      "verify_ms": 110.17,
+      "events": 5533,
+      "size": 6389760,
+      "inputs": "4b674b2c56c22d5335136b35578c9c2fbdc40e351b9a55ea6519fad9dc7ba44a"
+    }
+  ]
+}

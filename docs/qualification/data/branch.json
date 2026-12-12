@@ -1,0 +1,52 @@
+{
+  "seed": 73129,
+  "checkpoint": {
+    "hash": "33061db074fcb634cfa740414e3bff90f805cded1cd7fd221495e5b18a4e25bd",
+    "round": 2,
+    "sequence": 84,
+    "state": "74032d3caa818f1236d8176ecab34d811f3a5b12467875c0893f915bd8400c12"
+  },
+  "withheld": "m00000002",
+  "recipient": "a1",
+  "rows": [
+    {
+      "branch": "control",
+      "sample": 0,
+      "exposed": true,
+      "a1_measurements": 3,
+      "first_exact_round": 2,
+      "evidence": [
+        "art-e6d78dc3b4090f1f680e50f2",
+        "art-616e5911d4a1489a68b86abf",
+        "art-c79385ce6a58d2d8817ccb68"
+      ],
+      "head": "1b8710da65f02a6f938a3aff650044f5a75a964f185c4000297452fb16a6038d"
+    },
+    {
+      "branch": "withheld",
+      "sample": 0,
+      "exposed": false,
+      "a1_measurements": 4,
+      "first_exact_round": 3,
+      "evidence": [
+        "art-e6d78dc3b4090f1f680e50f2",
+        "art-616e5911d4a1489a68b86abf",
+        "art-afee1945dce98b553c21d9d0"
+      ],
+      "head": "fa111c67dc6f887c62dffc57030401950c8a0bb7c7cd6fcbb88842b12b944b82"
+    },
+    {
+      "branch": "resample",
+      "sample": 1,
+      "exposed": true,
+      "a1_measurements": 3,
+      "first_exact_round": 2,
+      "evidence": [
+        "art-e6d78dc3b4090f1f680e50f2",
+        "art-616e5911d4a1489a68b86abf",
+        "art-c79385ce6a58d2d8817ccb68"
+      ],
+      "head": "4a00aa5b03a57ce21a43e2f3b109301899e55f5983f5c945c9a6ab2fa45368e5"
+    }
+  ]
+}

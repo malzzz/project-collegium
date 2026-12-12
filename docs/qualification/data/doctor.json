@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "arch": "x86_64",
+    "binary": "ae96de598b73804bd59ec57fd7211bfc8f7247a579eed9b1132b827c71487200",
+    "cargo": "ad0b51551667158cd60576f10e09ae21bc9d72df25bf7ea43545a1987753bba9",
+    "npm": "19f40b5c57aca26e81d53281b367b4b780d12dbaec3fb9d5dee50adc18be27c4",
+    "os": "linux",
+    "pi": {
+      "pi-ai": "1.10.0",
+      "pi-coding-agent": "1.10.0",
+      "pi-schema": "1.10.0"
+    },
+    "sqlite": "3.50.2",
+    "version": "0.1.0",
+    "worker": "2ead097ee5008dda1012fe27825a1adbe137cd0348165151ee817182ce093e1d"
+  },
+  "sandbox": {
+    "cwd": "/work",
+    "node": "v22.23.2",
+    "offline": true,
+    "session": true,
+    "tools": [
+      "allocate",
+      "archive",
+      "attend",
+      "claim",
+      "direct",
+      "journal",
+      "probe",
+      "recall",
+      "remember",
+      "rest",
+      "retrieve",
+      "review",
+      "search",
+      "send"
+    ]
+  }
+}

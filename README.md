@@ -1,19 +1,78 @@
 # Project Collegium
 
-Private experimental institution for synthetic research with persistent Pi agents. See [handoff](HANDOFF.md), [engineering journal](docs/engineering-journal.md) and [runtime decision](docs/adr/001-runtime.md).
+Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
-On Ubuntu 24.04 with Node 22.19+, Rust 1.95 and working bubblewrap user namespaces, from the project root run
+Phase I runs locally on Linux. **The results here use a deterministic fixture through the real Pi SDK.** No trained model, API keys, PostgreSQL, Redis, container daemon or observability service are needed.
+
+## Run the eleven-agent institution
+
+Use Ubuntu 24.04 x86-64 with working Bubblewrap user, mount and network namespaces, Node 22.19+ on PATH, npm, a C build toolchain, Rust 1.95 and Python 3.10+. Use a private checkout with a local filesystem. Project data and full exports can contain private notes.
 
 ```sh
-npm ci --ignore-scripts
-npm run probe
-cargo build --locked
-cargo run -- --db runs/slice.sqlite create configs/slice.json
-cargo run -- --db runs/slice.sqlite start --rounds 1
-cargo run -- --db runs/slice.sqlite inspect agent ada
-cargo run -- --db runs/slice.sqlite resume
-cargo run -- --db runs/slice.sqlite verify
-python3 -m unittest discover -s tests
+umask 077
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+cargo build --release --locked
+TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys;print(json.load(sys.stdin)["target_directory"])')
+BIN="$TARGET/release/collegium"
+"$BIN" doctor
+"$BIN" --db runs/college.sqlite create configs/institution.json
+"$BIN" --db runs/college.sqlite start --rounds 1
+"$BIN" --db runs/college.sqlite inspect agent a1
+"$BIN" --db runs/college.sqlite inspect messages
+"$BIN" --db runs/college.sqlite inspect usage
+"$BIN" --db runs/college.sqlite resume
+"$BIN" --db runs/college.sqlite verify
 ```
 
-Each create requires a fresh path. The default fixture exercises the real upstream Pi AgentSession and OpenAI adapter. No trained model or external service participates.
+The first round admits one director, two managers and four researchers per group with four physical slots. Managers can request transfers and directions. Observe their effects on later turns. The supplied fixture should reach the limit after 33 turns with three transfers. Use a fresh database path for a new experiment. The CLI reports a JSON domain status, including failed agents and overrun. Check this status as well as the process exit code. A successful command alone is insufficient evidence of successful research.
+
+## Reproduce a discovery and change one cause
+
+```sh
+python3 experiments/design.py runs/specs
+"$BIN" --db runs/discovery.sqlite create runs/specs/H4.json
+"$BIN" --db runs/discovery.sqlite run
+"$BIN" --db runs/discovery.sqlite inspect claims
+"$BIN" --db runs/discovery.sqlite evaluate
+"$BIN" --db runs/discovery.sqlite export >runs/discovery.jsonl
+"$BIN" verify --input runs/discovery.jsonl
+python3 experiments/counterfactual.py "$BIN" runs/diagonal
+```
+
+The last command forks two controls and one withheld-message treatment from a common historical state. It checks that the target researcher used a peer's diagonal measurement in the controls and had to make another measurement under withholding. The claim scorer checks the entire synthetic domain.
+
+To hold the aggregate request opportunities constant across H0–H4, run `python3 experiments/matched.py "$BIN" runs/matched`. This separate control uses 88 grants per condition and counts repeated fits. See the [protocol](docs/research/discovery.md) for the tradeoff in round counts.
+
+## Operator reference
+
+| Intent | Command after `"$BIN" --db FILE` |
+| --- | --- |
+| Validate and create exclusively | `create SPEC.json` |
+| Start or resume for at most N additional logical rounds | `run --rounds N` |
+| Request a run boundary from another terminal | `signal suspend` or `signal stop` |
+| Control one identity | `signal pause ID`, `signal wake ID`, `signal cancel ID` |
+| Inspect current committed state | `inspect`, `inspect agent ID`, `inspect config`, `inspect pending` |
+| Distinguish current balances from historical charges | `inspect budget`, `inspect usage` |
+| Inspect research contents | `inspect messages`, `inspect artifacts`, `inspect claims`, `inspect memories` |
+| Follow a publication or ticket | `trace m00000002` or `trace q3` |
+| Change an inactive experiment | `assign ID MODEL_KEY` or `consolidate` |
+| List state boundaries and copy a prefix | `checkpoints`, `branch NEW.sqlite --at SEQ --sample 1` |
+| Verify, grade or export locally | `verify`, `evaluate`, `export`, `export --otlp` |
+
+Control requests are durable and applied at a wave boundary. A temporary rest or idle response never declares a scientific objective complete. See [interventions and recovery](docs/architecture/recovery.md) for edit syntax, interruption semantics and the limits of restoration.
+
+## Qualification
+
+```sh
+scripts/qualify.sh runs/acceptance --bench
+```
+
+This rebuilds local npm dependencies, runs all probes and tests, independently grades H0–H4 and the reviewer control, reproduces the branch and optionally benchmarks concurrency. It requires a fresh destination. Follow [the handoff](HANDOFF.md) for shorter checks. The test server is disposable and loopback-only. Never point the experiments at a service without authorization.
+
+## Reading guide
+
+* [Phase I engineering report](docs/qualification/phase-i.md) and [performance evidence](docs/qualification/performance.md)
+* [Pi investigation](docs/qualification/runtime.md) and [runtime decision](docs/adr/001-runtime.md)
+* [Institution and experiment controls](docs/architecture/institution.md), [durable state](docs/architecture/state.md) and [scientific protocol](docs/research/discovery.md)
+* [Engineering journal](docs/engineering-journal.md), [systemd example](deploy/README.md) and [roadmap](ROADMAP.md)

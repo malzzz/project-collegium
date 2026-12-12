@@ -24,3 +24,9 @@ See [concurrency data](data/concurrency.json) and [load data](data/load.json), i
 python3 experiments/benchmark.py "$TARGET/release/collegium" runs/bench
 python3 experiments/benchmark.py "$TARGET/release/collegium" runs/load --agents 64 --rounds 8 --slots 16 --repetitions 1
 ```
+
+## Clean archive confirmation
+
+A clean archive of db1c035 was installed from the lockfiles, built into a new Cargo target and exercised with the same script and workload. The request digests matched the development series. The 32-turn range at each setting was 1.891–1.900 turns/s with 1 slot, 3.607–3.635 with 2, 6.686–6.767 with 4, 12.011–12.097 with 8 and 19.298–19.508 with 16. The 512-turn case completed in 23.701 s, with 785 ms p95 and 110.17 ms verification. It reached 16 concurrent workers and 5,533 events.
+
+The clean run was faster. Both the build and uncontrolled host conditions differed, so attributing the gain to a code change would be unwarranted. See the [clean concurrency runs](data/acceptance-concurrency.json) and [clean load run](data/acceptance-load.json).

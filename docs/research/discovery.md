@@ -39,3 +39,13 @@ python3 experiments/counterfactual.py "$TARGET/release/collegium" runs/diagonal
 ```
 
 Use fresh output paths. The first script writes each definition, database and a compact summary of counters, timings and event heads. Repeat with --seed 9191 in another directory. The second script uses two researchers, a matched two-round checkpoint, one directional withholding intervention and a repeated control. It checks integrity, state matching, exposure, a changed investigation and independently scored final claims. The sample tag does not seed stochastic inference.
+
+## Matched-grant extension
+
+```sh
+python3 experiments/matched.py "$TARGET/release/collegium" runs/matched
+```
+
+Six equal rounds give a single researcher fewer request opportunities than a large institution. The extension fixes aggregate reservation capacity instead. The least common multiple of 1, 8 and 11 is 88. The five designs therefore receive 88, 11, 8, 8 and 8 logical rounds respectively, no retries, and 88 total grants of 17,920 tokens each. The ledger must reconcile 1,576,960 reserved units per design, including all leaders. This treatment has different time horizons and numbers of compactions. Actual consumption still varies. Reviewers are excluded from this second series.
+
+Compaction every six turns reveals a measurement hazard. The extractive journal can omit earlier numerical evidence and the scripted policy can fit the same law again. Report the number of distinct exact coefficient vectors and distinct solvers alongside claim counts. Duplicate submissions are part of the trajectory, never additional independent scientific successes.

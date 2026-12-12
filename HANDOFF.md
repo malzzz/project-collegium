@@ -1,7 +1,32 @@
 # Handoff
 
-M0–M5 implemented. See docs/engineering-journal.md, docs/research/discovery.md and docs/architecture. Fresh scientific runs and branch tests passed with synthetic providers only. Data in .lab is generated, disposable and excluded. No global services, external publication or authorized real-model endpoint.
+## State
 
-Next M6. Profile concurrency, inspect bottlenecks and failure behavior, qualify sandbox restrictions, rerun the full suite and experimental series from locks, add operational and systemd guidance, final review and report. Retain fixture labeling. Use cargo metadata for the host-specific target directory and COLLEGIUM_BIN for release-mode Python tests.
+Local Git branch main. M0–M6 implemented. The release code in db1c035 was rebuilt from git archive with new local dependency and target directories. The clean script passed SDK, RPC and Durable probes, Clippy, formatting, 9 Rust tests, 26 CLI integration tests, H0–H4, the reviewer control, a matched withholding experiment and two load profiles. All subjects were fixtures. Compact evidence belongs under docs/qualification/data. Generated private SQLite files stay ignored.
 
-M6 in progress. Head-of-line scheduling regression fixed. Benchmark scripts and initial timings are in place. Further qualification must use the final release build. Rerun locks, tests, all conditions and a branch, then finish documentation. Final review should check the provider guard on invalid tool batches, budget denials, exact export validation and startup isolation.
+Read [the journal](docs/engineering-journal.md), [architecture](docs/architecture/institution.md), [recovery contract](docs/architecture/recovery.md) and [roadmap](ROADMAP.md). The CLI uses one local database per run. Maintain the same Pi version for controlled comparisons. The host Cargo target directory may be outside the checkout.
+
+## Checks
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+PI_OFFLINE=1 npm run probe
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo build --release --locked
+TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys;print(json.load(sys.stdin)["target_directory"])')
+export COLLEGIUM_BIN="$TARGET/release/collegium"
+"$COLLEGIUM_BIN" doctor
+python3 -W always::ResourceWarning -m unittest discover -s tests -v
+```
+
+For end-to-end checks use `scripts/qualify.sh runs/fresh --bench` with a fresh directory. Definitions are materialized by experiments/design.py. Resume with the run command on the original database. Inspect status and failed_agents. Never attach multiple writers to a database or assume that a completed CLI command means scientific completion.
+
+## Boundaries
+
+No endpoint for trained-model inference was authorized. The optional loopback transport was tested against an owned HTTP fixture. Keep the provider gate, sandbox and credential-free defaults intact. No Langfuse service or systemd unit was activated. Model, memory, CLEF and production deployment work remains separately scoped.
+
+## Local evidence
+
+On the original workstation, ignored runs/phase-i contains 20 verified databases under discovery, branch, matched and matched-9191. For example use `"$COLLEGIUM_BIN" --db runs/phase-i/branch/withheld.sqlite trace m00000002`. These files are optional and are excluded from Git. For the additional equal-grant series use `python3 experiments/matched.py "$COLLEGIUM_BIN" runs/new-matched`. It is separate from the six-round acceptance script. See [the engineering report](docs/qualification/phase-i.md).
