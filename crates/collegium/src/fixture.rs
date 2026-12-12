@@ -94,5 +94,17 @@ fn plan(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
         };
         calls.push(("send",json!({"key":"proposal","to":to,"kind":"hypothesis","text":"The sum may need a mixed term."})));
     }
+    if enabled("remember") {
+        calls.push(("remember",json!({"scope":"personal","text":format!("private-{}-{turn}",prompt["agent"].as_str().unwrap())})));
+    }
+    if enabled("archive") && turn == 0 {
+        calls.push(("archive", json!({"name":"notebook","text":"unpublished"})));
+    }
+    if turn > 0
+        && enabled("retrieve")
+        && let Some(key) = prompt["workspace"][0]["id"].as_str()
+    {
+        calls.push(("retrieve", json!({"id":key})));
+    }
     calls
 }

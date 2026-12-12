@@ -54,6 +54,7 @@ pub struct Ticket {
     pub cap: u64,
     pub fund: Fund,
     pub selected: Vec<String>,
+    pub retrieved: Vec<String>,
 }
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct World {
@@ -66,7 +67,7 @@ pub struct World {
     pub messages: Map<crate::communication::Message>,
     pub artifacts: Map<Value>,
     pub claims: Map<Value>,
-    pub memories: Vec<Value>,
+    pub memories: Vec<crate::memory::Record>,
     pub unassigned: u64,
     pub control: i64,
     pub lineage: Value,

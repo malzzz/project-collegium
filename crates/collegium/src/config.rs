@@ -128,7 +128,7 @@ pub struct Config {
 }
 pub const TOOLS: &[&str] = &[
     "journal", "probe", "claim", "review", "send", "allocate", "direct", "remember", "recall",
-    "retrieve", "attend", "search", "rest",
+    "retrieve", "archive", "attend", "search", "rest",
 ];
 pub fn valid_id(s: &str) -> bool {
     !s.is_empty()

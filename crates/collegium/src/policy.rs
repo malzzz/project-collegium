@@ -138,6 +138,9 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
     );
     match name {
         "journal" => journal(w, t, args, log),
+        "remember" | "recall" | "archive" | "retrieve" => {
+            crate::memory::apply(w, t, name, args, log)
+        }
         "allocate" => allocate(w, t, args, log),
         "send" => communication::publish(w, id, &t.id, args, log, false),
         "attend" => communication::attend(w, id, &t.id, args, log),

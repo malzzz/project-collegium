@@ -105,3 +105,33 @@ class Lab(unittest.TestCase):
         funds = {e["data"]["fund"] for e in self.events("budget.consumed")}
         self.assertEqual(funds, {"regular", "exploration", "personal"})
         self.assertFalse(self.events("attempt.failed"))
+
+    def test_memory_model_and_workspace(self):
+        c = self.config
+        c["profiles"]["lab"]["tools"] += ["remember", "archive", "retrieve"]
+        c["models"]["alternative"] = dict(c["models"]["fixture"], id="alternative")
+        c["memory"].update(scopes=["personal"], context=2, consolidate=True)
+        self.create()
+        self.assertEqual(self.call("start", "--rounds", "2")["turns"], 4)
+        self.assertEqual(self.call("consolidate")["consolidated"], 2)
+        self.assertEqual(self.call("consolidate")["consolidated"], 0)
+        self.call("assign", "ben", "alternative")
+        self.assertEqual(self.call("resume")["turns"], 6)
+        self.assertEqual(len(self.events("memory.exposed")), 6)
+        self.assertEqual(len(self.events("artifact.created")), 2)
+        self.assertEqual(len(self.events("artifact.retrieved")), 4)
+        last = {}
+        for e in self.events("provider.dispatch"):
+            last[e["actor"]] = json.loads(e["data"]["body"])
+            self.assertNotIn("private-ben" if e["actor"] == "ada" else "private-ada", e["data"]["body"])
+        self.assertEqual(last["ben"]["model"], "alternative")
+        self.assertEqual(last["ada"]["model"], "fixture")
+        payload = self.call("export", "--otlp")
+        spans = payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
+        self.assertEqual(len(spans), 12)
+        self.assertNotIn("private-", str(payload))
+        self.assertNotIn("unpublished", str(payload))
+        for parent, child in zip(spans[::2], spans[1::2]):
+            self.assertEqual(child["parentSpanId"], parent["spanId"])
+            self.assertEqual(child["traceId"], parent["traceId"])
+            self.assertEqual(len(child["traceId"]), 32)

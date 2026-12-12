@@ -17,6 +17,7 @@ fn act(w: &mut World, id: &str, name: &str, args: Value) -> Value {
         cap: 10000,
         fund: Fund::Regular,
         selected: vec![],
+        retrieved: vec![],
     };
     policy::apply(
         w,
@@ -203,4 +204,63 @@ fn exchange_search_is_selective() {
         json!(["m00000001"])
     );
     assert_eq!(w.messages["m00000001"].routes.len(), 1);
+}
+
+#[test]
+fn asymmetric_memory_and_private_workspace() {
+    use memory::{ArtifactRetrieval, PersistentMemory, Scoped, Workspace};
+    let mut w = lab();
+    w.config.memory.scopes = vec!["group".into(), "personal".into(), "institution".into()];
+    w.config.memory.readers = Some(vec!["a1".into(), "a2".into(), "b1".into()]);
+    w.config.memory.writers = Some(vec!["a1".into()]);
+    w.config
+        .profiles
+        .get_mut("researcher")
+        .unwrap()
+        .tools
+        .extend(["remember", "archive", "retrieve"].map(String::from));
+    for scope in ["group", "personal", "institution"] {
+        let args = json!({"text":"unpublished","scope":scope});
+        assert_eq!(act(&mut w, "a1", "remember", args.clone())["ok"], true);
+        assert_eq!(act(&mut w, "a2", "remember", args)["ok"], false);
+    }
+    w.round = 1;
+    let count = |w: &World, id: &str| Scoped.retrieve(w, id, None, "unpub").len();
+    assert_eq!(count(&w, "a1"), 3);
+    assert_eq!(count(&w, "a2"), 2);
+    assert_eq!(count(&w, "a3"), 0);
+    assert_eq!(count(&w, "b1"), 0);
+    w.config.communication.channel = Channel::Open;
+    assert_eq!(count(&w, "b1"), 1);
+    w.config.memory.scopes.clear();
+    assert_eq!(count(&w, "a1"), 0);
+    let saved = act(
+        &mut w,
+        "a1",
+        "archive",
+        json!({"name":"first","text":"my data"}),
+    );
+    let key = saved["result"]["id"].as_str().unwrap();
+    assert!(Workspace.retrieve(&w, "a2", key).is_err());
+    let sent = act(
+        &mut w,
+        "a1",
+        "send",
+        json!({"to":"a2","key":"s","refs":[key],"kind":"experiment","text":"experiment"}),
+    );
+    w.round = 2;
+    mail::deliver(&mut w, &mut Log::default());
+    assert!(Workspace.retrieve(&w, "a2", key).is_err());
+    mail::acknowledge(
+        &mut w,
+        "a2",
+        &[sent["result"]["message"].as_str().unwrap().into()],
+        "q",
+        &mut Log::default(),
+    );
+    assert_eq!(
+        Workspace.retrieve(&w, "a2", key).unwrap()["content"],
+        "my data"
+    );
+    assert!(Workspace.retrieve(&w, "a3", key).is_err());
 }

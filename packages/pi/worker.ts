@@ -39,6 +39,7 @@ const specs:Record<string,[string,Schema]> = {
   direct:["Set a new assigned objective for a direct report. Does not change its funds.",obj({target:id,text})],
   remember:["Store a personal, group or institution memory.",obj({scope:id,text})],
   recall:["Search accessible memory by substring, optionally by scope.",obj({query:str(),scope:opt(id)})],
+  archive:["Save an immutable artifact in your private workspace.",obj({name:id,text})],
   retrieve:["Retrieve referenced artifact by id.",obj({id})],
   attend:["Act on a mailbox id. Choose examine, defer, store, clarify, forward (with target), or ignore.",obj({id,action:id,target:opt(id)})],
   search:["Select matching exchange publications by substring.",obj({query:str()})],

@@ -1,3 +1,6 @@
+mod memory;
+mod telemetry;
+use memory::Consolidator;
 mod communication;
 mod config;
 mod engine;
@@ -42,7 +45,17 @@ enum Action {
         action: Control,
         agent: Option<String>,
     },
-    Export,
+    /// Extract recent private notes without an inference call.
+    Consolidate,
+    /// Assign a declared model at a suspended or initial boundary.
+    Assign {
+        agent: String,
+        model: String,
+    },
+    Export {
+        #[arg(long)]
+        otlp: bool,
+    },
     Verify,
 }
 #[derive(Clone, ValueEnum, Debug)]
@@ -103,6 +116,37 @@ async fn main() -> Result<()> {
             let pi = runtime::Pi::new(&root(), allow_loopback)?;
             summary(&engine::run(&db, &pi, rounds).await?)
         }
+        action @ (Action::Consolidate | Action::Assign { .. }) => {
+            let _guard = Store::lock(path)?;
+            let db = Store::open(path)?;
+            let mut w = db.replay(None)?;
+            ensure!(
+                w.pending.is_empty() && matches!(w.status.as_str(), "created" | "suspended"),
+                "requires a stopped, resumable boundary"
+            );
+            let mut before = serde_json::to_value(&w)?;
+            let mut log = Log::default();
+            let value = if let Action::Assign { agent, model } = action {
+                ensure!(
+                    w.agents.contains_key(&agent) && w.config.models.contains_key(&model),
+                    "unknown member or model"
+                );
+                let old = w.config.model(&agent).clone();
+                w.config
+                    .population
+                    .iter_mut()
+                    .find(|m| m.id == agent)
+                    .unwrap()
+                    .model = Some(model);
+                let data = json!({"previous":old,"model":w.config.model(&agent),"config_hash":hash(serde_json::to_vec(&w.config)?)});
+                log.push(Some(&agent), "model.changed", None, data.clone());
+                data
+            } else {
+                json!({"consolidated":memory::Extractive.consolidate(&mut w,&mut log)?})
+            };
+            db.commit(&mut before, &w, log)?;
+            value
+        }
         Action::Signal { action, agent } => {
             let db = Store::open(path)?;
             let w = db.replay(None)?;
@@ -137,7 +181,8 @@ async fn main() -> Result<()> {
                     .ok_or_else(|| eyre::eyre!("unknown view"))?,
             }
         }
-        Action::Export => {
+        Action::Export { otlp: true } => telemetry::project(&Store::open(path)?.events(None)?)?,
+        Action::Export { otlp: false } => {
             for e in Store::open(path)?.events(None)? {
                 println!("{}", serde_json::to_string(&e)?);
             }

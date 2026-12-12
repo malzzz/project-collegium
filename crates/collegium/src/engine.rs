@@ -1,5 +1,5 @@
 use crate::{
-    communication, policy,
+    communication, memory, policy,
     runtime::{Job, Outcome, Runtime},
     state::*,
     store::{Log, Store},
@@ -48,6 +48,7 @@ fn reserve(w: &mut World, log: &mut Log) {
             cap,
             fund,
             selected: vec![],
+            retrieved: vec![],
         };
         log.record(
             id,
@@ -57,6 +58,15 @@ fn reserve(w: &mut World, log: &mut Log) {
         );
         ticket.selected =
             communication::choose(w, id, &ticket.id, &w.config.communication.attention, log);
+        ticket.retrieved = memory::context(w, id, &memory::Scoped, &memory::Recent);
+        if !ticket.retrieved.is_empty() {
+            log.record(
+                id,
+                "memory.retrieved",
+                &ticket.id,
+                json!({"via":"context","records":ticket.retrieved}),
+            );
+        }
         w.pending.push(ticket);
     }
 }
@@ -68,10 +78,10 @@ fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
     let l = &w.config.limits;
     let prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
         "objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
-        "receipts":a.receipts,"available":a.wallet,"institution":policy::supervision(w,id),
+        "workspace":memory::index(w,id),"receipts":a.receipts,"available":a.wallet,"institution":policy::supervision(w,id),
         "purpose":if t.fund==Fund::Regular{"research"}else{"protected independent exploration"}});
     let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,
-        "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":t.selected.iter().map(|mid|w.messages[mid].render(id)).collect::<Vec<_>>()});
+        "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":t.selected.iter().map(|mid|w.messages[mid].render(id)).chain(t.retrieved.iter().cloned()).collect::<Vec<_>>()});
     if l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every) {
         input["compact"] = json!({"summary":format!("Recent personal journal: {}",serde_json::to_string(&a.journal.iter().rev().take(3).collect::<Vec<_>>()).unwrap()),"tokens":a.last_input});
     }

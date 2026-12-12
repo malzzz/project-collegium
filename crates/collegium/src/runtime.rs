@@ -212,6 +212,15 @@ impl Pi {
                 "position":messages.len()-injections.len()+i,"request_sha256":hash(raw)}),
             )?;
         }
+        for (i, rendered) in t.retrieved.iter().enumerate() {
+            db.raw(
+                &t.actor,
+                "memory.exposed",
+                &t.id,
+                json!({"rendered":rendered,
+                "position":messages.len()-t.retrieved.len()+i,"request_sha256":hash(raw)}),
+            )?;
+        }
         Ok(sse)
     }
     async fn invoke(&self, db: &Store, job: &Job<'_>, out: &mut Outcome) -> Result<Value> {
