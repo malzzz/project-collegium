@@ -179,3 +179,9 @@ Review also identified that manager transfers and directions could name a cancel
 ## II-B final clean qualification
 
 Qualified archive 606fca8fe5d8021fdb29c2c7f1bcc4fc502462cb with fresh npm dependencies and a separate Cargo target. All three Pi probes, 19 Rust tests and 87 CLI and integration tests passed. Clean historical comparison preserved all checked Phase I scientific and accounting fields for 2,036 non-branch fixture turns plus branch and wheel controls. The larger load took 23.598 s with 5,533 verified events. All 13 organizational runs, the false-assertion intervention and 14 timing/fault cases passed. The clean verifier checked every private research history and all committed summaries, and rebuilt 3,224 unique observation fingerprints while excluding 905 copied prefix observations. The offline operator example drained and branched after two turns. It distinguished eight inherited transitions from eight newly recovered ones. See docs/qualification/phase-iib.md.
+
+## II-C.0 M0 · Baseline and commitments
+
+Created phase-ii-c0 from 271cd8d after checking the published II-B head. Earlier reports, protocols, ADRs and worker, admission, context, scheduler and grading paths reviewed. No archived series files needed. The RTX user unit was healthy, idle, zero restarts. Its template rejects medium. The Mac Pro was idle with four discrete 32 GB devices and 176 GiB RAM. Installed v1.1.1-tosh has upstream base 1579b02 plus the local Metal and model patches. Its serve.sh defaults to Uncensored-AD. Both separate stock UD-Q4_K_M files instead matched the II-A manifest by SHA-256. The earlier long test on a modified checkpoint is unsuitable as calibration evidence.
+
+Recorded ADR 006 and the study plan before generation. Investigate exact reservation, persistence of previously injected information and the provider's handling of prior reasoning before claiming full history. Earlier series remain closed.

@@ -2,13 +2,17 @@
 
 ## Current state
 
-Work is local on `phase-ii-b` based on the published `phase-ii-a` at `b97a720`. No II-B branch was pushed. [Phase II-B report](docs/qualification/phase-iib.md) · [Protocol](docs/research/phase-iib.md) · [Operator and analysis guide](docs/research/phase-iib-runbook.md) · [Journal](docs/engineering-journal.md) · [Roadmap](ROADMAP.md).
+Phase II-C.0 is in progress locally from published II-B at `271cd8d`. See [the new protocol](docs/research/phase-iic0.md). Separate Mac Pro stock inference and RTX controls are authorized for this campaign only. Use fresh runs/phase-iic0 ledgers.
+
+## Closed Phase II-B baseline
+
+II-B was published after the original report. [Phase II-B report](docs/qualification/phase-iib.md) · [Protocol](docs/research/phase-iib.md) · [Operator and analysis guide](docs/research/phase-iib-runbook.md) · [Journal](docs/engineering-journal.md) · [Roadmap](ROADMAP.md).
 
 **The II-B model campaign is closed after 132 unique attempts.** All 132 usable reports matched admission and the independent service counter deltas. Inclusive totals are 331,146 input and 69,142 completion tokens. The dedicated Langfuse destination returned 3,224 unique observations and 132 generations across 282 traces. Keep live work closed. The earlier II-A campaign remains closed separately at 109 attempts. Never open or reset that ledger for a new study.
 
 The operator should understand the negative results. The deliberately bounded Q9 wheel cells yielded no supported transitions. Q8 proved actual computational use of a peer artifact, but the original mixed citation was denied. D1 was a single prospective branch. It submitted the correct peer-supported result with only raw trajectories. The relaxed supplementary reference path was demonstrated by fixtures. The social pilot produced no affiliations. Do not report these observations as statistical treatment effects.
 
-## Deployment
+## Phase II-B deployment
 
 Use only the designated RTX 3090 on **mallory-dev-1**. Its user service remains running and disabled at boot. The temporary forward is closed. Service control uses the existing account, without sudo.
 
