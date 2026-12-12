@@ -293,3 +293,41 @@ fn evidence_must_be_available_and_review_independent() {
     assert_eq!(w.claims["c00000001"]["status"], "proposed");
     assert_eq!(science::evaluate(&w).unwrap()["claims"][0]["exact"], false);
 }
+
+#[tokio::test(flavor = "current_thread")]
+async fn disposable_workspaces_do_not_share_files_or_network() {
+    let runtime = runtime::Pi::new(&root(), false).unwrap();
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let external = tempfile::NamedTempFile::new().unwrap();
+    for _ in 0..2 {
+        let mut isolated = runtime.sandbox();
+        let status = isolated
+            .args([
+                "-e",
+                r#"
+            const assert = require('node:assert/strict');
+            const fs = require('node:fs');
+            assert.equal(process.cwd(), '/work');
+            assert.equal(process.env.HOME, '/tmp');
+            assert.equal(process.env.COLLEGIUM_OUTSIDE, undefined);
+            assert(!fs.existsSync(process.argv[1]));
+            assert(!fs.existsSync('/home'));
+            assert(!fs.existsSync('private'));
+            fs.writeFileSync('private','sample');
+            assert.throws(() => fs.openSync('/app/worker.mjs','r+'),{code:'EROFS'});
+            const socket = require('node:net').connect(Number(process.argv[2]),'127.0.0.1');
+            socket.on('connect',()=>process.exit(1));
+            socket.on('error',()=>process.exit(0));
+            setTimeout(()=>process.exit(2),1000);
+        "#,
+            ])
+            .arg(external.path())
+            .arg(port.to_string())
+            .env("COLLEGIUM_OUTSIDE", "no inheritance")
+            .status()
+            .await
+            .unwrap();
+        assert!(status.success());
+    }
+}

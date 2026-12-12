@@ -21,6 +21,7 @@ use tokio::{
 
 pub struct Job<'a> {
     pub ticket: &'a Ticket,
+    pub halt: &'a std::cell::Cell<bool>,
     pub model: &'a Model,
     pub input: Value,
     pub timeout_ms: u64,
@@ -164,6 +165,7 @@ impl Pi {
     ) -> Result<String> {
         let t = job.ticket;
         ensure!(!out.sent, "duplicate inference");
+        ensure!(!job.halt.get(), "dispatch revoked after overrun");
         let body: Value = serde_json::from_str(raw)?;
         let estimate = (raw.len() as u64).div_ceil(4);
         ensure!(
@@ -198,6 +200,12 @@ impl Pi {
             Some(port) => self.provider(port, raw).await?,
         };
         out.usage = usage(&sse);
+        if out
+            .usage
+            .is_some_and(|(input, output)| input + output > t.cap)
+        {
+            job.halt.set(true);
+        }
         let mut log = crate::store::Log::default();
         log.record(
             &t.actor,
@@ -304,6 +312,17 @@ impl Runtime for Pi {
             Err(_) => out.error = Some("worker deadline exceeded".into()),
         }
         out.elapsed_ms = start.elapsed().as_millis() as u64;
+        if !out.storage_failure
+            && let Err(e) = db.raw(
+                &job.ticket.actor,
+                "worker.finished",
+                &job.ticket.id,
+                json!({"elapsed_ms":out.elapsed_ms,"ok":out.result.is_some()}),
+            )
+        {
+            out.error = Some(e.to_string());
+            out.storage_failure = true;
+        }
         out
     }
 }

@@ -3,6 +3,7 @@ import json
 import os
 import pathlib
 import sqlite3
+from contextlib import closing
 import subprocess
 import tempfile
 import unittest
@@ -67,7 +68,7 @@ class Lab(Harness):
             wire = json.loads(e["data"]["body"])
             self.assertEqual([x["function"]["name"] for x in wire["tools"]], ["journal"])
             self.assertNotIn("Look at y" if e["actor"] == "ada" else "Look at x", str(wire))
-        with sqlite3.connect(self.db) as con:
+        with closing(sqlite3.connect(self.db)) as con, con:
             for sql in ["UPDATE event SET data='{}'", "DELETE FROM event"]:
                 with self.assertRaises(sqlite3.IntegrityError):
                     con.execute(sql)

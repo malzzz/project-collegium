@@ -38,6 +38,8 @@ pub struct Agent {
     pub failures: u32,
     pub next_round: u32,
     pub cancelled: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub failed: bool,
     pub suspended: bool,
     pub objective: String,
     pub journal: Vec<Value>,
@@ -46,6 +48,11 @@ pub struct Agent {
     pub wallet: Purse,
     pub sent: u32,
     pub last_input: u64,
+}
+impl Agent {
+    pub fn inactive(&self) -> bool {
+        self.cancelled || self.failed
+    }
 }
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Ticket {

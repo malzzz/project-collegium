@@ -92,6 +92,7 @@ enum Control {
 }
 fn summary(w: &World) -> Value {
     json!({"name":w.config.name,"status":w.status,"round":w.round,"requests":w.requests,
+       "failed_agents":w.agents.iter().filter(|(_,a)|a.failed).map(|(id,_)|id).collect::<Vec<_>>(),
        "spent":w.agents.values().map(|a|a.wallet.spent).sum::<u64>(),"agents":w.agents.len(),
        "turns":w.agents.values().map(|a|a.turns).sum::<u32>(),"pending":w.pending.len(),
        "messages":w.messages.len(),"claims":w.claims.len(),"artifacts":w.artifacts.len()})

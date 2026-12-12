@@ -2,7 +2,6 @@
 //! authorization check happens before ranking. No global store is required.
 use crate::{
     communication::{can_read, linked},
-    config::Role,
     state::{Ticket, World},
     store::{Log, hash},
 };
@@ -119,11 +118,6 @@ impl PersistentMemory for Scoped {
                     {
                         return false;
                     }
-                    // An independent reviewer must see a publication to receive the
-                    // author's work, even when institution memory is enabled.
-                    if w.config.profile(reader).role == Role::Reviewer {
-                        return false;
-                    }
                 }
                 r.text.to_lowercase().contains(&query)
             })
@@ -167,7 +161,10 @@ impl Consolidator for Extractive {
                 .iter()
                 .rev()
                 .filter(|r| r.owner == *owner && r.scope == "personal");
-            let records: Vec<_> = original.take_while(|r| r.sources.is_empty()).collect();
+            let records: Vec<_> = original
+                .take_while(|r| r.sources.is_empty())
+                .take(8)
+                .collect();
             if records.len() < 2 {
                 continue;
             }

@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 
 pub fn supervision(w: &World, id: &str) -> Value {
     let m = w.config.member(id);
-    let reports:Vec<_>=w.config.population.iter().filter(|p|p.reports_to.as_deref()==Some(id))
+    let reports:Vec<_>=w.config.population.iter().filter(|p| w.config.communication.channel!=Channel::Isolated && p.reports_to.as_deref()==Some(id))
         .map(|p|{
             let a=&w.agents[&p.id];
             json!({"id":p.id,"group":p.group,"role":w.config.profile(&p.id).role,"turns":a.turns,

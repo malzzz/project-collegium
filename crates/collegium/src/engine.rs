@@ -18,7 +18,7 @@ fn reserve(w: &mut World, log: &mut Log) {
         }
         let id = &member.id;
         let a = w.agents.get_mut(id).unwrap();
-        if a.cancelled || a.suspended || a.next_round > w.round {
+        if a.inactive() || a.suspended || a.next_round > w.round {
             continue;
         }
         let cap = w.config.model(id).cap();
@@ -70,7 +70,7 @@ fn reserve(w: &mut World, log: &mut Log) {
         w.pending.push(ticket);
     }
 }
-fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
+fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<'a> {
     let id = &t.actor;
     let a = &w.agents[id];
     let profile = w.config.profile(id);
@@ -87,6 +87,7 @@ fn job<'a>(w: &'a World, t: &'a Ticket) -> Job<'a> {
     }
     Job {
         ticket: t,
+        halt,
         model,
         input,
         timeout_ms: l.timeout_ms,
@@ -154,18 +155,44 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
             let retry = a.failures <= w.config.limits.retries;
             log.record(id,"attempt.failed",&t.id,json!({"error":outcome.error,"retry":retry,"staged_discarded":outcome.intents.len()}));
             if !retry {
-                a.cancelled = true;
+                a.failed = true;
                 log.record(id, "agent.failed", &t.id, json!({}));
             }
         }
     }
     if w.agents
         .values()
-        .all(|a| a.cancelled || a.suspended || a.next_round > w.round)
+        .all(|a| a.inactive() || a.suspended || a.next_round > w.round)
     {
         w.round += 1;
         log.system("round.closed", json!({"round":w.round}));
     }
+}
+
+/// Refill each physical slot independently. Reorder only at the durable
+/// boundary so a slow provider never determines who receives a grant first.
+async fn wave(db: &Store, w: &World, runtime: &impl Runtime) -> Result<Vec<Outcome>> {
+    let halt = &std::cell::Cell::new(false);
+    let mut inflight = stream::iter(w.pending.iter().enumerate().map(|(i, t)| async move {
+        let outcome = if halt.get() {
+            Outcome {
+                error: Some("reservation revoked after overrun".into()),
+                ..Default::default()
+            }
+        } else {
+            runtime.execute(db, job(w, t, halt)).await
+        };
+        (i, outcome)
+    }))
+    .buffer_unordered(w.config.limits.parallelism);
+    let mut ordered: Vec<_> = (0..w.pending.len()).map(|_| Outcome::default()).collect();
+    while let Some((i, outcome)) = inflight.next().await {
+        if outcome.storage_failure {
+            eyre::bail!("storage failure, wave left pending: {:?}", outcome.error);
+        }
+        ordered[i] = outcome;
+    }
+    Ok(ordered)
 }
 
 pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Result<World> {
@@ -181,7 +208,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
         json!({"from":w.status,"provenance":crate::provenance()?}),
     );
     for (id, a) in &w.agents {
-        if !a.entries.is_empty() && !a.cancelled && !a.suspended {
+        if !a.entries.is_empty() && !a.inactive() && !a.suspended {
             log.push(Some(id), "session.resumed", None, json!({"round":w.round}));
         }
     }
@@ -222,6 +249,9 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 None,
                 json!({"action":action,"id":key}),
             );
+            if w.status == "overrun" {
+                continue;
+            }
             match action.as_str() {
                 "suspend" => w.status = "suspended".into(),
                 "stop" => w.status = "stopped".into(),
@@ -231,25 +261,27 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                             "cancel" => a.cancelled = true,
                             "pause" => a.suspended = true,
                             "wake" => a.suspended = false,
-                            _ => unreachable!(),
+                            _ => eyre::bail!("invalid persisted control"),
                         }
                     }
                 }
             }
         }
         if w.status == "running" {
-            if w.round >= w.config.limits.rounds || w.requests >= w.config.limits.requests {
+            if w.agents.values().all(|a| a.failed) {
+                w.status = "failed".into();
+            } else if w.round >= w.config.limits.rounds || w.requests >= w.config.limits.requests {
                 w.status = "limit".into();
-            } else if w.agents.values().all(|a| a.cancelled) {
+            } else if w.agents.values().all(Agent::inactive) {
                 w.status = "inactive".into();
-            } else if w.round >= until || w.agents.values().all(|a| a.cancelled || a.suspended) {
+            } else if w.round >= until || w.agents.values().all(|a| a.inactive() || a.suspended) {
                 w.status = "suspended".into();
             }
         }
         if w.status != "running" {
             if w.status == "suspended" {
                 for (id, a) in &w.agents {
-                    if !a.cancelled {
+                    if !a.inactive() {
                         log.push(
                             Some(id),
                             "session.suspended",
@@ -270,7 +302,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 .iter()
                 .filter(|(id, a)| {
                     let p = &a.wallet;
-                    !a.cancelled
+                    !a.inactive()
                         && !a.suspended
                         && a.next_round > w.round
                         && p.regular.max(p.personal).max(p.exploration) >= w.config.model(id).cap()
@@ -287,13 +319,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
             continue;
         }
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
-        let results = stream::iter(w.pending.iter().map(|t| runtime.execute(db, job(&w, t))))
-            .buffered(w.config.limits.parallelism)
-            .collect::<Vec<_>>()
-            .await;
-        if let Some(outcome) = results.iter().find(|o| o.storage_failure) {
-            eyre::bail!("storage failure, wave left pending: {:?}", outcome.error);
-        }
+        let results = wave(db, &w, runtime).await?;
         settle(&mut w, results, &mut log);
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
     }

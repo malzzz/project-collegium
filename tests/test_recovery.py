@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import signal
 import sqlite3
+from contextlib import closing
 import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -83,6 +84,7 @@ class Faults(Harness):
     def endpoint(self, modes):
         self.arrived = threading.Event()
         self.release = threading.Event()
+        self.four = threading.Event()
         self.requests = []
         owner = self
 
@@ -91,6 +93,11 @@ class Faults(Harness):
                 raw = self.rfile.read(int(self.headers["Content-Length"]))
                 owner.requests.append((self.path, self.headers, raw))
                 mode = modes.pop(0) if modes else "unexpected"
+                if len(owner.requests)==4:
+                    owner.four.set()
+                if mode == "stall-first":
+                    prompt = json.loads(json.loads(raw)["messages"][1]["content"][0]["text"])
+                    mode = "block" if prompt["agent"] == "ada" else "ok"
                 if mode == "block":
                     owner.arrived.set()
                     owner.release.wait(15)
@@ -161,6 +168,8 @@ class Faults(Harness):
         result = self.call("run", "--allow-loopback")
         self.assertEqual((result["requests"], result["turns"]), (2, 0))
         self.assertEqual(result["spent"], 6512 * 2)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["failed_agents"], ["ada"])
         self.assertEqual(len(self.requests), 2)
         for path, headers, raw in self.requests:
             self.assertEqual(path, "/v1/chat/completions")
@@ -182,14 +191,14 @@ class Faults(Harness):
 
     def test_lost_settlement_after_tool(self):
         self.create()
-        with sqlite3.connect(self.db) as con:
+        with closing(sqlite3.connect(self.db)) as con, con:
             con.execute("""CREATE TRIGGER inject BEFORE INSERT ON event WHEN NEW.kind='tool.executed'
                            BEGIN SELECT RAISE(ABORT,'injected failed settlement'); END""")
         self.assertIn("injected failed settlement", self.call("run", fails=True))
         self.assertEqual(len(self.events("tool.staged")), 1)
         self.assertEqual(len(self.events("tool.executed")), 0)
         self.assertFalse(self.call("inspect", "agent", "ada")["journal"])
-        with sqlite3.connect(self.db) as con:
+        with closing(sqlite3.connect(self.db)) as con, con:
             con.execute("DROP TRIGGER inject")
         self.assertEqual(self.call("resume")["turns"], 1)
         self.assertEqual(len(self.call("inspect", "agent", "ada")["journal"]), 1)
@@ -207,12 +216,12 @@ class Faults(Harness):
 
     def test_storage_fails_before_dispatch(self):
         self.create()
-        with sqlite3.connect(self.db) as con:
+        with closing(sqlite3.connect(self.db)) as con, con:
             con.execute("""CREATE TRIGGER inject BEFORE INSERT ON event WHEN NEW.kind='provider.dispatch'
                           BEGIN SELECT RAISE(ABORT,'offline'); END""")
         self.assertIn("storage failure", self.call("run", fails=True))
         self.assertFalse(self.events("provider.dispatch"))
-        with sqlite3.connect(self.db) as con:
+        with closing(sqlite3.connect(self.db)) as con, con:
             con.execute("DROP TRIGGER inject")
         self.call("resume")
         self.assertEqual(self.events("budget.consumed")[0]["data"]["spent"], 0)
@@ -249,3 +258,31 @@ class Faults(Harness):
         self.call("signal", "stop")
         self.assertEqual(self.call("resume", "--allow-loopback")["status"], "stopped")
         self.assertEqual(len(self.requests), 1)
+
+    def test_slow_first_request_leaves_other_slot_available(self):
+        self.config["population"] = [dict(self.config["population"][0], id=agent)
+                                     for agent in ("ada", "bee", "cy", "dee")]
+        self.config["limits"].update(requests=4, parallelism=2)
+        self.endpoint(["stall-first"]*4)
+        proc = self.live()
+        fourth_arrived = self.four.wait(4)
+        self.release.set()
+        out, err = proc.communicate(timeout=20)
+        self.assertEqual(proc.returncode, 0, err)
+        self.assertTrue(fourth_arrived, "slow first slot blocked unrelated dispatches")
+        self.assertEqual(json.loads(out)["turns"], 4)
+        self.assertEqual([e["actor"] for e in self.events("agent.response")],
+                         ["ada", "bee", "cy", "dee"])
+
+    def test_reported_overrun_revokes_unsent_reservations(self):
+        self.config["population"] += [dict(self.config["population"][0], id="second")]
+        self.config["limits"]["parallelism"] = 1
+        self.endpoint(["overrun"])
+        result = self.call("run", "--allow-loopback")
+        self.assertEqual(result["status"], "overrun")
+        self.assertEqual(len(self.requests), 1)
+        charges = self.events("budget.consumed")
+        self.assertEqual(charges[1]["data"]["spent"], 0)
+        self.assertEqual(charges[1]["data"]["refund"], 6512)
+        self.assertEqual(result["spent"], 6600)
+        self.assertEqual(self.call("verify")["summary"], result)

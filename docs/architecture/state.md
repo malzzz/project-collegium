@@ -12,7 +12,7 @@ A research journal stores typed hypotheses, revisions, investigations, questions
 
 ## Replaceable mechanisms
 
-* PersistentMemory receives scope, reader, query and world state. Scoped checks configured scopes and optional reader and writer allowlists. Personal reads are owner-only. Group reads also require group membership. All non-owner reads require a communication edge and a completed previous round. Reviewers are limited to their own memory and publications. Empty scopes disable storage and retrieval. This baseline is lexical.
+* PersistentMemory receives scope, reader, query and world state. Scoped checks configured scopes and optional reader and writer allowlists. Personal reads are owner-only. Group reads also require group membership. All non-owner reads require a communication edge and a completed previous round. The reviewer demonstration disables shared memory. Empty scopes disable storage and retrieval. This baseline is lexical.
 * ContextRetrieval selects recent eligible records. The renderer injects selected records through Pi's context hook. The transport compares them to the actual wire body and records exposures. Explicit recall results appear in a later receipt.
 * Consolidator runs offline at an inactive boundary. Extractive appends a private digest and source references without invoking a model. It never deletes earlier notes. Pi history compaction separately appends an extract of recent journal entries and charges zero model tokens.
 * ArtifactRetrieval enforces access. The authorization layer belongs outside a future vector index. A future provider can retain a sidecar index if branch lineage, visibility and snapshots stay coherent.

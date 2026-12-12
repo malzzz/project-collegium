@@ -115,11 +115,15 @@ pub fn fork(
     w.control = 0;
     w.lineage = lineage.clone();
     let dst = Store::create(path)?;
-    dst.append(Log(history))?;
+    // The destination must never become a runnable, unedited prefix if
+    // power is lost between copying the history and recording the plan.
+    let len = history.len();
+    let mut combined = Log(history);
+    combined.0.extend(log.0);
+    let sequence = dst.commit(&mut before, &w, combined)?;
     ensure!(
-        dst.events(None)?.last().unwrap().hash == lineage["parent_head"],
+        dst.events(Some(len as i64))?.last().unwrap().hash == lineage["parent_head"],
         "history copy failed"
     );
-    let sequence = dst.commit(&mut before, &w, log)?;
     Ok(json!({"lineage":lineage,"checkpoint":sequence}))
 }
