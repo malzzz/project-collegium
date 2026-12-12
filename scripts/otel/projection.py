@@ -13,7 +13,7 @@ IIB_EVENTS = set(
 scheduler.decision agent.ready inference.view allowance.selected allowance.limited allowance.recommended
 treatment.changed worker.started institution.settled scheduler.idle study.checkpoint management.decision
 priority.changed priority.denied message.wake message.fanout manager.triggered relationship.changed
-discovery.assessed message.route_denied agent.deferred relationship.denied membership.changed intervention.applied science.started science.finished
+derivation.cited discovery.assessed message.route_denied agent.deferred relationship.denied membership.changed intervention.applied science.started science.finished
 """.split()
 )
 EVENTS = set(
@@ -242,6 +242,8 @@ def event_fields(e, people, details):
         )
         if k == "scheduler.decision":
             meta["eligible_count"] = len(d.get("eligible", []))
+        if k == "derivation.cited":
+            meta["derivation_claim"] = identity(d.get("claim"), r"d\d+")
         if k == "discovery.assessed":
             meta.update(
                 numeric(

@@ -303,6 +303,8 @@ def reconstruct(path):
         cid = d["id"]
         when = at[e["seq"]]
         edge("proposed", ticket(q), claim(cid), e)
+        for key in d["content"].get("derivations", []):
+            edge("cites_method", claim(cid), artifact(key), e)
         refs = set(d["content"]["evidence"])
         for ref in refs:
             owner = state["artifacts"][ref]["owner"]

@@ -49,6 +49,8 @@ pub struct Study {
     pub allowances: Allowances,
     #[serde(default)]
     pub blind_balances: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub typed_evidence: bool,
 }
 
 pub trait AllowancePolicy {
@@ -98,6 +100,10 @@ impl Study {
         ensure!(
             matches!(self.organization.as_str(), "O0" | "O1" | "O2" | "O3" | "O4"),
             "invalid organization"
+        );
+        ensure!(
+            !self.typed_evidence || c.evaluation == crate::wheel::VERSION,
+            "typed evidence requires wheel apparatus"
         );
         if let Some(r) = &self.rules {
             r.validate(c)?;

@@ -53,6 +53,59 @@ impl Wheel {
     }
 }
 
+/// In typed mode a computation can document a method, never prove a fact.
+/// Every referenced raw input has to be separately readable and cited.
+fn separate(
+    w: &World,
+    actor: &str,
+    refs: Vec<String>,
+    typed: bool,
+) -> Result<(Vec<String>, Vec<String>)> {
+    ensure!((1..=24).contains(&refs.len()), "unavailable trajectory");
+    let mut raw = Vec::new();
+    let mut scripts = Vec::new();
+    for key in refs {
+        let a = w
+            .artifacts
+            .get(&key)
+            .ok_or_else(|| eyre!("unavailable trajectory"))?;
+        ensure!(
+            can_read(w, actor, &key) && a["owner"].is_string() && a["content"].is_object(),
+            "unavailable trajectory"
+        );
+        match a["name"].as_str() {
+            Some("trajectory") => raw.push(key),
+            Some("computation") if typed => scripts.push(key),
+            _ => eyre::bail!("unavailable trajectory"),
+        }
+    }
+    ensure!(!raw.is_empty(), "raw trajectories required");
+    for key in &scripts {
+        let item = &w.artifacts[key];
+        let c = &item["content"];
+        ensure!(
+            c["termination"] == "exited"
+                && c["exit_code"] == 0
+                && c["truncated"] == false
+                && c["environment"]["seccomp"] == true
+                && c["input_sha256"] == hash(serde_json::to_vec(&c["job"])?)
+                && item["hash"] == hash(serde_json::to_vec(c)?),
+            "invalid computation outcome"
+        );
+        let inputs = c["job"]["inputs"]
+            .as_object()
+            .ok_or_else(|| eyre!("missing inputs"))?;
+        ensure!(
+            !inputs.is_empty()
+                && inputs
+                    .iter()
+                    .all(|(id, value)| raw.contains(id) && w.artifacts[id]["content"] == *value),
+            "all computation inputs must be cited trajectories"
+        );
+    }
+    Ok((raw, scripts))
+}
+
 pub fn apply(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -> Result<Value> {
     ensure!(w.config.evaluation == VERSION, "wrong protocol");
     if name == "trajectory" {
@@ -75,19 +128,21 @@ pub fn apply(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log)
         targets.iter().all(|&v| (-1..=7).contains(&v)) && targets.iter().any(|&v| v >= 0),
         "expected eight entries, -1 means unknown"
     );
-    let evidence: Vec<String> = serde_json::from_value(args["evidence"].clone())?;
-    ensure!(
-        (1..=24).contains(&evidence.len())
-            && evidence.iter().all(|key| can_read(w, &t.actor, key)
-                && w.artifacts
-                    .get(key)
-                    .is_some_and(|r| r["name"] == "trajectory"
-                        && r["content"].is_object()
-                        && r["owner"].is_string())),
-        "unavailable trajectory"
-    );
+    let refs: Vec<String> = serde_json::from_value(args["evidence"].clone())?;
+    let typed = w.config.study.as_ref().is_some_and(|s| s.typed_evidence);
+    let (evidence, derivations) = separate(w, &t.actor, refs, typed)?;
     let id = format!("d{:08}", w.claims.len() + 1);
-    let content = json!({"operation":operation,"kind":kind,"targets":targets,"evidence":evidence});
+    let mut content =
+        json!({"operation":operation,"kind":kind,"targets":targets,"evidence":evidence});
+    if !derivations.is_empty() {
+        content["derivations"] = json!(derivations);
+        log.record(
+            &t.actor,
+            "derivation.cited",
+            &t.id,
+            json!({"claim":id,"count":derivations.len(),"ids":derivations}),
+        );
+    }
     let record = json!({"id":id,"owner":t.actor,"ticket":t.id,"round":w.round,"content":content,
         "hash":hash(serde_json::to_vec(&content)?),"status":"proposed"});
     log.record(&t.actor, "discovery.proposed", &t.id, record.clone());

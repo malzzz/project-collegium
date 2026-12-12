@@ -124,6 +124,9 @@ enum Action {
         /// Count a new series stage without charging the historical prefix.
         #[arg(long)]
         stage: Option<String>,
+        /// Admit separately checked supplementary computation references on a wheel branch.
+        #[arg(long)]
+        typed_evidence: bool,
     },
     /// Verify the chain, replay projections and reconcile charges and exposures.
     Verify {
@@ -356,6 +359,7 @@ async fn main() -> Result<()> {
             edit,
             allowances,
             stage,
+            typed_evidence,
             sample,
         } => {
             let edits = edit
@@ -371,8 +375,11 @@ async fn main() -> Result<()> {
                 at,
                 edits,
                 sample,
-                treatment,
-                stage,
+                branch::Treatment {
+                    allowances: treatment,
+                    stage,
+                    typed_evidence,
+                },
             )?
         }
         Action::Trace { key } => audit::trace(&Store::open(path)?.events(None)?, &key)?,

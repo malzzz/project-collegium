@@ -82,15 +82,24 @@ fn change(w: &mut World, history: &[Event], edit: &Intervention, log: &mut Log) 
     log.record(id, "intervention.applied", mid, json!(edit));
     Ok(())
 }
+pub struct Treatment {
+    pub allowances: Option<crate::study::Allowances>,
+    pub stage: Option<String>,
+    pub typed_evidence: bool,
+}
 pub fn fork(
     db: &Store,
     path: &Path,
     at: Option<i64>,
     edits: Vec<Intervention>,
     sample: u64,
-    allowances: Option<crate::study::Allowances>,
-    stage: Option<String>,
+    treatment: Treatment,
 ) -> Result<Value> {
+    let Treatment {
+        allowances,
+        stage,
+        typed_evidence,
+    } = treatment;
     let history = db.events(at)?;
     let head = history.last().ok_or_else(|| eyre!("empty history"))?;
     ensure!(
@@ -111,7 +120,7 @@ pub fn fork(
     let lineage = json!({"sequence":head.seq,"parent_head":head.hash,"base_digest":head.data["digest"],
         "sample":sample,"edits":edits,"parent_control_watermark":w.control});
     log.system("branch.created", lineage.clone());
-    if allowances.is_some() || stage.is_some() {
+    if allowances.is_some() || stage.is_some() || typed_evidence {
         let study = w
             .config
             .study
@@ -119,6 +128,9 @@ pub fn fork(
             .ok_or_else(|| eyre::eyre!("requires a study"))?;
         if let Some(stage) = stage {
             study.stage = stage;
+        }
+        if typed_evidence {
+            study.typed_evidence = true;
         }
         if let Some(policy) = allowances {
             ensure!(
