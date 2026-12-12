@@ -15,7 +15,7 @@ import campaign
 import meter
 import reconstruct
 from controls import compact, digest
-from design import config
+from treatments import config
 from diagnostics import evaluate
 
 

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "experiments/iic0"))
 sys.path.insert(0, str(ROOT / "experiments/iib"))
 import diagnostics
 from controls import compact
-from design import INDIVIDUAL, WORLDS, config, prespecified
+from treatments import INDIVIDUAL, WORLDS, config, prespecified
 from q6_report import read_provider
 
 

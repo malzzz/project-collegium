@@ -13,13 +13,13 @@ scripts/qualify-iib.sh "$out/earlier"
 target=$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys;print(json.load(sys.stdin)["target_directory"])')
 export COLLEGIUM_BIN="$target/release/collegium"
 python3 experiments/iic0/lookup.py > "$out/lookup.json"
-python3 experiments/iic0/design.py > "$out/treatments.json"
+python3 experiments/iic0/treatments.py > "$out/treatments.json"
 PYTHONPATH=experiments/iic0 python3 - "$out" <<'PY'
 import json
 import sys
 from pathlib import Path
 from controls import ROOT, cli, digest, PROFILES, require, save
-from design import config
+from treatments import config
 out=Path(sys.argv[1])
 prior=out/'earlier'
 summary=json.loads((prior/'baseline/regression.json').read_text())

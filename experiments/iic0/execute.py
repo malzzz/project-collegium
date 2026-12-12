@@ -9,7 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 from controls import LEDGER, Inspect, child_env, cli, require, save, status
-from design import prespecified
+from treatments import prespecified
 
 
 def invoke(base, name, definition, turns):

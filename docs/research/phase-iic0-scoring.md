@@ -1,6 +1,6 @@
 # Measuring a scientific trajectory
 
-The [protocol](phase-iic0.md) fixes the units and decisions. The [generator](../../experiments/iic0/design.py) fixes the operational wording. The principal task is to identify both permutations on the unchanged [eight-state wheel](wheel.md). The known cycle constraint and requirement to cite a calibration are public. The primary instruction gives no sequence of measurements, cyclic matching procedure or worked solution. Every arm knows that filing and grading are separate. The sensor seed never goes to the model.
+The [protocol](phase-iic0.md) fixes the units and decisions. The [generator](../../experiments/iic0/treatments.py) fixes the operational wording. The principal task is to identify both permutations on the unchanged [eight-state wheel](wheel.md). The known cycle constraint and requirement to cite a calibration are public. The primary instruction gives no sequence of measurements, cyclic matching procedure or worked solution. Every arm knows that filing and grading are separate. The sensor seed never goes to the model.
 
 ## Outcomes available before inspecting the pilot
 
