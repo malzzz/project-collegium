@@ -111,3 +111,9 @@ Identified that an interrupted full wave could permanently occupy all four serie
 ## Final clean acceptance
 
 Built 36e6bf98f5012903b94d7d47e11d18d102cdfa8e from git archive under a new directory with an independent Cargo target. scripts/qualify-iia.sh ran locked npm and Rust setup, upstream SDK/RPC/Durable probes, formatting, Clippy, debug and release builds, 16 Rust and 52 CLI/integration tests. Matched both Phase I equal-grant seeds plus discovery, reviewer, branching, load and every concurrent wire digest. All four wheel controls agreed. The 512-turn load took 23.542 seconds and verified 5,533 events. The clean executable reproduced the original live evidence checks and the sidecar's offline count of 1,588 unique observations, 276 copied prefix spans. Default tests made no trained-model or live telemetry calls. Added an offline timing calculation for the recorded Q4 wave barriers. See docs/qualification/phase-iia.md.
+
+## Phase II-B · M0
+
+Branched locally from b97a720, verified against origin/phase-ii-a. The previous handoff predates that push. The designated user service is healthy, idle and unchanged. Verified binary and service hashes, engine checkout, template, driver, context, slot count and cumulative counters. The pinned server selects explicit n_predict over its 1536 default at server-context.cpp:2103. Verify larger caps empirically. No new inference yet.
+
+Reviewed Agensh f7b6569, paper 2609.26781 and Gas City 16499eb. See ADR 004. Committed visibility and stale-intent design in ADR 005 before runtime work. Projected Q4 timings with immutable access to its separate event file. Four-slot fixed-work simulation suggests modest makespan savings but significant shifts in queue delays. See the Phase II-B protocol and machine-readable scenarios. The II-A campaign ledger remains closed.

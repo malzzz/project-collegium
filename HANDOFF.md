@@ -1,8 +1,13 @@
 # Handoff
 
+## Phase II-B in progress
+
+Local branch phase-ii-b based on published phase-ii-a at b97a720. Read ADRs 004 and 005, docs/research/phase-iib.md and the journal. Only runs/phase-iib may contain the new live campaign ledger and delivery journal. Do not reopen II-A ledger. The private user service is running. No inference in M0.
+
+
 ## Current state
 
-Development is on the local branch `phase-ii-a` based on `main` at `5644b74`. No Phase II-A changes were pushed. Read [the report](docs/qualification/phase-iia.md), [journal](docs/engineering-journal.md), [ADR 003](docs/adr/003-model-grants.md) and [roadmap](ROADMAP.md). The clean tested source is `36e6bf9`. The trained runs preceded the last slot-recovery fix. Actual worker and binary hashes are attached to [each run](docs/qualification/data/phase-iia/experiments.json).
+Development is on the local branch `phase-ii-a` based on `main` at `5644b74`. The phase-ii-a branch was pushed after the report. Read [the report](docs/qualification/phase-iia.md), [journal](docs/engineering-journal.md), [ADR 003](docs/adr/003-model-grants.md) and [roadmap](ROADMAP.md). The clean tested source is `36e6bf9`. The trained runs preceded the last slot-recovery fix. Actual worker and binary hashes are attached to [each run](docs/qualification/data/phase-iia/experiments.json).
 
 **Trained inference is closed at 109 attempts.** Do not start another series, continue these runs or regenerate the phase ledger. The user authorized only the assigned RTX 3090 on mallory-dev-1, synthetic subjects, the dedicated collegium Langfuse project and a bounded qualification. The Mac Pro was excluded. The dedicated user unit remains running on a private socket, disabled at boot. Temporary SSH forwards are closed. Inspect, stop and reproduce via [the deployment guide](deploy/qwen4/README.md). This service holds about 23 GiB of GPU memory while idle.
 

@@ -1,0 +1,253 @@
+{
+  "head": "9dc54f650dce079f8413706a190e4b91803d7cb626bb96a345335dc3edc3f9e2",
+  "jobs": [
+    {
+      "actor": "chair",
+      "role": "director",
+      "wave": 0,
+      "duration": 16276,
+      "output": 606,
+      "decode_ms": 13213.599
+    },
+    {
+      "actor": "eastlead",
+      "role": "manager",
+      "wave": 0,
+      "duration": 13186,
+      "output": 479,
+      "decode_ms": 9791.995
+    },
+    {
+      "actor": "westlead",
+      "role": "manager",
+      "wave": 0,
+      "duration": 10940,
+      "output": 401,
+      "decode_ms": 7551.682
+    },
+    {
+      "actor": "a1",
+      "role": "researcher",
+      "wave": 0,
+      "duration": 7182,
+      "output": 228,
+      "decode_ms": 3876.775
+    },
+    {
+      "actor": "a2",
+      "role": "researcher",
+      "wave": 0,
+      "duration": 5932,
+      "output": 227,
+      "decode_ms": 4674.94
+    },
+    {
+      "actor": "b1",
+      "role": "researcher",
+      "wave": 0,
+      "duration": 7536,
+      "output": 358,
+      "decode_ms": 6183.804
+    },
+    {
+      "actor": "b2",
+      "role": "researcher",
+      "wave": 0,
+      "duration": 4760,
+      "output": 229,
+      "decode_ms": 3495.087
+    },
+    {
+      "actor": "examiner",
+      "role": "reviewer",
+      "wave": 0,
+      "duration": 7037,
+      "output": 485,
+      "decode_ms": 5579.534
+    },
+    {
+      "actor": "chair",
+      "role": "director",
+      "wave": 1,
+      "duration": 18911,
+      "output": 669,
+      "decode_ms": 13634.477
+    },
+    {
+      "actor": "eastlead",
+      "role": "manager",
+      "wave": 1,
+      "duration": 9540,
+      "output": 255,
+      "decode_ms": 5425.462
+    },
+    {
+      "actor": "westlead",
+      "role": "manager",
+      "wave": 1,
+      "duration": 20859,
+      "output": 732,
+      "decode_ms": 17678.708
+    },
+    {
+      "actor": "a1",
+      "role": "researcher",
+      "wave": 1,
+      "duration": 12790,
+      "output": 370,
+      "decode_ms": 7799.987
+    },
+    {
+      "actor": "a2",
+      "role": "researcher",
+      "wave": 1,
+      "duration": 13629,
+      "output": 533,
+      "decode_ms": 11939.101
+    },
+    {
+      "actor": "b1",
+      "role": "researcher",
+      "wave": 1,
+      "duration": 10484,
+      "output": 420,
+      "decode_ms": 8985.398
+    },
+    {
+      "actor": "b2",
+      "role": "researcher",
+      "wave": 1,
+      "duration": 16359,
+      "output": 556,
+      "decode_ms": 14521.678
+    },
+    {
+      "actor": "examiner",
+      "role": "reviewer",
+      "wave": 1,
+      "duration": 16337,
+      "output": 718,
+      "decode_ms": 14553.637
+    },
+    {
+      "actor": "chair",
+      "role": "director",
+      "wave": 2,
+      "duration": 13308,
+      "output": 398,
+      "decode_ms": 8327.882
+    },
+    {
+      "actor": "eastlead",
+      "role": "manager",
+      "wave": 2,
+      "duration": 18312,
+      "output": 577,
+      "decode_ms": 14112.426
+    },
+    {
+      "actor": "westlead",
+      "role": "manager",
+      "wave": 2,
+      "duration": 25759,
+      "output": 836,
+      "decode_ms": 19502.652
+    },
+    {
+      "actor": "a1",
+      "role": "researcher",
+      "wave": 2,
+      "duration": 17821,
+      "output": 557,
+      "decode_ms": 12517.743
+    },
+    {
+      "actor": "a2",
+      "role": "researcher",
+      "wave": 2,
+      "duration": 16497,
+      "output": 565,
+      "decode_ms": 14229.337
+    },
+    {
+      "actor": "b1",
+      "role": "researcher",
+      "wave": 2,
+      "duration": 14514,
+      "output": 487,
+      "decode_ms": 10892.84
+    },
+    {
+      "actor": "b2",
+      "role": "researcher",
+      "wave": 2,
+      "duration": 27541,
+      "output": 1000,
+      "decode_ms": 24377.499
+    },
+    {
+      "actor": "examiner",
+      "role": "reviewer",
+      "wave": 2,
+      "duration": 20140,
+      "output": 699,
+      "decode_ms": 17711.863
+    },
+    {
+      "actor": "chair",
+      "role": "director",
+      "wave": 3,
+      "duration": 18596,
+      "output": 439,
+      "decode_ms": 10678.503
+    },
+    {
+      "actor": "eastlead",
+      "role": "manager",
+      "wave": 3,
+      "duration": 24321,
+      "output": 631,
+      "decode_ms": 15387.636
+    },
+    {
+      "actor": "westlead",
+      "role": "manager",
+      "wave": 3,
+      "duration": 33396,
+      "output": 1000,
+      "decode_ms": 27599.064
+    },
+    {
+      "actor": "a1",
+      "role": "researcher",
+      "wave": 3,
+      "duration": 15582,
+      "output": 388,
+      "decode_ms": 11046.649
+    },
+    {
+      "actor": "a2",
+      "role": "researcher",
+      "wave": 3,
+      "duration": 27052,
+      "output": 1000,
+      "decode_ms": 24259.251
+    },
+    {
+      "actor": "b1",
+      "role": "researcher",
+      "wave": 3,
+      "duration": 13051,
+      "output": 462,
+      "decode_ms": 10162.399
+    },
+    {
+      "actor": "examiner",
+      "role": "reviewer",
+      "wave": 3,
+      "duration": 17217,
+      "output": 614,
+      "decode_ms": 14128.409
+    }
+  ]
+}
