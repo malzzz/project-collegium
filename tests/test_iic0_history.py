@@ -290,3 +290,48 @@ class History(C0):
         self.assertEqual(len(self.events("tool.denied")), 1)
         self.assertEqual(self.call("evaluate")["assessment"]["supported"], 1)
         self.assertEqual(len(self.events("derivation.cited")), 1)
+
+    def test_reasoning_only_stop_survives_restore_and_recent_window(self):
+        self.setup_research(turns=7)
+        marker = "reason-only-replay"
+
+        def respond(actor, n, body):
+            if n in (1, 4):
+                return sse([], text="").replace(
+                    b'"role": "assistant"',
+                    b'"role": "assistant","reasoning_content":"reason-only-replay"',
+                )
+            return sse([note()])
+
+        self.reply = respond
+        self.create()
+        self.assertEqual(
+            self.execute("--rounds", "4")["turns"], 4, self.events("attempt.failed")
+        )
+        self.assertTrue(
+            any(
+                m.get("reasoning_content") == marker for m in self.raw[1][1]["messages"]
+            )
+        )
+        branch = self.tmp / "recent.sqlite"
+        self.call("branch", branch, "--history", "M1", "--stage", "history")
+        self.assertEqual(self.execute("--rounds", "1", db=branch)["turns"], 5)
+        kept = self.raw[-1][1]["messages"]
+        reasoning = [m for m in kept if m.get("reasoning_content") == marker]
+        self.assertEqual(len(reasoning), 1)
+        self.assertEqual(reasoning[0]["role"], "assistant")
+        self.assertEqual(reasoning[0]["content"], "")
+        self.assertNotIn("tool_calls", reasoning[0])
+        child = self.tmp / "extract.sqlite"
+        self.call("branch", child, "--history", "M3", "--stage", "history")
+        self.assertEqual(self.execute("--rounds", "1", db=child)["turns"], 5)
+        self.assertNotIn(marker, str(self.raw[-1]))
+        self.assertEqual(self.execute()["turns"], 7)
+        self.assertEqual(
+            sum(
+                m.get("reasoning_content") == marker
+                for m in self.raw[-1][1]["messages"]
+            ),
+            2,
+        )
+        self.assertEqual(self.status()["observed"][0], 9)

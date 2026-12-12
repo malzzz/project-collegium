@@ -132,10 +132,29 @@ function restoreExposures(job: Grant, body: Record<string, unknown>) {
   const expanded = history.filter(m => m.role === "user" && Array.isArray(m.content));
   const extra = expanded.length - p.past.length - 1;
   if (extra < 0) throw Error("short Pi history");
-  body.messages = history.flatMap(m => {
+  // openai-completions filters assistant messages without visible text
+  // or calls. Qwen can stop with only reasoning_content. Preserve that exact
+  // field in place without inventing visible text or replaying a tool.
+  const assistants = job.entries.flatMap(e =>
+    e.type === "message" && e.message.role === "assistant" ? [e.message] : [],
+  ).slice(p.start);
+  if (assistants.length !== p.past.length) throw Error("unexpected Pi turn count");
+  body.messages = history.flatMap((m, index) => {
     if (m.role !== "user" || !Array.isArray(m.content)) return [m];
     const i = turn++ - extra;
-    return [m, ...(p.past[i] ?? []).map(content => ({ role: "user", content }))];
+    const messages: Array<{role: string; content: unknown; reasoning_content?: string}> =
+      [m, ...(p.past[i] ?? []).map(content => ({ role: "user", content }))];
+    const prior = assistants[i];
+    if (prior && history[index + 1]?.role !== "assistant") {
+      const blocks = prior.content;
+      if (prior.stopReason !== "stop" || !blocks.length ||
+          !blocks.every(b => b.type === "thinking" && b.thinkingSignature === "reasoning_content"))
+        throw Error("unexplained assistant omission");
+      const reasoning = blocks.flatMap(b => b.type === "thinking" ? [b.thinking] : []).join("\n");
+      if (!reasoning.trim()) throw Error("empty assistant entry");
+      messages.push({ role: "assistant", content: "", reasoning_content: reasoning });
+    }
+    return messages;
   });
 }
 
