@@ -1,0 +1,450 @@
+"""Content-minimal Langfuse v4 projection. All projection inputs stay local."""
+
+from collections import defaultdict
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import re
+import sqlite3
+from contextlib import closing
+
+EVENTS = set(
+    """
+agent.created agent.failed agent.response agent.resting artifact.created artifact.retrieved
+attempt.failed attention.decision branch.created budget.allocated budget.consumed budget.denied
+budget.exhausted budget.measurement_mismatch budget.reserved budget.transferred claim.proposed
+claim.reviewed context.compacted control.applied direction.changed exchange.retrieved
+experiment.computed experiment.created experiment.measured finding.verified hypothesis.created
+hypothesis.revised intervention.applied investigation.abandoned memory.consolidated memory.exposed
+memory.retrieved memory.written message.delivered message.denied message.duplicate message.exposed
+message.published message.routed model.changed model.selected note.recorded objective.assigned
+objective.proposed observation.recorded policy.denied question.opened round.closed round.idle
+run.boundary run.recovered run.started session.resumed session.suspended tool.denied tool.executed
+tool.staged worker.finished provider.measured experiment.trajectory discovery.proposed
+""".split()
+)
+TYPES = {
+    "tool.executed": "tool",
+    "tool.denied": "tool",
+    "claim.reviewed": "evaluator",
+    "memory.retrieved": "retriever",
+    "artifact.retrieved": "retriever",
+}
+CATEGORIES = set(
+    """director researcher manager reviewer regular exploration personal group proposed verified refuted
+examine defer store clarify forward ignore withhold delay mask replace summarize
+provider_reported fixture_estimate reserved_upper_estimate undispatched tool_calls length stop
+journal compute probe claim review send allocate direct remember recall archive retrieve attend search rest
+trajectory discover exited failed timeout output_limit off low high xhigh""".split()
+)
+
+
+def compact(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def digest(x, n=16):
+    return sha256(x.encode()).hexdigest()[:n]
+
+
+def category(x):
+    return x if isinstance(x, str) and x in CATEGORIES else None
+
+
+def number(x):
+    return x if type(x) in (int, float) else None
+
+
+def numeric(d, keys):
+    return {k: number(d[k]) for k in keys.split() if number(d.get(k)) is not None}
+
+
+def identity(x, pattern):
+    return x if isinstance(x, str) and re.fullmatch(pattern, x) else None
+
+
+def attr(key, x):
+    return {"key": key, "value": {"stringValue": str(x)}}
+
+
+def iso(ms):
+    return (
+        datetime.fromtimestamp(ms / 1000, timezone.utc)
+        .isoformat(timespec="milliseconds")
+        .replace("+00:00", "Z")
+    )
+
+
+def span(
+    trace, oid, label, kind, start, end, meta, parent=None, failed=False, attrs=None
+):
+    extra = attrs or {}
+    filtered = {k: v for k, v in meta.items() if v is not None}
+    agent = filtered.get("agent", "institution")
+    fields = {
+        "langfuse.observation.type": kind,
+        "langfuse.observation.level": "ERROR" if failed else "DEFAULT",
+        "langfuse.session.id": filtered["institution"],
+        "langfuse.user.id": agent,
+        "langfuse.trace.name": f"collegium/{filtered.get('role', 'system')}/{agent}/{filtered.get('ticket', 'boundary')}",
+        "langfuse.environment": "collegium-qualification",
+        **extra,
+    }
+    fields.update(
+        {"langfuse.observation.metadata." + k: v for k, v in filtered.items()}
+    )
+    result = dict(
+        traceId=trace,
+        spanId=oid,
+        name=label,
+        kind=3 if kind == "generation" else 1,
+        startTimeUnixNano=str(int(start) * 10**6),
+        endTimeUnixNano=str(max(int(end), int(start)) * 10**6),
+        status={"code": 2 if failed else 1},
+        attributes=[attr(k, v) for k, v in fields.items()],
+    )
+    if parent:
+        result["parentSpanId"] = parent
+    return result
+
+
+def packet(spans):
+    return {
+        "resourceSpans": [
+            {
+                "resource": {"attributes": [attr("service.name", "collegium")]},
+                "scopeSpans": [
+                    {
+                        "scope": {"name": "collegium.research", "version": "2a"},
+                        "spans": spans,
+                    }
+                ],
+            }
+        ]
+    }
+
+
+def generation(
+    trace, parent, source, start, end, meta, body, info, usage, failed, manifest
+):
+    values = dict(meta)
+    # The alias is deployment-controlled. Unpinned model strings are never copied.
+    alias = body["model"]
+    if manifest and alias != manifest["alias"]:
+        raise ValueError("unrecognized deployment")
+    name = (
+        alias
+        if manifest and re.fullmatch(r"collegium-qwen4-[a-f0-9]{8}", alias)
+        else "local-" + digest(alias)
+    )
+    params = numeric(
+        body,
+        "temperature top_p top_k min_p presence_penalty repeat_penalty max_tokens seed reasoning_budget_tokens",
+    )
+    opts = body.get("chat_template_kwargs") or {}
+    params["effort"] = category(opts.get("reasoning_effort")) or "unspecified"
+    if isinstance(opts.get("preserve_thinking"), bool):
+        params["preserve_thinking"] = opts["preserve_thinking"]
+    extras = {
+        "langfuse.observation.model.name": name,
+        "langfuse.observation.model.parameters": compact(params),
+    }
+    values.update(
+        numeric(
+            info,
+            "http elapsed_us headers_us first_byte_us ttft_us reasoning_bytes visible_bytes bytes",
+        )
+    )
+    values["finish"] = category(info.get("finish"))
+    if info.get("provider_id"):
+        values["provider_request"] = digest(info["provider_id"], 32)
+    values.update(
+        numeric(
+            info.get("timings") or {},
+            "prompt_n prompt_ms predicted_ms predicted_n cache_n",
+        )
+    )
+    values.update(status="failed" if failed else "ok")
+    if manifest:
+        for k in (
+            "weights_revision",
+            "engine_revision",
+            "tokenizer_revision",
+            "template_sha256",
+        ):
+            values[k] = identity(manifest.get(k), r"[0-9a-f]{12,64}")
+        values["context_window"] = number(manifest["slot_tokens"])
+    if info.get("ttft_us") is not None:
+        extras["langfuse.observation.completion_start_time"] = iso(
+            start + info["ttft_us"] / 1000
+        )
+    if usage is not None:
+        i, o = usage
+        if type(i) != int or type(o) != int or min(i, o) < 0:
+            raise ValueError("invalid usage")
+        extras["langfuse.observation.usage_details"] = compact(
+            dict(input=i, output=o, total=i + o)
+        )
+        raw = info.get("usage") or {}
+        cached = number((raw.get("prompt_tokens_details") or {}).get("cached_tokens"))
+        values["cached_input"] = cached
+        if cached is not None:
+            values["uncached_input"] = i - cached
+        values["reasoning_tokens"] = number(
+            (raw.get("completion_tokens_details") or {}).get("reasoning_tokens")
+        )
+    return span(
+        trace,
+        digest("generation" + source),
+        "pi.chat" if parent else "direct.chat",
+        "generation",
+        start,
+        end,
+        values,
+        parent,
+        failed,
+        extras,
+    )
+
+
+def event_fields(e, people, details):
+    k, d = e["kind"], e["data"]
+    meta = {"event": e["hash"], "seq": e["seq"]}
+    meta.update(
+        numeric(
+            d,
+            "round retry cap refund spent overshoot amount ready until elapsed_ms elapsed_us input maximum",
+        )
+    )
+    for f in ("action", "status", "fund", "source", "pool"):
+        if category(d.get(f)):
+            meta[f] = d[f]
+    for f in ("sender", "from", "target"):
+        if isinstance(d.get(f), str) and d[f] in people:
+            meta[f] = people[d[f]]["agent"]
+    mid = identity(e.get("cause"), r"m\d+")
+    if k.startswith("message."):
+        mid = identity(d.get("id"), r"m\d+") or mid
+    meta["message"] = mid
+    if k == "message.exposed":
+        meta.update(exposure=e["hash"], position=number(d.get("position")))
+    if k.startswith(("claim.", "finding.", "discovery.")):
+        meta["claim"] = identity(d.get("claim", d.get("id")), r"[cd]\d+")
+        if k in ("claim.reviewed", "finding.verified"):
+            meta["validation"] = e["hash"]
+    if k.startswith("tool."):
+        meta["tool"] = category(d.get("tool", d.get("name")))
+        if d.get("call"):
+            meta["call"] = digest(d["call"])
+    if k == "experiment.computed":
+        meta["termination"] = category(d.get("termination"))
+    if k == "artifact.created" or k.startswith(("experiment.", "claim.")):
+        meta["artifact"] = identity(
+            d.get("id") if k == "artifact.created" else d.get("artifact"),
+            r"art-[0-9a-f]{24}",
+        )
+    if k == "branch.created":
+        meta.update(
+            checkpoint=number(d["sequence"]),
+            base_digest=identity(d["base_digest"], r"[0-9a-f]{64}"),
+            sample=number(d["sample"]),
+        )
+    extra = {}
+    # Explicit opt-in for numeric synthetic measurements. Never pass arbitrary text.
+    if details and k == "experiment.measured":
+        extra["langfuse.observation.output"] = compact(
+            numeric(d.get("measurement", {}), "x y value")
+        )
+    return meta, extra
+
+
+def project(events, manifest=None, details=False):
+    """One session per family. Prefix events keep their original span IDs on every fork."""
+    root = events[0]["hash"]
+    if not identity(root, r"[a-f0-9]{64}"):
+        raise ValueError("unverified run identifier")
+    family = dict(
+        institution=root[:32],
+        experiment=identity(events[0]["data"]["config_hash"], r"[a-f0-9]{64}"),
+        branch=root[:32],
+    )
+    people = {}
+    tickets = defaultdict(list)
+    boundaries = []
+    outside = []
+    for e in events:
+        k, d, actor = e["kind"], e["data"], e.get("actor")
+        if k == "agent.created":
+            people[actor] = dict(
+                agent=digest(root + actor),
+                role=category(d["role"]),
+                group=digest(root + d["member"]["group"])
+                if d["member"].get("group")
+                else None,
+            )
+        if k == "branch.created":
+            family = {
+                **family,
+                "parent": family["branch"],
+                "parent_head": identity(d["parent_head"], r"[a-f0-9]{64}"),
+                "branch": e["hash"][:32],
+            }
+        if k == "state.commit":
+            if outside:
+                boundaries.append((e, outside))
+                outside = []
+            continue
+        q = identity(e.get("cause"), r"q\d+") or identity(d.get("ticket"), r"q\d+")
+        item = (e, {**family, **people.get(actor, {})})
+        if q:
+            tickets[q].append(item)
+        elif k in EVENTS:
+            outside.append(item)
+    for q, items in tickets.items():
+        by = {e["kind"]: e for e, _ in items}
+        if "budget.consumed" not in by:
+            continue
+        grant = by["budget.reserved"]
+        settlement = by["budget.consumed"]
+        charge = settlement["data"]
+        dispatch = by.get("provider.dispatch")
+        trace = (dispatch or grant)["hash"][:32]
+        parent = digest("attempt" + grant["hash"])
+        meta = {
+            **next(m for e, m in items if e == grant),
+            "ticket": q,
+            "grant": grant["hash"],
+            "retry": number(grant["data"]["retry"]),
+            "fund": category(charge["fund"]),
+            "charged": number(charge["spent"]),
+            "source": category(charge["source"]),
+            "round": number(grant["data"]["round"]),
+        }
+        failed = "attempt.failed" in by
+        yield span(
+            trace,
+            parent,
+            "collegium.grant",
+            "agent",
+            grant["at_ms"],
+            max(e["at_ms"] for e, _ in items),
+            meta,
+            failed=failed,
+        )
+        if dispatch:
+            d = dispatch["data"]
+            reply = by.get("provider.response") or by.get("provider.failed")
+            info = (reply["data"].get("metrics") if reply else None) or {}
+            gen = {
+                **meta,
+                "dispatch": dispatch["hash"],
+                "entry": number(d.get("entry")),
+                "measured_input": number(d.get("measured_input")),
+                "estimated_input": number(d.get("estimated_input")),
+            }
+            yield generation(
+                trace,
+                parent,
+                dispatch["hash"],
+                dispatch["at_ms"],
+                (reply or settlement)["at_ms"],
+                gen,
+                json.loads(d["body"]),
+                info,
+                charge.get("usage"),
+                failed,
+                manifest,
+            )
+        for e, m in items:
+            k = e["kind"]
+            if k in EVENTS:
+                fields, extra = event_fields(e, people, details)
+                yield span(
+                    trace,
+                    e["hash"][:16],
+                    k,
+                    TYPES.get(k, "event"),
+                    e["at_ms"],
+                    e["at_ms"],
+                    {**meta, **m, **fields},
+                    parent,
+                    failed=k.endswith((".denied", ".failed")),
+                    attrs=extra,
+                )
+    for commit, items in boundaries:
+        trace = commit["hash"][:32]
+        parent = commit["hash"][32:48]
+        meta = {
+            k: v for k, v in items[0][1].items() if k not in ("agent", "role", "group")
+        }
+        yield span(
+            trace,
+            parent,
+            "collegium.boundary",
+            "chain",
+            items[0][0]["at_ms"],
+            commit["at_ms"],
+            meta,
+        )
+        for e, m in items:
+            fields, extra = event_fields(e, people, details)
+            yield span(
+                trace,
+                e["hash"][:16],
+                e["kind"],
+                "event",
+                e["at_ms"],
+                e["at_ms"],
+                {**m, **fields},
+                parent,
+                failed=e["kind"].endswith((".failed", ".denied")),
+                attrs=extra,
+            )
+
+
+def direct(ledger, manifest):
+    with closing(
+        sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro", uri=True)
+    ) as db:
+        db.row_factory = sqlite3.Row
+        rows = db.execute(
+            "SELECT id,started,ended,body,digest,metrics,prompt,completion,measured,maximum,status FROM entries WHERE source='direct' ORDER BY id"
+        )
+        session = None
+        for row in rows:
+            if session is None:
+                session = digest(f"direct-{row['started']}-{row['digest']}", 32)
+            if row["ended"] is None:
+                continue
+            if digest(row["body"], 64) != row["digest"]:
+                raise ValueError("direct body digest mismatch")
+            seed = session + str(row["id"]) + row["digest"]
+            info = json.loads(row["metrics"])
+            usage = (
+                None if row["prompt"] is None else (row["prompt"], row["completion"])
+            )
+            meta = dict(
+                institution=session,
+                branch=session,
+                agent="calibration",
+                role="direct",
+                entry=row["id"],
+                measured_input=row["measured"],
+                estimated_input=number(info.get("estimated")),
+                ticket=f"d{row['id']}",
+                source="provider_reported" if usage else "unknown",
+                charged=sum(usage) if usage else row["measured"] + row["maximum"],
+            )
+            yield generation(
+                digest(seed, 32),
+                None,
+                seed,
+                row["started"],
+                row["ended"],
+                meta,
+                json.loads(row["body"]),
+                info,
+                usage,
+                row["status"] != "ok",
+                manifest,
+            )
