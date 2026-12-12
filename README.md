@@ -2,6 +2,16 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Phase II-B · Institutional dynamics
+
+**Qualified for bounded asynchronous research on the pinned Qwen4 deployment.** An actor can advance independently, commit its receipts, suspend and fork with the rest of its institution. The campaign exercised 132 real requests. The short four-cell wheel pilot produced no supported transition. A separate evidence control demonstrated correct computation from a peer artifact. These runs qualify experimental machinery and do not rank organizations.
+
+* [Read the Phase II-B report](docs/qualification/phase-iib.md), [compact evidence](docs/qualification/data/phase-iib/) and [predeclared protocol](docs/research/phase-iib.md).
+* [Inspect an existing run, generate a private communication graph or run offline fixtures](docs/research/phase-iib-runbook.md).
+* [Review scheduler and checkpoint semantics](docs/architecture/asynchronous.md), the [Agensh and Gas City comparison](docs/adr/004-coordination.md) and the [causal contract](docs/adr/005-causal-scheduling.md).
+
+Use `scripts/qualify-iib.sh runs/new-offline-check` from the checkout root for the complete fixture suite, including the original controls. The II-A and II-B live series are closed. Both have separate ledgers and tracing journals.
+
 **Phase II-A is qualified for bounded synthetic research on the pinned Qwen4 deployment.** The eight-agent institution produced two independently verified submissions of one law. Three participants hit their output caps. Withholding a peer measurement changed the recipient's evidence source in a matched branch. Read the [engineering and scientific report](docs/qualification/phase-iia.md) before drawing conclusions. The trained series is closed. The committed counters contain no raw transcripts.
 
 The Phase I quick start below still runs locally on Linux with a deterministic fixture through the actual Pi SDK. It requires no trained model, API key, production database or observability service. Live inference is separately enabled by the operator.
@@ -58,6 +68,8 @@ To hold the aggregate request opportunities constant across H0–H4, run `python
 
 | Intent | Command after `"$BIN" --db FILE` |
 | --- | --- |
+| Drain an async institution and wait for a verified checkpoint | `drain --wait-ms 120000` |
+| Inspect active voluntary state and cadence, when present | `inspect governance` |
 | Render a first wave privately with no inference | `preview` on a fresh run |
 | Re-execute an existing computation with no state change | `reproduce ARTIFACT_ID` |
 | Inspect a shared series ledger in place of an experiment | `phase-status` |
