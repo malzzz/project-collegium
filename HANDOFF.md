@@ -1,8 +1,12 @@
 # Handoff
 
-## State
+## Phase II-A in progress
 
-Local Git branch main. M0–M6 implemented. The release code in db1c035 was rebuilt from git archive with new local dependency and target directories. The clean script passed SDK, RPC and Durable probes, Clippy, formatting, 9 Rust tests, 26 CLI integration tests, H0–H4, the reviewer control, a matched withholding experiment and two load profiles. All subjects were fixtures. Compact evidence belongs under docs/qualification/data. Generated private SQLite files stay ignored.
+Development is local on phase-ii-a. Read ADR 003 and the journal before any inference. Preserve the shared qualification ledger in ignored runs/phase-iia. Never restart budget counters at a branch. Only the designated RTX 3090 and the isolated collegium tracing project are authorized. Keep .env outside sandbox mounts, Git, logs and exports.
+
+## Phase I state
+
+Phase I baseline on main at 5644b74. M0–M6 implemented. The release code in db1c035 was rebuilt from git archive with new local dependency and target directories. The clean script passed SDK, RPC and Durable probes, Clippy, formatting, 9 Rust tests, 26 CLI integration tests, H0–H4, the reviewer control, a matched withholding experiment and two load profiles. All subjects were fixtures. Compact evidence belongs under docs/qualification/data. Generated private SQLite files stay ignored.
 
 Read [the journal](docs/engineering-journal.md), [architecture](docs/architecture/institution.md), [recovery contract](docs/architecture/recovery.md) and [roadmap](ROADMAP.md). The CLI uses one local database per run. Maintain the same Pi version for controlled comparisons. The host Cargo target directory may be outside the checkout.
 
@@ -23,7 +27,7 @@ python3 -W always::ResourceWarning -m unittest discover -s tests -v
 
 For end-to-end checks use `scripts/qualify.sh runs/fresh --bench` with a fresh directory. Definitions are materialized by experiments/design.py. Resume with the run command on the original database. Inspect status and failed_agents. Never attach multiple writers to a database or assume that a completed CLI command means scientific completion.
 
-## Boundaries
+## Phase I boundaries
 
 No endpoint for trained-model inference was authorized. The optional loopback transport was tested against an owned HTTP fixture. Keep the provider gate, sandbox and credential-free defaults intact. No Langfuse service or systemd unit was activated. Model, memory, CLEF and production deployment work remains separately scoped.
 
