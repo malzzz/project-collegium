@@ -207,10 +207,29 @@ def reconstruct(path):
             )
             content = d["artifact"]["content"]
             if isinstance(content, dict) and a:
+                if d["artifact"]["name"] == "computation":
+                    for key, value in content["job"]["inputs"].items():
+                        source = state["artifacts"][key]
+                        require(source["content"] == value, "scientific inputs differ")
+                        peer = source["owner"] not in (None, a)
+                        if peer:
+                            require(
+                                disclosures[(a, key)] > 0, "unauthorized script input"
+                            )
+                        citations["peer_script_inputs"] += int(peer)
+                        edge(
+                            "computation_input",
+                            artifact(key),
+                            artifact(d["id"]),
+                            e,
+                            foreign=peer,
+                        )
                 if d["artifact"]["name"] == "measurement":
                     measured[a].append((content["x"], content["y"]))
                 if d["artifact"]["name"] == "trajectory":
                     measured[a].append(content["word"])
+        if k == "tool.denied" and d.get("tool") == "discover":
+            edge("uncommitted_submission", ticket(q), "denial/" + e["hash"], e)
         if k == "artifact.retrieved":
             edge("retrieved", artifact(d["id"]), ticket(q), e)
         if k in ("hypothesis.created", "hypothesis.revised"):
@@ -563,7 +582,8 @@ def summarize(
         wakes=sum(e["kind"] == "message.wake" and e["data"]["granted"] for e in hist),
         memory_exposures=count["memory.exposed"],
         retrievals=count["artifact.retrieved"],
-        cited=sum(citations.values()),
+        cited=citations["owned"] + citations["foreign"],
+        peer_computation_inputs=citations["peer_script_inputs"],
         peer_citations=citations["foreign"],
         journal_compactions=count["context.compacted"],
         cap_failures=count["allowance.limited"],
