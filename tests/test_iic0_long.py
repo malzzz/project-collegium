@@ -11,6 +11,7 @@ from iib_fixture import state
 from test_cli import BIN, ROOT, Harness
 
 sys.path.insert(0, str(ROOT / "experiments/iic0"))
+import campaign
 import meter
 import reconstruct
 from controls import compact, digest
@@ -151,11 +152,14 @@ class Long(Harness):
         model = self.config["models"]["stock"]
         model.update(id="synthetic", loopback_port=server.server_port)
         model["llama"]["manifest_sha256"] = pin
+        folder = self.tmp / "research"
+        folder.mkdir()
+        self.db = folder / "base.sqlite"
         self.create()
         run = ["run", "--phase", ledger, "--allow-loopback"]
         self.call(*run, "--rounds", "24")
         checkpoint = self.call("verify")["hash"]
-        short = self.tmp / "recent.sqlite"
+        short = folder / "recent.sqlite"
         self.call("branch", short, "--history", "M1", "--stage", "history")
         self.assertEqual(self.call(*run)["turns"], 32)
         self.assertEqual(self.call(*run, "--rounds", "3", db=short)["turns"], 27)
@@ -181,6 +185,51 @@ class Long(Harness):
                 )
             self.assertEqual(len(seen), 35)
             self.assertEqual(summary["omitted_turns"], 66)
+            for j, name, lo, hi in [
+                (0, "base", 0, 24),
+                (1, "base", 24, 32),
+                (2, "recent", 32, 35),
+            ]:
+                counters = dict(
+                    tokens_predicted_total=0,
+                    prompt_tokens_cached_total=0,
+                    prompt_tokens_total=0,
+                )
+                fresh = [
+                    json.loads(rows[i]["metrics"])["timings"]
+                    for i in range(lo + 1, hi + 1)
+                ]
+                after = dict(
+                    tokens_predicted_total=sum(t["predicted_n"] for t in fresh),
+                    prompt_tokens_cached_total=sum(t["cache_n"] for t in fresh),
+                    prompt_tokens_total=sum(t["prompt_n"] for t in fresh),
+                )
+                (folder / f"{name}.{j}.timing").write_text(
+                    compact(
+                        dict(
+                            before={"0": counters},
+                            after={"0": after},
+                            previous=[lo],
+                            current=[hi],
+                            active_ms=2,
+                            wall_ms=3,
+                            verify_ms=1,
+                            db_bytes=123,
+                        )
+                    )
+                )
+            result, tables = campaign.series(self.tmp)
+            self.assertEqual(result["accounting"]["count"], 35)
+            self.assertEqual(len(tables["curves"]), 59)
+            self.assertEqual(len(tables["performance"]), 35)
+            self.assertGreater(result["wire"]["shared_observations"], 0)
+            self.assertTrue(
+                all(
+                    r["output_delta"] == r["cached_delta"] == r["fresh_delta"] == 0
+                    for r in tables["intervals"]
+                )
+            )
+            self.assertNotIn("old-study-", str(tables))
             bad = dict(rows[1], prompt=rows[1]["prompt"] + 1)
             with self.assertRaises(ValueError):
                 meter.parse(bad)

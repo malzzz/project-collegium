@@ -406,6 +406,13 @@ def submit(base, backend, label, cases, slots=1):
     with_clients = {i: Inspect(base, backend, i) for i in workers}
     try:
         before = {i: c.counters() for i, c in with_clients.items()}
+        require(
+            all(
+                x["requests_processing"] == x["requests_deferred"] == 0
+                for x in before.values()
+            ),
+            "server not idle",
+        )
         batch = base / "private" / (label + "-request.json")
         save(batch, cases)
         result = cli(
@@ -491,7 +498,15 @@ def main():
                 any(d["request_sha256"] == r["request_sha256"] for d in prior["depth"]),
                 "unqualified depth",
             )
-        cases = [probe(f"depth-{k}", body)]
+        if len(args.items) == 1:
+            cases = [probe(f"depth-{k}", body)]
+        else:
+            n = int(args.items[1])
+            require(n in (1, 2, 4) and m == "mac", "invalid depth placement")
+            # The 8 Ki token controls start cold at every concurrency. The
+            # later depth sweep intentionally extends the cached prefix.
+            body["cache_prompt"] = k != 8
+            cases = [probe(f"depth-{k}-{n}-{i}", body, worker=i) for i in range(n)]
     elif args.action == "parallel":
         n = int(args.items[0])
         require(n in (1, 2, 4) and m == "mac", "invalid placement")
@@ -519,7 +534,9 @@ def main():
                 reject_context=True,
             )
         ]
-    result = submit(b, m, label, cases, len(cases) if args.action == "parallel" else 1)
+    result = submit(
+        b, m, label, cases, len(cases) if args.action in ("parallel", "depth") else 1
+    )
     if args.action not in ("cancel", "oversize"):
         require(
             all(
