@@ -33,6 +33,8 @@ pub struct Calibration {
     pub scaffold: String,
     #[serde(default)]
     pub clarified: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub stable_system: bool,
 }
 impl Calibration {
     pub fn validate(&self, c: &Config) -> Result<()> {
@@ -131,6 +133,9 @@ pub fn project(c: &Calibration, a: &crate::state::Agent, input: &mut Value) {
     };
     input["projection"] = json!({"history":c.history,"clarified":c.clarified,"start":start,
         "past":a.injections.get(start as usize..).expect("validated history cut")});
+    if c.stable_system {
+        input["projection"]["stable_system"] = json!(true);
+    }
 }
 
 fn text(v: &Value) -> String {
@@ -157,6 +162,22 @@ pub fn validate_wire(input: &Value, messages: &[Value]) -> Result<usize> {
         "system instruction missing"
     );
     let entries = input["entries"].as_array().unwrap();
+    if p["stable_system"] == true {
+        let system = text(&messages[0]["content"]);
+        ensure!(
+            system.starts_with(input["instruction"].as_str().unwrap()),
+            "unexpected initial order"
+        );
+        if let Some(s) = entries.iter().find_map(|e| e["message"].get("sections")) {
+            let expected = ["preamble", "model", "cwd"]
+                .map(|k| s[k].as_str().unwrap_or(""))
+                .join("\n\n");
+            ensure!(
+                s.as_object().is_some_and(|values| values.len() == 3) && system == expected,
+                "system sections changed on restore"
+            );
+        }
+    }
     let at = |i: usize| {
         messages
             .get(i)

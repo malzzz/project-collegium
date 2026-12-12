@@ -1,0 +1,45 @@
+{
+  "api": {
+    "branches": 1,
+    "duplicates": 0,
+    "expected": 54,
+    "failed": 5,
+    "generations": 54,
+    "identities": 1,
+    "local_usage": [
+      955774,
+      19739
+    ],
+    "mismatch": 0,
+    "mismatch_fields": {},
+    "missing": 0,
+    "observation_digest": "fdc39d4897e7c55547cfd6de03625a5c8fbad6206d54df2588893d355de3623b",
+    "observed_usage": [
+      955774,
+      19739
+    ],
+    "seen": 54,
+    "sessions": 1,
+    "traces": 54,
+    "unexpected": 0,
+    "unknown": 2
+  },
+  "first_22": "e6f3755d6e3fa3bcf3d5dcfd1915ed4b9413ed36",
+  "direct_binary_sha256": "fbe56d72b5db3d9948d2267c4bbee5920932fd03a65caec671bcc7f01d22ca20",
+  "from_23": "00c8ca17bfa2ef8319edb0034ad23cc11abf8c7c",
+  "subject_runtime": {
+    "arch": "x86_64",
+    "binary": "6330e1f89844349466236624d87472b8edd0038f0a5e18d34f46678d82cd8563",
+    "cargo": "ad0b51551667158cd60576f10e09ae21bc9d72df25bf7ea43545a1987753bba9",
+    "npm": "19f40b5c57aca26e81d53281b367b4b780d12dbaec3fb9d5dee50adc18be27c4",
+    "os": "linux",
+    "pi": {
+      "pi-ai": "1.10.0",
+      "pi-coding-agent": "1.10.0",
+      "pi-schema": "1.10.0"
+    },
+    "sqlite": "3.50.2",
+    "version": "0.1.0",
+    "worker": "026e6952da1b81f25ee5a5592c38c768b0521ab7c96920ec08ea0b8db01e6a5f"
+  }
+}

@@ -149,6 +149,8 @@ class Scoring(C0):
             "repeated_trial",
             "unsupported_true",
             "denied_filings",
+            "denied_correct_targets",
+            "denied_unresolved_id",
             "true_with_citation_gap",
             "tagged_correct",
         ):

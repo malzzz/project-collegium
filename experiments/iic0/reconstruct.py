@@ -125,6 +125,7 @@ def check_history(hist, rows, *, seen=None):
     by = group(hist)
     meters = Counter()
     charges = []
+    initial_system = {}
     base_turns = {}
     for e in hist:
         if e["kind"] == "branch.created":
@@ -148,6 +149,10 @@ def check_history(hist, rows, *, seen=None):
             "worker migration",
         )
         body = check_entry(row, e, bucket, config["models"][profile["model"]], profile)
+        system = body["messages"][0]
+        changed = initial_system.setdefault(actor, system) != system
+        if cal.get("stable_system"):
+            require(not changed, "restored system prefix changed")
         text, why = parse(row)
         calls, malformed = wire_calls(row["reply"])
         record = bucket["context.projected"][0]
@@ -214,6 +219,7 @@ def check_history(hist, rows, *, seen=None):
             require(seen[key] == e["hash"], "duplicate grant identity")
             continue
         seen[key] = e["hash"]
+        meters["different_system_from_initial"] += int(changed)
         meters.update(
             dispatches=1,
             prior_turns=n - start,

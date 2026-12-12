@@ -23,7 +23,7 @@ interface Grant {
   prompt: string;
   injections: string[];
   compact?: { summary: string; tokens: number };
-  projection?: { history: string; start: number; past: string[][]; clarified: boolean };
+  projection?: { history: string; start: number; past: string[][]; clarified: boolean; stable_system?: boolean };
 }
 const lines = createInterface({ input: process.stdin, terminal: false })[Symbol.asyncIterator]();
 async function receive() {
@@ -253,6 +253,20 @@ async function main(job: Grant) {
   });
   await resourceLoader.reload();
   const restoreStart = performance.now();
+  if (job.projection?.stable_system) {
+    // Pi renders Object.values(sections) in insertion order. The durable JSON
+    // map sorts keys. Restore the original three sections of this pinned SDK.
+    for (const entry of job.entries) {
+      const msg = entry.type === "compaction" ? entry.systemMessage
+          : entry.type === "message" ? entry.message : undefined;
+      if (msg?.role !== "system") continue;
+      const s = msg.sections;
+      if (!s) continue;
+      if (Object.keys(s).sort().join(",") !== "cwd,model,preamble")
+        throw Error("unexpected system sections");
+      msg.sections = { preamble: s.preamble, model: s.model, cwd: s.cwd };
+    }
+  }
   const manager = SessionManager.inMemory(cwd, undefined, job.entries.length ? job.entries : undefined);
   if (job.compact) manager.appendCompaction(job.compact.summary, null, job.compact.tokens);
   const intents: object[] = [];

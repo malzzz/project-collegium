@@ -132,6 +132,9 @@ def config(
         history="M0",
         clarified=clarified,
     )
+    # The first field control preceded the system-order correction.
+    if not field:
+        cal["stable_system"] = True
     study = dict(
         stage=stage,
         organization="O1" if peers else "O0",

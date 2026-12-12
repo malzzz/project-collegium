@@ -18,6 +18,7 @@ class History(C0):
                 backend="mac",
                 workers={name: 0 for name in actors},
                 history="M0",
+                stable_system=True,
                 social="C1",
                 scaffold="none",
             ),
@@ -65,6 +66,7 @@ class History(C0):
                 ticket[kinds.index("budget.consumed")]["data"]["refund"], 979
             )
         self.assertEqual(len(self.events("context.projected")), 3)
+        self.assertEqual(len({m["messages"][0]["content"] for _, m in self.raw}), 1)
 
     def test_smaller_than_window_and_insufficient_funds(self):
         self.setup_research()
@@ -193,6 +195,9 @@ class History(C0):
             self.assertEqual(end["turns"], 12, self.events("attempt.failed", db=child))
             checked = self.events(db=child)
             self.assertEqual(initial, checked[: len(initial)])
+            self.assertEqual(
+                self.raw[-2][1]["messages"][0], self.raw[0][1]["messages"][0]
+            )
             self.assertFalse(self.raw[-2][1]["cache_prompt"])
             self.assertTrue(self.raw[-1][1]["cache_prompt"])
             old = self.raw[-2][1]["messages"]

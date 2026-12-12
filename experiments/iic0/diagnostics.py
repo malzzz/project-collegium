@@ -236,6 +236,39 @@ def cost(row):
     return totals
 
 
+def rejected_filings(bucket, state, world):
+    """Classify numeric targets in denied intents without crediting any."""
+    result = Counter()
+    for denial in bucket["policy.denied"]:
+        intent = denial["intent"]
+        name = intent["name"]
+        if name not in ("discover", "claim"):
+            continue
+        args = intent["args"]
+        refs = args.get("evidence", [])
+        kinds = [state["artifacts"].get(key, {}).get("name") for key in refs]
+        result["denied_with_program"] += int("computation" in kinds)
+        result["denied_unresolved_id"] += int(None in kinds)
+        if name == "claim":
+            valid = [args.get("coeff") == world] if isinstance(world, list) else []
+        elif (
+            args.get("operation") in ("A", "B")
+            and args.get("kind") in ("map", "exclude")
+            and isinstance(world, dict)
+        ):
+            table = world[args["operation"]]
+            valid = [
+                (table[i] == y) != (args["kind"] == "exclude")
+                for i, y in enumerate(args["targets"])
+                if 0 <= y <= 7
+            ]
+        else:
+            valid = []
+        result["denied_correct_targets"] += sum(valid)
+        result["denied_false_targets"] += len(valid) - sum(valid)
+    return result
+
+
 def evaluate(path, ledger):
     """Rows follow durable ticket settlements. No branch suffix can rewrite a prefix."""
     hist = events(path)
@@ -243,7 +276,7 @@ def evaluate(path, ledger):
     require(not w["pending"], "unfinished trajectory")
     cfg = w["config"]
     wheel = cfg["evaluation"] == "wheel-8-v1"
-    world = truth(cfg["seed"]) if wheel else None
+    world = truth(cfg["seed"]) if wheel else cli(path, "evaluate")["ground_truth"]
     cal = cfg["study"]["calibration"]
     actors = sorted(w["agents"])
     by = group(hist)
@@ -280,7 +313,6 @@ def evaluate(path, ledger):
     attempts = Counter()
     tested = set()
     prior_hypotheses = defaultdict(set)
-    receipt_turn = {}
     for e in hist:
         if e["kind"] != "institution.settled":
             continue
@@ -315,7 +347,7 @@ def evaluate(path, ledger):
         prior = recoverable(seen, wheel)
         before = set(discoveries.facts)
         old_actor_facts = discoveries.by_actor[actor].copy()
-        d = Counter()
+        d = rejected_filings(bucket, w, world)
         d.update(
             committed=len(bucket["tool.executed"]),
             denied=len(bucket["tool.denied"]),
@@ -394,7 +426,6 @@ def evaluate(path, ledger):
                 measured[actor].add(identity)
                 seen[k] = value
                 observations[k] = (actor, turn, entry[q])
-                receipt_turn[k] = q
         for item in bucket["experiment.computed"]:
             script = item["artifact"]
             artifact = w["artifacts"][script]["content"]
