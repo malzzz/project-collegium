@@ -42,7 +42,9 @@ pub fn supervision(w: &World, id: &str) -> Value {
         "mailbox":mail,"channel":w.config.communication.channel,"managed":w.config.allocation.managed})
 }
 fn report(w: &World, boss: &str, target: &str) -> bool {
-    w.agents.contains_key(target)
+    w.agents
+        .get(target)
+        .is_some_and(|a| w.config.study.is_none() || !a.inactive())
         && w.config.profile(boss).role.leads()
         && w.config.member(target).reports_to.as_deref() == Some(boss)
 }

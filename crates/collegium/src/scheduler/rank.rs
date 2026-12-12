@@ -18,11 +18,20 @@ pub(super) struct Candidate {
     ordinal: usize,
 }
 
-trait Ranking {
+pub(super) trait Ranking {
+    fn version(&self) -> &'static str;
     fn select<'a>(&self, pool: &'a [Candidate], index: u32) -> (&'a Candidate, &'static str);
 }
 
 impl Ranking for Schedule {
+    fn version(&self) -> &'static str {
+        match self {
+            Self::S0 => "S0/1",
+            Self::S1 => "S1/1",
+            Self::S2 => "S2/1",
+            Self::S3 => "S3/1",
+        }
+    }
     fn select<'a>(&self, pool: &'a [Candidate], index: u32) -> (&'a Candidate, &'static str) {
         let fifo = |c: &&Candidate| (c.age, std::cmp::Reverse(c.ordinal));
         let oldest = pool.iter().max_by_key(fifo).unwrap();
@@ -124,9 +133,22 @@ pub(super) fn collect(
     candidates
 }
 
-pub(super) fn grant(w: &mut World, pool: &[Candidate], active: usize, log: &mut Log) -> String {
-    let policy = w.config.study.as_ref().unwrap().schedule;
+pub(super) fn grant(
+    w: &mut World,
+    pool: &[Candidate],
+    active: usize,
+    log: &mut Log,
+    policy: &impl Ranking,
+) -> eyre::Result<()> {
     let (choice, reason) = policy.select(pool, w.requests);
+    eyre::ensure!(
+        pool.iter().any(|x| std::ptr::eq(x, choice))
+            && active < w.config.limits.parallelism
+            && w.agents[&choice.id].ready.is_some()
+            && funding(w, &choice.id) == Some(choice.fund)
+            && !w.pending.iter().any(|t| t.actor == choice.id),
+        "ineligible policy selection"
+    );
     let ticket = format!("q{}", w.requests + 1);
     let id = &choice.id;
     let options:Vec<Value>=pool.iter().map(|c|json!({
@@ -134,15 +156,14 @@ pub(super) fn grant(w: &mut World, pool: &[Candidate], active: usize, log: &mut 
         "protected":c.fund!=Fund::Regular,"priority":c.priority,"age":c.age,"wait_ms":c.wait_ms,
         "reason":if c.id==*id{reason}else{"policy_queue"}
     })).collect();
-    log.record(id,"scheduler.decision",&ticket,json!({"policy":format!("{policy:?}/1"),
+    log.record(id,"scheduler.decision",&ticket,json!({"policy":policy.version(),
          "selected":id,"eligible":options,"active":active,"physical_free":w.config.limits.parallelism-active,
          "priority":choice.priority,"age":choice.age,"wait_ms":choice.wait_ms,"reason":reason,
          "turn":w.agents[id].turns,"round":w.round}));
     let a = w.agents.get_mut(id).unwrap();
     a.ready = None;
-    a.priority = 0;
     crate::engine::admit(w, id, choice.fund, log);
-    ticket
+    Ok(())
 }
 
 #[cfg(test)]

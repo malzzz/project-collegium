@@ -30,6 +30,7 @@ pub(crate) fn admit(w: &mut World, id: &str, fund: Fund, log: &mut Log) {
     crate::institution::on_admit(w, id, log);
     let cap = study::cap(w, id);
     let a = w.agents.get_mut(id).unwrap();
+    a.priority = 0;
     let p = &mut a.wallet;
     *p.balance(fund) -= cap;
     w.requests += 1;
@@ -110,7 +111,7 @@ fn reserve(w: &mut World, log: &mut Log) {
             let ticket = format!("q{}", w.requests + 1);
             let options:Vec<_>=eligible.iter().filter(|(other,_)| !w.pending.iter().any(|t|&t.actor==other))
                 .map(|(actor,balance)|json!({"id":actor,"fund":balance,"protected":*balance!=Fund::Regular,"wallet":w.agents[actor].wallet,
-                    "priority":0,"wait_ms":0,"cost":study::cap(w,actor),"reason":if actor==id{"roster"}else{"roster_queue"}})).collect();
+                    "priority":0,"manager_priority":w.agents[actor].priority,"wait_ms":0,"cost":study::cap(w,actor),"reason":if actor==id{"roster"}else{"roster_queue"}})).collect();
             log.record(id,"scheduler.decision",&ticket,json!({"policy":"S0/1","selected":id,"eligible":options,
              "turn":a.turns,"wait_ms":0,"physical_free":w.config.limits.parallelism.saturating_sub(w.pending.len()),"reason":"roster"}));
         }

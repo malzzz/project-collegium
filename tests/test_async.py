@@ -398,3 +398,34 @@ class Async(Study):
         self.assertEqual(len(self.events("study.checkpoint")), 1)
         self.assertFalse(self.raw)
         self.assertEqual(self.execute()["turns"], 2)
+
+    def test_slow_manager_cannot_act_on_cancelled_target(self):
+        self.setup_study(["manager", "worker"], 1, "S1", turns=1)
+        self.config["study"]["organization"] = "O2"
+        self.config["profiles"]["leader"] = dict(
+            role="manager",
+            model="fixture",
+            instruction="Coordinate.",
+            tools=["allocate", "direct"],
+        )
+        self.config["population"][0]["profile"] = "leader"
+        self.config["population"][1]["reports_to"] = "manager"
+        self.config["allocation"].update(managed=True, transfer_limit=3000)
+        self.create()
+
+        def reply(*_):
+            return sse(
+                [
+                    ("allocate", dict(target="worker", amount=500)),
+                    ("direct", dict(target="worker", text="later")),
+                ]
+            )
+
+        proc = self.block_first("manager", reply)
+        self.call("signal", "cancel", "worker")
+        self.wait_event("control.applied")
+        self.release.set()
+        self.assertEqual(self.join(proc)["turns"], 1)
+        self.assertEqual(len(self.events("tool.denied")), 2)
+        self.assertFalse(self.events("budget.transferred"))
+        self.assertFalse(self.events("message.published"))

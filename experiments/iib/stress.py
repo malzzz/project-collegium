@@ -9,7 +9,7 @@ import os
 import sys
 import time
 
-from series import require, write
+from series import require
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
 from iib_fixture import Study, note, sse

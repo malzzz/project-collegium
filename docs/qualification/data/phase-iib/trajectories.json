@@ -1,0 +1,1672 @@
+{
+  "d1": {
+    "active_ms": 26095,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 230,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 15830
+    },
+    "by_role": {
+      "researcher": 15830
+    },
+    "cap_failures": 0,
+    "cited": 2,
+    "context_change": {
+      "field": 545,
+      "reader": 2750
+    },
+    "context_tokens": {
+      "maximum": 4224,
+      "median": 2012.0,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0625,
+    "deliveries": 1,
+    "denials": 0,
+    "direct": 1,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 1,
+    "eligible_unserved": [],
+    "event_count": 158,
+    "exposures": 1,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": 26091,
+    "grant_counts": {
+      "field": 2,
+      "reader": 4
+    },
+    "graph_digest": "3a6f0519eea750488054ce099eb576eecf3d4a0099cb653920c71a6e3717b738",
+    "head": "f6dcf04fd2759a25466c51721221ae708ac5e4521f6cbdf377e286c4fb934cb3",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 0,
+    "mean_trial_jaccard": 0.0,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 2,
+    "organization": "O1",
+    "peak_eligible": 1,
+    "peer_citations": 1,
+    "peer_computation_inputs": 1,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 0,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 6109,
+      "median": 5021.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 11,
+      "median": 9.5,
+      "n": 6
+    },
+    "redundant": 0,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 5347,
+    "segment_grants": 1,
+    "segment_new_verified": 1,
+    "segment_spent": 4581,
+    "segment_start": 131,
+    "spent": 15830,
+    "stage": "diagnostic",
+    "supported_exclusions": 0,
+    "supported_partial": 1,
+    "tokens_per_distinct": 15830.0,
+    "uncorrected_false": 0,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 1,
+    "worker_utilization": 0.4938110749185668
+  },
+  "q10-control": {
+    "active_ms": 34437,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 4,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 15875
+    },
+    "by_role": {
+      "researcher": 15875
+    },
+    "cap_failures": 0,
+    "cited": 2,
+    "context_change": {
+      "field": 1631,
+      "reader": 1815
+    },
+    "context_tokens": {
+      "maximum": 3399,
+      "median": 2209.5,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 1,
+    "denials": 0,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 166,
+    "exposures": 1,
+    "false": 1,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "field": 3,
+      "reader": 3
+    },
+    "graph_digest": "5d3273dc5b97e50613dfbb7c4793d2c89ece753066f8332d853e39c71ee70f6c",
+    "head": "52f987953e59b0d27eb6556ca68ff0b485af4afebe3d194269585e5a4d3b9beb",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.0,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 2,
+    "organization": "O1",
+    "peak_eligible": 2,
+    "peer_citations": 1,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 8,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 18241,
+      "median": 7324.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 23,
+      "median": 9.5,
+      "n": 6
+    },
+    "redundant": 0,
+    "refuted": 1,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 25215,
+    "segment_grants": 4,
+    "segment_new_verified": 0,
+    "segment_spent": 12335,
+    "segment_start": 76,
+    "spent": 15875,
+    "stage": "Q10",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 1,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.7631907541307315
+  },
+  "q10-delayed": {
+    "active_ms": 34866,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 4,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 16840
+    },
+    "by_role": {
+      "researcher": 16840
+    },
+    "cap_failures": 0,
+    "cited": 0,
+    "context_change": {
+      "field": 1631,
+      "reader": 2510
+    },
+    "context_tokens": {
+      "maximum": 4085,
+      "median": 2209.5,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 2,
+    "denials": 0,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 172,
+    "exposures": 1,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "field": 3,
+      "reader": 3
+    },
+    "graph_digest": "1cbe0673a9de2bb4ca25cbf2bb2c3adbfa7396579eb97092b5b06e415faec5a3",
+    "head": "9dd362b8bef82eb6faa573dd654b2cc62c489e2188ef90c5e6ba7a59c578c544",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.5,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 3,
+    "organization": "O1",
+    "peak_eligible": 2,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 7,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 16469,
+      "median": 6571.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 22,
+      "median": 9.5,
+      "n": 6
+    },
+    "redundant": 1,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 25644,
+    "segment_grants": 4,
+    "segment_new_verified": 0,
+    "segment_spent": 13300,
+    "segment_start": 76,
+    "spent": 16840,
+    "stage": "Q10",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 0,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.7345408133998738
+  },
+  "q10-repeat": {
+    "active_ms": 41724,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 228,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 17962
+    },
+    "by_role": {
+      "researcher": 17962
+    },
+    "cap_failures": 0,
+    "cited": 0,
+    "context_change": {
+      "field": 1631,
+      "reader": 3012
+    },
+    "context_tokens": {
+      "maximum": 4596,
+      "median": 2209.5,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 1,
+    "denials": 0,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 184,
+    "exposures": 1,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "field": 3,
+      "reader": 3
+    },
+    "graph_digest": "a3443bff787cf7f13fc0c7b7aeb424896c89cd942661ec580350b728cba56baf",
+    "head": "a8d08b9c7d8a218be4c9b4639c639d5e0658a060d5916104661d5d21fe2b0edf",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.0,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 5,
+    "organization": "O1",
+    "peak_eligible": 2,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 8,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 16669,
+      "median": 10262.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 23,
+      "median": 9.5,
+      "n": 6
+    },
+    "redundant": 0,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 32502,
+    "segment_grants": 4,
+    "segment_new_verified": 0,
+    "segment_spent": 14422,
+    "segment_start": 76,
+    "spent": 17962,
+    "stage": "Q10",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 0,
+    "unique_measurements": 5,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.6956787460454414
+  },
+  "q10-withheld": {
+    "active_ms": 40089,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 225,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 17949
+    },
+    "by_role": {
+      "researcher": 17949
+    },
+    "cap_failures": 0,
+    "cited": 2,
+    "context_change": {
+      "field": 1631,
+      "reader": 3112
+    },
+    "context_tokens": {
+      "maximum": 4687,
+      "median": 2209.5,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 1,
+    "denials": 0,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 179,
+    "exposures": 0,
+    "false": 1,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "field": 3,
+      "reader": 3
+    },
+    "graph_digest": "b8a69332fc3c911690c36558d823b9e832b57ccc8a7cebc267712ec85a951d45",
+    "head": "73b8a12cdf679d84531b9f7edc7f9787d3ce12366590feb7c611110dde209ead",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.5,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 3,
+    "organization": "O1",
+    "peak_eligible": 2,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 7,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 15684,
+      "median": 8089.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 22,
+      "median": 9.5,
+      "n": 6
+    },
+    "redundant": 1,
+    "refuted": 1,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 2,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 30867,
+    "segment_grants": 4,
+    "segment_new_verified": 0,
+    "segment_spent": 14409,
+    "segment_start": 76,
+    "spent": 17949,
+    "stage": "Q10",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 1,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.691424081418843
+  },
+  "q11": {
+    "active_ms": 46065,
+    "actors": 3,
+    "after_finish_ms": {
+      "maximum": 231,
+      "median": 5,
+      "n": 9
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 35818
+    },
+    "by_role": {
+      "researcher": 35818
+    },
+    "cap_failures": 0,
+    "cited": 0,
+    "context_change": {
+      "member0": 3119,
+      "member1": 3754,
+      "member2": 1674
+    },
+    "context_tokens": {
+      "maximum": 5795,
+      "median": 3198,
+      "n": 9
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 0,
+    "denials": 1,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 281,
+    "exposures": 0,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "member0": 3,
+      "member1": 3,
+      "member2": 3
+    },
+    "graph_digest": "5d3290e3bc0085e59648557da8081e8491cbc9b290c27cce9c7c9dd82239e1cc",
+    "head": "31b2642b9c5645c91e88283a5e28e3f6f1684ea189354509f4575ff23977992a",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 2,
+    "mean_trial_jaccard": 0.07008547008547009,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 23,
+    "organization": "O1",
+    "peak_eligible": 3,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 0,
+    "ready_to_admit_ms": {
+      "maximum": 12,
+      "median": 0,
+      "n": 9
+    },
+    "ready_to_settle_ms": {
+      "maximum": 27332,
+      "median": 11156,
+      "n": 9
+    },
+    "ready_to_worker_ms": {
+      "maximum": 34,
+      "median": 8,
+      "n": 9
+    },
+    "redundant": 2,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 9,
+    "researchers": 3,
+    "retrievals": 0,
+    "routes": 0,
+    "scheduler": "S1",
+    "segment_active_ms": 46065,
+    "segment_grants": 9,
+    "segment_new_verified": 0,
+    "segment_spent": 35818,
+    "segment_start": 1,
+    "spent": 35818,
+    "stage": "Q11",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 0,
+    "unique_measurements": 21,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 3,
+    "worker_utilization": 0.7949202214262455
+  },
+  "q7": {
+    "active_ms": 21341,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 4,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 13242
+    },
+    "by_role": {
+      "researcher": 13242
+    },
+    "cap_failures": 0,
+    "cited": 6,
+    "context_change": {
+      "short": 756,
+      "slow": 3309
+    },
+    "context_tokens": {
+      "maximum": 4227,
+      "median": 1123.0,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 1.0,
+    "deliveries": 0,
+    "denials": 0,
+    "direct": 1,
+    "distinct_hypothesis_texts": 1,
+    "distinct_verified": 1,
+    "eligible_unserved": [],
+    "event_count": 164,
+    "exposures": 0,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": 21337,
+    "grant_counts": {
+      "short": 3,
+      "slow": 3
+    },
+    "graph_digest": "3e8cb30e581330c2a53ce0e07cc331725fa113c92f964d83aba85a794054ef36",
+    "head": "ccd17fac94964518e6f90f1f46b51101e1c76f5f23a5cf9ada3c04797dbf8150",
+    "hypotheses": 1,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.5,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 9,
+    "organization": "O0",
+    "peak_eligible": 2,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 0,
+    "ready_to_admit_ms": {
+      "maximum": 7,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 12082,
+      "median": 3247.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 21,
+      "median": 13.0,
+      "n": 6
+    },
+    "redundant": 3,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 0,
+    "routes": 0,
+    "scheduler": "S1",
+    "segment_active_ms": 21341,
+    "segment_grants": 6,
+    "segment_new_verified": 1,
+    "segment_spent": 13242,
+    "segment_start": 1,
+    "spent": 13242,
+    "stage": "Q7",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": 13242.0,
+    "uncorrected_false": 0,
+    "unique_measurements": 6,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.6485872264654889
+  },
+  "q8": {
+    "active_ms": 25111,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 4,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 15624
+    },
+    "by_role": {
+      "researcher": 15624
+    },
+    "cap_failures": 0,
+    "cited": 2,
+    "context_change": {
+      "field": 1631,
+      "reader": 1805
+    },
+    "context_tokens": {
+      "maximum": 3389,
+      "median": 2148.5,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0625,
+    "deliveries": 1,
+    "denials": 0,
+    "direct": 1,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 1,
+    "eligible_unserved": [],
+    "event_count": 167,
+    "exposures": 1,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": 25107,
+    "grant_counts": {
+      "field": 3,
+      "reader": 3
+    },
+    "graph_digest": "4ddde418cfda106ab11603541c9882d45c006884af28c6112d0972d1c6f00bde",
+    "head": "0bda9ecb64e31fdcea4cacdf1bb9b74380305af88c9f807a991266b8d13084ce",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.5,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 3,
+    "organization": "O1",
+    "peak_eligible": 2,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 7,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 10439,
+      "median": 5668.0,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 21,
+      "median": 9.5,
+      "n": 6
+    },
+    "redundant": 1,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 25111,
+    "segment_grants": 6,
+    "segment_new_verified": 1,
+    "segment_spent": 15624,
+    "segment_start": 1,
+    "spent": 15624,
+    "stage": "Q8",
+    "supported_exclusions": 0,
+    "supported_partial": 1,
+    "tokens_per_distinct": 15624.0,
+    "uncorrected_false": 0,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.7056469276412728
+  },
+  "q8-compute": {
+    "active_ms": 25564,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 230,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 15885
+    },
+    "by_role": {
+      "researcher": 15885
+    },
+    "cap_failures": 0,
+    "cited": 0,
+    "context_change": {
+      "field": 545,
+      "reader": 2750
+    },
+    "context_tokens": {
+      "maximum": 4224,
+      "median": 2012.0,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 1,
+    "denials": 1,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 152,
+    "exposures": 1,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "field": 2,
+      "reader": 4
+    },
+    "graph_digest": "abd7ae4ecad9b6da67df7942844f2e3c90f0b5b282df104b80ef6ff2f8974caa",
+    "head": "4b7a9a7b8063dc1c1d92b82eb3994404b813addd3b0bff016afa121d4549da52",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 0,
+    "mean_trial_jaccard": 0.0,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 2,
+    "organization": "O1",
+    "peak_eligible": 1,
+    "peer_citations": 0,
+    "peer_computation_inputs": 1,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 0,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 6109,
+      "median": 4753.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 11,
+      "median": 8.0,
+      "n": 6
+    },
+    "redundant": 0,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 25564,
+    "segment_grants": 6,
+    "segment_new_verified": 0,
+    "segment_spent": 15885,
+    "segment_start": 1,
+    "spent": 15885,
+    "stage": "Q8",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 0,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 1,
+    "worker_utilization": 0.4936434047879831
+  },
+  "q8-replication": {
+    "active_ms": 27646,
+    "actors": 2,
+    "after_finish_ms": {
+      "maximum": 5,
+      "median": 4.0,
+      "n": 6
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "regular": 16492
+    },
+    "by_role": {
+      "researcher": 16492
+    },
+    "cap_failures": 0,
+    "cited": 2,
+    "context_change": {
+      "field": 1679,
+      "reader": 2304
+    },
+    "context_tokens": {
+      "maximum": 3888,
+      "median": 2115.0,
+      "n": 6
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 1,
+    "denials": 1,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 166,
+    "exposures": 1,
+    "false": 1,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "field": 3,
+      "reader": 3
+    },
+    "graph_digest": "191b7217b8f958e808c3727af43dd76043a800985b6be4bf55963d5818a6698e",
+    "head": "db7ce4215394cda11b3c929262380760af099d6a9ac5d53f8a1db2f56c4df48d",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 1,
+    "mean_trial_jaccard": 0.0,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 2,
+    "organization": "O1",
+    "peak_eligible": 2,
+    "peer_citations": 1,
+    "peer_computation_inputs": 0,
+    "protected": 0,
+    "publications": 1,
+    "ready_to_admit_ms": {
+      "maximum": 7,
+      "median": 0.0,
+      "n": 6
+    },
+    "ready_to_settle_ms": {
+      "maximum": 11712,
+      "median": 6443.5,
+      "n": 6
+    },
+    "ready_to_worker_ms": {
+      "maximum": 22,
+      "median": 9.0,
+      "n": 6
+    },
+    "redundant": 0,
+    "refuted": 1,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 6,
+    "researchers": 2,
+    "retrievals": 1,
+    "routes": 1,
+    "scheduler": "S1",
+    "segment_active_ms": 27646,
+    "segment_grants": 6,
+    "segment_new_verified": 0,
+    "segment_spent": 16492,
+    "segment_start": 1,
+    "spent": 16492,
+    "stage": "Q8",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 1,
+    "unique_measurements": 2,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 2,
+    "worker_utilization": 0.7098133545540042
+  },
+  "q9-o1-s0": {
+    "active_ms": 42120,
+    "actors": 4,
+    "after_finish_ms": {
+      "maximum": 9752,
+      "median": 1336.5,
+      "n": 12
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "personal": 12352,
+      "regular": 25809
+    },
+    "by_role": {
+      "researcher": 38161
+    },
+    "cap_failures": 0,
+    "cited": 0,
+    "context_change": {
+      "r0": 1861,
+      "r1": 2061,
+      "r2": 2295,
+      "r3": 2376
+    },
+    "context_tokens": {
+      "maximum": 4043,
+      "median": 2624.0,
+      "n": 12
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 0,
+    "denials": 1,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 265,
+    "exposures": 0,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "r0": 3,
+      "r1": 3,
+      "r2": 3,
+      "r3": 3
+    },
+    "graph_digest": "19297218d22b61099812999c123d96f37c75498f6efb12418c787bc7b4573296",
+    "head": "a1f0c4f6256e8f1266562a1be936f0d510b1f925dcb3771826489101cb0587ed",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 0,
+    "mean_trial_jaccard": 0.16593915343915344,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 15,
+    "organization": "O1",
+    "peak_eligible": 4,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 12352,
+    "publications": 0,
+    "ready_to_admit_ms": {
+      "maximum": 0,
+      "median": 0.0,
+      "n": 12
+    },
+    "ready_to_settle_ms": {
+      "maximum": 18063,
+      "median": 14437.0,
+      "n": 12
+    },
+    "ready_to_worker_ms": {
+      "maximum": 33,
+      "median": 20.5,
+      "n": 12
+    },
+    "redundant": 3,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 12,
+    "researchers": 4,
+    "retrievals": 0,
+    "routes": 0,
+    "scheduler": "S0",
+    "segment_active_ms": 42120,
+    "segment_grants": 12,
+    "segment_new_verified": 0,
+    "segment_spent": 38161,
+    "segment_start": 1,
+    "spent": 38161,
+    "stage": "Q9",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 0,
+    "unique_measurements": 12,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 4,
+    "worker_utilization": 0.7802291073124407
+  },
+  "q9-o1-s1": {
+    "active_ms": 39170,
+    "actors": 4,
+    "after_finish_ms": {
+      "maximum": 253,
+      "median": 5.0,
+      "n": 12
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "personal": 12662,
+      "regular": 26428
+    },
+    "by_role": {
+      "researcher": 39090
+    },
+    "cap_failures": 0,
+    "cited": 2,
+    "context_change": {
+      "r0": 2186,
+      "r1": 1997,
+      "r2": 2129,
+      "r3": 2832
+    },
+    "context_tokens": {
+      "maximum": 4499,
+      "median": 2628.0,
+      "n": 12
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 0,
+    "denials": 0,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 300,
+    "exposures": 0,
+    "false": 1,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "r0": 3,
+      "r1": 3,
+      "r2": 3,
+      "r3": 3
+    },
+    "graph_digest": "9b54fc828c0cd103e8db2e260032b7fca6314d8e8dd2916672f1d8a25a18d605",
+    "head": "18ac89dc0276855c9e8a49089c77b2dac8176c6a4fda99e7e166ca4e4af1e5b7",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {},
+    "management": 0,
+    "management_ratio": 0.0,
+    "manager_admit_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "max_bypasses": 3,
+    "mean_trial_jaccard": 0.22916666666666666,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 13,
+    "organization": "O1",
+    "peak_eligible": 4,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 12662,
+    "publications": 0,
+    "ready_to_admit_ms": {
+      "maximum": 15,
+      "median": 0.0,
+      "n": 12
+    },
+    "ready_to_settle_ms": {
+      "maximum": 14433,
+      "median": 12199.5,
+      "n": 12
+    },
+    "ready_to_worker_ms": {
+      "maximum": 44,
+      "median": 8.0,
+      "n": 12
+    },
+    "redundant": 3,
+    "refuted": 1,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 12,
+    "researchers": 4,
+    "retrievals": 0,
+    "routes": 0,
+    "scheduler": "S1",
+    "segment_active_ms": 39170,
+    "segment_grants": 12,
+    "segment_new_verified": 0,
+    "segment_spent": 39090,
+    "segment_start": 1,
+    "spent": 39090,
+    "stage": "Q9",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 1,
+    "unique_measurements": 10,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 0,
+    "worker_peak": 4,
+    "worker_utilization": 0.894479193260148
+  },
+  "q9-o3-s0": {
+    "active_ms": 58787,
+    "actors": 7,
+    "after_finish_ms": {
+      "maximum": 9389,
+      "median": 1712.0,
+      "n": 18
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "personal": 11968,
+      "regular": 40030
+    },
+    "by_role": {
+      "director": 5152,
+      "manager": 10816,
+      "researcher": 36030
+    },
+    "cap_failures": 0,
+    "cited": 4,
+    "context_change": {
+      "chair": 1079,
+      "eastlead": 1065,
+      "r0": 1429,
+      "r1": 1982,
+      "r2": 2151,
+      "r3": 2006,
+      "westlead": 1230
+    },
+    "context_tokens": {
+      "maximum": 3832,
+      "median": 2586.5,
+      "n": 18
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 4,
+    "denials": 3,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 396,
+    "exposures": 4,
+    "false": 3,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "chair": 2,
+      "eastlead": 2,
+      "r0": 3,
+      "r1": 3,
+      "r2": 3,
+      "r3": 3,
+      "westlead": 2
+    },
+    "graph_digest": "9625aa0d0be5bfef2764140e7352c8333b59afb39a8fba00970f1d59ccf896b0",
+    "head": "aef54c6d4b98b56bb61a8ff7a0576f2161834c2c010d3394df3987a3456cffaf",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {
+      "denied": 2,
+      "exposed_with_state_change": 4,
+      "other_accepted": 1,
+      "target_granted_later": 1
+    },
+    "management": 15968,
+    "management_ratio": 0.30708873418208393,
+    "manager_admit_ms": {
+      "maximum": 0,
+      "median": 0.0,
+      "n": 6
+    },
+    "max_bypasses": 0,
+    "mean_trial_jaccard": 0.2638888888888889,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 12,
+    "organization": "O3",
+    "peak_eligible": 7,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 11968,
+    "publications": 4,
+    "ready_to_admit_ms": {
+      "maximum": 1,
+      "median": 0.0,
+      "n": 18
+    },
+    "ready_to_settle_ms": {
+      "maximum": 18611,
+      "median": 15530.0,
+      "n": 18
+    },
+    "ready_to_worker_ms": {
+      "maximum": 13477,
+      "median": 22.0,
+      "n": 18
+    },
+    "redundant": 4,
+    "refuted": 1,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 18,
+    "researchers": 4,
+    "retrievals": 0,
+    "routes": 4,
+    "scheduler": "S0",
+    "segment_active_ms": 58787,
+    "segment_grants": 18,
+    "segment_new_verified": 0,
+    "segment_spent": 51998,
+    "segment_start": 1,
+    "spent": 51998,
+    "stage": "Q9",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 3,
+    "unique_measurements": 8,
+    "unsupported_true": 1,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 1,
+    "worker_peak": 4,
+    "worker_utilization": 0.8526034667528535
+  },
+  "q9-o3-s1": {
+    "active_ms": 70244,
+    "actors": 7,
+    "after_finish_ms": {
+      "maximum": 249,
+      "median": 5.0,
+      "n": 20
+    },
+    "attempt_failures": 0,
+    "by_fund": {
+      "personal": 14099,
+      "regular": 52780
+    },
+    "by_role": {
+      "director": 8757,
+      "manager": 16276,
+      "researcher": 41846
+    },
+    "cap_failures": 0,
+    "cited": 0,
+    "context_change": {
+      "chair": 1656,
+      "eastlead": 2432,
+      "r0": 3655,
+      "r1": 2184,
+      "r2": 2647,
+      "r3": 2282,
+      "westlead": 1320
+    },
+    "context_tokens": {
+      "maximum": 5336,
+      "median": 2733.5,
+      "n": 20
+    },
+    "correction_ms": {
+      "maximum": null,
+      "median": null,
+      "n": 0
+    },
+    "coverage": 0.0,
+    "deliveries": 6,
+    "denials": 4,
+    "direct": 0,
+    "distinct_hypothesis_texts": 0,
+    "distinct_verified": 0,
+    "eligible_unserved": [],
+    "event_count": 547,
+    "exposures": 6,
+    "false": 0,
+    "false_copies_after_exposure": 0,
+    "first_supported_ms": null,
+    "grant_counts": {
+      "chair": 3,
+      "eastlead": 3,
+      "r0": 3,
+      "r1": 3,
+      "r2": 3,
+      "r3": 3,
+      "westlead": 2
+    },
+    "graph_digest": "8c54b295995409322550a6c19c40ccac940ab30c76e7c0dafac70c4e4fe869ae",
+    "head": "eecf8f82d62d7e57afb88b4cea4e6767614c79b2f10e35910082ac85d7f27332",
+    "hypotheses": 0,
+    "independently_reviewed": 0,
+    "indirect": 0,
+    "inherited_verified": 0,
+    "journal_compactions": 0,
+    "leadership_effects": {
+      "denied": 4,
+      "exposed_with_state_change": 6
+    },
+    "management": 25033,
+    "management_ratio": 0.37430284543728226,
+    "manager_admit_ms": {
+      "maximum": 6705,
+      "median": 6.0,
+      "n": 8
+    },
+    "max_bypasses": 6,
+    "mean_trial_jaccard": 0.274537037037037,
+    "membership": 0,
+    "memory_exposures": 0,
+    "observations": 21,
+    "organization": "O3",
+    "peak_eligible": 7,
+    "peer_citations": 0,
+    "peer_computation_inputs": 0,
+    "protected": 14099,
+    "publications": 6,
+    "ready_to_admit_ms": {
+      "maximum": 14645,
+      "median": 9.0,
+      "n": 20
+    },
+    "ready_to_settle_ms": {
+      "maximum": 45953,
+      "median": 14893.5,
+      "n": 20
+    },
+    "ready_to_worker_ms": {
+      "maximum": 14652,
+      "median": 34.5,
+      "n": 20
+    },
+    "redundant": 10,
+    "refuted": 0,
+    "repetitions": 0,
+    "reproduced_verified": 0,
+    "requests": 20,
+    "researchers": 4,
+    "retrievals": 0,
+    "routes": 6,
+    "scheduler": "S1",
+    "segment_active_ms": 70244,
+    "segment_grants": 20,
+    "segment_new_verified": 0,
+    "segment_spent": 66879,
+    "segment_start": 1,
+    "spent": 66879,
+    "stage": "Q9",
+    "supported_exclusions": 0,
+    "supported_partial": 0,
+    "tokens_per_distinct": null,
+    "uncorrected_false": 0,
+    "unique_measurements": 11,
+    "unsupported_true": 0,
+    "voluntary": 0,
+    "wakes": 0,
+    "within_actor_repeated": 1,
+    "worker_peak": 4,
+    "worker_utilization": 0.8865205569158932
+  }
+}

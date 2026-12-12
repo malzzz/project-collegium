@@ -1,4 +1,3 @@
-import json
 from iib_fixture import Study, sse, state
 
 

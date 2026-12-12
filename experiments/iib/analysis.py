@@ -11,7 +11,6 @@ from pathlib import Path
 from statistics import median
 import hashlib
 import json
-import os
 from series import cli, require
 from q6_report import events
 from witness import evaluate
@@ -94,12 +93,17 @@ def clock(history):
     pending = []
     active = 0
     since = None
+    previous = history[0]["at_ms"]
+    stamp = {}
     for e in history:
         k = e["kind"]
-        if k == "run.started":
+        if k in ("run.started", "branch.created"):
             if since is not None:
                 active += max(0, previous - since)
-            since = e["at_ms"]
+            since = e["at_ms"] if k == "run.started" else None
+        stamp[e["seq"]] = active + (
+            max(0, e["at_ms"] - since) if since is not None else 0
+        )
         previous = e["at_ms"]
         pending.append(e["seq"])
         if k == "state.commit":
@@ -110,7 +114,7 @@ def clock(history):
         if k == "run.boundary" and since is not None:
             active += max(0, previous - since)
             since = None
-    return committed, active
+    return committed, active, stamp
 
 
 def parse_claim(text):
@@ -137,7 +141,7 @@ def reconstruct(path):
     prefix = max(
         (e["seq"] - 1 for e in hist if e["kind"] == "branch.created"), default=0
     )
-    at, wall = clock(hist)
+    at, wall, stamps = clock(hist)
     grades = defaultdict(list)
     for row in statements(path, state):
         grades[row["claim"]].append(row)
@@ -305,7 +309,7 @@ def reconstruct(path):
         edge("proposed", ticket(q), claim(cid), e)
         for key in d["content"].get("derivations", []):
             edge("cites_method", claim(cid), artifact(key), e)
-        refs = set(d["content"]["evidence"])
+        refs = dict.fromkeys(d["content"]["evidence"])
         for ref in refs:
             owner = state["artifacts"][ref]["owner"]
             foreign = owner not in (None, a)
@@ -362,6 +366,7 @@ def reconstruct(path):
         edges,
         at,
         wall,
+        stamps,
         unique,
         exclusions,
         scored,
@@ -438,6 +443,7 @@ def summarize(
     edges,
     at,
     wall,
+    stamps,
     unique,
     exclusions,
     scored,
@@ -449,13 +455,11 @@ def summarize(
     corrections,
 ):
     cfg = state["config"]
-    events_new = hist[prefix:]
     count = Counter(e["kind"] for e in hist)
     roles_paid = Counter()
     funds = Counter()
     clock_data = defaultdict(dict)
     since = {}
-    first_ready = {}
     starts = Counter()
     contexts = defaultdict(list)
     eligible = Counter()
@@ -463,10 +467,15 @@ def summarize(
     role_wait = []
     active_claims = set()
     for e in hist:
-        k, d, q, actor, stamp = e["kind"], e["data"], e["cause"], e["actor"], e["at_ms"]
+        k, d, q, actor, stamp = (
+            e["kind"],
+            e["data"],
+            e["cause"],
+            e["actor"],
+            stamps[e["seq"]],
+        )
         if k == "agent.ready":
             since[actor] = stamp
-            first_ready.setdefault(actor, stamp)
         if k == "scheduler.decision":
             peak_queue = max(peak_queue, len(d["eligible"]))
             eligible.update(c["id"] for c in d["eligible"])
@@ -499,10 +508,10 @@ def summarize(
         if k == "claim.reviewed":
             active_claims.add(d["claim"])
     records = list(clock_data.values())
-    # Use wall stamps for contiguous ticket windows and active-clock stamps across branch suspensions.
+    # Exclude controller downtime, including cuts taken during a prior run.
     admission = [r["admit"] - r["ready"] for r in records]
     queue = [r["start"] - r["ready"] for r in records if "start" in r]
-    settle = [r["settle"] - at[r["seq"]] + r["admit"] - r["ready"] for r in records]
+    settle = [r["settle"] - r["ready"] for r in records]
     for r in records:
         if r["role"] in ("manager", "director"):
             role_wait.append(r["admit"] - r["ready"])
@@ -533,6 +542,10 @@ def summarize(
         requests=len(records),
         segment_grants=sum(r["new"] for r in records),
         active_ms=wall,
+        segment_active_ms=wall - at.get(prefix, 0),
+        after_finish_ms=reductions(
+            [r["settle"] - r["end"] for r in records if "end" in r]
+        ),
         spent=spent,
         segment_spent=new_spend,
         by_role=roles_paid,

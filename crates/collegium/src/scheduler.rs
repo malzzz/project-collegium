@@ -345,6 +345,7 @@ pub async fn run(
         })
         .collect();
     let slots = w.config.limits.parallelism;
+    let policy = w.config.study.as_ref().unwrap().schedule;
     let halt = Cell::new(false);
     let mut jobs = Jobs::new();
     let mut active = 0;
@@ -364,7 +365,7 @@ pub async fn run(
             communication::deliver(&mut w, &mut log);
             let ready = rank::collect(&mut w, &until, &mut log);
             if !ready.is_empty() && active < slots && jobs.len() < 2 * slots {
-                rank::grant(&mut w, &ready, active, &mut log);
+                rank::grant(&mut w, &ready, active, &mut log, &policy)?;
                 let cut = db.commit(&mut before, &w, std::mem::take(&mut log))?;
                 jobs.push(infer(db, runtime, w.clone(), cut, &halt).boxed_local());
                 active += 1;

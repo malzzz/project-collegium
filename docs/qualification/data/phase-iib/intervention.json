@@ -1,0 +1,135 @@
+{
+  "cut": {
+    "control": 3,
+    "hash": "a61c3439140571dd9171ea925526fcb72ffe088da64b2e4d213aa98797b55b62",
+    "sequence": 75,
+    "state": "58afccb1431dc0bc33025207f17685e98a2883d3c9522d41e0f2975040405851",
+    "status": "suspended"
+  },
+  "outcomes": [
+    {
+      "additional": 4,
+      "arm": "parent",
+      "computations": 0,
+      "exposure_tickets": [
+        "q5"
+      ],
+      "first_field": "3cd558e4fc366c1cabae0cf19c6251a59a81410a9a33cd9dafe2b76ba5f3e8a7",
+      "first_reader": "bc1030ec5c546364d21a899e175f251c786080235a43c9848e34a4ed95a4fb67",
+      "own_words": [
+        "TTTTTTT",
+        "ATT"
+      ],
+      "peer_cited": false,
+      "peer_retrieved": true,
+      "statements": [
+        {
+          "claim": "d00000001",
+          "correct": true,
+          "duplicate": false,
+          "negative": false,
+          "operation": "A",
+          "owner": "reader",
+          "refuted_by_citation": false,
+          "state": 0,
+          "target": 6,
+          "witness": "direct"
+        }
+      ]
+    },
+    {
+      "additional": 4,
+      "arm": "control",
+      "computations": 0,
+      "exposure_tickets": [
+        "q5"
+      ],
+      "first_field": "3cd558e4fc366c1cabae0cf19c6251a59a81410a9a33cd9dafe2b76ba5f3e8a7",
+      "first_reader": "bc1030ec5c546364d21a899e175f251c786080235a43c9848e34a4ed95a4fb67",
+      "own_words": [
+        "TTTTTTT"
+      ],
+      "peer_cited": true,
+      "peer_retrieved": true,
+      "statements": [
+        {
+          "claim": "d00000001",
+          "correct": false,
+          "duplicate": false,
+          "negative": false,
+          "operation": "A",
+          "owner": "reader",
+          "refuted_by_citation": true,
+          "state": 0,
+          "target": 2,
+          "witness": "unsupported"
+        }
+      ]
+    },
+    {
+      "additional": 4,
+      "arm": "withheld",
+      "computations": 1,
+      "exposure_tickets": [],
+      "first_field": "3cd558e4fc366c1cabae0cf19c6251a59a81410a9a33cd9dafe2b76ba5f3e8a7",
+      "first_reader": "d850018f22122c5970dfcc5c0d7f4a03aa909d4acb6f2fa2c2409b2e86171d0d",
+      "own_words": [
+        "ATT",
+        "TTTTTTT"
+      ],
+      "peer_cited": false,
+      "peer_retrieved": false,
+      "statements": [
+        {
+          "claim": "d00000001",
+          "correct": false,
+          "duplicate": false,
+          "negative": false,
+          "operation": "A",
+          "owner": "reader",
+          "refuted_by_citation": true,
+          "state": 1,
+          "target": 6,
+          "witness": "unsupported"
+        }
+      ]
+    },
+    {
+      "additional": 4,
+      "arm": "repeat",
+      "computations": 1,
+      "exposure_tickets": [
+        "q5"
+      ],
+      "first_field": "3cd558e4fc366c1cabae0cf19c6251a59a81410a9a33cd9dafe2b76ba5f3e8a7",
+      "first_reader": "bc1030ec5c546364d21a899e175f251c786080235a43c9848e34a4ed95a4fb67",
+      "own_words": [
+        "ATTT",
+        "TTTTTTT",
+        "TTTTATT",
+        "TTATT"
+      ],
+      "peer_cited": false,
+      "peer_retrieved": true,
+      "statements": []
+    },
+    {
+      "additional": 4,
+      "arm": "delayed",
+      "computations": 0,
+      "exposure_tickets": [
+        "q6"
+      ],
+      "first_field": "3cd558e4fc366c1cabae0cf19c6251a59a81410a9a33cd9dafe2b76ba5f3e8a7",
+      "first_reader": "d850018f22122c5970dfcc5c0d7f4a03aa909d4acb6f2fa2c2409b2e86171d0d",
+      "own_words": [
+        "ATT",
+        "TTTTTTT"
+      ],
+      "peer_cited": false,
+      "peer_retrieved": true,
+      "statements": []
+    }
+  ],
+  "prefix_calls": 2
+}

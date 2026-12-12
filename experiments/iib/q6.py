@@ -1,7 +1,6 @@
 """Q6. One synthetic publication, five prospective interventions on response capacity."""
 
 from argparse import ArgumentParser
-import json
 from pathlib import Path
 from series import Series, cli, definition, profile, require, write
 

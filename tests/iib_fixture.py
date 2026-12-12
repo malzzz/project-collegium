@@ -2,7 +2,6 @@
 
 from collections import Counter
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from pathlib import Path
 import hashlib
 import json
 import subprocess

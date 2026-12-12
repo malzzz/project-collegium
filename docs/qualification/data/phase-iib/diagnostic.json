@@ -1,0 +1,27 @@
+{
+  "authorizations": [
+    "field",
+    "reader"
+  ],
+  "body_sha256": "d77f8cb5a54c3201051d989b1ca9aff0b726de9f811104947a35682ae7a45d9f",
+  "computation": "art-44118339fc27318cc3300c70",
+  "computed_index": 6,
+  "diagnostic_entries": [
+    {
+      "claim": "d00000001",
+      "correct": true,
+      "duplicate": false,
+      "negative": false,
+      "operation": "A",
+      "owner": "reader",
+      "refuted_by_citation": false,
+      "state": 0,
+      "target": 6,
+      "witness": "direct"
+    }
+  ],
+  "original_denial_retained": true,
+  "original_evidence_count": 3,
+  "reproduced": true,
+  "typed_references_used": false
+}

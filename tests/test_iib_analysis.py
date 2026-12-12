@@ -6,13 +6,34 @@ from test_cli import BIN, ROOT, Harness
 
 sys.path.insert(0, str(ROOT / "experiments/iib"))
 sys.path.insert(0, str(ROOT / "scripts/otel"))
-from analysis import reconstruct
+from analysis import reconstruct, clock
 from errors import execute
 from q6_report import events
 from projection import project
 
 
 class Evidence(Harness):
+    def test_historical_fork_clock_omits_controller_downtime(self):
+        history = [
+            dict(seq=i + 1, kind=k, at_ms=t)
+            for i, (k, t) in enumerate(
+                [
+                    ("run.started", 10),
+                    ("state.commit", 20),
+                    ("branch.created", 10000),
+                    ("state.commit", 10001),
+                    ("run.started", 11000),
+                    ("run.boundary", 11025),
+                    ("state.commit", 11026),
+                ]
+            )
+        ]
+        commits, elapsed, stamp = clock(history)
+        self.assertEqual(elapsed, 35)
+        self.assertEqual(commits[3], 10)
+        self.assertEqual(stamp[5], 10)
+        self.assertEqual(commits[7], 35)
+
     @patch.dict("os.environ", COLLEGIUM_BIN=str(BIN))
     def test_communication_and_subsequent_error_are_separate(self):
         base = self.tmp / "trial"
@@ -52,3 +73,11 @@ class Evidence(Harness):
         self.assertNotIn("A(0)=", json.dumps(spans))
         self.assertNotIn("A(0)=", json.dumps(graph))
         self.assertEqual(a["spent"], sum(a["by_fund"].values()))
+        state = self.call("inspect", "claims", db=base / "exposed.sqlite")
+        for key, record in state.items():
+            ids = [
+                edge["target"].split("/", 1)[1]
+                for edge in graph["edges"]
+                if edge["kind"] == "cites" and edge["source"] == "claim/" + key
+            ]
+            self.assertEqual(ids, list(dict.fromkeys(record["content"]["evidence"])))

@@ -1,7 +1,6 @@
 """Rebuild the matched allowance comparison from committed grants and original SSE."""
 
 import argparse
-from collections import Counter
 import hashlib
 import json
 from pathlib import Path
