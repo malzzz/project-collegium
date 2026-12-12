@@ -15,8 +15,8 @@ import campaign
 import meter
 import reconstruct
 from controls import compact, digest
-from treatments import config
 from diagnostics import evaluate
+from treatments import config
 
 
 class Long(Harness):

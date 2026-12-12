@@ -48,3 +48,10 @@ summary["validated_definitions"]=len(definitions)
 save(out/"regression.json",summary)
 print(json.dumps(summary,sort_keys=True))
 PY
+# Analyst controls. Reuse pinned packages if available. Otherwise install only
+# into this fresh acceptance directory, never into a Pi or computation worker.
+if ! python3 -c 'from importlib.metadata import version; assert version("python-sat")=="1.9.dev27" and version("six")=="1.17.0"' 2>/dev/null; then
+    python3 -m pip install --no-deps --only-binary=:all: --target "$out/analyst" -r experiments/iic0/assessment-requirements.txt
+    export PYTHONPATH="$(realpath "$out/analyst")${PYTHONPATH:+:$PYTHONPATH}"
+fi
+python3 experiments/iic0/check_paths.py -v 2>&1 | tee "$out/path-checks.log"

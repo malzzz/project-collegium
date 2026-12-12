@@ -1,0 +1,3 @@
+# Offline, analyst-only. No installation in Pi or the computation sandbox.
+python-sat==1.9.dev27
+six==1.17.0

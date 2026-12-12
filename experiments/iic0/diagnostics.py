@@ -437,6 +437,15 @@ def evaluate(path, ledger):
             )
             d["programs_ok"] += int(ok)
             d["programs_failed"] += int(not ok)
+            d["explicit_script_inputs"] += int(bool(artifact["job"]["inputs"]))
+            d["programs_truncated"] += int(artifact["truncated"])
+            if not ok:
+                stderr = artifact["stderr"].get("text", "")
+                kinds = re.findall(
+                    r"(?m)^(FileNotFoundError|NameError|ImportError|ModuleNotFoundError|SyntaxError|OSError|ValueError|TypeError|KeyError|IndexError|MemoryError|AssertionError|PermissionError|AttributeError|ZeroDivisionError)(?=:|$)",
+                    stderr,
+                )
+                d["script_" + (kinds[-1] if kinds else "other_failure")] += 1
             for key in artifact["job"]["inputs"]:
                 d["script_input_refs"] += 1
                 if w["artifacts"][key]["owner"] not in (None, actor):

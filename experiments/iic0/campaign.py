@@ -20,10 +20,12 @@ from statistics import median
 from controls import LEDGER, MANIFEST, ROOT, cli, compact, digest, require, save
 from diagnostics import evaluate, events
 from meter import provider_summary, read, validate_limits
+from provenance import linkage
 from reconstruct import check_history, templates
 
 sys.path.append(str(ROOT / "scripts/otel"))
 import projection
+import tool_audit
 from analysis import reconstruct
 from verify_series import hash_chain
 
@@ -257,6 +259,8 @@ def series(base, archive=None, final=False, reproduce=False):
         overhead.extend(timings)
         analysis = evaluate(path, rows)
         summary = analysis["summary"]
+        for label, data in linkage(name, raw, state, analysis).items():
+            out[label].extend(data)
         metrics, graph = reconstruct(path)
         require(
             metrics["head"] == summary["head"]
@@ -395,6 +399,7 @@ def series(base, archive=None, final=False, reproduce=False):
     )
     out["trajectories"].sort(key=lambda item: early[item["run"]])
     out["activity"].sort(key=lambda item: item["entry"])
+    out["tool_schema"] = tool_audit.assess(rows, segments, out["activity"])
     result.update(
         runs=runs,
         wire=dict(
