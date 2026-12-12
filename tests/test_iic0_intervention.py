@@ -44,3 +44,56 @@ class Interventions(C0):
             self.assertEqual(snapshot(before), trial["scientific_state"])
         with self.assertRaises(ValueError):
             prepare(self.tmp, "parent", "memo")
+
+    def test_original_and_typed_schema_on_same_historical_cut(self):
+        self.setup_c0(turns=3)
+        self.config.update(evaluation="wheel-8-v1", seed=811)
+        self.config["study"].update(
+            stage="calibration",
+            organization="O0",
+            blind_balances=True,
+            calibration=dict(
+                backend="mac",
+                workers={"x": 0},
+                social="C0",
+                scaffold="none",
+                stable_system=True,
+            ),
+        )
+        self.config["communication"]["channel"] = "isolated"
+        self.config["profiles"]["lab"]["tools"] = ["trajectory", "discover"]
+        self.reply = lambda *_: sse([("trajectory", {"word": "ATT"})])
+        self.create()
+        self.execute()
+        stop = next(
+            e["seq"]
+            for e in self.events("state.commit")
+            if e["data"]["quiescent"] and e["data"]["round"] == 1
+        )
+        requests = []
+        import execute
+
+        for n, options in enumerate(([], ["--clarified"], ["--typed-evidence"])):
+            branch = self.tmp / f"schema{n}.sqlite"
+            self.call(
+                "branch", branch, "--at", str(stop), "--stage", "apparatus", *options
+            )
+            with patch.dict("os.environ", COLLEGIUM_BIN=str(BIN)):
+                self.assertEqual(
+                    execute.recovered_prefix(branch, self.ledger),
+                    self.call("verify", db=branch)["hash"],
+                )
+            self.execute("--rounds", "1", db=branch)
+            requests.append(self.raw[-1][1])
+        self.assertEqual(requests[0], requests[2])
+        tools = [x.pop("tools") for x in requests]
+        self.assertEqual(requests[0], requests[1])
+        for i, item in enumerate(tools[1]):
+            f = item["function"]
+            if f["name"] == "discover":
+                self.assertIn("methods", f["parameters"]["properties"])
+                self.assertNotIn(
+                    "methods", tools[0][i]["function"]["parameters"]["properties"]
+                )
+            else:
+                self.assertEqual(item, tools[0][i])

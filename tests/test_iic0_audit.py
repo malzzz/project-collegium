@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/iic0"))
 from history_audit import check_prompt
+from outputs import tables
 from tool_audit import replay
 
 
@@ -44,6 +45,17 @@ class Replay(unittest.TestCase):
                 "unknown_name",
             ],
         )
+
+    def test_labelled_output_is_not_unlabelled_or_ambiguous(self):
+        a = "A = [0,1,2,3,4,5,6,7]"
+        b = "B = (7,6,5,4,3,2,1,0)"
+        self.assertEqual(
+            tables(a + " " + b), {"A": tuple(range(8)), "B": tuple(reversed(range(8)))}
+        )
+        self.assertEqual(tables(a + "\n" + b.replace("B", "A")), {})
+        self.assertEqual(tables(a[4:]), {})
+        self.assertEqual(tables("A = [1,2]"), {})
+        self.assertEqual(tables("A = [0,1,2,3,4,5,6,7)"), {})
 
     def test_template_diagnostic_tracks_prior_tool_arguments(self):
         body = dict(
