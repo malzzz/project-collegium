@@ -65,10 +65,15 @@ def invoke(base, name, definition, turns, recover=False):
         require(definition is None, "cannot recover a new definition")
         recovery_head = recovered_prefix(path, base / LEDGER)
     else:
+        # Forking a historical quiescent cut can preserve the parent's
+        # "running" label. The new branch has no owner and no pending work.
         require(
-            info["status"] in ("created", "suspended") and info["pending"] == 0,
+            info["status"] in ("created", "suspended", "running")
+            and not info["pending"],
             "use explicit recovery for an interrupted run",
         )
+        if info["status"] == "running":
+            recovered_prefix(path, base / LEDGER)
     cfg = cli(path, "inspect", "config")
     cal = cfg["study"]["calibration"]
     backend = cal["backend"]

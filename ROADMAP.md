@@ -8,7 +8,9 @@ Phase II-A at b97a720 qualified one pinned RTX 3090 deployment, rendered input m
 
 Phase II-B qualified independent settlement and drains, four scheduling policies, five organizational controls, explicit allowance and recovery policies, notification and consent treatments, provenance graphs and indirect permutation evidence. Its separate 132-attempt ledger is closed. The live organization pilot showed a floor in the supported-result measure. Preserve this finding when developing a more sensitive instrument. [Phase II-B report](docs/qualification/phase-iib.md)
 
-## Phase II-C priorities for separate authorization
+Phase II-C.0 establishes longitudinal controls under a stock checkpoint, an independently metered long-context deployment, branchable memory treatments and tests distinguishing identifiable evidence from filed support. See the [protocol](docs/research/phase-iic0.md). Keep synthetic worlds and institutions as the units of comparison. Report interface changes, retries and incomplete observations alongside outcomes.
+
+## Subsequent research priorities for separate authorization
 
 1. **Calibrate the scientific outcomes first.** Separate measurement acquisition, decoding, argument formation, citation validity, decision to publish and independent review. Establish nonzero but unsaturated supported discovery rates before a large experiment. Counterbalance prompts and starting evidence. Include partial and corrected claims as outcomes.
 2. **Isolate organizational treatments.** Match both researcher count and total actor count in separate controls. Vary managerial cadence independently of the service discipline. Account for measured versus reserved expenditure and consider exogenous clocks for leader service. Randomize order and pre-register independent institutions, sampling seeds, effect units, stopping rules and external grading.

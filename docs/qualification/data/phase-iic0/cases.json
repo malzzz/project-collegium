@@ -92,5 +92,26 @@
       }
     ],
     "unfiled_full_path": 1
+  },
+  "interruption": {
+    "alternative": 99,
+    "cache_requested": [
+      true,
+      true,
+      false
+    ],
+    "cut": 300,
+    "inherited": 8,
+    "lost_charge": 28290,
+    "lost_grant": 94,
+    "matched_render": "954d81e68667ac3832c4fe124af1e88710a741179ebd6f3bfbe7df8f18b1eb5a",
+    "new_response_outputs": [
+      1945,
+      2522
+    ],
+    "next_successful_turn": 9,
+    "parent": "4c1fc2e7d616cfaec00dbfbf12ea65fd1fe46e0f7dc7b604689fd049eb74fe36",
+    "retry": 95,
+    "supported_in_each": 16
   }
 }

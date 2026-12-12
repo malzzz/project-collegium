@@ -213,6 +213,74 @@ def high(base):
     )
 
 
+def interruption(base):
+    from history_audit import load
+    from q6_report import read_provider
+
+    rows = read_provider(base)
+    parent = events(base / "research" / "w660041-xhigh.sqlite")
+    sibling = events(base / "research" / "r1.sqlite")
+    require(
+        parent[:300] == sibling[:300]
+        and parent[299]["data"]["quiescent"]
+        and sibling[300]["kind"] == "branch.created"
+        and sibling[300]["data"]["parent_head"] == parent[299]["hash"],
+        "different pre-interruption state",
+    )
+    a, b = group(parent), group(sibling)
+    for record, item in [(94, a["q9"]), (95, a["q10"]), (99, b["q9"])]:
+        require(
+            item["provider.dispatch"][0]["entry"] == record, "unexpected branch grant"
+        )
+    lost = rows[94]
+    require(
+        lost["status"] == "lost"
+        and lost["prompt"] is None
+        and lost["completion"] is None
+        and lost["ended"] - lost["started"] == lost["deadline"]
+        and not a["q9"]["tool.executed"]
+        and a["q9"]["budget.consumed"][0]["spent"]
+        == lost["measured"] + lost["maximum"],
+        "incorrect loss accounting",
+    )
+    inputs = [json.loads(rows[i]["body"]) for i in (94, 95, 99)]
+    cache = [q.pop("cache_prompt") for q in inputs]
+    require(
+        cache == [True, True, False] and inputs[0] == inputs[2],
+        "initial condition mismatch",
+    )
+    old, new = [
+        json.loads(item["messages"][-1]["content"][0]["text"]) for item in inputs[:2]
+    ]
+    require(
+        new.pop("round") == old.pop("round") + 1
+        and old == new
+        and inputs[0]["messages"][:-1] == inputs[1]["messages"][:-1],
+        "unexpected retry history",
+    )
+    render = [load(base / "renders" / (str(i) + ".json.gz")) for i in (94, 99)]
+    require(render[0]["tokens"] == render[1]["tokens"], "rendered fork changed")
+    for item in [a["q10"], b["q9"]]:
+        require(
+            sum(x["supported"] for x in item["discovery.assessed"]) == 16,
+            "unexpected filing difference",
+        )
+    return dict(
+        parent=parent[299]["hash"],
+        cut=300,
+        inherited=8,
+        lost_grant=94,
+        lost_charge=lost["maximum"] + lost["measured"],
+        retry=95,
+        alternative=99,
+        matched_render=digest(render[0]["prompt"]),
+        cache_requested=cache,
+        new_response_outputs=[rows[i]["completion"] for i in (95, 99)],
+        next_successful_turn=9,
+        supported_in_each=16,
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path)
@@ -221,7 +289,12 @@ if __name__ == "__main__":
     b = args.base
     print(
         json.dumps(
-            dict(field=field(b), first_low=low(b), first_high=high(b)),
+            dict(
+                field=field(b),
+                first_low=low(b),
+                first_high=high(b),
+                interruption=interruption(b),
+            ),
             sort_keys=True,
             indent=2,
         )

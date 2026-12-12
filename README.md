@@ -2,6 +2,12 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Phase II-C.0 · Scientific calibration
+
+Use the [longitudinal design](docs/research/phase-iic0.md), [diagnostic scoring guide](docs/research/phase-iic0-scoring.md), [operator runbook](docs/research/phase-iic0-runbook.md) and [measured history contract](docs/architecture/calibration.md). The [stock Mac deployment](deploy/mac/README.md) uses the same two weight shards as the RTX reference. Read the capacity and performance evidence by placement. The single split instance and four independent instances are different serving configurations.
+
+Run `scripts/qualify-iic0.sh runs/new-c0-check` from a clean checkout for fixture acceptance. The command includes the original controls and the offline analyst tests. It does not contact trained inference or a tracing project. Respect the separation between this path, the dedicated live ledger and offline analysis. The [three exploratory cases](docs/qualification/data/phase-iic0/cases.json) distinguish repaired filing errors, candidate counts never submitted as discoveries and a corrected pre-filing simulation.
+
 ## Phase II-B · Institutional dynamics
 
 **Qualified for bounded asynchronous research on the pinned Qwen4 deployment.** An actor can advance independently, commit its receipts, suspend and fork with the rest of its institution. The campaign exercised 132 real requests. The short four-cell wheel pilot produced no supported transition. A separate evidence control demonstrated correct computation from a peer artifact. These runs qualify experimental machinery and do not rank organizations.
