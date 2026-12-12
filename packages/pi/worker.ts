@@ -44,6 +44,10 @@ const specs: Record<string, [string, Schema]> = {
     "Record an objective, hypothesis, revision, investigation, question, abandoned, observation, or note. Use ref for revisions.",
     obj({ kind: id, text, ref: opt(id) }),
   ],
+  compute: [
+    "Run synthetic Python 3.12 with np (NumPy), sp (SymPy), math, statistics, random and a seed. Optional authorized artifact IDs map to contents in inputs. Print results. 2 CPU seconds, 512 MiB, 4096 bytes per stream. Next receipt gives the recorded status and artifact.",
+    obj({ script: str({ minLength: 1, maxLength: 4096 }), artifacts: opt(arr(id, {maxItems: 4})), seed: opt(unsigned) }),
+  ],
   probe: [
     "Measure the device at x and y in 0..100. The receipt contains a durable artifact.",
     obj({ x: unsigned, y: unsigned }),

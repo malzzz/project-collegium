@@ -1,6 +1,7 @@
 mod audit;
 mod branch;
 mod communication;
+mod computation;
 mod config;
 mod engine;
 mod fixture;
@@ -84,6 +85,8 @@ enum Action {
     Checkpoints,
     /// Grade claims against the entire generated device domain.
     Evaluate,
+    /// Execute one recorded synthetic Python artifact again without changing history.
+    Reproduce { artifact: String },
     /// Copy a verified prefix. Repeat --edit for each JSON intervention.
     Branch {
         destination: PathBuf,
@@ -300,6 +303,10 @@ async fn main() -> Result<()> {
                 println!("{}", serde_json::to_string(&e)?);
             }
             return Ok(());
+        }
+        Action::Reproduce { artifact } => {
+            let w = audit::verify(&Store::open(path)?.events(None)?)?;
+            computation::reproduce(&w, &artifact)?
         }
         Action::Evaluate => science::evaluate(&Store::open(path)?.replay(None)?)?,
         Action::Checkpoints => branch::checkpoints(&Store::open(path)?.events(None)?),

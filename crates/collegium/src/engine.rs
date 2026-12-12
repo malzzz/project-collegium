@@ -94,7 +94,7 @@ fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<
         max_tools: l.tools_per_request,
     }
 }
-fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
+fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
     assert_eq!(w.pending.len(), results.len());
     for (t, mut outcome) in std::mem::take(&mut w.pending).into_iter().zip(results) {
         let id = &t.actor;
@@ -156,7 +156,7 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
             );
             communication::acknowledge(w, id, &t.selected, &t.id, log);
             for intent in outcome.intents {
-                policy::apply(w, &t, log, intent);
+                policy::apply(w, &t, log, intent)?;
             }
         } else {
             a.failures += 1;
@@ -175,6 +175,7 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
         w.round += 1;
         log.system("round.closed", json!({"round":w.round}));
     }
+    Ok(())
 }
 
 /// Refill each physical slot independently. Reorder only at the durable
@@ -248,7 +249,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 ..Default::default()
             })
             .collect();
-        settle(&mut w, lost, &mut log);
+        settle(&mut w, lost, &mut log)?;
         log.system("run.recovered", json!({}));
     }
     let until = w.round.saturating_add(rounds.unwrap_or(u32::MAX));
@@ -333,7 +334,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
         }
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
         let results = wave(db, &w, runtime).await?;
-        settle(&mut w, results, &mut log);
+        settle(&mut w, results, &mut log)?;
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
     }
 }

@@ -66,6 +66,12 @@ fn plan(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             ));
         }
     }
+    if prompt["protocol"] == "kernel-control" && enabled("compute") {
+        return vec![(
+            "compute",
+            json!({"script":"print(np.sum(inputs['sample']), int(sp.factorial(4)), random.randint(1,99))","artifacts":["sample"],"seed":42}),
+        )];
+    }
     if prompt["protocol"] == "bilinear-101-v1" {
         let extra = crate::fixture_lab::actions(prompt, body);
         calls.extend(extra.into_iter().filter(|(name, _)| enabled(name)));

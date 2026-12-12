@@ -101,3 +101,32 @@ def q0():
         output=512,
         thinking=160,
     )
+
+
+def kernel():
+    cfg = design(
+        "Q0-computation",
+        2,
+        [dict(id="calc", profile="math", remit="Check the inverse with code.")],
+        {
+            "math": profile(
+                "compute journal",
+                "Turn 0: write and run a small Python program using compute. "
+                "Read two numbers from inputs['pair'] by passing the artifact pair. "
+                "Print the smallest positive inverse of the first modulo the second, and the product modulo the second. "
+                "Turn 1: journal the actual stdout as observation, including its artifact ID.",
+            )
+        },
+        output=512,
+        thinking=160,
+    )
+    cfg.update(
+        initial={"pair": [37, 101]},
+        objective="Determine the inverse of 37 mod 101 by independent computation.",
+        evaluation="kernel-inverse-control",
+    )
+    return cfg
+
+
+def designs():
+    return {"pi": q0(), "kernel": kernel()}

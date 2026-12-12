@@ -138,6 +138,7 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
     );
     match name {
         "journal" => journal(w, t, args, log),
+        "compute" => crate::computation::compute(w, t, args, log),
         "probe" | "claim" | "review" => crate::science::apply(w, t, name, args, log),
         "remember" | "recall" | "archive" | "retrieve" => {
             crate::memory::apply(w, t, name, args, log)
@@ -172,11 +173,17 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
         _ => bail!("unavailable tool"),
     }
 }
-pub fn apply(w: &mut World, t: &Ticket, log: &mut Log, intent: Value) {
+pub fn apply(w: &mut World, t: &Ticket, log: &mut Log, intent: Value) -> Result<()> {
     let name = intent["name"].as_str().unwrap_or_default();
     let id = &t.actor;
     let receipt = match execute(w, t, name, &intent["args"], log) {
         Ok(result) => json!({"tool":name,"call":intent["call"],"ok":true,"result":result}),
+        Err(e)
+            if e.downcast_ref::<crate::computation::BoundaryFault>()
+                .is_some() =>
+        {
+            return Err(e);
+        }
         Err(e) => {
             let kind = match name {
                 "allocate" => "budget.denied",
@@ -203,4 +210,5 @@ pub fn apply(w: &mut World, t: &Ticket, log: &mut Log, intent: Value) {
         receipt.clone(),
     );
     w.agents.get_mut(id).unwrap().receipts.push(receipt);
+    Ok(())
 }

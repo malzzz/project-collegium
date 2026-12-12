@@ -24,7 +24,8 @@ fn act(w: &mut World, id: &str, name: &str, args: Value) -> Value {
         &t,
         &mut Log::default(),
         json!({"call":"x","name":name,"args":args}),
-    );
+    )
+    .unwrap();
     w.check().unwrap();
     w.agents[id].receipts.last().unwrap().clone()
 }
@@ -419,4 +420,32 @@ fn unsubsidized_hypothesis_and_revision_history() {
         act(&mut w, "a2", "rest", json!({"rounds":2}))["result"]["until"],
         3
     );
+}
+
+#[test]
+fn private_computation_requires_authorized_inputs() {
+    let mut w = lab();
+    w.config
+        .profiles
+        .get_mut("researcher")
+        .unwrap()
+        .tools
+        .extend(["compute".into(), "archive".into()]);
+    let receipt = act(
+        &mut w,
+        "a1",
+        "archive",
+        json!({"name":"input","text":"secret"}),
+    );
+    let id = &receipt["result"]["id"];
+    assert!(id.is_string(), "{receipt}");
+    let denied = act(
+        &mut w,
+        "a2",
+        "compute",
+        json!({"script":"print(inputs)","artifacts":[id]}),
+    );
+    assert_eq!(denied["error"], "unauthorized input");
+    let too_big = act(&mut w, "a1", "compute", json!({"script":"é".repeat(2049)}));
+    assert_eq!(too_big["error"], "invalid script size");
 }
