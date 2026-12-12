@@ -142,6 +142,19 @@ impl Phase {
         tx.commit()?;
         Ok(count)
     }
+    /// This early check avoids launching another worker after a hard stop.
+    /// The serialized reservation below is still mandatory for concurrent slots.
+    pub fn can_admit(&self, stage: &str) -> Result<bool> {
+        if !self.iib {
+            return Ok(true);
+        }
+        let limit = STAGES.iter().find(|s| s.0 == stage).map_or(0, |s| s.1);
+        let (used, excess, _) = self.totals()?;
+        Ok(excess == 0
+            && self.count(stage)? < limit
+            && used.iter().zip(self.limits()).all(|(n, max)| *n < max)
+            && used[3] + DEADLINE <= self.limits()[3])
+    }
     pub fn status(&self) -> Result<Value> {
         let (spent, excess, pending) = self.totals()?;
         let observed: [u64; 3] = self.db.query_row(

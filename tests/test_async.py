@@ -112,7 +112,7 @@ class Async(Study):
 
     def test_manager_cannot_confiscate_reserved_tokens_or_double_spend(self):
         self.setup_study(["a", "m", "b"], schedule="S1", turns=1)
-        self.config["study"]["organization"]="O2"
+        self.config["study"]["organization"] = "O2"
         self.config["limits"]["total_tokens"] = 30000
         self.config["allocation"].update(managed=True, transfer_limit=5000)
         self.config["profiles"]["leader"] = dict(
@@ -317,3 +317,84 @@ class Async(Study):
         self.assertEqual(self.join(p)["turns"], 1)
         self.assertEqual(self.call("verify")["hash"], receipt["hash"])
         self.assertEqual(len(self.events("experiment.computed")), 1)
+
+    def test_stage_full_stops_before_first_dispatch(self):
+        self.setup_study(["a", "b"], 2, "S1", turns=2)
+        self.config["study"]["stage"] = "Q7"
+        self.create()
+        with closing(sqlite3.connect(self.ledger)) as db:
+            db.executemany(
+                """INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline,ended,prompt,completion)
+                            VALUES(1,'Q7',?,'{}','test',10,20,75000,2,10,15)""",
+                [(i,) for i in range(12)],
+            )
+            db.commit()
+        summary = self.execute()
+        self.assertEqual(summary["status"], "series_limit")
+        self.assertFalse(self.raw)
+        self.assertEqual(self.events("worker.started"), [])
+        self.assertEqual(len(self.events("series.exhausted")), 1)
+
+    def test_series_does_not_overcommit_last_completion_positions(self):
+        self.setup_study(["a", "b", "c"], 2, "S2", turns=3)
+        self.create()
+        with closing(sqlite3.connect(self.ledger)) as db:
+            db.execute("""INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline,ended,prompt,completion)
+                           VALUES(1,'Q6','prior','{}','test',10,127000,75000,2,10,127000)""")
+            db.commit()
+        self.reply = lambda *args: (time.sleep(0.45), sse([note()]))[1]
+        result = self.execute()
+        self.assertEqual(result["status"], "series_limit")
+        self.assertEqual(len(self.raw), 1)
+        self.assertEqual(len(self.events("series.denied")), 1)
+        self.assertEqual(result["spent"], 94)
+        self.assertEqual(
+            self.call("phase-status", db=self.ledger)["charged"][:3], [2, 83, 127021]
+        )
+
+    def test_async_transaction_fault_boundaries(self):
+        self.setup_study(["a"], 1, "S1", turns=1)
+        self.config["limits"]["retries"] = 1
+        self.config["profiles"]["lab"]["tools"].append("compute")
+        self.reply = lambda *args: sse([("compute", dict(script="print(3)"))])
+        for kind in [
+            "scheduler.decision",
+            "science.started",
+            "science.finished",
+            "tool.executed",
+        ]:
+            with self.subTest(kind=kind):
+                self.db = self.tmp / (kind + ".sqlite")
+                self.create()
+                with closing(sqlite3.connect(self.db)) as db:
+                    db.execute(f"""CREATE TRIGGER interrupt BEFORE INSERT ON event WHEN NEW.kind='{kind}'
+                       BEGIN SELECT RAISE(ABORT,'stage fault'); END""")
+                self.call(*self.run_args, fails=True)
+                self.assertFalse(self.events("experiment.computed"))
+                self.assertEqual(
+                    self.call("verify")["summary"]["pending"],
+                    int(kind != "scheduler.decision"),
+                )
+                with closing(sqlite3.connect(self.db)) as db:
+                    db.execute("DROP TRIGGER interrupt")
+                self.assertEqual(self.execute()["turns"], 1)
+                self.assertEqual(len(self.events("experiment.computed")), 1)
+                self.assertEqual(
+                    len(self.events("budget.consumed")),
+                    1 + int(kind != "scheduler.decision"),
+                )
+
+    def test_interrupted_checkpoint_stays_queued(self):
+        self.setup_study(["a"], 1, "S1", turns=2)
+        self.create()
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("""CREATE TRIGGER lose_cut BEFORE INSERT ON event WHEN NEW.kind='study.checkpoint'
+                        BEGIN SELECT RAISE(ABORT,'checkpoint'); END""")
+        self.call("drain", fails=True)
+        self.assertEqual(self.call("inspect")["status"], "created")
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("DROP TRIGGER lose_cut")
+        self.assertEqual(self.execute()["status"], "suspended")
+        self.assertEqual(len(self.events("study.checkpoint")), 1)
+        self.assertFalse(self.raw)
+        self.assertEqual(self.execute()["turns"], 2)

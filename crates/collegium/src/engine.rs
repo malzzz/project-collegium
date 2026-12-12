@@ -241,6 +241,9 @@ pub(crate) fn settle_one(
             json!({"reported":outcome.usage,"excess":overshoot}),
         );
     }
+    if outcome.series_limit && w.status != "overrun" {
+        w.status = "series_limit".into();
+    }
     if overshoot > 0 || outcome.mismatch {
         w.status = "overrun".into();
     }
@@ -291,7 +294,7 @@ pub(crate) fn settle_one(
         }
     } else {
         a.failures += 1;
-        let mut retry = a.failures <= w.config.limits.retries;
+        let mut retry = !outcome.series_limit && a.failures <= w.config.limits.retries;
         if outcome.length
             && let Some(s) = &w.config.study
         {
@@ -402,7 +405,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 None,
                 json!({"action":action,"id":key}),
             );
-            if w.status == "overrun" {
+            if matches!(w.status.as_str(), "overrun" | "series_limit") {
                 continue;
             }
             match action.as_str() {
@@ -430,6 +433,10 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
             } else if w.round >= until || w.agents.values().all(|a| a.inactive() || a.suspended) {
                 w.status = "suspended".into();
             }
+        }
+        if w.status == "running" && !runtime.can_admit()? {
+            w.status = "series_limit".into();
+            log.system("series.exhausted", json!({"requests":w.requests}));
         }
         if w.status != "running" {
             if w.status == "suspended" {
@@ -505,6 +512,9 @@ pub(crate) fn interrupted(w: &World, events: &[crate::store::Event]) -> Vec<Outc
                     && e.cause.as_ref() == Some(&t.id)
                     && e.data["metrics"]["finish"] == "length"
             }),
+            series_limit: events
+                .iter()
+                .any(|e| e.kind == "series.denied" && e.cause.as_ref() == Some(&t.id)),
             sent: events
                 .iter()
                 .any(|e| e.kind == "provider.dispatch" && e.cause.as_ref() == Some(&t.id)),

@@ -33,6 +33,7 @@ pub struct Job<'a> {
 #[derive(Debug, Default)]
 pub struct Outcome {
     pub sent: bool,
+    pub series_limit: bool,
     pub length: bool,
     pub mismatch: bool,
     pub storage_failure: bool,
@@ -43,6 +44,9 @@ pub struct Outcome {
     pub elapsed_ms: u64,
 }
 pub trait Runtime {
+    fn can_admit(&self) -> Result<bool> {
+        Ok(true)
+    }
     async fn execute(&self, db: &Store, job: Job<'_>) -> Outcome;
 }
 
@@ -296,7 +300,21 @@ impl Pi {
                 "measured input outside grant"
             );
             ensure!(!job.halt.get(), "dispatch revoked");
-            entry = Some(p.reserve(&self.stage, &t.id, raw, count, job.model.output)?);
+            match p.reserve(&self.stage, &t.id, raw, count, job.model.output) {
+                Ok(key) => entry = Some(key),
+                Err(err) if p.iib && err.downcast_ref::<rusqlite::Error>().is_none() => {
+                    out.series_limit = true;
+                    job.halt.set(true);
+                    db.raw(
+                        &t.actor,
+                        "series.denied",
+                        &t.id,
+                        json!({"stage":self.stage,"output":job.model.output,"input":count}),
+                    )?;
+                    return Err(err);
+                }
+                Err(err) => return Err(err),
+            }
         }
         let preflight_us = provider::micros(prep);
         let txn = Instant::now();
@@ -455,6 +473,11 @@ fn usage(sse: &str) -> Option<(u64, u64)> {
         })
 }
 impl Runtime for Pi {
+    fn can_admit(&self) -> Result<bool> {
+        self.phase
+            .as_ref()
+            .map_or(Ok(true), |p| p.can_admit(&self.stage))
+    }
     async fn execute(&self, db: &Store, job: Job<'_>) -> Outcome {
         let start = Instant::now();
         let mut out = Outcome::default();

@@ -113,7 +113,7 @@ fn controls(db: &Store, w: &mut World, log: &mut Log) -> Result<()> {
             None,
             json!({"action":action,"id":key}),
         );
-        if w.status == "overrun" {
+        if matches!(w.status.as_str(), "overrun" | "series_limit") {
             continue;
         }
         match action.as_str() {
@@ -146,7 +146,7 @@ fn controls(db: &Store, w: &mut World, log: &mut Log) -> Result<()> {
 
 fn finish(db: &Store, w: &mut World, before: &mut Value, mut log: Log) -> Result<()> {
     ensure!(w.pending.is_empty(), "cannot close with outstanding work");
-    if w.status != "overrun"
+    if !matches!(w.status.as_str(), "overrun" | "series_limit")
         && let Some(status) = w.drain.take()
     {
         w.status = status;
@@ -296,7 +296,7 @@ pub async fn run(
 ) -> Result<World> {
     ensure!(
         matches!(w.status.as_str(), "created" | "running" | "suspended")
-            || (w.status == "overrun" && !w.pending.is_empty()),
+            || (matches!(w.status.as_str(), "overrun" | "series_limit") && !w.pending.is_empty()),
         "run is terminal"
     );
     let mut before = serde_json::to_value(&w)?;
@@ -305,7 +305,7 @@ pub async fn run(
         "run.started",
         json!({"from":w.status,"provenance":crate::provenance()?}),
     );
-    if w.status != "overrun" {
+    if !matches!(w.status.as_str(), "overrun" | "series_limit") {
         w.status = "running".into();
     }
     for (id, a) in &w.agents {
@@ -350,8 +350,14 @@ pub async fn run(
     let mut active = 0;
     loop {
         controls(db, &mut w, &mut log)?;
-        let closing = w.drain.is_some()
-            || w.status == "overrun"
+        let capacity = runtime.can_admit()?;
+        if !capacity && jobs.is_empty() && w.status == "running" && w.drain.is_none() {
+            w.status = "series_limit".into();
+            log.system("series.exhausted", json!({"requests":w.requests}));
+        }
+        let closing = !capacity
+            || w.drain.is_some()
+            || matches!(w.status.as_str(), "overrun" | "series_limit")
             || halt.get()
             || w.requests >= w.config.limits.requests;
         if !closing {
