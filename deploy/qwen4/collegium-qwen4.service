@@ -1,0 +1,26 @@
+[Unit]
+Description=Collegium Qwen4 synthetic research inference
+
+[Service]
+Type=simple
+WorkingDirectory=%h/collegium-q4
+ExecStart=/usr/bin/env -i HOME=%h/collegium-q4 PATH=/usr/bin:/bin CUDA_VISIBLE_DEVICES=0 %h/collegium-q4/build/bin/llama-server \
+    --model /bulk/shared/models/gguf/collegium/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+    --alias collegium-qwen4-3260a77d --host %t/collegium-qwen4/server.sock --cors-origins localhost --no-agent --log-verbosity 3 --offline --no-ui --no-mmproj \
+    --parallel 4 --ctx-size 49152 --no-kv-unified --no-context-shift --cache-ram 0 --cache-type-k q8_0 --cache-type-v q8_0 \
+    --flash-attn on --fit off --n-gpu-layers all --batch-size 1024 --ubatch-size 256 --threads 12 --threads-batch 16 \
+    --jinja --reasoning-format deepseek --n-predict 1536 --timeout 75 --metrics --no-warmup \
+    --temp 1 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1 --presence-penalty 0
+Restart=no
+NoNewPrivileges=yes
+UMask=0077
+RuntimeDirectory=collegium-qwen4
+RuntimeDirectoryMode=0700
+LimitCORE=0
+TimeoutStopSec=40
+KillSignal=SIGINT
+MemoryMax=64G
+TasksMax=256
+
+[Install]
+WantedBy=default.target

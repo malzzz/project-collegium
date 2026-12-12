@@ -1,0 +1,32 @@
+{
+  "alias": "collegium-qwen4-3260a77d",
+  "transport": "ssh-unix",
+  "port": 19436,
+  "engine": "ggml-org/llama.cpp",
+  "engine_revision": "a96a04da020c5ca9bc881d9752d67d409436295a",
+  "build": "b1-a96a04d",
+  "server_sha256": "c8d55716bbe963f1897ebb31c652bef9e3f559d3edfdd74516cd3bbcc21b923f",
+  "service_sha256": "3c6baa50ed9041d9f7d95238ca13ec1c8b1760a6b4f27214f4872bf1fe76f67b",
+  "cuda": "12.8.93",
+  "driver": "580.196.07",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "reference": "Qwen/Qwen4-35B-A3B",
+  "reference_card_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF",
+  "weights_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "quant": "GGUF UD-Q4_K_M",
+  "shards": [
+    {"bytes": 23664328800, "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"},
+    {"bytes": 11520258240, "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"}
+  ],
+  "tokenizer": "embedded GGUF gpt2 qwen4 BPE, vocab 248320, add_bos=false",
+  "tokenizer_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "template_sha256": "529011739d28ea415eb66acad3f93e30e7b62c1b6706b90958ed8519efeb53c3",
+  "template": "embedded Jinja",
+  "parser": "llama.cpp common chat, compact thinking and Qwen tools",
+  "reasoning_format": "deepseek",
+  "slot_tokens": 12288,
+  "slots": 4,
+  "kv": "q8_0 K and V, separate, cache-ram=0, no shift",
+  "server_defaults": {"temperature":1, "top_p":0.95, "top_k":20, "min_p":0, "presence_penalty":0, "repeat_penalty":1, "n_predict":1536}
+}
