@@ -112,3 +112,15 @@ Build a single offline HTML file with `python3 experiments/iic0/viewer.py "$R/ne
 For the second-world diagnostics, interface.py takes the private series root, one action and --case i1 or --case i2. The cases action rebuilds the two original nonpublication records. The prepare action creates the three prospective cuts and is for a new authorized reproduction only. It refuses to replace any existing arm. The verify action checks the source heads, exact opening request equality under the two original schemas, and equality after removing only the single changed tool from the clarified arm. No action calls a model.
 
 The R2 check in reasoning_case.py accepts the same root and either prepare for a new prospective cut or verify for an existing branch. The original failed preparations are not provider attempts. Observe them with the source event history and the corresponding absence of cost. The supplementary branch must locate the original reasoning field at the next serialized boundary and in the actual engine render.
+
+### Closure and timing evidence
+
+The Mac server emits explicit reasoning-block closure markers. Run deploy/mac/reasoning.py via stdin in the private deployment directory with the exact server names. No raw log, reasoning or model text is copied. Keep the resulting files under private. The single-slot processes must have served no other clients. The audit requires a one-to-one prompt match, strictly increasing local task IDs, matching allowances and release positions on all known-usage requests, and no truncation. A new process incarnation requires separate evidence.
+
+```sh
+ssh malzzz@macpro 'cd ~/collegium-c0-deep && python3 - deep' <deploy/mac/reasoning.py >"$R/private/deep-closures.json"
+ssh malzzz@macpro 'cd ~/collegium-c0-mac && python3 - mac0 mac1 mac2 mac3' <deploy/mac/reasoning.py >"$R/private/mac-closures.json"
+python3 experiments/iic0/closures.py "$R" "$R/closures.csv"
+```
+
+Only capture to new paths on a fresh experiment. On the completed data use the existing files and --check. Counter snapshots use physical.py --authorize-read --backend PROFILE --snapshot start or end. Store the buffered sample.py records under private as deep-samples.jsonl and mac-samples.jsonl. The operator recorded the preflight counters for the first worker and independently checked the remaining idle starts. Intervals from the sampler start later than loading. Resident memory includes shared mappings. Free device memory includes display use. Neural attention quality cannot be inferred from slot allocation, high cache reuse or throughput.
