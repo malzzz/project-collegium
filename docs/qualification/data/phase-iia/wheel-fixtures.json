@@ -1,0 +1,46 @@
+[
+  {
+    "seed": 811,
+    "channel": "isolated",
+    "verified": "1ace521d60df09f8128843c255b987c3d7ca42a1ebaf5da0494aa4570d25d857",
+    "statements": 32,
+    "supported": 16,
+    "exclusions": 8,
+    "repetitions": 8,
+    "trajectories": 20,
+    "claims": 6
+  },
+  {
+    "seed": 811,
+    "channel": "group",
+    "verified": "195ffbcb2b044075cc08c29cf0dda78ea1fa2e974459eebcc4e262541ec33c03",
+    "statements": 48,
+    "supported": 16,
+    "exclusions": 8,
+    "repetitions": 24,
+    "trajectories": 20,
+    "claims": 8
+  },
+  {
+    "seed": 10019,
+    "channel": "isolated",
+    "verified": "7f947587cf8fbf67aabc0d9f871c0893aa3e7333f2ba85d0b81061d3e35916ad",
+    "statements": 32,
+    "supported": 16,
+    "exclusions": 8,
+    "repetitions": 8,
+    "trajectories": 20,
+    "claims": 6
+  },
+  {
+    "seed": 10019,
+    "channel": "group",
+    "verified": "6bf2b44994d0213af3e49e1a1eff49e8e5662b17b1063c807c33d14d6e92c8fe",
+    "statements": 48,
+    "supported": 16,
+    "exclusions": 8,
+    "repetitions": 24,
+    "trajectories": 20,
+    "claims": 8
+  }
+]

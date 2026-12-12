@@ -44,6 +44,14 @@ const specs: Record<string, [string, Schema]> = {
     "Record an objective, hypothesis, revision, investigation, question, abandoned, observation, or note. Use ref for revisions.",
     obj({ kind: id, text, ref: opt(id) }),
   ],
+  trajectory: [
+    "Run a fresh hidden-wheel trajectory. word is 1..64 characters from T,A,B. Returns the reset bit followed by one sensor bit per operation.",
+    obj({ word: str({ minLength: 1, maxLength: 64 }) }),
+  ],
+  discover: [
+    "Submit a partial transition table. operation A or B. kind map asserts targets, exclude rules them out. Provide eight targets in state order 0..7. Use -1 for unknown. Cite trajectory artifact IDs in evidence.",
+    obj({ operation:id, kind:id, targets:arr(int({minimum:-1,maximum:7}),{minItems:8,maxItems:8}),evidence:arr(id,{minItems:1,maxItems:24}) }),
+  ],
   compute: [
     "Run synthetic Python 3.12 with np (NumPy), sp (SymPy), math, statistics, random and a seed. Optional authorized artifact IDs map to contents in inputs. Print results. 2 CPU seconds, 512 MiB, 4096 bytes per stream. Next receipt gives the recorded status and artifact.",
     obj({ script: str({ minLength: 1, maxLength: 4096 }), artifacts: opt(arr(id, {maxItems: 4})), seed: opt(unsigned) }),

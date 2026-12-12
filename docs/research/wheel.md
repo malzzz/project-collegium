@@ -1,0 +1,15 @@
+# wheel-8-v1
+
+A finite-state transducer has eight hidden states, labelled by the number of ticks from reset. T increments modulo eight. Each of A and B applies a fixed, independently generated permutation. The sensor returns one bit at reset and one after every operation. A word of length 1–64 always begins from reset. Order matters in compositions. An observation of an A or B followed by no ticks typically leaves four target states possible.
+
+## Generation
+
+Use SHA-256 on ASCII strings with unsigned decimal indices and seed. The low four bits of the first byte of the hash of `wheel-8-v1:<seed>:sensor` select a ring. Use 00010111 for values 0–7 or 00011101 for values 8–15 and rotate left by the value modulo eight. Both are binary de Bruijn cycles of order three. To make each table, sort states 0–7 by the digest of `wheel-8-v1:<seed>:<operation>:<state>` (ascending bytes, ties by state). The resulting vector gives targets in source order. The labels denote separate operations. Two independently generated tables could coincide.
+
+## Discoveries and evidence
+
+Each action has 8! possibilities before observations. The researcher can calibrate by ticking seven times and reading all eight bits. Given a known source, the next three bits beginning with the destination's sensor bit identify the destination uniquely. Ticks provide this window without changing the hidden permutation. Researchers can instead reason from collision classes, use permutation constraints, test compositions or refute candidates. Partial results for different source states combine.
+
+The discover tool submits one eight-entry table with −1 for unknowns. Kind map proposes transitions. Kind exclude rules individual targets out. Each entry is graded separately. An explicit direct witness requires accessible trajectory artifacts with a calibration prefix and the prefix T repeated i times followed by the tested operation and TT for source i. Correct inferences with different proofs can be correct without satisfying this sufficient witness rule. Exclusions and partial maps are separate metrics. A supported statement has a key (kind, operation, source, target). Repetition does not earn additional credit. All sixteen supported positive edges are needed to describe the device fully. The evaluator operates offline and the institution receives only a proposal ID.
+
+Run `python3 experiments/hidden_wheel.py "$BIN" runs/new-wheel`. Two fixture researchers specialize on different operations, propose partial maps and exclusions, then complete their tables. The connected control exchanges evidence and submits the peer's table. The decoder sees only the request. A final ATBTAB measurement checks composition. An independent Python implementation reconstructs the device, replays every trajectory and decodes cited triples to verify every statement. Seeds 811 and 10019 test the scripted control. The separately authorized single-researcher pilot uses seed 51283 with only three grants, scoped to the first three sources of A. This protocol tests the instrument and partial credit. Its direct-witness rule biases the task toward calibration experiments.

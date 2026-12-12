@@ -138,6 +138,7 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
     );
     match name {
         "journal" => journal(w, t, args, log),
+        "trajectory" | "discover" => crate::wheel::apply(w, t, name, args, log),
         "compute" => crate::computation::compute(w, t, args, log),
         "probe" | "claim" | "review" => crate::science::apply(w, t, name, args, log),
         "remember" | "recall" | "archive" | "retrieve" => {

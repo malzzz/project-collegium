@@ -66,6 +66,12 @@ fn plan(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             ));
         }
     }
+    if prompt["protocol"] == crate::wheel::VERSION {
+        return crate::fixture_wheel::actions(prompt, body)
+            .into_iter()
+            .filter(|(name, _)| enabled(name))
+            .collect();
+    }
     if prompt["protocol"] == "kernel-control" && enabled("compute") {
         return vec![(
             "compute",

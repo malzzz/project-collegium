@@ -179,6 +179,7 @@ def designs():
         "q2": single(True),
         "q3": pair(),
         "q4": federation(),
+        "wheel": wheel(),
     }
 
 
@@ -349,4 +350,38 @@ def federation():
         transfer_limit=2 * cap,
         explore_every=2,
     )
+    return cfg
+
+
+def wheel():
+    import sys
+
+    sys.path.insert(0, str(ROOT / "experiments"))
+    from hidden_wheel import OBJECTIVE, VERSION
+
+    cfg = design(
+        "Wheel-pilot",
+        3,
+        [
+            dict(
+                id="observer",
+                profile="lab",
+                remit="Identify A on source states 0,1 and 2.",
+            )
+        ],
+        {
+            "lab": profile(
+                "trajectory compute discover journal",
+                "You have three turns. On turn 0 take a seven-T calibration and three trajectories testing "
+                "A on sources 0,1,2 and ending TT. On turn 1 use the receipts to infer the three transitions. "
+                "Use compute if useful. By turn 2 submit discover kind map with operation A and 8 targets "
+                "ordered by source, -1 for unknown. Cite the four trajectory artifact IDs in evidence. "
+                "Do not invent unmeasured entries. Do not repeat a submitted claim.",
+            )
+        },
+        seed=51283,
+        output=1152,
+        thinking=450,
+    )
+    cfg.update(evaluation=VERSION, objective=OBJECTIVE)
     return cfg

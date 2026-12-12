@@ -143,8 +143,23 @@ pub struct Config {
     pub initial: Map<Value>,
 }
 pub const TOOLS: &[&str] = &[
-    "journal", "probe", "claim", "review", "send", "allocate", "direct", "remember", "recall",
-    "retrieve", "archive", "attend", "search", "rest", "compute",
+    "journal",
+    "probe",
+    "claim",
+    "review",
+    "send",
+    "allocate",
+    "direct",
+    "remember",
+    "recall",
+    "retrieve",
+    "archive",
+    "attend",
+    "search",
+    "rest",
+    "compute",
+    "trajectory",
+    "discover",
 ];
 pub fn valid_id(s: &str) -> bool {
     !s.is_empty()

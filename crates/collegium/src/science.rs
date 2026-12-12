@@ -116,6 +116,9 @@ pub fn apply(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log)
     }
 }
 pub fn evaluate(w: &World) -> Result<Value> {
+    if w.config.evaluation == crate::wheel::VERSION {
+        return crate::wheel::evaluate(w);
+    }
     ensure!(
         w.config.evaluation == VERSION,
         "no evaluator for this protocol"

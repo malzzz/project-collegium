@@ -1,0 +1,1 @@
+{"branches": 15, "duplicates": 0, "expected": 1588, "failed": 5, "generations": 109, "identities": 28, "local_usage": [267910, 33039], "mismatch": 0, "mismatch_fields": {}, "missing": 0, "observation_digest": "8cc2df11f33669e4e4fce2d7b899853d7acf4201683d4af2e4e8da71497d3c3a", "observed_usage": [267910, 33039], "seen": 1588, "sessions": 11, "traces": 203, "unknown": 2}
