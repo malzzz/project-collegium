@@ -62,6 +62,7 @@ def counters(path, rows):
         if r["prompt"] is not None
     )
     return dict(
+        origin=path.get("origin", "operator"),
         start=lo + 1,
         end=hi,
         active_ms=path["active_ms"],
@@ -165,6 +166,9 @@ def curves(summary, history):
             fresh=c.get("fresh"),
             cached=c.get("cached"),
             output=c["output"],
+            reported_input=c["reported_input"],
+            charged_output=c["output_charged"],
+            unknown_so_far=c["unknown"],
             occupancy_ms=c["occupancy_ms"],
             supported=r["supported"],
             recoverable=r["recoverable"],
@@ -175,7 +179,7 @@ def curves(summary, history):
             actor_unfiled=r["unfiled"],
             context=r["cost"]["logical"],
             fresh_input=r["cost"].get("fresh"),
-            generated=r["cost"]["output"],
+            generated=None if r["cost"]["unknown"] else r["cost"]["output"],
             history=r["history"],
             retained=r["retained"],
             worker=r["worker"],
@@ -357,12 +361,18 @@ def series(base, archive=None, final=False, reproduce=False):
         )
         timings = [
             counters(json.loads(t.read_text()), rows)
-            for t in sorted(path.parent.glob(f"{name}.*.timing"))
+            for t in sorted(
+                [
+                    *path.parent.glob(f"{name}.*.timing"),
+                    *path.parent.glob(f"{name}.*.interruption"),
+                ]
+            )
         ]
+        timings.sort(key=lambda x: x["start"])
         for t in timings:
             out["intervals"].append(dict(run=name, **t))
         require(
-            set(range_entries(timings)) == {r["entry"] for r in unique},
+            sorted(range_entries(timings)) == sorted(r["entry"] for r in unique),
             f"missing operator interval {name}",
         )
         runs[name] = dict(
@@ -382,7 +392,9 @@ def series(base, archive=None, final=False, reproduce=False):
             total=summary["full_resource"],
             evidence_graph=metrics["graph_digest"],
             queue=metrics["ready_to_settle_ms"],
-            peak=metrics["worker_peak"],
+            peak=metrics["worker_peak"]
+            if not summary["effects"].get("owner_loss")
+            else None,
             max_bypasses=metrics["max_bypasses"],
             distinct_journal_hypotheses=metrics["distinct_hypothesis_texts"],
             trials_jaccard=metrics["mean_trial_jaccard"],
@@ -425,17 +437,18 @@ def series(base, archive=None, final=False, reproduce=False):
             dict(
                 run=segments[t["entry"]],
                 **t,
+                status=row["status"],
                 ttft_us=info.get("ttft_us"),
-                duration_us=info["elapsed_us"],
+                duration_us=info.get("elapsed_us"),
                 prompt_ms=timings.get("prompt_ms"),
                 prefill_tps=timings.get("prompt_per_second"),
                 decode_ms=timings.get("predicted_ms"),
                 decode_tps=timings.get("predicted_per_second"),
                 cache=timings.get("cache_n"),
                 fresh=timings.get("prompt_n"),
-                reasoning_bytes=info["reasoning_bytes"],
-                visible_bytes=info["visible_bytes"],
-                finish=info["finish"],
+                reasoning_bytes=info.get("reasoning_bytes"),
+                visible_bytes=info.get("visible_bytes"),
+                finish=info.get("finish"),
             )
         )
     out["performance"] = perf

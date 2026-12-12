@@ -248,7 +248,9 @@ def check_history(hist, rows, *, seen=None):
                 preflight_us=e["data"]["preflight_us"],
                 dispatch_us=(bucket["provider.response"] or [{}])[0].get("dispatch_us"),
                 queue_ms=bucket["scheduler.decision"][0]["wait_ms"],
-                grant_ms=bucket["budget.consumed"][0]["elapsed_ms"],
+                grant_ms=bucket["budget.consumed"][0]["elapsed_ms"]
+                if bucket["worker.finished"]
+                else None,
             )
         )
     return meters, charges

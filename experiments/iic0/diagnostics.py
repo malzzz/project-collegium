@@ -359,6 +359,7 @@ def evaluate(path, ledger):
             retry=int(bucket["budget.reserved"][0]["retry"] > 0),
         )
         d["recovered"] = d["retry"] * int(success)
+        d["owner_loss"] = int(row["status"] == "lost")
         d["file_attempts"] = sum(c["name"] in ("claim", "discover") for c in calls)
         d["denied_filings"] = sum(
             c["tool"] in ("claim", "discover") for c in bucket["tool.denied"]

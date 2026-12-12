@@ -544,6 +544,8 @@ def project(events, manifest=None, details=False):
                 "measured_input": number(d.get("measured_input")),
                 "estimated_input": number(d.get("estimated_input")),
             }
+            if meta.get("phase") == "ii-c0" and reply is None:
+                gen.update(lost_reply=1, timing_basis="through_owner_reconciliation")
             yield generation(
                 trace,
                 parent,
