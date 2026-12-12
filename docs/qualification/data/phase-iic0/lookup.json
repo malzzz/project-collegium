@@ -1,0 +1,58 @@
+[
+  {
+    "rows": 32,
+    "aggregate": [
+      32,
+      480000,
+      28800,
+      703680,
+      0,
+      0
+    ],
+    "median_us": 2638,
+    "p95_us": 2761,
+    "plan": "SCAN entries"
+  },
+  {
+    "rows": 128,
+    "aggregate": [
+      128,
+      1920000,
+      115200,
+      2814720,
+      0,
+      0
+    ],
+    "median_us": 10883,
+    "p95_us": 11929,
+    "plan": "SCAN entries"
+  },
+  {
+    "rows": 256,
+    "aggregate": [
+      256,
+      3840000,
+      230400,
+      5629440,
+      0,
+      0
+    ],
+    "median_us": 24892,
+    "p95_us": 28248,
+    "plan": "SCAN entries"
+  },
+  {
+    "rows": 256,
+    "aggregate": [
+      256,
+      3840000,
+      230400,
+      5629440,
+      0,
+      0
+    ],
+    "median_us": 36,
+    "p95_us": 38,
+    "plan": "SCAN entries USING COVERING INDEX metering"
+  }
+]

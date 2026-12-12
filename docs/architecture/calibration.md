@@ -1,0 +1,41 @@
+# II-C.0 · Pricing and eligible history
+
+[Design decision](../adr/006-calibration.md) · [Experimental design](../research/phase-iic0.md) · [Original provider contract](provider.md) · [Visibility and interruption](asynchronous.md)
+
+## Scopes
+
+A profile chooses a fixed server build and physical placement. The operator provides one protected Unix socket per placement. Each Mac process has one slot. The deep profile is a single process using all four GPUs. Only an active calibrated profile can select the corresponding worker through an operator-supplied map. The isolated Pi and computation environments receive neither a socket nor credentials. The measured profiles are explicitly authorized with the phase ledger and --allow-loopback. The campaign uses the stock checkpoint throughout.
+
+The opt-in study.calibration path currently supports O0 and O1 on S1 with blinded balances. This is the declared subject calibration. All prior managerial, wave and allowance controls retain their own admission and exposure semantics. Counterfactual edits to history or the discover interface require an explicit calibration. Each child is a standalone copy of a verified, quiescent committed prefix. The v3 phase file and telemetry outbox remain outside all copies.
+
+## Request flow
+
+1. The owner selects one eligible identity and fund and freezes its scientific view. A preliminary budget.reserved hold charges maximum completion plus the smallest positive input count. This suffices to prepare a request only. There is at most one outstanding ticket per agent. No free claim on another actor's protected balance exists. The stated model.input remains the largest configuration allowance.
+2. A disposable Pi AgentSession produces one intercepted HTTP request. It must match its hook, tool grant, projected earlier turns, receipt and selected injections. The broker sends identical bytes to the non-generating chat counter. A count error or insufficient context precludes generation.
+3. Under the single writer, the broker's quote increases the hold by measured input minus one. A budget.priced record binds the count, serialized digest, purse, and new cap in a state.commit. Only after the commit can the waiting request proceed. Independent workers can have outstanding quotes. Cancel before pricing or insufficient funds denies the increase. A denial creates no model spend. The selected fund cannot silently change after rendering. A small residual protected balance can therefore reject a proposed turn even if a different purse would suffice. The pilot sizes each purse separately. A failed grant follows the declared retry rule.
+4. Using a separate, exclusively locked SQLite series, reserve measured inclusive input, maximum output, one attempt, the pinned deadline and the physical slot. Check all active intervals and remaining wall time again at this point. Write the institutional dispatch before the HTTP generation. A real POST has both an institutional and a series record, except for explicitly direct instrument controls, which receive series authorization only. Output credits/refunds apply after reported usage. Both scopes price the same work. Do not add the totals together.
+5. On interruption before dispatch, refund the institutional hold including a confirmed quote. The series can retain a reservation after loss between its commit and the local dispatch. On unknown usage after dispatch, retain the full priced cap and deadline. Store time in integer milliseconds. Raw timings and counts remain local. Empty, inconsistent or negative token reports are never normalized to free work. A prompt-count disagreement or overrun fences further requests. Already authorized calls can still finish. The audit checks phase and event evidence separately.
+6. Each v3 generating invocation opens a session before binding or using model clients and closes after settlement. An unclosed session blocks admission. Recovery requires the original backend, idle slot and queue counters, and expiry of unknown grants. It charges time up to recovery and preserves lost reservation charges. Normal close uses at least the measured monotonic duration. The wall check requires the remaining request deadline plus 30 s for local work. This is an admission fence, not a hard real-time operating system guarantee. Server caches, unmatched external use, clocks and the time to kill a hung process are outside the restoration contract. After a disconnect confirm the worker is idle. A seal prevents further sessions and inserts. Do not open another ledger to work around a limit.
+
+Large response text on SQLite overflow pages can make a polling aggregate expensive. The calibration path creates one covering index for the metering fields at a clean start. [Synthetic reproduction](../../experiments/iic0/lookup.py) constructs temporary payloads, measures the same sums before and after and checks equality. No index migration touches the older ledgers.
+
+## History contract
+
+A turn is one committed Pi input, its transient injections, assistant output, tool calls and staged acknowledgements. A subsequent state supplies actual receipts, including denied tools. Unsettled or rejected generation attempts are separate evidence. No transcript is invented for a rejected batch. A failed turn does not acknowledge its mail. An exposure can therefore recur on a retry. Decisions, budget changes, unselected mail, latent truth, evaluation, other workspaces and supervisor-only logs are outside the conversation.
+
+| Condition | Prospective provider context |
+| --- | --- |
+| M0 | All previously committed turns. Preserve chronological mail and memory injections and prior reasoning when the server retains it. Explicit personal recall is available. No automatic memory injection. |
+| M1 | Last three complete committed turns, current state and current injections. |
+| M2 | Last eight complete committed turns, current state and current injections. |
+| M3 | One Pi compaction at the chosen cut using at most the three most recent private journal records. Keep subsequent turns. |
+| M4 | M3 plus recent permitted records from the scoped memory selector at every grant. |
+| M5 | M0 with additional recall denied. Previously observed evidence remains eligible. |
+
+These are turn windows, not token windows. New history branches start on an M0 parent. M3 and M4 require a nonempty past. No treatment deletes receipts or changes permission to retrieve an artifact. Even a short window retains the current assignment, latest receipt, an index of up to 16 workspace handles and permitted mailbox handles. These alternate paths matter to interpretation.
+
+Pi's context hook is transient. Save the successful turn's selected injections independently and restore them immediately after that turn's state and before its assistant reply on the wire. Pi may add empty system registration messages internally. They are folded into one system instruction and the active tool schemas. The transport verifies ordered states, visible and reasoning fields, staged results, IDs and parsed action arguments. It logs context.projected. A verifier reconstructs these checks against the frozen input, and the independent audit compares subsequent histories to raw provider responses and committed receipts. A separate, non-generating replay uses /apply-template and /tokenize on the pinned engine. Report any template formatting differences explicitly. The Jinja template renders tool syntax rather than a verbatim HTTP body. These checks do not observe intermediate activations or establish attention, understanding or deterministic generation.
+
+## Telemetry
+
+The existing [sidecar](tracing.md) uses the v4 per-observation environment and metadata mapping documented in the [Langfuse ingestion guide](https://langfuse.com/integrations/native/opentelemetry/migration-to-v4). The environment is collegium-ii-c0. The delivery journal, trace hierarchy, hashed identity, acknowledgement, readback and content filtering rules are unchanged. The new metadata covers backend, model manifest, placement, requested effort, allowance, horizon, task, seed, history projection, exposure, organizational treatment, actual charges and separately observed usage. Cold worker, quote and copy events are distinguished. All analysis of raw content runs locally.

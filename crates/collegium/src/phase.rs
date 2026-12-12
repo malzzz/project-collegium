@@ -247,10 +247,19 @@ impl Phase {
                 "active or interrupted calibration. Check service before recovery"
             );
             ensure!(self.wall_ready()?, "active wall limit or closed campaign");
+            // Only new v3 invocations. Old ledgers and existing entry rows are untouched.
+            // SQLite otherwise reads overflow pages containing the full prompts and SSEs
+            // on each scheduler poll to reach the usage fields after them.
             let start = Instant::now();
+            let started_ms = now();
+            self.db.execute_batch(
+                "CREATE INDEX IF NOT EXISTS metering ON entries(
+                source,worker,ended,measured,prompt,completion,maximum,deadline,started,overrun
+            );",
+            )?;
             self.db.execute(
                 "INSERT INTO sessions(backend,started) VALUES (?,?)",
-                params![self.backend, now()],
+                params![self.backend, started_ms],
             )?;
             self.session = Some((self.db.last_insert_rowid(), start));
         }
@@ -561,6 +570,9 @@ mod calibration {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("cap");
         let mut p = series(dir.path())?;
+        let plan:String=p.db.query_row(
+            "EXPLAIN QUERY PLAN SELECT sum(max(measured,coalesce(prompt,measured))),sum(coalesce(completion,maximum)),sum(CASE WHEN completion IS NULL THEN deadline ELSE max(ended-started,1) END),sum(overrun),count(*)-count(ended) FROM entries",[],|r|r.get(3))?;
+        assert!(plan.contains("COVERING INDEX metering"), "{plan}");
         for i in 0..4 {
             p.reserve_at("community", "q", "{}", 200_000, 8192, i)?;
         }
