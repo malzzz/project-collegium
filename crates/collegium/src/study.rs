@@ -39,6 +39,8 @@ pub struct Allowances {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Study {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rules: Option<crate::institution::Rules>,
     pub stage: String,
     pub organization: String,
     #[serde(default)]
@@ -97,6 +99,24 @@ impl Study {
             matches!(self.organization.as_str(), "O0" | "O1" | "O2" | "O3" | "O4"),
             "invalid organization"
         );
+        if let Some(r) = &self.rules {
+            r.validate(c)?;
+        }
+        if self.organization == "O0" {
+            ensure!(
+                c.communication.channel == crate::config::Channel::Isolated
+                    && c.population
+                        .iter()
+                        .all(|p| c.profile(&p.id).role == Role::Researcher),
+                "O0 requires independent researchers"
+            );
+        }
+        if self.organization == "O1" {
+            ensure!(
+                c.population.iter().all(|p| !c.profile(&p.id).role.leads()),
+                "O1 must be leaderless"
+            );
+        }
         let a = &self.allowances;
         ensure!(
             a.agents

@@ -8,6 +8,7 @@ mod evidence_support;
 mod fixture;
 mod fixture_lab;
 mod fixture_wheel;
+mod institution;
 mod memory;
 mod phase;
 mod policy;

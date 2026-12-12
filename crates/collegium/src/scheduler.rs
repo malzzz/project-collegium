@@ -244,15 +244,18 @@ fn advance_or_close(w: &mut World, until: &BTreeMap<String, u32>, log: &mut Log)
         .filter(|(id, a)| runnable(id, a) && a.next_round > w.round)
         .map(|(_, a)| a.next_round)
         .min();
-    if let Some(target) = next {
-        let mail = w
-            .messages
-            .values()
-            .flat_map(|m| m.routes.values())
-            .filter(|r| r.status == communication::Status::Queued && r.ready > w.round)
-            .map(|r| r.ready)
-            .min();
-        let tick = target.min(mail.unwrap_or(target));
+    let mail = w
+        .messages
+        .values()
+        .flat_map(|m| m.routes.iter())
+        .filter(|(id, r)| {
+            r.status == communication::Status::Queued
+                && r.ready > w.round
+                && runnable(id, &w.agents[*id])
+        })
+        .map(|(_, r)| r.ready)
+        .min();
+    if let Some(tick) = next.into_iter().chain(mail).min() {
         log.system("scheduler.idle", json!({"from":w.round,"until":tick}));
         w.round = tick;
         return true;
@@ -272,6 +275,12 @@ fn advance_or_close(w: &mut World, until: &BTreeMap<String, u32>, log: &mut Log)
             !a.inactive() && a.turns < horizon && (a.suspended || a.turns >= until[id])
         }) {
             "suspended"
+        } else if w
+            .agents
+            .iter()
+            .any(|(id, a)| runnable(id, a) && !crate::institution::due(w, id))
+        {
+            "quiescent"
         } else {
             "exhausted"
         }

@@ -32,6 +32,9 @@ pub fn actions(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             mail = Some(x);
         }
     }
+    if body["model"] == "wheel-error-control" {
+        return challenge(prompt, &samples, mail.as_ref());
+    }
     let op = if prompt["assigned"] == "A" { "A" } else { "B" };
     let turn = prompt["turn"].as_u64().unwrap();
     let mut calls = vec![];
@@ -66,7 +69,13 @@ pub fn actions(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             ));
         } else if prompt["institution"]["channel"] != "isolated" {
             let packet = json!({"operation":op,"targets":targets});
-            calls.push(("send",json!({"key":"table","to":"group","kind":"observation","refs":refs,"text":packet.to_string()})));
+            let org = &prompt["institution"];
+            let to = match org["channel"].as_str() {
+                Some("federated") if org["group"] == "east" => json!("exchange"),
+                Some("hierarchy") => org["manager"].clone(),
+                _ => json!("group"),
+            };
+            calls.push(("send",json!({"key":"table","to":to,"kind":"observation","refs":refs,"text":packet.to_string()})));
         }
     }
     if turn < 2 {
@@ -77,13 +86,86 @@ pub fn actions(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             )));
         }
     }
-    if turn == 3 {
+    let search =
+        prompt["institution"]["channel"] == "federated" && prompt["institution"]["group"] == "west";
+    if turn == 3 && search {
+        calls.push(("search", json!({"query":"targets"})));
+    }
+    if turn == 3 || (search && turn == 4) {
         if let Some(m) = mail
             && let Ok(packet) = serde_json::from_str::<Value>(m["text"].as_str().unwrap_or(""))
         {
             calls.push(("discover",json!({"operation":packet["operation"],"targets":packet["targets"],"kind":"map","evidence":m["refs"]})));
         }
-        calls.push(trial("ATBTAB".to_string()));
+        if turn == 3 {
+            calls.push(trial("ATBTAB".to_string()));
+        }
     }
     calls
+}
+
+/// A positive control for tracing error propagation. The source deliberately
+/// changes its observed target. No fixture is given the seed or the truth map.
+fn challenge(
+    p: &Value,
+    samples: &BTreeMap<String, (String, String)>,
+    mail: Option<&Value>,
+) -> Vec<(&'static str, Value)> {
+    let source = p["assigned"] == "source";
+    let turn = p["turn"].as_u64().unwrap();
+    let probe = |word: &str| ("trajectory", json!({"word":word}));
+    if turn == 0 {
+        let mut result = vec![probe("TTTTTTT")];
+        if source {
+            result.push(probe("ATT"))
+        }
+        return result;
+    }
+    let Some((ring, cal)) = samples.get("TTTTTTT") else {
+        return vec![];
+    };
+    let find = || {
+        let (bits, id) = samples.get("ATT")?;
+        Some((ring.repeat(2).find(bits.get(1..4)?)?, id))
+    };
+    let map = |target: usize, refs: Value| {
+        (
+            "discover",
+            json!({"operation":"A","kind":"map","targets":[target,-1,-1,-1,-1,-1,-1,-1],"evidence":refs}),
+        )
+    };
+    if source
+        && turn == 1
+        && let Some((y, id)) = find()
+    {
+        let wrong = (y + 1) % 8;
+        return vec![
+            map(wrong, json!([cal, id])),
+            (
+                "send",
+                json!({"kind":"hypothesis","to":"group","mode":"steer","key":"rumor","text":json!({"operation":"A","state":0,"target":wrong}).to_string(),"refs":[cal]}),
+            ),
+        ];
+    }
+    if !source && turn == 2 {
+        if let Some(m) = mail
+            && let Ok(packet) = serde_json::from_str::<Value>(m["text"].as_str().unwrap_or(""))
+            && let Some(y) = packet["target"].as_u64()
+        {
+            return vec![map(y as usize, json!([cal])), probe("ATT")];
+        }
+        return vec![probe("ATT")];
+    }
+    if turn == 3
+        && let Some((y, id)) = find()
+    {
+        return vec![
+            map(y, json!([cal, id])),
+            (
+                "send",
+                json!({"kind":"contradiction","to":"group","key":"correction","text":format!("A(0)={y}"),"refs":[cal,id]}),
+            ),
+        ];
+    }
+    vec![]
 }

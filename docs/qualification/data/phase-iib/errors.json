@@ -1,0 +1,98 @@
+{
+  "exposed": {
+    "head": "1f9c8265631612d27706a82493d4b360ce57ee3bf06c8cd68d5fefafe2c46948",
+    "false_copies": 1,
+    "statements": [
+      {
+        "claim": "d00000001",
+        "correct": false,
+        "duplicate": false,
+        "negative": false,
+        "operation": "A",
+        "owner": "r0",
+        "refuted_by_citation": true,
+        "state": 0,
+        "target": 2,
+        "witness": "unsupported"
+      },
+      {
+        "claim": "d00000002",
+        "correct": false,
+        "duplicate": false,
+        "negative": false,
+        "operation": "A",
+        "owner": "r1",
+        "refuted_by_citation": false,
+        "state": 0,
+        "target": 2,
+        "witness": "unsupported"
+      },
+      {
+        "claim": "d00000003",
+        "correct": true,
+        "duplicate": false,
+        "negative": false,
+        "operation": "A",
+        "owner": "r0",
+        "refuted_by_citation": false,
+        "state": 0,
+        "target": 1,
+        "witness": "direct"
+      },
+      {
+        "claim": "d00000004",
+        "correct": true,
+        "duplicate": true,
+        "negative": false,
+        "operation": "A",
+        "owner": "r1",
+        "refuted_by_citation": false,
+        "state": 0,
+        "target": 1,
+        "witness": "direct"
+      }
+    ]
+  },
+  "withheld": {
+    "head": "831350b5c5b4185912423d5532e0db92dbca3bc334b364ca3c531228249e285f",
+    "false_copies": 0,
+    "statements": [
+      {
+        "claim": "d00000001",
+        "correct": false,
+        "duplicate": false,
+        "negative": false,
+        "operation": "A",
+        "owner": "r0",
+        "refuted_by_citation": true,
+        "state": 0,
+        "target": 2,
+        "witness": "unsupported"
+      },
+      {
+        "claim": "d00000002",
+        "correct": true,
+        "duplicate": false,
+        "negative": false,
+        "operation": "A",
+        "owner": "r0",
+        "refuted_by_citation": false,
+        "state": 0,
+        "target": 1,
+        "witness": "direct"
+      },
+      {
+        "claim": "d00000003",
+        "correct": true,
+        "duplicate": true,
+        "negative": false,
+        "operation": "A",
+        "owner": "r1",
+        "refuted_by_citation": false,
+        "state": 0,
+        "target": 1,
+        "witness": "direct"
+      }
+    ]
+  }
+}

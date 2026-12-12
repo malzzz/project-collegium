@@ -27,6 +27,7 @@ pub(crate) fn funding(w: &World, id: &str) -> Option<Fund> {
 }
 
 pub(crate) fn admit(w: &mut World, id: &str, fund: Fund, log: &mut Log) {
+    crate::institution::on_admit(w, id, log);
     let cap = study::cap(w, id);
     let a = w.agents.get_mut(id).unwrap();
     let p = &mut a.wallet;
@@ -70,7 +71,8 @@ fn reserve(w: &mut World, log: &mut Log) {
     let mut eligible = Vec::new();
     for id in &ids {
         let a = &w.agents[id];
-        if a.inactive() || a.suspended || a.next_round > w.round {
+        if a.inactive() || a.suspended || a.next_round > w.round || !crate::institution::due(w, id)
+        {
             continue;
         }
         if let Some(fund) = funding(w, id) {
@@ -90,7 +92,8 @@ fn reserve(w: &mut World, log: &mut Log) {
             break;
         }
         let a = &w.agents[id];
-        if a.inactive() || a.suspended || a.next_round > w.round {
+        if a.inactive() || a.suspended || a.next_round > w.round || !crate::institution::due(w, id)
+        {
             continue;
         }
         let Some(fund) = funding(w, id) else {
@@ -136,6 +139,9 @@ pub(crate) fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<boo
             }
         }
     }
+    if crate::institution::rules(&w.config).is_some_and(|r| r.social_actions > 0) {
+        prompt["circles"] = crate::institution::memberships(w, id);
+    }
     let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,
         "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":t.selected.iter().map(|mid|w.messages[mid].render(id)).chain(t.retrieved.iter().cloned()).collect::<Vec<_>>()});
     if l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every) {
@@ -173,8 +179,19 @@ pub async fn preview(mut w: World, pi: &crate::runtime::Pi) -> Result<serde_json
 
 fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
     assert_eq!(w.pending.len(), results.len());
+    let snapshot = crate::institution::rules(&w.config).map(|_| w.clone());
     for (ticket, outcome) in std::mem::take(&mut w.pending).into_iter().zip(results) {
-        settle_one(w, ticket, outcome, log, None, Default::default())?;
+        let mut view = snapshot.clone();
+        if let Some(v) = &mut view {
+            communication::acknowledge(
+                v,
+                &ticket.actor,
+                &ticket.selected,
+                &ticket.id,
+                &mut Log::default(),
+            );
+        }
+        settle_one(w, ticket, outcome, log, view.as_mut(), Default::default())?;
     }
     if w.agents
         .values()
@@ -448,10 +465,25 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 })
                 .map(|(_, a)| a.next_round)
                 .min();
-            if let Some(n) = next {
+            let mail = w.config.study.as_ref().and_then(|_| {
+                w.messages
+                    .values()
+                    .flat_map(|m| m.routes.values())
+                    .filter(|r| r.status == communication::Status::Queued && r.ready > w.round)
+                    .map(|r| r.ready)
+                    .min()
+            });
+            if let Some(n) = next.into_iter().chain(mail).min() {
                 let resume = n.min(until).min(w.config.limits.rounds);
                 log.system("round.idle", json!({"from":w.round,"until":resume}));
                 w.round = resume;
+            } else if w
+                .config
+                .population
+                .iter()
+                .any(|p| !crate::institution::due(&w, &p.id) && funding(&w, &p.id).is_some())
+            {
+                w.status = "quiescent".into();
             } else {
                 w.status = "exhausted".into();
             }

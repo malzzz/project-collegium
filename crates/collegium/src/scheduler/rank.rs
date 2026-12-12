@@ -52,7 +52,8 @@ pub(super) fn collect(
     for (ordinal, member) in w.config.population.iter().enumerate() {
         let id = &member.id;
         let a = &w.agents[id];
-        let blocked = a.inactive()
+        let blocked = !crate::institution::due(w, id)
+            || a.inactive()
             || a.suspended
             || a.next_round > w.round
             || a.turns >= until[id]

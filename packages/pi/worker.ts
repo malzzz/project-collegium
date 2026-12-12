@@ -52,6 +52,14 @@ const specs: Record<string, [string, Schema]> = {
     "Submit a partial transition table. operation A or B. kind map asserts targets, exclude rules them out. Provide eight targets in state order 0..7. Use -1 for unknown. Cite trajectory artifact IDs in evidence.",
     obj({ operation:id, kind:id, targets:arr(int({minimum:-1,maximum:7}),{minItems:8,maxItems:8}),evidence:arr(id,{minItems:1,maxItems:24}) }),
   ],
+  manage: [
+    "For formal managers only. Set a direct report's one-grant priority (action priority, integer 0..3), or recommend continue, terminate, collaborate or review. Recommendations never cancel or authorize spending.",
+    obj({ action: id, target: id, priority: opt(unsigned), reason: text }),
+  ],
+  relate: [
+    "Voluntary actions only. Advertise interests, propose collaboration, recommend a coordinator or request_review by action advertise, propose, recommend or request_review with target and reason. To accept or decline use the exposed mail ID as proposal. Use form to create a circle, propose with circle to invite, leave with circle to depart. No authority changes.",
+    obj({ action: id, reason: text, target: opt(id), circle: opt(id), proposal: opt(id), refs: opt(arr(id)) }),
+  ],
   allowance: [
     "Recommend a larger completion maximum for your next turn only, subject to policy and available funds. This is not a grant.",
     obj({tokens:unsigned,reason:text}),

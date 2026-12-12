@@ -137,6 +137,8 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
         "tool disabled"
     );
     match name {
+        "manage" => crate::institution::manage(w, t, args, log),
+        "relate" => crate::institution::relate(w, t, args, log),
         "journal" => journal(w, t, args, log),
         "trajectory" | "discover" => crate::wheel::apply(w, t, name, args, log),
         "allowance" => crate::study::recommend(w, t, args, log),
@@ -196,7 +198,12 @@ fn checked_effect(
     let args = &intent["args"];
     let id = &t.actor;
     if name == "compute" {
-        let output = computed.ok_or_else(|| eyre::eyre!("missing prepared result"))??;
+        let output = if let Some(result) = computed {
+            result?
+        } else {
+            ensure!(!view.asynchronous(), "missing prepared result");
+            crate::computation::prepare(view, t, args)?
+        };
         return crate::computation::commit(w, t, output, log);
     }
     if matches!(name, "recall" | "retrieve") {
@@ -211,6 +218,26 @@ fn checked_effect(
             view.round,
             log,
         );
+    }
+    if let Some(circle) = args["to"].as_str().and_then(|v| v.strip_prefix("circle:")) {
+        ensure!(
+            w.governance.circles.get(circle) == view.governance.circles.get(circle),
+            "stale circle"
+        );
+    }
+    if name == "relate" {
+        if let Some(g) = args["circle"].as_str() {
+            ensure!(
+                view.governance.circles.get(g) == w.governance.circles.get(g),
+                "stale membership"
+            );
+        }
+        if let Some(mid) = args["proposal"].as_str() {
+            ensure!(
+                view.governance.proposals.contains_key(mid),
+                "proposal absent at admission"
+            );
+        }
     }
     if name == "attend" {
         let key = args["id"].as_str().unwrap_or_default();
@@ -286,6 +313,18 @@ pub fn apply_at(
             json!({"tool":name,"call":intent["call"],"ok":false,"error":e.to_string()})
         }
     };
+    if w.config.study.is_some() && w.config.profile(id).role.leads() {
+        let args = &intent["args"];
+        let target = if args["to"].is_string() {
+            &args["to"]
+        } else {
+            &args["target"]
+        };
+        let data = json!({"tool":name,"action":args["action"],"target":target,"ok":receipt["ok"],"call":intent["call"],
+            "redundant":receipt["result"]["redundant"]==true||receipt["result"]["duplicate"]==true,
+            "message":receipt["result"]["message"],"reason":args["reason"],"amount":args["amount"]});
+        log.record(id, "management.decision", &t.id, data);
+    }
     log.record(
         id,
         if receipt["ok"] == true {

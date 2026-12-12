@@ -66,7 +66,7 @@ fn plan(prompt: &Value, body: &Value) -> Vec<(&'static str, Value)> {
             ));
         }
     }
-    if prompt["protocol"] == crate::wheel::VERSION {
+    if prompt["protocol"] == crate::wheel::VERSION && prompt["role"] == "researcher" {
         return crate::fixture_wheel::actions(prompt, body)
             .into_iter()
             .filter(|(name, _)| enabled(name))

@@ -112,6 +112,7 @@ class Async(Study):
 
     def test_manager_cannot_confiscate_reserved_tokens_or_double_spend(self):
         self.setup_study(["a", "m", "b"], schedule="S1", turns=1)
+        self.config["study"]["organization"]="O2"
         self.config["limits"]["total_tokens"] = 30000
         self.config["allocation"].update(managed=True, transfer_limit=5000)
         self.config["profiles"]["leader"] = dict(

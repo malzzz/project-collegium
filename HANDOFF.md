@@ -45,3 +45,7 @@ For the complete fixture suite, use `scripts/qualify-iia.sh runs/new-acceptance`
 One writer owns each active institution. Keep the original shared phase ledger on every measured call. See [interruption handling](docs/architecture/recovery.md) and [live tracing](docs/architecture/tracing.md). A phase recovery can close expired reservations only on a verified idle server. It never returns uncertain charges. A process exit or a terminal status alone cannot establish a scientific result. Review failed agents, tool denials, available evidence and independent scores.
 
 The original [Phase I report](docs/qualification/phase-i.md), [architecture](docs/architecture/institution.md), [runtime decision](docs/adr/001-runtime.md) and [bilinear protocol](docs/research/discovery.md) remain the fixture baseline. Do not infer model capability from fixture controls or statistical significance from a single trained institution.
+
+## II-B progress
+
+Q6 complete using the ebdebe0 clean binary. 20 attempts, 602 unique verified live observations. M2–M3 implemented including experiment-level recovery and versioned circles. Use the dedicated credential-free Unix forward and II-B ledger only. The snapshots in runs/phase-iib/q6 are closed, and the fixture matrix and error controls live under runs/phase-iib/{matrix,errors}. Proceed to M4 before additional live pilots. Preserve the original phase-ii-a user unit. See docs/research/phase-iib.md for ceilings.

@@ -71,7 +71,7 @@ def evaluate(seed, records, claims):
             )
             mode = (
                 "direct"
-                if state in direct
+                if witnessed and state in direct
                 else "indirect"
                 if witnessed
                 else "unsupported"
@@ -87,7 +87,12 @@ def evaluate(seed, records, claims):
                     negative=exclude,
                     correct=correct,
                     witness=mode,
-                    duplicate=key in seen,
+                    duplicate=witnessed and key in seen,
+                    refuted_by_citation=(
+                        candidates[state] == (guess,)
+                        if exclude
+                        else guess not in candidates[state]
+                    ),
                 )
             )
             if correct and witnessed:

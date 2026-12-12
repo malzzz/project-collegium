@@ -90,6 +90,8 @@ pub struct World {
     pub control: i64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub drain: Option<String>,
+    #[serde(default, skip_serializing_if = "crate::institution::Governance::empty")]
+    pub governance: crate::institution::Governance,
     pub lineage: Value,
     pub provenance: Value,
 }
@@ -158,6 +160,7 @@ impl World {
             artifacts,
             control: 0,
             drain: None,
+            governance: Default::default(),
             lineage: Value::Null,
             provenance,
         })
@@ -187,6 +190,25 @@ impl World {
                         .values()
                         .all(|a| a.turns <= self.config.limits.rounds),
                 "asynchronous cap exceeded"
+            );
+        }
+        if let Some(r) = crate::institution::rules(&self.config) {
+            let g = &self.governance;
+            ensure!(
+                g.actions.values().map(|v| *v as u64).sum::<u64>() == g.version
+                    && g.actions.values().all(|v| *v <= r.social_actions)
+                    && g.circles.len() <= r.circles
+                    && g.circles.values().all(|m| m.len() <= r.social_capacity
+                        && m.iter().all(|id| self.agents.contains_key(id)))
+                    && g.wakes.values().all(|n| *n <= r.wakes_per_agent)
+                    && self.messages.values().all(|m| m.routes.len() <= r.fanout)
+                    && self
+                        .messages
+                        .values()
+                        .map(|m| m.routes.len())
+                        .sum::<usize>()
+                        <= r.total_routes,
+                "institutional governance invariant"
             );
         }
         let mut total = self.unassigned;

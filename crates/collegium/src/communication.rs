@@ -5,7 +5,7 @@ use crate::{
     state::World,
     store::{Log, hash, now},
 };
-use eyre::{Result, bail, ensure};
+use eyre::{Result, bail, ensure, eyre};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::cmp::Reverse;
@@ -70,8 +70,11 @@ impl Message {
 }
 
 pub fn linked(c: &Config, from: &str, to: &str) -> bool {
-    if from == to {
+    if from == to || c.communication.channel == Channel::Isolated {
         return false;
+    }
+    if let Some(edges) = crate::institution::rules(c).and_then(|r| r.edges.as_ref()) {
+        return edges.iter().any(|[a, b]| a == from && b == to);
     }
     let a = c.member(from);
     let b = c.member(to);
@@ -138,7 +141,9 @@ pub fn publish(
                 | "request"
                 | "experiment"
                 | "validation"
-        ) || (direct && kind == "objective"),
+        ) || (direct && kind == "objective")
+            || (crate::institution::rules(&w.config).is_some()
+                && matches!(kind, "collaboration" | "review_request")),
         "invalid message kind"
     );
     ensure!(
@@ -182,10 +187,26 @@ pub fn publish(
     } else {
         0
     };
+    let circle = if let Some(name) = to.strip_prefix("circle:") {
+        let members = w
+            .governance
+            .circles
+            .get(name)
+            .ok_or_else(|| eyre!("circle unavailable"))?;
+        ensure!(members.contains(id), "not a member");
+        Some(members)
+    } else {
+        None
+    };
     for member in &c.population {
         let target = &member.id;
         let same_group = member.group.is_some() && member.group == c.member(id).group;
-        if (target == to || to == "all" || (to == "group" && same_group)) && linked(c, id, target) {
+        if (target == to
+            || to == "all"
+            || (to == "group" && same_group)
+            || circle.is_some_and(|m| m.contains(target)))
+            && linked(c, id, target)
+        {
             routes.insert(
                 target.clone(),
                 Route::new(w.round.saturating_add(1).saturating_add(delay)),
@@ -193,6 +214,19 @@ pub fn publish(
         }
     }
     ensure!(exchange || !routes.is_empty(), "no permitted route");
+    if let Some(rules) = crate::institution::rules(&w.config) {
+        let total: usize = w.messages.values().map(|m| m.routes.len()).sum();
+        ensure!(
+            routes.len() <= rules.fanout && total + routes.len() <= rules.total_routes,
+            "fanout quota"
+        );
+        log.record(
+            id,
+            "message.fanout",
+            ticket,
+            json!({"message":mid,"count":routes.len(),"total":total+routes.len()}),
+        );
+    }
     let m = Message {
         id: mid.clone(),
         order,
@@ -225,10 +259,13 @@ pub fn publish(
 }
 
 pub fn deliver(w: &mut World, log: &mut Log) {
+    let rules = crate::institution::rules(&w.config);
     for m in w.messages.values_mut() {
         for (id, r) in &mut m.routes {
             if r.status == Status::Queued && r.ready <= w.round {
-                r.status = if m.mode == "passive" && !r.requested {
+                r.status = if (m.mode == "passive" || rules.is_some_and(|v| v.request_only))
+                    && !r.requested
+                {
                     Status::Stored
                 } else {
                     Status::Delivered
@@ -239,12 +276,38 @@ pub fn deliver(w: &mut World, log: &mut Log) {
                     &m.id,
                     json!({"round":w.round,"status":r.status}),
                 );
+                if let Some(rules) = rules
+                    && w.governance
+                        .notified
+                        .entry(id.clone())
+                        .or_default()
+                        .insert(m.id.clone())
+                {
+                    let a = w.agents.get_mut(id).unwrap();
+                    if rules.wake_on.contains(&m.kind) {
+                        let n = w.governance.wakes.entry(id.clone()).or_default();
+                        let reason = if a.inactive() || a.suspended {
+                            "inactive"
+                        } else if w.pending.iter().any(|t| &t.actor == id) {
+                            "active"
+                        } else if a.next_round <= w.round {
+                            "ready"
+                        } else if *n >= rules.wakes_per_agent {
+                            "quota"
+                        } else {
+                            *n += 1;
+                            a.next_round = w.round;
+                            "arrival"
+                        };
+                        log.record(id,"message.wake",&m.id,json!({"reason":reason,"granted":reason=="arrival","count":*n,"round":w.round}));
+                    }
+                }
                 if r.status == Status::Stored {
                     log.record(
                         id,
                         "attention.decision",
                         &m.id,
-                        json!({"action":"store","reason":"passive"}),
+                        json!({"action":"store","reason":if m.mode=="passive"{"passive"}else{"request_only"}}),
                     );
                 }
             }
@@ -366,17 +429,34 @@ pub fn search_at(
         "exchange disabled"
     );
     let mut found = vec![];
+    let rules = crate::institution::rules(&w.config);
+    let mut remaining = rules.map_or(usize::MAX, |r| {
+        r.total_routes
+            .saturating_sub(w.messages.values().map(|m| m.routes.len()).sum())
+    });
     for m in w.messages.values_mut() {
         if m.to != "exchange" || m.sender == id || m.round >= frontier || m.routes.contains_key(id)
         {
             continue;
         }
-        if channel == Channel::Federated && !linked(&w.config, &m.sender, id) {
+        if (channel == Channel::Federated || rules.is_some_and(|r| r.edges.is_some()))
+            && !linked(&w.config, &m.sender, id)
+        {
             continue;
         }
         if !m.text.to_lowercase().contains(&query.to_lowercase()) {
             continue;
         }
+        if remaining == 0 || rules.is_some_and(|r| m.routes.len() >= r.fanout) {
+            log.record(
+                id,
+                "message.route_denied",
+                ticket,
+                json!({"id":m.id,"reason":"fanout quota"}),
+            );
+            continue;
+        }
+        remaining -= 1;
         let mut route = Route::new(w.round.saturating_add(1));
         route.requested = true;
         m.routes.insert(id.into(), route);

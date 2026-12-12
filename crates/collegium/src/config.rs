@@ -159,6 +159,8 @@ pub const TOOLS: &[&str] = &[
     "attend",
     "search",
     "rest",
+    "manage",
+    "relate",
     "allowance",
     "compute",
     "trajectory",
