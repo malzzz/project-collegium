@@ -6,7 +6,9 @@ mod engine;
 mod fixture;
 mod fixture_lab;
 mod memory;
+mod phase;
 mod policy;
+mod provider;
 mod runtime;
 mod science;
 mod state;
@@ -32,6 +34,18 @@ struct Cli {
 enum Action {
     /// Check the installed Pi versions, sandbox and worker protocol without inference.
     Doctor,
+    /// Create a separate qualification ledger once, outside experiment branches.
+    PhaseInit { manifest: PathBuf },
+    /// Show conservative cumulative trained-model admission and observed usage.
+    PhaseStatus,
+    /// Explicit direct HTTP controls. Use --db for the shared phase ledger.
+    ProviderProbe {
+        batch: PathBuf,
+        #[arg(long, default_value_t = 1)]
+        slots: usize,
+        #[arg(long)]
+        allow_loopback: bool,
+    },
     /// Validate a definition and initialize a new, exclusive experiment database.
     Create { config: PathBuf },
     /// Execute until suspension or the first terminal limit.
@@ -42,6 +56,9 @@ enum Action {
         /// Allow explicitly configured unauthenticated 127.0.0.1 inference.
         #[arg(long)]
         allow_loopback: bool,
+        /// Required for measured model profiles. Shared by all runs and forks.
+        #[arg(long)]
+        phase: Option<PathBuf>,
     },
     /// Show summary, agent ID, agents, budget, usage, pending, messages, artifacts, claims, memories, config or state.
     Inspect {
@@ -131,6 +148,23 @@ async fn main() -> Result<()> {
     let cli = Cli::parse();
     let path = &cli.db;
     let result = match cli.command {
+        Action::PhaseInit { manifest } => {
+            phase::Phase::init(path, serde_json::from_slice(&fs::read(manifest)?)?)?
+        }
+        Action::PhaseStatus => phase::Phase::open(path)?.status()?,
+        Action::ProviderProbe {
+            batch,
+            slots,
+            allow_loopback,
+        } => {
+            ensure!(allow_loopback, "direct probe requires --allow-loopback");
+            provider::probes(
+                &phase::Phase::open(path)?,
+                serde_json::from_slice(&fs::read(batch)?)?,
+                slots,
+            )
+            .await?
+        }
         Action::Doctor => {
             let pi = runtime::Pi::new(&root(), false)?;
             let result = tokio::time::timeout(
@@ -167,6 +201,7 @@ async fn main() -> Result<()> {
         }
         Action::Run {
             rounds,
+            phase,
             allow_loopback,
         } => {
             let _guard = Store::lock(path)?;
@@ -176,7 +211,15 @@ async fn main() -> Result<()> {
                 allow_loopback || w.config.models.values().all(|m| m.loopback_port.is_none()),
                 "local inference requires --allow-loopback"
             );
-            let pi = runtime::Pi::new(&root(), allow_loopback)?;
+            let mut pi = runtime::Pi::new(&root(), allow_loopback)?;
+            if w.config.models.values().any(|m| m.llama.is_some()) {
+                let p = phase::Phase::open(
+                    &phase.ok_or_else(|| eyre::eyre!("measured profile requires --phase"))?,
+                )?;
+                pi.bind_phase(p, &w.config).await?;
+            } else {
+                ensure!(phase.is_none(), "phase ledger requires a measured profile");
+            }
             summary(&engine::run(&db, &pi, rounds).await?)
         }
         action @ (Action::Consolidate | Action::Assign { .. }) => {

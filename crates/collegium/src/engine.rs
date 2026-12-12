@@ -119,7 +119,15 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) {
         };
         log.record(id,"budget.consumed",&t.id,json!({"spent":spent,"fund":t.fund,"source":source,"usage":outcome.usage,
             "refund":refund,"overshoot":overshoot,"elapsed_ms":outcome.elapsed_ms,"communication":!t.selected.is_empty()}));
-        if overshoot > 0 {
+        if outcome.mismatch {
+            log.record(
+                id,
+                "budget.measurement_mismatch",
+                &t.id,
+                json!({"reported":outcome.usage,"excess":overshoot}),
+            );
+        }
+        if overshoot > 0 || outcome.mismatch {
             w.status = "overrun".into();
         }
         if let Some(mut result) = outcome.result.take() {
@@ -222,6 +230,11 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 sent: events
                     .iter()
                     .any(|e| e.kind == "provider.dispatch" && e.cause.as_ref() == Some(&t.id)),
+                mismatch: events.iter().any(|e| {
+                    e.kind == "provider.response"
+                        && e.cause.as_ref() == Some(&t.id)
+                        && e.data["mismatch"] == true
+                }),
                 usage: events
                     .iter()
                     .find(|e| e.kind == "provider.response" && e.cause.as_ref() == Some(&t.id))

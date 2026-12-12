@@ -34,3 +34,7 @@ No endpoint for trained-model inference was authorized. The optional loopback tr
 ## Local evidence
 
 On the original workstation, ignored runs/phase-i contains 20 verified databases under discovery, branch, matched and matched-9191. For example use `"$COLLEGIUM_BIN" --db runs/phase-i/branch/withheld.sqlite trace m00000002`. These files are optional and are excluded from Git. For the additional equal-grant series use `python3 experiments/matched.py "$COLLEGIUM_BIN" runs/new-matched`. It is separate from the six-round acceptance script. See [the engineering report](docs/qualification/phase-i.md).
+
+## II-A operator notes
+
+The deployed user unit and private socket are described in [deploy/qwen4](deploy/qwen4/README.md). The original qualification ledger is runs/phase-iia/phase.sqlite. Inspect with `collegium --db runs/phase-iia/phase.sqlite phase-status`. Preserve this file across direct tests, runs and branches. A live invocation needs the configured socket, --phase and --allow-loopback. No implicit inference in design generators. Initial Q0 data are local to runs/phase-iia/q0.

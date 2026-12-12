@@ -36,7 +36,9 @@ pub fn verify(events: &[Event]) -> Result<World> {
     let mut deliveries = BTreeSet::new();
     let mut examined = BTreeSet::new();
     let mut exposures = BTreeSet::new();
-    let mut provider = BTreeSet::new();
+    let mut provider = BTreeMap::new();
+    let mut entries = BTreeSet::new();
+    let mut measurements = BTreeMap::new();
     for e in events {
         let actor = e.actor.as_deref().unwrap_or_default();
         let id = e.cause.as_deref().unwrap_or_default();
@@ -46,11 +48,32 @@ pub fn verify(events: &[Event]) -> Result<World> {
                 grants.insert(id, (actor, d["cap"].as_u64())).is_none(),
                 "reused grant {id}"
             ),
+            "provider.measured" => ensure!(
+                measurements.insert(id, e).is_none(),
+                "duplicate measurement"
+            ),
             "provider.dispatch" => {
                 ensure!(
                     grants.get(id).is_some_and(|(a, _)| *a == actor),
                     "dispatch without matching reservation"
                 );
+                if let Some(entry) = d["entry"].as_i64() {
+                    let count = measurements
+                        .get(id)
+                        .ok_or_else(|| eyre!("unmeasured live dispatch"))?;
+                    ensure!(
+                        entries.insert(entry)
+                            && count.actor == e.actor
+                            && count.data["sha256"] == d["sha256"]
+                            && count.data["input"] == d["measured_input"]
+                            && d["measured_input"].as_u64() <= d["input_cap"].as_u64()
+                            && d["input_cap"]
+                                .as_u64()
+                                .and_then(|n| n.checked_add(d["output_cap"].as_u64()?))
+                                == grants[id].1,
+                        "invalid measured dispatch"
+                    );
+                }
                 let raw = d["body"].as_str().ok_or_else(|| eyre!("missing body"))?;
                 ensure!(
                     hash(raw) == d["sha256"] && wires.insert(id, e).is_none(),
@@ -58,7 +81,10 @@ pub fn verify(events: &[Event]) -> Result<World> {
                 );
             }
             "provider.response" => ensure!(
-                wires.contains_key(id) && provider.insert(id),
+                wires
+                    .get(id)
+                    .is_some_and(|r| r.actor == e.actor && r.data["entry"] == d["entry"])
+                    && provider.insert(id, e).is_none(),
                 "unmatched response"
             ),
             "budget.consumed" => {
@@ -74,6 +100,19 @@ pub fn verify(events: &[Event]) -> Result<World> {
                 ensure!(
                     d["refund"] == cap.saturating_sub(n) && d["overshoot"] == n.saturating_sub(cap),
                     "charge does not reconcile"
+                );
+                let usage = provider.get(id).map_or(&Value::Null, |r| &r.data["usage"]);
+                let debit = if usage.is_null() {
+                    if wires.contains_key(id) { cap } else { 0 }
+                } else {
+                    usage[0]
+                        .as_u64()
+                        .and_then(|i| i.checked_add(usage[1].as_u64()?))
+                        .ok_or_else(|| eyre!("invalid usage"))?
+                };
+                ensure!(
+                    *usage == d["usage"] && n == debit,
+                    "usage does not reconcile"
                 );
                 *spent.entry(actor).or_insert(0u64) += n;
             }
@@ -95,7 +134,7 @@ pub fn verify(events: &[Event]) -> Result<World> {
                     .ok_or_else(|| eyre!("missing exposure position"))?
                     as usize;
                 ensure!(
-                    provider.contains(id)
+                    provider.contains_key(id)
                         && dispatch.actor == e.actor
                         && dispatch.data["sha256"] == d["request_sha256"]
                         && body["messages"][pos]["content"] == d["rendered"],
@@ -112,7 +151,7 @@ pub fn verify(events: &[Event]) -> Result<World> {
             }
             "agent.response" => {
                 ensure!(
-                    provider.contains(id) && charged.contains(id),
+                    provider.contains_key(id) && charged.contains(id),
                     "orphan response"
                 );
                 for m in d["exposures"]

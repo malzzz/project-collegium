@@ -1,0 +1,267 @@
+"""No deployment access. A disposable counted endpoint exercises the exact Pi path."""
+
+import hashlib
+import json
+import sqlite3
+import threading
+from contextlib import closing
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from test_cli import Harness
+
+
+def stream(mode):
+    usage = {
+        "prompt_tokens": 70,
+        "completion_tokens": 31,
+        "total_tokens": 101,
+        "prompt_tokens_details": {"cached_tokens": 60},
+        "completion_tokens_details": {"reasoning_tokens": 16},
+    }
+    if mode == "mismatch":
+        usage.update(prompt_tokens=71, total_tokens=102)
+    if mode == "usage-conflict":
+        usage["total_tokens"] = 102
+    if mode == "unknown-usage":
+        usage = None
+    values = []
+
+    def add(delta, finish=None):
+        v = {
+            "id": "test",
+            "model": "mock-q",
+            "object": "chat.completion.chunk",
+            "choices": [{"index": 0, "delta": delta, "finish_reason": finish}],
+        }
+        if finish:
+            v["usage"] = usage
+        values.append("data: " + json.dumps(v) + "\n\n")
+
+    add({"role": "assistant", "reasoning_content": "deliberation fixture"})
+    for i in range(2 if mode in ("double", "same-id", "mixed") else 1):
+        name = (
+            "not_a_tool"
+            if mode == "bad-name" or (i == 1 and mode == "mixed")
+            else "journal"
+        )
+        raw = {
+            "malformed": '{"kind":"note","text":"repair"',
+            "missing": '{"kind":"note"}',
+            "extra": '{"kind":"note","text":"x","invalid":true}',
+        }.get(mode, '{"kind":"note","text":"observed"}')
+        call_id = "same" if mode == "same-id" else f"call{i}"
+        add(
+            {
+                "tool_calls": [
+                    dict(
+                        index=i,
+                        id=call_id,
+                        type="function",
+                        function=dict(name=name, arguments=raw[:5]),
+                    )
+                ]
+            }
+        )
+        add({"tool_calls": [dict(index=i, function=dict(arguments=raw[5:]))]})
+    add({}, "length" if mode == "length" else "tool_calls")
+    if mode != "cut":
+        values.append("data: [DONE]\n\n")
+    return "".join(values).encode()
+
+
+class Measured(Harness):
+    def setUp(self):
+        super().setUp()
+        self.modes = []
+        self.measured = []
+        self.sent = []
+        self.context = 1000
+        self.ledger = self.tmp / "phase.sqlite"
+        self.count = 70
+        owner = self
+
+        class Service(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def reply(self, d):
+                body = d if isinstance(d, bytes) else json.dumps(d).encode()
+                self.send_response(200)
+                self.send_header(
+                    "Content-Type",
+                    "text/event-stream" if isinstance(d, bytes) else "application/json",
+                )
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_GET(self):
+                if self.path == "/props":
+                    self.reply(
+                        dict(
+                            model_alias="mock-q",
+                            total_slots=4,
+                            chat_template="pinned",
+                            default_generation_settings={"n_ctx": owner.context},
+                            build_info="b1-abcdef0",
+                        )
+                    )
+                else:
+                    self.send_error(404)
+
+            def do_POST(self):
+                raw = self.rfile.read(int(self.headers["Content-Length"]))
+                if self.path == "/v1/chat/completions/input_tokens":
+                    owner.measured.append(raw)
+                    self.reply({"input_tokens": owner.count})
+                elif self.path == "/v1/chat/completions":
+                    owner.sent.append(raw)
+                    mode = owner.modes.pop(0)
+                    if mode == "busy":
+                        self.send_error(503)
+                    else:
+                        self.reply(stream(mode))
+                else:
+                    self.send_error(404)
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), Service)
+        self.srv = srv
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        threading.Thread(
+            target=lambda: srv.serve_forever(poll_interval=0.04), daemon=True
+        ).start()
+        manifest = self.tmp / "manifest"
+        manifest.write_text(
+            json.dumps(
+                dict(
+                    alias="mock-q",
+                    port=srv.server_port,
+                    slot_tokens=1000,
+                    engine_revision="abcdef01234567",
+                    weights_revision="098765432100",
+                    transport="loopback",
+                    template_sha256=hashlib.sha256(b"pinned").hexdigest(),
+                )
+            )
+        )
+        digest = self.call("phase-init", manifest, db=self.ledger)["manifest_sha256"]
+        self.config["models"]["fixture"].update(
+            id="mock-q",
+            input=80,
+            output=200,
+            temperature=1,
+            loopback_port=srv.server_port,
+            llama=dict(
+                effort="low",
+                thinking_tokens=100,
+                seed=123,
+                preserve_thinking=True,
+                manifest_sha256=digest,
+                top_k=20,
+                top_p=0.95,
+                presence_penalty=0,
+            ),
+        )
+        self.config["population"] = self.config["population"][:1]
+        self.config["limits"].update(rounds=1, retries=0)
+
+    def execute(self, *modes):
+        self.modes.extend(modes)
+        self.create()
+        result = self.call("run", "--phase", self.ledger, "--allow-loopback")
+        self.assertEqual(self.call("verify")["summary"], result)
+        self.assertEqual(len(self.sent), len(modes))
+        return result
+
+    def test_bytes_do_not_control_measured_admission(self):
+        self.assertEqual(self.execute("double")["turns"], 1)
+        self.assertEqual(self.measured, self.sent)
+        self.assertGreater(len(self.sent[0]) / 4, 80)
+        self.assertEqual(len(self.events("tool.executed")), 2)
+        self.assertEqual(self.events("budget.consumed")[0]["data"]["spent"], 101)
+        self.assertEqual(self.events("budget.consumed")[0]["data"]["refund"], 179)
+        metrics = self.events("provider.response")[0]["data"]["metrics"]
+        self.assertGreater(metrics["reasoning_bytes"], 0)
+        self.assertEqual(
+            metrics["usage"]["completion_tokens_details"]["reasoning_tokens"], 16
+        )
+        self.assertEqual(
+            json.loads(self.sent[0])["chat_template_kwargs"]["reasoning_effort"], "low"
+        )
+        self.assertEqual(
+            self.call("phase-status", db=self.ledger)["charged"][:3], [1, 70, 31]
+        )
+
+    def test_requires_pin_and_explicit_authority(self):
+        self.create()
+        self.assertIn("--phase", self.call("run", "--allow-loopback", fails=True))
+        self.context += 1
+        self.assertIn(
+            "mismatch",
+            self.call("run", "--allow-loopback", "--phase", self.ledger, fails=True),
+        )
+        self.assertFalse(self.sent)
+
+    def test_admission_refused_before_generation(self):
+        self.count = 81
+        self.assertEqual(self.execute()["spent"], 0)
+        self.assertFalse(self.events("provider.dispatch"))
+        self.assertEqual(self.call("phase-status", db=self.ledger)["charged"], [0] * 4)
+
+    def test_usage_discrepancy_stops_following_wave(self):
+        self.config["limits"]["rounds"] = 2
+        self.assertEqual(self.execute("mismatch")["status"], "overrun")
+        self.assertFalse(self.events("tool.executed"))
+        self.assertEqual(
+            self.call("phase-status", db=self.ledger)["overspent_attempts"], 1
+        )
+
+    def test_charge_failed_attempts_before_new_grant(self):
+        self.config["limits"]["retries"] = 2
+        r = self.execute("busy", "cut", "ok")
+        self.assertEqual(r["spent"], 280 * 2 + 101)
+        s = self.call("phase-status", db=self.ledger)
+        self.assertEqual(s["charged"][:3], [3, 210, 431])
+        self.assertEqual(s["unknown"], 2)
+        self.assertEqual(len(self.events("tool.executed")), 1)
+        self.assertEqual(len(self.events("provider.failed")), 2)
+
+    def test_inconsistent_or_missing_usage(self):
+        self.config["limits"]["retries"] = 1
+        self.assertEqual(self.execute("unknown-usage", "usage-conflict")["spent"], 560)
+        self.assertFalse(self.events("tool.executed"))
+
+    def test_invalid_tool_batches_are_atomic(self):
+        cases = [
+            "malformed",
+            "missing",
+            "bad-name",
+            "same-id",
+            "mixed",
+            "length",
+            "extra",
+        ]
+        self.config["limits"].update(retries=len(cases) - 1, requests=len(cases))
+        self.assertEqual(self.execute(*cases)["spent"], len(cases) * 101)
+        self.assertFalse(self.events("tool.executed"))
+
+    def test_unavailable_server(self):
+        self.create()
+        self.srv.shutdown()
+        self.srv.server_close()
+        self.call("run", "--phase", self.ledger, "--allow-loopback", fails=True)
+        self.assertFalse(self.events("provider.dispatch"))
+        self.assertEqual(self.call("inspect")["status"], "created")
+
+    def test_phase_limit_applies_to_next_institution(self):
+        # Inject exhausted operator budget before deployment. No generation should occur.
+        with closing(sqlite3.connect(self.ledger)) as db:
+            db.execute("""INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline)
+                         VALUES(1,'direct','lost','{}','test',1,64000,75000)""")
+            db.commit()
+        self.assertEqual(self.execute()["spent"], 0)
+        self.assertIn(
+            "phase admission", self.events("attempt.failed")[0]["data"]["error"]
+        )
+        self.assertEqual(self.call("phase-status", db=self.ledger)["pending"], 1)

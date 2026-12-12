@@ -15,7 +15,10 @@ import { arr, int, obj, opt, type Schema, str } from "@earendil-works/pi-schema"
 interface Grant {
   entries: FileEntry[];
   tools: string[];
-  model: { id: string; input: number; output: number; temperature: number };
+  model: { id: string; input: number; output: number; temperature: number;
+    llama?: { effort: string; seed: number; thinking_tokens: number; preserve_thinking: boolean;
+      top_p: number; top_k: number; presence_penalty: number }
+  };
   instruction: string;
   prompt: string;
   injections: string[];
@@ -82,7 +85,10 @@ const specs: Record<string, [string, Schema]> = {
     obj({ rounds: unsigned }),
   ],
 };
+const moduleReady = performance.now();
 async function main(job: Grant) {
+  let restored = 0;
+  let restoreMs = 0;
   const cwd = process.cwd();
   const dir = "/tmp/pi";
   const runtime = await ModelRuntime.create({
@@ -124,7 +130,10 @@ async function main(job: Grant) {
     ) {
       throw Error("ungranted request or hooks did not match transport");
     }
-    await emit({ kind: "request", body: init.body });
+    await emit({ kind: "request", body: init.body, timings: {
+      module_ms: moduleReady, prepare_ms: performance.now() - moduleReady,
+      entries: restored, restore_ms: restoreMs,
+    } });
     const reply = await receive();
     if (typeof reply.sse !== "string") throw Error("broker refused inference");
     return new Response(reply.sse, { status: 200, headers: { "Content-Type": "text/event-stream" } });
@@ -163,6 +172,24 @@ async function main(job: Grant) {
             temperature,
           } as Record<string, unknown>;
           delete body.max_completion_tokens;
+          // Keep the generic SDK reasoning mapper off. Pin this serving template
+          // explicitly and require the Rust grant to match every option.
+          const q = job.model.llama;
+          if (q) {
+            Object.assign(body, {
+              stream_options: { include_usage: true },
+              chat_template_kwargs: {
+                enable_thinking: q.effort !== "off",
+                reasoning_effort: q.effort,
+                preserve_thinking: q.preserve_thinking,
+              },
+              reasoning_budget_tokens: q.thinking_tokens,
+              seed: q.seed, top_p: q.top_p, top_k: q.top_k, min_p: 0,
+              presence_penalty: q.presence_penalty, repeat_penalty: 1,
+              cache_prompt: true,
+            });
+            delete body.reasoning_effort;
+          }
           hookBody = JSON.parse(JSON.stringify(body));
           return body;
         });
@@ -170,6 +197,7 @@ async function main(job: Grant) {
     ],
   });
   await resourceLoader.reload();
+  const restoreStart = performance.now();
   const manager = SessionManager.inMemory(cwd, undefined, job.entries.length ? job.entries : undefined);
   if (job.compact) manager.appendCompaction(job.compact.summary, null, job.compact.tokens);
   const intents: object[] = [];
@@ -208,11 +236,16 @@ async function main(job: Grant) {
   try {
     if (!isDeepStrictEqual(session.getActiveToolNames().sort(), [...job.tools].sort()))
       throw Error("tool drift");
+    restored = job.entries.length;
+    restoreMs = performance.now() - restoreStart;
     await session.prompt(job.prompt);
     const last = session.messages.findLast((m) => m.role === "assistant");
     if (!last || requests !== 1 || !["stop", "toolUse"].includes(last.stopReason)) {
       throw Error("Pi turn failed: " + (last?.errorMessage ?? last?.stopReason ?? "no assistant"));
     }
+    const calls = last.content.filter(c => c.type === "toolCall");
+    if (calls.length !== intents.length || new Set(calls.map(c => c.id)).size !== calls.length ||
+        calls.some(c => !c.id || !c.name)) throw Error("incomplete or duplicate tool batch");
     await emit({
       kind: "complete",
       entries: [manager.getHeader(), ...manager.getEntries()],

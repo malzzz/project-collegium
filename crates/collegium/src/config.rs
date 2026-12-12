@@ -39,12 +39,26 @@ pub struct Member {
 }
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
+pub struct Llama {
+    pub manifest_sha256: String,
+    pub effort: String,
+    pub thinking_tokens: u64,
+    pub preserve_thinking: bool,
+    pub seed: u32,
+    pub top_p: f64,
+    pub top_k: u32,
+    pub presence_penalty: f64,
+}
+#[derive(Debug, Serialize, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
 pub struct Model {
     pub id: String,
     pub input: u64,
     pub output: u64,
     pub temperature: f64,
     pub loopback_port: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub llama: Option<Llama>,
 }
 impl Model {
     pub fn cap(&self) -> u64 {
@@ -174,6 +188,23 @@ impl Config {
             "invalid execution limits"
         );
         for m in self.models.values() {
+            if let Some(llama) = &m.llama {
+                ensure!(
+                    m.loopback_port.is_some()
+                        && l.parallelism <= crate::phase::SLOTS
+                        && l.timeout_ms <= crate::phase::DEADLINE
+                        && m.output <= 1536
+                        && llama.manifest_sha256.len() == 64
+                        && llama.manifest_sha256.bytes().all(|x| x.is_ascii_hexdigit())
+                        && matches!(llama.effort.as_str(), "low" | "high" | "xhigh" | "off")
+                        && (llama.effort == "off") == (llama.thinking_tokens == 0)
+                        && llama.thinking_tokens < m.output
+                        && (0.01..=1.0).contains(&llama.top_p)
+                        && (1..=512).contains(&llama.top_k)
+                        && (-2.0..=2.0).contains(&llama.presence_penalty),
+                    "invalid measured model configuration"
+                );
+            }
             ensure!(
                 !m.id.is_empty()
                     && m.id.len() <= 256

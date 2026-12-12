@@ -3,11 +3,13 @@
 use crate::{
     config::Model,
     fixture,
+    phase::Phase,
+    provider,
     state::Ticket,
     store::{Store, hash},
 };
 use eyre::{Result, WrapErr, bail, ensure, eyre};
-use futures::StreamExt;
+
 use serde_json::{Value, json};
 use std::{
     path::{Path, PathBuf},
@@ -30,6 +32,7 @@ pub struct Job<'a> {
 #[derive(Debug, Default)]
 pub struct Outcome {
     pub sent: bool,
+    pub mismatch: bool,
     pub storage_failure: bool,
     pub usage: Option<(u64, u64)>,
     pub result: Option<Value>,
@@ -46,6 +49,7 @@ pub struct Pi {
     node: PathBuf,
     client: reqwest::Client,
     pub allow_loopback: bool,
+    phase: Option<Phase>,
 }
 impl Pi {
     pub fn new(root: &Path, allow_loopback: bool) -> Result<Self> {
@@ -59,16 +63,13 @@ impl Pi {
             .find(|p| p.is_file())
             .ok_or_else(|| eyre!("node missing"))?
             .canonicalize()?;
-        let client = reqwest::Client::builder()
-            .no_proxy()
-            .redirect(reqwest::redirect::Policy::none())
-            .retry(reqwest::retry::never())
-            .build()?;
+        let client = provider::client(None)?;
         Ok(Self {
             node,
             root,
             client,
             allow_loopback,
+            phase: None,
         })
     }
     pub fn sandbox(&self) -> Command {
@@ -129,32 +130,25 @@ impl Pi {
             .kill_on_drop(true);
         cmd
     }
-    async fn provider(&self, port: u16, raw: &str) -> Result<String> {
-        ensure!(self.allow_loopback, "loopback not authorized");
-        let response = self
-            .client
-            .post(format!("http://127.0.0.1:{port}/v1/chat/completions"))
-            .header("Content-Type", "application/json")
-            .body(raw.to_owned())
-            .send()
-            .await?;
-        ensure!(
-            response.status().is_success(),
-            "provider HTTP {}",
-            response.status()
-        );
-        let mut stream = response.bytes_stream();
-        let mut bytes = vec![];
-        while let Some(chunk) = stream.next().await {
-            bytes.extend_from_slice(&chunk?);
-            ensure!(bytes.len() <= 8 * 1024 * 1024, "oversize provider response");
+    pub async fn bind_phase(&mut self, p: Phase, config: &crate::config::Config) -> Result<()> {
+        ensure!(self.allow_loopback, "loopback disabled");
+        for m in config.models.values().filter(|m| m.loopback_port.is_some()) {
+            let opts = m
+                .llama
+                .as_ref()
+                .ok_or_else(|| eyre!("unmeasured profile in live run"))?;
+            ensure!(
+                opts.manifest_sha256 == p.fingerprint
+                    && m.loopback_port == Some(p.port())
+                    && m.id == p.manifest["alias"]
+                    && m.cap() <= p.context(),
+                "model does not match pinned deployment"
+            );
         }
-        let body = String::from_utf8(bytes)?;
-        ensure!(
-            body.lines().any(|l| l.trim() == "data: [DONE]"),
-            "truncated provider stream"
-        );
-        Ok(body)
+        self.client = provider::client(Some(&p))?;
+        provider::identify(&self.client, &p).await?;
+        self.phase = Some(p);
+        Ok(())
     }
     async fn request(
         &self,
@@ -172,7 +166,7 @@ impl Pi {
             body["model"] == job.model.id
                 && body["stream"] == true
                 && body["max_tokens"] == job.model.output
-                && estimate <= job.model.input,
+                && (job.model.llama.is_some() || estimate <= job.model.input),
             "request outside grant (estimated input {estimate})"
         );
         let names: std::collections::BTreeSet<_> = body["tools"]
@@ -201,31 +195,122 @@ impl Pi {
                     .all(|(x, m)| m["role"] == "user" && m["content"] == *x),
             "injection drift"
         );
+        let prep = Instant::now();
+        let mut measured = None;
+        let mut entry = None;
+        if let Some(q) = &job.model.llama {
+            let p = self
+                .phase
+                .as_ref()
+                .ok_or_else(|| eyre!("missing phase grant"))?;
+            let opts = &body["chat_template_kwargs"];
+            ensure!(
+                body["temperature"] == job.model.temperature
+                    && body["stream_options"]["include_usage"] == true
+                    && body["top_p"] == q.top_p
+                    && body["presence_penalty"] == q.presence_penalty
+                    && body["top_k"] == q.top_k
+                    && body["seed"] == q.seed
+                    && body["min_p"] == 0
+                    && body["repeat_penalty"] == 1
+                    && body["cache_prompt"] == true
+                    && body["reasoning_effort"].is_null()
+                    && body["reasoning_budget_tokens"] == q.thinking_tokens
+                    && opts["reasoning_effort"] == q.effort
+                    && opts["preserve_thinking"] == q.preserve_thinking
+                    && opts["enable_thinking"] == (q.effort != "off")
+                    && body.as_object().unwrap().keys().all(|k| matches!(
+                        k.as_str(),
+                        "model"
+                            | "messages"
+                            | "tools"
+                            | "tool_choice"
+                            | "parallel_tool_calls"
+                            | "stream"
+                            | "stream_options"
+                            | "max_tokens"
+                            | "temperature"
+                            | "top_p"
+                            | "top_k"
+                            | "min_p"
+                            | "presence_penalty"
+                            | "repeat_penalty"
+                            | "seed"
+                            | "reasoning_budget_tokens"
+                            | "chat_template_kwargs"
+                            | "cache_prompt"
+                            | "store"
+                    )),
+                "sampling outside grant"
+            );
+            let count = provider::measure(&self.client, p.port(), raw).await?;
+            measured = Some(count);
+            db.raw(
+                &t.actor,
+                "provider.measured",
+                &t.id,
+                json!({"input":count,"maximum":job.model.input,
+                "sha256":hash(raw),"estimated":estimate,"elapsed_us":provider::micros(prep)}),
+            )?;
+            ensure!(
+                count <= job.model.input && count + job.model.output <= p.context(),
+                "measured input outside grant"
+            );
+            ensure!(!job.halt.get(), "dispatch revoked");
+            entry = Some(p.reserve("institution", &t.id, raw, count, job.model.output)?);
+        }
+        let preflight_us = provider::micros(prep);
+        let txn = Instant::now();
         db.raw(
-            &t.actor,
-            "provider.dispatch",
-            &t.id,
-            json!({"body":raw,"sha256":hash(raw),"estimated_input":estimate}),
+            &t.actor,"provider.dispatch",&t.id,
+            json!({"body":raw,"sha256":hash(raw),"estimated_input":estimate,"measured_input":measured,
+                "entry":entry,"preflight_us":preflight_us,"input_cap":job.model.input,"output_cap":job.model.output}),
         )?;
+        let dispatch_us = provider::micros(txn);
         out.sent = true;
+        let mut info = Value::Null;
         let sse = match job.model.loopback_port {
-            None => fixture::reply(&body, estimate)?,
-            Some(port) => self.provider(port, raw).await?,
+            None => {
+                let sse = fixture::reply(&body, estimate)?;
+                out.usage = usage(&sse);
+                sse
+            }
+            Some(port) => {
+                ensure!(self.allow_loopback, "loopback not authorized");
+                let reply = provider::send(&self.client, port, raw, true, false).await;
+                info = reply.info;
+                out.usage = reply.usage;
+                if let (Some(p), Some(id)) = (&self.phase, entry) {
+                    p.finish(
+                        id,
+                        &reply.body,
+                        &info,
+                        out.usage,
+                        if reply.ok { "ok" } else { "failed" },
+                    )?;
+                }
+                if !reply.ok {
+                    db.raw(
+                        &t.actor,
+                        "provider.failed",
+                        &t.id,
+                        json!({"metrics":info,"entry":entry}),
+                    )?;
+                    bail!("provider failed: {}", info["error"]);
+                }
+                reply.body
+            }
         };
-        out.usage = usage(&sse);
-        if out
-            .usage
-            .is_some_and(|(input, output)| input + output > t.cap)
-        {
+        let mismatch = out.usage.is_some_and(|(i, o)| {
+            i + o > t.cap || measured.is_some_and(|n| i != n || o > job.model.output)
+        });
+        out.mismatch = mismatch;
+        if mismatch {
             job.halt.set(true);
         }
         let mut log = crate::store::Log::default();
-        log.record(
-            &t.actor,
-            "provider.response",
-            &t.id,
-            json!({"usage":out.usage,"sha256":hash(&sse)}),
-        );
+        log.record(&t.actor,"provider.response",&t.id,json!({"usage":out.usage,
+            "sha256":hash(&sse),"metrics":info,"dispatch_us":dispatch_us,"mismatch":mismatch,"entry":entry}));
         for (i, id) in t.selected.iter().enumerate() {
             log.record(
                 &t.actor,
@@ -245,10 +330,19 @@ impl Pi {
             );
         }
         db.append(log)?;
+        if measured.is_some() {
+            ensure!(!mismatch, "measured-provider mismatch");
+            ensure!(out.usage.is_some(), "unknown provider usage");
+            ensure!(
+                matches!(info["finish"].as_str(), Some("stop" | "tool_calls")),
+                "incomplete finish reason"
+            );
+        }
         Ok(sse)
     }
     async fn invoke(&self, db: &Store, job: &Job<'_>, out: &mut Outcome) -> Result<Value> {
         let t = job.ticket;
+        let started = Instant::now();
         let mut child = self
             .sandbox()
             .arg("/app/worker.mjs")
@@ -256,6 +350,7 @@ impl Pi {
             .wrap_err("spawn isolated Pi")?;
         db.raw(&t.actor, "worker.started", &t.id, json!({"pid":child.id()}))?;
         let mut stdin = child.stdin.take().unwrap();
+        let mut expected_calls = None;
         let mut stdout = BufReader::new(child.stdout.take().unwrap()).lines();
         stdin
             .write_all(format!("{}\n", job.input).as_bytes())
@@ -264,9 +359,15 @@ impl Pi {
             let msg: Value = serde_json::from_str(&line).wrap_err("worker protocol")?;
             match msg["kind"].as_str().unwrap_or_default() {
                 "request" => {
+                    if job.model.llama.is_some() {
+                        db.raw(&t.actor,"worker.ready",&t.id,json!({"elapsed_us":provider::micros(started),"timings":msg["timings"]}))?;
+                    }
                     let sse = self
                         .request(db, job, msg["body"].as_str().unwrap_or_default(), out)
                         .await?;
+                    if job.model.llama.is_some() {
+                        expected_calls = Some(provider::calls(&sse)?);
+                    }
                     stdin
                         .write_all(format!("{}\n", json!({"sse":sse})).as_bytes())
                         .await?;
@@ -284,6 +385,12 @@ impl Pi {
                         out.sent && msg["count"] == out.intents.len() && msg["entries"].is_array(),
                         "incomplete turn"
                     );
+                    if let Some(calls) = &expected_calls {
+                        ensure!(
+                            calls == &out.intents,
+                            "tool batch differs from serialized arguments"
+                        );
+                    }
                     ensure!(child.wait().await?.success(), "worker failed on exit");
                     return Ok(msg);
                 }
