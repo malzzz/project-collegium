@@ -44,6 +44,8 @@ pub struct Llama {
     pub effort: String,
     pub thinking_tokens: u64,
     pub preserve_thinking: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub disable_cache: bool,
     pub seed: u32,
     pub top_p: f64,
     pub top_k: u32,

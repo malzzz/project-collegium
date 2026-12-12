@@ -193,6 +193,17 @@ class Measured(Harness):
             self.call("phase-status", db=self.ledger)["charged"][:3], [1, 70, 31]
         )
 
+    def test_preview_is_a_private_no_dispatch_control(self):
+        self.create()
+        head = self.call("verify")
+        payload = self.call("preview")
+        self.assertEqual(self.call("verify"), head)
+        self.assertFalse(self.sent or self.measured)
+        self.modes.append("ok")
+        self.call("run", "--phase", self.ledger, "--allow-loopback")
+        self.assertEqual(payload[0]["body"].encode(), self.sent[0])
+        self.call("preview", fails=True)
+
     def test_requires_pin_and_explicit_authority(self):
         self.create()
         self.assertIn("--phase", self.call("run", "--allow-loopback", fails=True))

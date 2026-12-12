@@ -1,0 +1,626 @@
+{
+  "export": [
+    {
+      "result": {
+        "sent": 156,
+        "skipped_verified": 12
+      },
+      "elapsed_s": 0.3604640140547417
+    },
+    {
+      "result": {
+        "skipped_sent": 156,
+        "skipped_verified": 12
+      },
+      "elapsed_s": 0.13615381898125634
+    }
+  ],
+  "q4_opening": {
+    "samples": 169,
+    "peak_gpu_mib": 23104,
+    "peak_rss_kib": 3278532,
+    "lifetime_hwm_kib": 23488356,
+    "peak_busy": 4.0,
+    "peak_queued": 0.0,
+    "full_503": 57
+  },
+  "pairs": [
+    {
+      "slots": 1,
+      "direct": {
+        "requests": [
+          {
+            "id": 83,
+            "body_sha256": "8e96a7cb4065c9939c6f8e7d32e7668a2fd4983ebdf627ff605bf6b2b43566ef",
+            "input": 227,
+            "output": 100,
+            "ttft_ms": 298.32,
+            "http_ms": 1167.52,
+            "prompt_ms": 295.771,
+            "decode_ms": 869.122,
+            "prompt_tps": 767.4856561326161,
+            "decode_tps": 113.90805893764052
+          },
+          {
+            "id": 84,
+            "body_sha256": "e29828f6efe3b6148c5e5c03d8ddff22f4b044f661905f82a47d8c123e89e698",
+            "input": 1100,
+            "output": 100,
+            "ttft_ms": 574.23,
+            "http_ms": 1403.683,
+            "prompt_ms": 571.418,
+            "decode_ms": 829.523,
+            "prompt_tps": 1925.0356131588435,
+            "decode_tps": 119.34569626158648
+          },
+          {
+            "id": 85,
+            "body_sha256": "d65444784fae457862b8ed1547b42ce1398c4cd6132a7d0043471787bb70a850",
+            "input": 2064,
+            "output": 100,
+            "ttft_ms": 806.577,
+            "http_ms": 1639.641,
+            "prompt_ms": 803.538,
+            "decode_ms": 833.234,
+            "prompt_tps": 2568.640188765186,
+            "decode_tps": 118.81416264818765
+          },
+          {
+            "id": 86,
+            "body_sha256": "bcbeed75803dae45bf7528201a9ec8cbb6e560a0898af33aa74d55059a512829",
+            "input": 4229,
+            "output": 100,
+            "ttft_ms": 1531.812,
+            "http_ms": 2382.104,
+            "prompt_ms": 1528.408,
+            "decode_ms": 850.376,
+            "prompt_tps": 2766.9313429398435,
+            "decode_tps": 116.41908990846402
+          }
+        ],
+        "elapsed_s": 6.710672462009825,
+        "resources": {
+          "samples": 29,
+          "peak_gpu_mib": 23104,
+          "peak_rss_kib": 3407044,
+          "lifetime_hwm_kib": 23488356,
+          "peak_busy": 1.0,
+          "peak_queued": 0.0,
+          "full_503": 0
+        },
+        "prompt_per_s": {
+          "low": 767.4856561326161,
+          "median": 2246.837900962015,
+          "high": 2766.9313429398435
+        },
+        "decode_per_s": {
+          "low": 113.90805893764052,
+          "median": 117.61662627832584,
+          "high": 119.34569626158648
+        },
+        "end_to_end_output_per_s": 59.606544987028215,
+        "ttft_ms": {
+          "low": 298.32,
+          "median": 690.4035,
+          "high": 1531.812
+        },
+        "latency_ms": {
+          "low": 1167.52,
+          "median": 1521.662,
+          "high": 2382.104
+        }
+      },
+      "pi": {
+        "requests": [
+          {
+            "id": 87,
+            "body_sha256": "8e96a7cb4065c9939c6f8e7d32e7668a2fd4983ebdf627ff605bf6b2b43566ef",
+            "input": 227,
+            "output": 100,
+            "ttft_ms": 174.831,
+            "http_ms": 998.927,
+            "prompt_ms": 172.726,
+            "decode_ms": 824.034,
+            "prompt_tps": 1314.220210043653,
+            "decode_tps": 120.14067380714873
+          },
+          {
+            "id": 88,
+            "body_sha256": "e29828f6efe3b6148c5e5c03d8ddff22f4b044f661905f82a47d8c123e89e698",
+            "input": 1100,
+            "output": 100,
+            "ttft_ms": 476.14,
+            "http_ms": 1298.833,
+            "prompt_ms": 473.122,
+            "decode_ms": 823.059,
+            "prompt_tps": 2324.9817171892237,
+            "decode_tps": 120.28299307826049
+          },
+          {
+            "id": 89,
+            "body_sha256": "d65444784fae457862b8ed1547b42ce1398c4cd6132a7d0043471787bb70a850",
+            "input": 2064,
+            "output": 100,
+            "ttft_ms": 788.268,
+            "http_ms": 1622.068,
+            "prompt_ms": 785.491,
+            "decode_ms": 833.575,
+            "prompt_tps": 2627.655822918404,
+            "decode_tps": 118.76555798818343
+          },
+          {
+            "id": 90,
+            "body_sha256": "bcbeed75803dae45bf7528201a9ec8cbb6e560a0898af33aa74d55059a512829",
+            "input": 4229,
+            "output": 100,
+            "ttft_ms": 1512.067,
+            "http_ms": 2361.726,
+            "prompt_ms": 1508.707,
+            "decode_ms": 849.794,
+            "prompt_tps": 2803.062489933433,
+            "decode_tps": 116.49882206746577
+          }
+        ],
+        "elapsed_s": 8.547107374004554,
+        "resources": {
+          "samples": 39,
+          "peak_gpu_mib": 23104,
+          "peak_rss_kib": 2901524,
+          "lifetime_hwm_kib": 23488356,
+          "peak_busy": 1.0,
+          "peak_queued": 0.0,
+          "full_503": 0
+        },
+        "prompt_per_s": {
+          "low": 1314.220210043653,
+          "median": 2476.3187700538138,
+          "high": 2803.062489933433
+        },
+        "decode_per_s": {
+          "low": 116.49882206746577,
+          "median": 119.45311589766608,
+          "high": 120.28299307826049
+        },
+        "end_to_end_output_per_s": 46.79945886915763,
+        "ttft_ms": {
+          "low": 174.831,
+          "median": 632.204,
+          "high": 1512.067
+        },
+        "latency_ms": {
+          "low": 998.927,
+          "median": 1460.4505,
+          "high": 2361.726
+        }
+      },
+      "storage": {
+        "projection_us": 355,
+        "write_count": 26,
+        "write_us": 97272
+      },
+      "worker_ready_ms": {
+        "low": 480.18,
+        "median": 495.0145,
+        "high": 497.96
+      },
+      "pi_restore_ms": {
+        "low": 3.1682539999999904,
+        "median": 3.258519999999976,
+        "high": 3.3453400000000215
+      },
+      "rust_projection_us": {
+        "low": 8,
+        "median": 15.5,
+        "high": 19
+      },
+      "preflight_ms": {
+        "low": 18.303,
+        "median": 19.018,
+        "high": 19.528
+      },
+      "post_request_residual_ms": {
+        "low": 39.200000000000045,
+        "median": 40.618000000000166,
+        "high": 41.567999999999984
+      }
+    },
+    {
+      "slots": 2,
+      "direct": {
+        "requests": [
+          {
+            "id": 91,
+            "body_sha256": "8e96a7cb4065c9939c6f8e7d32e7668a2fd4983ebdf627ff605bf6b2b43566ef",
+            "input": 227,
+            "output": 100,
+            "ttft_ms": 509.052,
+            "http_ms": 3105.094,
+            "prompt_ms": 506.632,
+            "decode_ms": 2595.968,
+            "prompt_tps": 448.05697231915866,
+            "decode_tps": 38.13606331048765
+          },
+          {
+            "id": 92,
+            "body_sha256": "e29828f6efe3b6148c5e5c03d8ddff22f4b044f661905f82a47d8c123e89e698",
+            "input": 1100,
+            "output": 100,
+            "ttft_ms": 670.323,
+            "http_ms": 3120.159,
+            "prompt_ms": 594.009,
+            "decode_ms": 2441.25,
+            "prompt_tps": 1851.8237939155804,
+            "decode_tps": 40.552995391705075
+          },
+          {
+            "id": 93,
+            "body_sha256": "d65444784fae457862b8ed1547b42ce1398c4cd6132a7d0043471787bb70a850",
+            "input": 2064,
+            "output": 100,
+            "ttft_ms": 2319.599,
+            "http_ms": 4841.533,
+            "prompt_ms": 2317.012,
+            "decode_ms": 2508.963,
+            "prompt_tps": 890.8024645534853,
+            "decode_tps": 39.458533266532825
+          },
+          {
+            "id": 94,
+            "body_sha256": "bcbeed75803dae45bf7528201a9ec8cbb6e560a0898af33aa74d55059a512829",
+            "input": 4229,
+            "output": 100,
+            "ttft_ms": 2254.624,
+            "http_ms": 4763.912,
+            "prompt_ms": 1941.359,
+            "decode_ms": 2508.928,
+            "prompt_tps": 2178.370924697596,
+            "decode_tps": 39.45908372021836
+          }
+        ],
+        "elapsed_s": 8.009845349006355,
+        "resources": {
+          "samples": 36,
+          "peak_gpu_mib": 23104,
+          "peak_rss_kib": 2967212,
+          "lifetime_hwm_kib": 23488356,
+          "peak_busy": 2.0,
+          "peak_queued": 0.0,
+          "full_503": 0
+        },
+        "prompt_per_s": {
+          "low": 448.05697231915866,
+          "median": 1371.3131292345329,
+          "high": 2178.370924697596
+        },
+        "decode_per_s": {
+          "low": 38.13606331048765,
+          "median": 39.45880849337559,
+          "high": 40.552995391705075
+        },
+        "end_to_end_output_per_s": 49.93854220289299,
+        "ttft_ms": {
+          "low": 509.052,
+          "median": 1462.4734999999998,
+          "high": 2319.599
+        },
+        "latency_ms": {
+          "low": 3105.094,
+          "median": 3942.0355,
+          "high": 4841.533
+        }
+      },
+      "pi": {
+        "requests": [
+          {
+            "id": 96,
+            "body_sha256": "8e96a7cb4065c9939c6f8e7d32e7668a2fd4983ebdf627ff605bf6b2b43566ef",
+            "input": 227,
+            "output": 100,
+            "ttft_ms": 601.553,
+            "http_ms": 3071.759,
+            "prompt_ms": 578.845,
+            "decode_ms": 2470.194,
+            "prompt_tps": 392.1602501533225,
+            "decode_tps": 40.077823847033876
+          },
+          {
+            "id": 95,
+            "body_sha256": "e29828f6efe3b6148c5e5c03d8ddff22f4b044f661905f82a47d8c123e89e698",
+            "input": 1100,
+            "output": 100,
+            "ttft_ms": 626.699,
+            "http_ms": 3112.542,
+            "prompt_ms": 624.081,
+            "decode_ms": 2470.101,
+            "prompt_tps": 1762.5917148575265,
+            "decode_tps": 40.079332788416345
+          },
+          {
+            "id": 97,
+            "body_sha256": "d65444784fae457862b8ed1547b42ce1398c4cd6132a7d0043471787bb70a850",
+            "input": 2064,
+            "output": 100,
+            "ttft_ms": 2337.414,
+            "http_ms": 4884.796,
+            "prompt_ms": 2334.269,
+            "decode_ms": 2532.784,
+            "prompt_tps": 884.2168576115264,
+            "decode_tps": 39.087423167550014
+          },
+          {
+            "id": 98,
+            "body_sha256": "bcbeed75803dae45bf7528201a9ec8cbb6e560a0898af33aa74d55059a512829",
+            "input": 4229,
+            "output": 100,
+            "ttft_ms": 2256.226,
+            "http_ms": 4788.971,
+            "prompt_ms": 1943.672,
+            "decode_ms": 2532.794,
+            "prompt_tps": 2175.778629316057,
+            "decode_tps": 39.0872688422351
+          }
+        ],
+        "elapsed_s": 9.167163859005086,
+        "resources": {
+          "samples": 41,
+          "peak_gpu_mib": 23104,
+          "peak_rss_kib": 2967924,
+          "lifetime_hwm_kib": 23488356,
+          "peak_busy": 2.0,
+          "peak_queued": 0.0,
+          "full_503": 0
+        },
+        "prompt_per_s": {
+          "low": 392.1602501533225,
+          "median": 1323.4042862345264,
+          "high": 2175.778629316057
+        },
+        "decode_per_s": {
+          "low": 39.0872688422351,
+          "median": 39.58262350729194,
+          "high": 40.079332788416345
+        },
+        "end_to_end_output_per_s": 43.63399696483794,
+        "ttft_ms": {
+          "low": 601.553,
+          "median": 1441.4625,
+          "high": 2337.414
+        },
+        "latency_ms": {
+          "low": 3071.759,
+          "median": 3950.7564999999995,
+          "high": 4884.796
+        }
+      },
+      "storage": {
+        "projection_us": 333,
+        "write_count": 26,
+        "write_us": 94073
+      },
+      "worker_ready_ms": {
+        "low": 507.079,
+        "median": 520.126,
+        "high": 539.217
+      },
+      "pi_restore_ms": {
+        "low": 3.3878050000000144,
+        "median": 3.5293925,
+        "high": 3.687885999999992
+      },
+      "rust_projection_us": {
+        "low": 8,
+        "median": 11.5,
+        "high": 15
+      },
+      "preflight_ms": {
+        "low": 17.687,
+        "median": 19.272,
+        "high": 73.947
+      },
+      "post_request_residual_ms": {
+        "low": 37.71600000000035,
+        "median": 38.789000000000215,
+        "high": 39.90700000000015
+      }
+    },
+    {
+      "slots": 4,
+      "direct": {
+        "requests": [
+          {
+            "id": 99,
+            "body_sha256": "8e96a7cb4065c9939c6f8e7d32e7668a2fd4983ebdf627ff605bf6b2b43566ef",
+            "input": 227,
+            "output": 129,
+            "ttft_ms": 1715.27,
+            "http_ms": 4757.54,
+            "prompt_ms": 1712.381,
+            "decode_ms": 3042.375,
+            "prompt_tps": 132.56395626907798,
+            "decode_tps": 42.07239410000411
+          },
+          {
+            "id": 100,
+            "body_sha256": "e29828f6efe3b6148c5e5c03d8ddff22f4b044f661905f82a47d8c123e89e698",
+            "input": 1100,
+            "output": 96,
+            "ttft_ms": 2994.46,
+            "http_ms": 4474.801,
+            "prompt_ms": 2901.315,
+            "decode_ms": 1480.297,
+            "prompt_tps": 379.1384251623832,
+            "decode_tps": 64.17631056470424
+          },
+          {
+            "id": 101,
+            "body_sha256": "d65444784fae457862b8ed1547b42ce1398c4cd6132a7d0043471787bb70a850",
+            "input": 2064,
+            "output": 105,
+            "ttft_ms": 2928.567,
+            "http_ms": 4561.378,
+            "prompt_ms": 2862.825,
+            "decode_ms": 1632.749,
+            "prompt_tps": 720.9661785124835,
+            "decode_tps": 63.69625704869517
+          },
+          {
+            "id": 102,
+            "body_sha256": "bcbeed75803dae45bf7528201a9ec8cbb6e560a0898af33aa74d55059a512829",
+            "input": 4229,
+            "output": 100,
+            "ttft_ms": 2469.364,
+            "http_ms": 4468.74,
+            "prompt_ms": 2452.097,
+            "decode_ms": 1999.468,
+            "prompt_tps": 1724.6462925406292,
+            "decode_tps": 49.51317050335389
+          }
+        ],
+        "elapsed_s": 4.7955846230033785,
+        "resources": {
+          "samples": 21,
+          "peak_gpu_mib": 23104,
+          "peak_rss_kib": 2904888,
+          "lifetime_hwm_kib": 23488356,
+          "peak_busy": 4.0,
+          "peak_queued": 0.0,
+          "full_503": 19
+        },
+        "prompt_per_s": {
+          "low": 132.56395626907798,
+          "median": 550.0523018374333,
+          "high": 1724.6462925406292
+        },
+        "decode_per_s": {
+          "low": 42.07239410000411,
+          "median": 56.60471377602453,
+          "high": 64.17631056470424
+        },
+        "end_to_end_output_per_s": 89.66581424449969,
+        "ttft_ms": {
+          "low": 1715.27,
+          "median": 2698.9655000000002,
+          "high": 2994.46
+        },
+        "latency_ms": {
+          "low": 4468.74,
+          "median": 4518.0895,
+          "high": 4757.54
+        }
+      },
+      "pi": {
+        "requests": [
+          {
+            "id": 104,
+            "body_sha256": "8e96a7cb4065c9939c6f8e7d32e7668a2fd4983ebdf627ff605bf6b2b43566ef",
+            "input": 227,
+            "output": 177,
+            "ttft_ms": 2075.752,
+            "http_ms": 5142.832,
+            "prompt_ms": 2047.356,
+            "decode_ms": 3067.22,
+            "prompt_tps": 110.87470864861803,
+            "decode_tps": 57.380950828437484
+          },
+          {
+            "id": 103,
+            "body_sha256": "e29828f6efe3b6148c5e5c03d8ddff22f4b044f661905f82a47d8c123e89e698",
+            "input": 1100,
+            "output": 100,
+            "ttft_ms": 2793.709,
+            "http_ms": 4511.297,
+            "prompt_ms": 2791.015,
+            "decode_ms": 1703.919,
+            "prompt_tps": 394.12185172777646,
+            "decode_tps": 58.10135340940502
+          },
+          {
+            "id": 106,
+            "body_sha256": "d65444784fae457862b8ed1547b42ce1398c4cd6132a7d0043471787bb70a850",
+            "input": 2064,
+            "output": 115,
+            "ttft_ms": 2940.746,
+            "http_ms": 4622.731,
+            "prompt_ms": 2606.355,
+            "decode_ms": 1682.189,
+            "prompt_tps": 791.9105417335704,
+            "decode_tps": 67.7688416699907
+          },
+          {
+            "id": 105,
+            "body_sha256": "bcbeed75803dae45bf7528201a9ec8cbb6e560a0898af33aa74d55059a512829",
+            "input": 4229,
+            "output": 100,
+            "ttft_ms": 2755.604,
+            "http_ms": 4459.162,
+            "prompt_ms": 2450.018,
+            "decode_ms": 1703.668,
+            "prompt_tps": 1726.1097673568113,
+            "decode_tps": 58.10991343383805
+          }
+        ],
+        "elapsed_s": 5.812009599991143,
+        "resources": {
+          "samples": 25,
+          "peak_gpu_mib": 23104,
+          "peak_rss_kib": 2906892,
+          "lifetime_hwm_kib": 23488356,
+          "peak_busy": 4.0,
+          "peak_queued": 0.0,
+          "full_503": 18
+        },
+        "prompt_per_s": {
+          "low": 110.87470864861803,
+          "median": 593.0161967306734,
+          "high": 1726.1097673568113
+        },
+        "decode_per_s": {
+          "low": 57.380950828437484,
+          "median": 58.10563342162153,
+          "high": 67.7688416699907
+        },
+        "end_to_end_output_per_s": 84.65230339618671,
+        "ttft_ms": {
+          "low": 2075.752,
+          "median": 2774.6565,
+          "high": 2940.746
+        },
+        "latency_ms": {
+          "low": 4459.162,
+          "median": 4567.013999999999,
+          "high": 5142.832
+        }
+      },
+      "storage": {
+        "projection_us": 237,
+        "write_count": 26,
+        "write_us": 92375
+      },
+      "worker_ready_ms": {
+        "low": 536.344,
+        "median": 542.9214999999999,
+        "high": 551.315
+      },
+      "pi_restore_ms": {
+        "low": 3.4244089999999687,
+        "median": 3.4594974999999977,
+        "high": 3.5523230000000012
+      },
+      "rust_projection_us": {
+        "low": 9,
+        "median": 11.5,
+        "high": 13
+      },
+      "preflight_ms": {
+        "low": 26.965,
+        "median": 49.751,
+        "high": 72.695
+      },
+      "post_request_residual_ms": {
+        "low": 39.38600000000042,
+        "median": 39.46149999999989,
+        "high": 41.77000000000044
+      }
+    }
+  ]
+}

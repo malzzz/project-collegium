@@ -35,6 +35,8 @@ struct Cli {
 enum Action {
     /// Check the installed Pi versions, sandbox and worker protocol without inference.
     Doctor,
+    /// Render the first wave locally without dispatch. Private, like a full export.
+    Preview,
     /// Create a separate qualification ledger once, outside experiment branches.
     PhaseInit { manifest: PathBuf },
     /// Show conservative cumulative trained-model admission and observed usage.
@@ -165,6 +167,13 @@ async fn main() -> Result<()> {
                 &phase::Phase::open(path)?,
                 serde_json::from_slice(&fs::read(batch)?)?,
                 slots,
+            )
+            .await?
+        }
+        Action::Preview => {
+            engine::preview(
+                Store::open(path)?.replay(None)?,
+                &runtime::Pi::new(&root(), false)?,
             )
             .await?
         }

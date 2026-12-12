@@ -71,6 +71,7 @@ fn reserve(w: &mut World, log: &mut Log) {
     }
 }
 fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<'a> {
+    let started = std::time::Instant::now();
     let id = &t.actor;
     let a = &w.agents[id];
     let profile = w.config.profile(id);
@@ -86,6 +87,7 @@ fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<
         input["compact"] = json!({"summary":format!("Recent personal journal: {}",serde_json::to_string(&a.journal.iter().rev().take(3).collect::<Vec<_>>()).unwrap()),"tokens":a.last_input});
     }
     Job {
+        prepare_us: crate::provider::micros(started),
         ticket: t,
         halt,
         model,
@@ -94,6 +96,26 @@ fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<
         max_tools: l.tools_per_request,
     }
 }
+pub async fn preview(mut w: World, pi: &crate::runtime::Pi) -> Result<serde_json::Value> {
+    ensure!(
+        w.status == "created" && w.requests == 0 && w.pending.is_empty(),
+        "preview requires a fresh run"
+    );
+    reserve(&mut w, &mut Log::default());
+    let mut result = Vec::new();
+    let halt = std::cell::Cell::new(false);
+    for ticket in &w.pending {
+        let req = job(&w, ticket, &halt);
+        let raw = tokio::time::timeout(
+            std::time::Duration::from_millis(req.timeout_ms),
+            pi.preview(req.input),
+        )
+        .await??;
+        result.push(json!({"label":ticket.actor,"body":raw}));
+    }
+    Ok(json!(result))
+}
+
 fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
     assert_eq!(w.pending.len(), results.len());
     for (t, mut outcome) in std::mem::take(&mut w.pending).into_iter().zip(results) {
@@ -304,6 +326,9 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                         );
                     }
                 }
+            }
+            if w.config.models.values().any(|m| m.llama.is_some()) {
+                log.system("run.profiled", db.timing());
             }
             log.system("run.boundary", json!({"status":w.status,"round":w.round}));
             db.commit(&mut before, &w, log)?;

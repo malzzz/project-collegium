@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
+    cell::Cell,
     fs::{File, OpenOptions},
     path::Path,
     time::{Duration, SystemTime, UNIX_EPOCH},
@@ -69,6 +70,8 @@ impl Log {
 }
 pub struct Store {
     db: Connection,
+    writes: Cell<(u64, u64)>,
+    delta_us: Cell<u64>,
 }
 impl Store {
     pub fn create(path: &Path) -> Result<Self> {
@@ -99,14 +102,23 @@ impl Store {
             db.query_row("PRAGMA user_version", [], |r| r.get::<_, i64>(0))? == 1,
             "unsupported store"
         );
-        Ok(Self { db })
+        Ok(Self {
+            db,
+            writes: Cell::default(),
+            delta_us: Cell::default(),
+        })
     }
     pub fn lock(path: &Path) -> Result<File> {
         let f = File::open(path)?;
         f.try_lock().map_err(|e| eyre!("writer busy: {e}"))?;
         Ok(f)
     }
+    pub fn timing(&self) -> Value {
+        let (ops, write_us) = self.writes.get();
+        json!({"write_count":ops,"write_us":write_us,"projection_us":self.delta_us.get()})
+    }
     pub fn append(&self, log: Log) -> Result<i64> {
+        let start = std::time::Instant::now();
         let tx = self.db.unchecked_transaction()?;
         let (mut seq, mut prev): (i64, String) = tx.query_row(
             "SELECT coalesce(max(seq),0),coalesce(hash,'') FROM event",
@@ -134,6 +146,9 @@ impl Store {
             prev = e.hash;
         }
         tx.commit()?;
+        let (ops, total) = self.writes.get();
+        self.writes
+            .set((ops + 1, total + start.elapsed().as_micros() as u64));
         Ok(seq)
     }
     pub fn raw(&self, id: &str, kind: &str, cause: &str, data: Value) -> Result<()> {
@@ -143,6 +158,7 @@ impl Store {
         Ok(())
     }
     pub fn commit(&self, before: &mut Value, w: &World, mut log: Log) -> Result<i64> {
+        let start = std::time::Instant::now();
         w.check()?;
         let value = serde_json::to_value(w)?;
         let patch = json_patch::diff(before, &value);
@@ -151,6 +167,8 @@ impl Store {
             json!({"round":w.round,"quiescent":w.pending.is_empty(),"patch":patch,
             "digest":hash(serde_json::to_vec(&value)?)}),
         );
+        self.delta_us
+            .set(self.delta_us.get() + start.elapsed().as_micros() as u64);
         let seq = self.append(log)?;
         *before = value;
         Ok(seq)

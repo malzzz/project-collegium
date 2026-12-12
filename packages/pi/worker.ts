@@ -16,7 +16,7 @@ interface Grant {
   entries: FileEntry[];
   tools: string[];
   model: { id: string; input: number; output: number; temperature: number;
-    llama?: { effort: string; seed: number; thinking_tokens: number; preserve_thinking: boolean;
+    llama?: { effort: string; seed: number; thinking_tokens: number; preserve_thinking: boolean; disable_cache?: boolean;
       top_p: number; top_k: number; presence_penalty: number }
   };
   instruction: string;
@@ -190,7 +190,7 @@ async function main(job: Grant) {
               reasoning_budget_tokens: q.thinking_tokens,
               seed: q.seed, top_p: q.top_p, top_k: q.top_k, min_p: 0,
               presence_penalty: q.presence_penalty, repeat_penalty: 1,
-              cache_prompt: true,
+              cache_prompt: !q.disable_cache,
             });
             delete body.reasoning_effort;
           }

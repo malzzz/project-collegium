@@ -26,6 +26,7 @@ pub struct Job<'a> {
     pub halt: &'a std::cell::Cell<bool>,
     pub model: &'a Model,
     pub input: Value,
+    pub prepare_us: u64,
     pub timeout_ms: u64,
     pub max_tools: usize,
 }
@@ -130,6 +131,26 @@ impl Pi {
             .kill_on_drop(true);
         cmd
     }
+    /// Render the first fetch in a disposable SDK session. The socket gate
+    /// remains closed and no result or provisional state is ever committed.
+    pub async fn preview(&self, input: Value) -> Result<String> {
+        ensure!(!self.allow_loopback, "preview requires offline runtime");
+        let mut child = self.sandbox().arg("/app/worker.mjs").spawn()?;
+        let mut stdin = child.stdin.take().unwrap();
+        stdin.write_all(format!("{}\n", input).as_bytes()).await?;
+        let mut reader = BufReader::new(child.stdout.take().unwrap()).lines();
+        let line = reader
+            .next_line()
+            .await?
+            .ok_or_else(|| eyre!("preview worker lost"))?;
+        let _ = child.kill().await;
+        let frame: Value = serde_json::from_str(&line)?;
+        ensure!(frame["kind"] == "request", "worker did not render");
+        Ok(frame["body"]
+            .as_str()
+            .ok_or_else(|| eyre!("missing body"))?
+            .to_owned())
+    }
     pub async fn bind_phase(&mut self, p: Phase, config: &crate::config::Config) -> Result<()> {
         ensure!(self.allow_loopback, "loopback disabled");
         for m in config.models.values().filter(|m| m.loopback_port.is_some()) {
@@ -213,7 +234,7 @@ impl Pi {
                     && body["seed"] == q.seed
                     && body["min_p"] == 0
                     && body["repeat_penalty"] == 1
-                    && body["cache_prompt"] == true
+                    && body["cache_prompt"] == !q.disable_cache
                     && body["reasoning_effort"].is_null()
                     && body["reasoning_budget_tokens"] == q.thinking_tokens
                     && opts["reasoning_effort"] == q.effort
@@ -360,7 +381,7 @@ impl Pi {
             match msg["kind"].as_str().unwrap_or_default() {
                 "request" => {
                     if job.model.llama.is_some() {
-                        db.raw(&t.actor,"worker.ready",&t.id,json!({"elapsed_us":provider::micros(started),"timings":msg["timings"]}))?;
+                        db.raw(&t.actor,"worker.ready",&t.id,json!({"elapsed_us":provider::micros(started),"timings":msg["timings"],"reconstruction_us":job.prepare_us}))?;
                     }
                     let sse = self
                         .request(db, job, msg["body"].as_str().unwrap_or_default(), out)
