@@ -38,6 +38,11 @@ class Client:
                 if k.startswith("langfuse.observation.metadata.")
             }
             record = dict(
+                startTime=projection.iso(int(s["startTimeUnixNano"]) // 1_000_000),
+                endTime=projection.iso(int(s["endTimeUnixNano"]) // 1_000_000),
+                modelParameters=json.loads(
+                    a.get("langfuse.observation.model.parameters", "{}")
+                ),
                 traceId=s["traceId"],
                 id=s["spanId"],
                 parentObservationId=s.get("parentSpanId"),
@@ -151,6 +156,53 @@ class Telemetry(Harness):
         self.assertEqual(sidecar.compare({k: s}, {k: row})["mismatch"], 0)
         row["metadata"]["predicted_ms"] = 3086.001
         self.assertEqual(sidecar.compare({k: s}, {k: row})["mismatch"], 1)
+
+    def test_clock_parameter_and_unknown_span_mismatches(self):
+        self.box.publish(self.spans)
+        report = self.box.readback(self.spans[:-1], strict=True)
+        self.assertEqual(report["unexpected"], 1)
+        self.assertEqual(self.box.state(self.spans[0]), "sent")
+        s = next(x for x in self.spans if x["name"] == "pi.chat")
+        session = sidecar.values(s)["langfuse.session.id"]
+        record = next(
+            x for x in self.client.observations(session) if x["type"] == "GENERATION"
+        )
+        record.update(startTime=None, modelParameters={})
+        k = sidecar.key(s)
+        self.assertEqual(
+            sidecar.compare({k: s}, {k: record})["mismatch_fields"],
+            {"start": 1, "parameters": 1},
+        )
+
+    def test_structured_capture_never_forwards_notes_or_untyped_fields(self):
+        def get(kind, data):
+            event = dict(kind=kind, data=data, seq=9, hash="1" * 64)
+            self.assertEqual(projection.event_fields(event, {}, False)[1], {})
+            return projection.event_fields(event, {}, True)[1]
+
+        out = get("claim.proposed", dict(content=dict(text="PRIVATE", coeff=[3, 4, 5])))
+        self.assertEqual(
+            json.loads(out["langfuse.observation.output"]), {"coeff": [3, 4, 5]}
+        )
+        self.assertFalse(
+            get("claim.proposed", dict(content=dict(coeff=[3, 4, "PRIVATE"])))
+        )
+        self.assertFalse(
+            get(
+                "experiment.trajectory",
+                dict(trajectory=dict(word="PRIVATE", bits="0100")),
+            )
+        )
+        self.assertEqual(
+            len(
+                get(
+                    "experiment.trajectory",
+                    dict(trajectory=dict(word="ATT", bits="0100")),
+                )
+            ),
+            2,
+        )
+        self.assertFalse(get("note.recorded", dict(text="PRIVATE")))
 
     def test_measurement_detail_only_exports_numbers(self):
         event = {

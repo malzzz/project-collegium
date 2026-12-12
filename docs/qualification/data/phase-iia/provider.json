@@ -1,0 +1,224 @@
+[
+  {
+    "cached": 0,
+    "entry": 1,
+    "estimated": 117,
+    "finish": "stop",
+    "label": "ordinary",
+    "output_cap": 48,
+    "reasoning_bytes": 0,
+    "reported": [
+      49,
+      3
+    ],
+    "status": 200,
+    "tokenized": 49,
+    "tool_calls": 0,
+    "total_us": 378808,
+    "ttft_us": null,
+    "visible_bytes": 2
+  },
+  {
+    "cached": 0,
+    "entry": 2,
+    "estimated": 141,
+    "finish": "stop",
+    "label": "reasoning",
+    "output_cap": 384,
+    "reasoning_bytes": 289,
+    "reported": [
+      60,
+      271
+    ],
+    "status": 200,
+    "tokenized": 60,
+    "tool_calls": 0,
+    "total_us": 2577880,
+    "ttft_us": 169004,
+    "visible_bytes": 80
+  },
+  {
+    "cached": 0,
+    "entry": 3,
+    "estimated": 152,
+    "finish": "stop",
+    "label": "structured",
+    "output_cap": 160,
+    "reasoning_bytes": 0,
+    "reported": [
+      61,
+      16
+    ],
+    "status": 200,
+    "tokenized": 61,
+    "tool_calls": 0,
+    "total_us": 372658,
+    "ttft_us": 196944,
+    "visible_bytes": 25
+  },
+  {
+    "cached": 0,
+    "entry": 4,
+    "estimated": 247,
+    "finish": "tool_calls",
+    "label": "parallel-tools",
+    "output_cap": 384,
+    "reasoning_bytes": 27,
+    "reported": [
+      268,
+      77
+    ],
+    "status": 200,
+    "tokenized": 268,
+    "tool_calls": 2,
+    "total_us": 1098773,
+    "ttft_us": 439011,
+    "visible_bytes": 0
+  },
+  {
+    "cached": 26,
+    "entry": 5,
+    "estimated": 142,
+    "finish": "stop",
+    "label": "unicode",
+    "output_cap": 48,
+    "reasoning_bytes": 0,
+    "reported": [
+      78,
+      2
+    ],
+    "status": 200,
+    "tokenized": 78,
+    "tool_calls": 0,
+    "total_us": 219118,
+    "ttft_us": 201138,
+    "visible_bytes": 2
+  },
+  {
+    "cached": 26,
+    "entry": 6,
+    "estimated": 139,
+    "finish": "length",
+    "label": "code-json",
+    "output_cap": 72,
+    "reasoning_bytes": 0,
+    "reported": [
+      69,
+      72
+    ],
+    "status": 200,
+    "tokenized": 69,
+    "tool_calls": 0,
+    "total_us": 913213,
+    "ttft_us": 145669,
+    "visible_bytes": 128
+  },
+  {
+    "cached": 0,
+    "entry": 7,
+    "estimated": 305,
+    "finish": "tool_calls",
+    "label": "tool-result",
+    "output_cap": 64,
+    "reasoning_bytes": 0,
+    "reported": [
+      327,
+      37
+    ],
+    "status": 200,
+    "tokenized": 327,
+    "tool_calls": 1,
+    "total_us": 704003,
+    "ttft_us": 387284,
+    "visible_bytes": 0
+  },
+  {
+    "cached": 0,
+    "entry": 8,
+    "estimated": 3570,
+    "finish": "stop",
+    "label": "long",
+    "output_cap": 56,
+    "reasoning_bytes": 0,
+    "reported": [
+      10227,
+      15
+    ],
+    "status": 200,
+    "tokenized": 10227,
+    "tool_calls": 0,
+    "total_us": 3881525,
+    "ttft_us": 3716013,
+    "visible_bytes": 18
+  },
+  {
+    "cached": 10223,
+    "entry": 9,
+    "estimated": 3570,
+    "finish": "stop",
+    "label": "repeat",
+    "output_cap": 56,
+    "reasoning_bytes": 0,
+    "reported": [
+      10227,
+      15
+    ],
+    "status": 200,
+    "tokenized": 10227,
+    "tool_calls": 0,
+    "total_us": 209090,
+    "ttft_us": 53332,
+    "visible_bytes": 18
+  },
+  {
+    "cached": 26,
+    "entry": 10,
+    "estimated": 131,
+    "finish": "length",
+    "label": "output-limit",
+    "output_cap": 5,
+    "reasoning_bytes": 0,
+    "reported": [
+      55,
+      5
+    ],
+    "status": 200,
+    "tokenized": 55,
+    "tool_calls": 0,
+    "total_us": 163398,
+    "ttft_us": 115441,
+    "visible_bytes": 5
+  },
+  {
+    "cached": null,
+    "entry": 11,
+    "estimated": 133,
+    "finish": null,
+    "label": "disconnect",
+    "output_cap": 100,
+    "reasoning_bytes": 3,
+    "reported": null,
+    "status": 200,
+    "tokenized": 49,
+    "tool_calls": 0,
+    "total_us": 152233,
+    "ttft_us": 152212,
+    "visible_bytes": 0
+  },
+  {
+    "cached": null,
+    "entry": 12,
+    "estimated": 7009,
+    "finish": null,
+    "label": "context-rejection",
+    "output_cap": 2,
+    "reasoning_bytes": 0,
+    "reported": null,
+    "status": 400,
+    "tokenized": 20404,
+    "tool_calls": 0,
+    "total_us": 7084,
+    "ttft_us": null,
+    "visible_bytes": 0
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "direct_attempts": 24,
+  "direct_batches_ms": 30526.55743401956,
+  "direct_usage": [
+    44281,
+    1743
+  ],
+  "distinct_phase_digests": "174126f524fb47cf64c44148a3c7ac2a47a60fcdd169fdac27f57a3a9ccb9f7f",
+  "generation_duration_ms": {
+    "max": 27599.064,
+    "median": 2794.48,
+    "min": 18.028,
+    "n": 107
+  },
+  "institution_usage": [
+    223629,
+    31296
+  ],
+  "ledger": {
+    "charged": [
+      109,
+      288363,
+      33141,
+      899187
+    ],
+    "dimensions": [
+      "attempts",
+      "input",
+      "output",
+      "request_ms"
+    ],
+    "limits": [
+      128,
+      2000000,
+      64000,
+      10800000
+    ],
+    "manifest_sha256": "1d64727428c59b456b9563d603660dd9c49c3a79e61275833f7095a1f0441740",
+    "observed": [
+      107,
+      267910,
+      33039
+    ],
+    "overspent_attempts": 0,
+    "pending": 0,
+    "unknown": 2
+  },
+  "max_concurrent": 4,
+  "observed_cached": 74366,
+  "observed_reasoning_token_counts": 0,
+  "peak_reserved": [
+    109,
+    288363,
+    33656,
+    1157454
+  ],
+  "phase_output_released": 41414,
+  "phase_output_reserved": 74555,
+  "pi_attempts": 85,
+  "pi_normalized": {
+    "cacheRead": 64057,
+    "cacheWrite": 0,
+    "input": 144493,
+    "output": 28296,
+    "responses": 82,
+    "totalTokens": 236846
+  },
+  "preflight_discrepancies": 0,
+  "prompt_estimates": {
+    "byte_estimate_minus_tokens": {
+      "max": 96,
+      "median": -394,
+      "min": -6657,
+      "n": 107
+    },
+    "over": 12,
+    "under": 95
+  },
+  "reasoning_bytes_present": 96,
+  "service_counters": {
+    "prompt_tokens_cached_total": 74374,
+    "prompt_tokens_total": 193585,
+    "tokens_predicted_total": 33042
+  },
+  "sse_bytes": {
+    "max": 286781,
+    "median": 76916,
+    "min": 4471,
+    "n": 85
+  },
+  "summed_attempt_ms": 749367,
+  "summed_controller_ms": 329948,
+  "unattributed_difference": [
+    49,
+    3
+  ]
+}

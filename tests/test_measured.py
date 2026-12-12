@@ -1,6 +1,9 @@
 """No deployment access. A disposable counted endpoint exercises the exact Pi path."""
 
 import hashlib
+import os
+import socketserver
+from unittest.mock import patch
 import json
 import sqlite3
 import threading
@@ -38,7 +41,9 @@ def stream(mode):
         values.append("data: " + json.dumps(v) + "\n\n")
 
     add({"role": "assistant", "reasoning_content": "deliberation fixture"})
-    for i in range(2 if mode in ("double", "same-id", "mixed") else 1):
+    for i in range(
+        3 if mode == "conflict" else 2 if mode in ("double", "same-id", "mixed") else 1
+    ):
         name = (
             "not_a_tool"
             if mode == "bad-name" or (i == 1 and mode == "mixed")
@@ -49,6 +54,16 @@ def stream(mode):
             "missing": '{"kind":"note"}',
             "extra": '{"kind":"note","text":"x","invalid":true}',
         }.get(mode, '{"kind":"note","text":"observed"}')
+        if mode == "conflict":
+            name = "send"
+            raw = json.dumps(
+                dict(
+                    key="revision",
+                    to="exchange",
+                    kind="hypothesis",
+                    text="original" if i < 2 else "contradiction",
+                )
+            )
         call_id = "same" if mode == "same-id" else f"call{i}"
         add(
             {
@@ -126,6 +141,7 @@ class Measured(Harness):
 
         srv = ThreadingHTTPServer(("127.0.0.1", 0), Service)
         self.srv = srv
+        self.handler = Service
         self.addCleanup(srv.server_close)
         self.addCleanup(srv.shutdown)
         threading.Thread(
@@ -256,6 +272,46 @@ class Measured(Harness):
         self.config["limits"].update(retries=len(cases) - 1, requests=len(cases))
         self.assertEqual(self.execute(*cases)["spent"], len(cases) * 101)
         self.assertFalse(self.events("tool.executed"))
+
+    def test_repeated_and_conflicting_submissions(self):
+        self.config["profiles"]["lab"]["tools"].append("send")
+        self.config["communication"].update(channel="exchange")
+        self.config["limits"].update(messages=4, per_sender=4)
+        self.assertEqual(self.execute("conflict")["messages"], 1)
+        self.assertEqual(len(self.events("message.duplicate")), 1)
+        self.assertIn("conflict", self.events("tool.denied")[0]["data"]["error"])
+
+    def test_private_socket_has_no_tcp_fallback(self):
+        manifest = self.tmp / "manifest"
+        manifest.write_text(
+            json.dumps({**json.loads(manifest.read_text()), "transport": "ssh-unix"})
+        )
+        self.ledger = self.tmp / "unix.sqlite"
+        self.config["models"]["fixture"]["llama"]["manifest_sha256"] = self.call(
+            "phase-init", manifest, db=self.ledger
+        )["manifest_sha256"]
+        sock = self.tmp / "inference.sock"
+        with socketserver.UnixStreamServer(str(sock), self.handler) as server:
+            self.create()
+            self.modes.append("ok")
+            threading.Thread(
+                target=lambda: server.serve_forever(poll_interval=0.04), daemon=True
+            ).start()
+            try:
+                with patch.dict(os.environ, COLLEGIUM_SOCKET=str(sock)):
+                    sock.chmod(0o666)
+                    self.call(
+                        "run", "--allow-loopback", "--phase", self.ledger, fails=True
+                    )
+                    self.assertFalse(self.sent or self.measured)
+                    sock.chmod(0o600)
+                    self.srv.shutdown()
+                    self.srv.server_close()
+                    r = self.call("run", "--allow-loopback", "--phase", self.ledger)
+                    self.assertEqual(r["turns"], 1)
+                    self.assertEqual(self.measured, self.sent)
+            finally:
+                server.shutdown()
 
     def test_unavailable_server(self):
         self.create()

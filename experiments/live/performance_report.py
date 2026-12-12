@@ -124,7 +124,7 @@ def report(base):
                 raise ValueError("unequal serialized requests")
             expected = bodies
 
-            def cut(a, b):
+            def cut(a, b, pair=pair):
                 return [r for r in samples if pair[a] <= r["at_ms"] < pair[b]]
 
             ready = {q: d for q, k, d in events if k == "worker.ready"}

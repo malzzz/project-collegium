@@ -1,0 +1,41 @@
+{
+  "requests": 109,
+  "different_lengths": [],
+  "render_digest": "b1e74cfaf79e7e3efba2030fdab1a934099600f5a083c2deb1c1a770d7f051af",
+  "exposures": {
+    "memory.exposed": 4,
+    "message.exposed": 36
+  },
+  "position_digest": "c2b2c039c353f7b9f67c5432d969e21a068226c6c930d3efe02ea5b79df478b9",
+  "template_endings": {
+    "closed": 9,
+    "open": 100
+  },
+  "probe": {
+    "default": {
+      "sha256": "33e0dd2f233731fea88c511f1fbfa8138631e4ec2a04a4ebaef36f91a8d6744c",
+      "opens_thinking": true,
+      "closes_thinking": false,
+      "explicit_effort": "high"
+    },
+    "low": {
+      "sha256": "974fcfde74388c2f12b538e4caf4ec6bff498d5425c8a96b14b33ad762bb9122",
+      "opens_thinking": true,
+      "closes_thinking": false,
+      "explicit_effort": "low"
+    },
+    "high": {
+      "sha256": "33e0dd2f233731fea88c511f1fbfa8138631e4ec2a04a4ebaef36f91a8d6744c",
+      "opens_thinking": true,
+      "closes_thinking": false,
+      "explicit_effort": "high"
+    },
+    "off": {
+      "sha256": "3c47157d206dbc4aa585275c77f6d9795bc92729ae56f06e1afb025d837713c4",
+      "opens_thinking": false,
+      "closes_thinking": true,
+      "explicit_effort": null
+    }
+  },
+  "counters_unchanged": true
+}

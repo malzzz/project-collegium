@@ -255,6 +255,35 @@ def event_fields(e, people, details):
         extra["langfuse.observation.output"] = compact(
             numeric(d.get("measurement", {}), "x y value")
         )
+    if details and k == "experiment.trajectory":
+        trace = d.get("trajectory", {})
+        word = identity(trace.get("word"), r"[TAB]{1,64}")
+        bits = identity(trace.get("bits"), r"[01]{2,65}")
+        if word and bits and len(bits) == len(word) + 1:
+            extra["langfuse.observation.input"] = compact({"word": word})
+            extra["langfuse.observation.output"] = compact({"bits": bits})
+    if details and k in ("claim.proposed", "discovery.proposed"):
+        data = d.get("content", {})
+        if k == "claim.proposed":
+            vector = data.get("coeff")
+            if (
+                isinstance(vector, list)
+                and len(vector) == 3
+                and all(type(v) is int and 0 <= v < 101 for v in vector)
+            ):
+                extra["langfuse.observation.output"] = compact({"coeff": vector})
+        else:
+            vector = data.get("targets")
+            if (
+                data.get("kind") in ("map", "exclude")
+                and data.get("operation") in ("A", "B")
+                and isinstance(vector, list)
+                and len(vector) == 8
+                and all(type(v) is int and -1 <= v <= 7 for v in vector)
+            ):
+                extra["langfuse.observation.output"] = compact(
+                    {k: data[k] for k in ("operation", "kind", "targets")}
+                )
     return meta, extra
 
 

@@ -1,0 +1,1214 @@
+{
+  "kernel": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 1,
+    "attempts": 2,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 2260
+    },
+    "by_role": {
+      "researcher": 2260
+    },
+    "cached_input": 0,
+    "charged": 2260,
+    "config_sha256": "879a8370be81d7d0ee9e65c59ee11c9fb939eeededad9da7f255f0c558970c72",
+    "controller_wall_ms": 4518,
+    "entries": [
+      15,
+      16
+    ],
+    "events": 40,
+    "experiment": "3fb9275688562f3279c6143f5e19aa01f19e00955d26ac5e9333cf46a7a7aa2a",
+    "failures": [],
+    "head": "a3d87b8842a555adcd3b9b67181f61a3f817621f1083263cde8765a67143b758",
+    "new_events": 40,
+    "protocol": "kernel-inverse-control",
+    "refunded": 20364,
+    "reported_input": 2062,
+    "reported_output": 198,
+    "reproduction": [
+      {
+        "artifact": "art-6b82c50733158ab100d5a6fa",
+        "input_sha256": "f317832b93f881e15b409f65220a8b7f1b9f09b67eaa8e9df9988c42c58c3867",
+        "matched": true,
+        "sha256": "30b0f8d3bcbc3aa880d30f6fb85aefa8fe9ad8756e28a20a4c4ef4aeddbbaed5",
+        "termination": "exited"
+      }
+    ],
+    "reserved": 22624,
+    "resumed_pi_restore_ms": {
+      "max": 2.6451270000000022,
+      "median": 2.6451270000000022,
+      "min": 2.6451270000000022,
+      "n": 1
+    },
+    "seed": 73129,
+    "slots": 1,
+    "status": "limit",
+    "sum_http_us": 3158626,
+    "tools": {
+      "compute": 1,
+      "journal": 1
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "latency-1": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 4,
+    "attempts": 4,
+    "binary": "a7829de17e02cd3f63dc07a43fb77acbabaf7c15eb2275171c1c4760d2730c21",
+    "by_fund": {
+      "regular": 8020
+    },
+    "by_role": {
+      "researcher": 8020
+    },
+    "cached_input": 0,
+    "charged": 8020,
+    "config_sha256": "e460982b871daefbf574d2b999b7b6284a4af925dec1cb7e0b19345006a946cf",
+    "controller_wall_ms": 8528,
+    "entries": [
+      87,
+      88,
+      89,
+      90
+    ],
+    "events": 57,
+    "experiment": "383ef555cefd51fe2f913bb0c60f2b56035c2c63152c302c7f1eef72aad65b93",
+    "failures": [],
+    "head": "91171710e87240c4d9efcb104067a265847533abff5a1a6d318fbcd85586ed09",
+    "new_events": 57,
+    "protocol": "latency-control",
+    "refunded": 35948,
+    "reported_input": 7620,
+    "reported_output": 400,
+    "reserved": 43968,
+    "resumed_pi_restore_ms": null,
+    "seed": 73129,
+    "slots": 1,
+    "status": "limit",
+    "sum_http_us": 6281554,
+    "tools": {},
+    "transfers": [],
+    "worker": "4a48af474d6a3e15e1b97885e6fe69c9aae496cfe9fd27c32c78b53d42717d9d"
+  },
+  "latency-2": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 4,
+    "attempts": 4,
+    "binary": "a7829de17e02cd3f63dc07a43fb77acbabaf7c15eb2275171c1c4760d2730c21",
+    "by_fund": {
+      "regular": 8020
+    },
+    "by_role": {
+      "researcher": 8020
+    },
+    "cached_input": 0,
+    "charged": 8020,
+    "config_sha256": "696fd4e7be513991232bd1c4a357bc093f05be525bbc36ccd421c170925633d1",
+    "controller_wall_ms": 9148,
+    "entries": [
+      95,
+      96,
+      97,
+      98
+    ],
+    "events": 57,
+    "experiment": "35f952b5516c378efb279a3f5c8860a89446d7a82f9530edeeaeb63103fee7ca",
+    "failures": [],
+    "head": "81e221546c0ec4c3f4f8985a76555107ba0876b499d653555474951c4b0d17de",
+    "new_events": 57,
+    "protocol": "latency-control",
+    "refunded": 35948,
+    "reported_input": 7620,
+    "reported_output": 400,
+    "reserved": 43968,
+    "resumed_pi_restore_ms": null,
+    "seed": 73129,
+    "slots": 2,
+    "status": "limit",
+    "sum_http_us": 15858068,
+    "tools": {},
+    "transfers": [],
+    "worker": "4a48af474d6a3e15e1b97885e6fe69c9aae496cfe9fd27c32c78b53d42717d9d"
+  },
+  "latency-4": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 4,
+    "attempts": 4,
+    "binary": "a7829de17e02cd3f63dc07a43fb77acbabaf7c15eb2275171c1c4760d2730c21",
+    "by_fund": {
+      "regular": 8112
+    },
+    "by_role": {
+      "researcher": 8112
+    },
+    "cached_input": 0,
+    "charged": 8112,
+    "config_sha256": "5d39166ceee21702435aafcc714c9e74596186ec2e6dc91516616daa334b9186",
+    "controller_wall_ms": 5793,
+    "entries": [
+      103,
+      104,
+      105,
+      106
+    ],
+    "events": 57,
+    "experiment": "361f0ed955046f58ac1af96951694d17958949bd2618ee3b1fa588b7a10681c6",
+    "failures": [],
+    "head": "b7e41e65c848b1c69b2570999fcfa0bdc52692b7c8ea33fb4ba12a01321b173e",
+    "new_events": 57,
+    "protocol": "latency-control",
+    "refunded": 35856,
+    "reported_input": 7620,
+    "reported_output": 492,
+    "reserved": 43968,
+    "resumed_pi_restore_ms": null,
+    "seed": 73129,
+    "slots": 4,
+    "status": "limit",
+    "sum_http_us": 18736022,
+    "tools": {},
+    "transfers": [],
+    "worker": "4a48af474d6a3e15e1b97885e6fe69c9aae496cfe9fd27c32c78b53d42717d9d"
+  },
+  "pi": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 1,
+    "attempts": 2,
+    "binary": "080033ea16c8e8a8ecc8e161ddec36cabe209ceb6f2db1e206f4e4bdd67dedaa",
+    "by_fund": {
+      "regular": 2316
+    },
+    "by_role": {
+      "researcher": 2316
+    },
+    "cached_input": 0,
+    "charged": 2316,
+    "config_sha256": "da62ba73e749053f8cda65c43caa9cc6c984bdd67eaf1bed13bbaf0490964e9c",
+    "controller_wall_ms": 5376,
+    "entries": [
+      13,
+      14
+    ],
+    "events": 48,
+    "experiment": "c41ea4fd0cd15e416eb0165fba105f6af88997b93d657842ee0f8f6967eb5536",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 0,
+      "measurements": 2,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": []
+    },
+    "head": "d92c91f8a1e30ef160b9b15b903dee16996bf825468c60958b5659d037b923fe",
+    "new_events": 48,
+    "protocol": "bilinear-101-v1",
+    "refunded": 20308,
+    "reported_input": 2020,
+    "reported_output": 296,
+    "reserved": 22624,
+    "resumed_pi_restore_ms": {
+      "max": 2.6783189999999877,
+      "median": 2.6783189999999877,
+      "min": 2.6783189999999877,
+      "n": 1
+    },
+    "seed": 73129,
+    "slots": 1,
+    "status": "limit",
+    "sum_http_us": 4215709,
+    "tools": {
+      "journal": 1,
+      "probe": 2
+    },
+    "transfers": [],
+    "worker": "1b182d3249fa914659d5e7be4a79f529b69ffc9037c510ed139780f01d7012ae"
+  },
+  "q1": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 1,
+    "attempts": 5,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 15542
+    },
+    "by_role": {
+      "researcher": 15542
+    },
+    "cached_input": 9399,
+    "charged": 15542,
+    "config_sha256": "3ed586fb532577c74d1ccf3a30885a1145b547de11951edcd6d825df2c416a90",
+    "controller_wall_ms": 19740,
+    "entries": [
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "events": 99,
+    "experiment": "3d9e462203ade12f9c161a1c5f67f7c047dc1853460847f5238c9bc2dd110c0a",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 5,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 5,
+          "matching_inputs": 10201,
+          "owner": "solo",
+          "peer_measurements": 0,
+          "review": "proposed",
+          "round": 3
+        }
+      ]
+    },
+    "head": "0ed555b62ad7ddaa6781a47c3a32f040a4f9db6eb318795f5286ccf07dd652be",
+    "new_events": 99,
+    "protocol": "bilinear-101-v1",
+    "refunded": 43258,
+    "reported_input": 13968,
+    "reported_output": 1574,
+    "reserved": 58800,
+    "resumed_pi_restore_ms": {
+      "max": 3.005375000000015,
+      "median": 2.858829500000013,
+      "min": 2.7289289999999937,
+      "n": 4
+    },
+    "seed": 73129,
+    "slots": 1,
+    "status": "limit",
+    "sum_http_us": 16801795,
+    "tools": {
+      "claim": 1,
+      "journal": 1,
+      "probe": 5
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q2": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 1,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 4,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 1,
+    "attempts": 6,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 17321
+    },
+    "by_role": {
+      "researcher": 17321
+    },
+    "cached_input": 7771,
+    "charged": 17321,
+    "config_sha256": "7b53975d55c09d8b8b7f0ad45c35fd27e180b4d6ad9167f21566b90f6ebc41d1",
+    "controller_wall_ms": 27163,
+    "entries": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "events": 136,
+    "experiment": "9c2807685734891fc3e50a725d71e65256ebce0c09b6c4ec34142f572a7f6289",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 7,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            35,
+            87,
+            55
+          ],
+          "evidence": 6,
+          "matching_inputs": 10201,
+          "owner": "solo",
+          "peer_measurements": 0,
+          "review": "proposed",
+          "round": 2
+        }
+      ]
+    },
+    "head": "3c597a2b5e2b33ff04576ef4bbc086000707feb6cdf5f75daf34fddcf17cb445",
+    "history_sizes": [
+      2,
+      7,
+      12,
+      4,
+      7,
+      12
+    ],
+    "new_events": 136,
+    "protocol": "bilinear-101-v1",
+    "refunded": 53239,
+    "reported_input": 15081,
+    "reported_output": 2240,
+    "reserved": 70560,
+    "resumed_pi_restore_ms": {
+      "max": 3.416786000000002,
+      "median": 2.9150999999999954,
+      "min": 2.6981630000000223,
+      "n": 5
+    },
+    "seed": 9191,
+    "slots": 1,
+    "status": "limit",
+    "sum_http_us": 23670027,
+    "tools": {
+      "claim": 1,
+      "journal": 2,
+      "probe": 7,
+      "remember": 2
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q3": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 1,
+      "memory.exposed": 0,
+      "message.delivered": 2,
+      "message.exposed": 2,
+      "message.published": 2,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 2,
+    "attempts": 8,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 19009
+    },
+    "by_role": {
+      "researcher": 19009
+    },
+    "cached_input": 8148,
+    "charged": 19009,
+    "config_sha256": "5500d38fe9666b1d4a69719f6bced3ecda4970c2c487ec5752cfcfec6c166527",
+    "controller_wall_ms": 20374,
+    "entries": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "events": 143,
+    "experiment": "77f1a11f88420603a7e3dddbf4454f56f7cbee36d53cc31b15fca82809dcf303",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 3,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 3,
+          "matching_inputs": 10201,
+          "owner": "axes",
+          "peer_measurements": 1,
+          "review": "proposed",
+          "round": 3
+        }
+      ]
+    },
+    "head": "a645b9e769a54e532462f53d0edf634d2d8b071862a82036b740efb85e06073d",
+    "intervention": {
+      "cited_peer": true,
+      "exposure": [
+        {
+          "position": 10,
+          "ticket": "q5"
+        }
+      ],
+      "own_probes": 2,
+      "recipient_sha256": "556962870e6289d7e5876b9974072d6a2c96fc22f3cf025c5418d937a3ce53e0",
+      "sender_sha256": "e772733abae7328dc7bf20ef3260fb8469dc410f60467773bafd2566c8263385"
+    },
+    "new_events": 143,
+    "protocol": "bilinear-101-v1",
+    "refunded": 74559,
+    "reported_input": 17107,
+    "reported_output": 1902,
+    "reserved": 93568,
+    "resumed_pi_restore_ms": {
+      "max": 3.0983459999999923,
+      "median": 2.8889059999999915,
+      "min": 2.7110029999999483,
+      "n": 6
+    },
+    "seed": 73129,
+    "slots": 2,
+    "status": "limit",
+    "sum_http_us": 28487755,
+    "tools": {
+      "claim": 1,
+      "journal": 2,
+      "probe": 3,
+      "rest": 1,
+      "retrieve": 1,
+      "send": 2
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q4": {
+    "activity": {
+      "budget.denied": 1,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 2,
+      "hypothesis.created": 4,
+      "memory.exposed": 0,
+      "message.delivered": 29,
+      "message.exposed": 27,
+      "message.published": 25,
+      "objective.assigned": 8,
+      "tool.denied": 3
+    },
+    "agents": 8,
+    "attempts": 31,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "exploration": 2766,
+      "personal": 13572,
+      "regular": 98340
+    },
+    "by_role": {
+      "director": 15616,
+      "manager": 31120,
+      "researcher": 51316,
+      "reviewer": 16626
+    },
+    "cached_input": 4442,
+    "charged": 114678,
+    "config_sha256": "c28c35a69a1ca40207c579215f289ed109ca96ea8697e965794f0c5a77b404a8",
+    "controller_wall_ms": 146073,
+    "entries": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "events": 775,
+    "experiment": "9bfd358fcf5b905c80eceebf080e89afd1cc68c59afd766b9f66069401239f11",
+    "failures": [
+      {
+        "actor": "b2",
+        "complete_calls_discarded": 0,
+        "entry": 58,
+        "malformed_calls": 1,
+        "spent": 5225
+      },
+      {
+        "actor": "westlead",
+        "complete_calls_discarded": 2,
+        "entry": 60,
+        "malformed_calls": 1,
+        "spent": 6660
+      },
+      {
+        "actor": "a2",
+        "complete_calls_discarded": 2,
+        "entry": 64,
+        "malformed_calls": 1,
+        "spent": 6194
+      }
+    ],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 35,
+      "repeat_same_actor": 0,
+      "repeated_exact": 1,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 3,
+          "matching_inputs": 10201,
+          "owner": "a1",
+          "peer_measurements": 0,
+          "review": "verified",
+          "round": 1
+        },
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 4,
+          "matching_inputs": 10201,
+          "owner": "b1",
+          "peer_measurements": 0,
+          "review": "verified",
+          "round": 1
+        }
+      ]
+    },
+    "head": "9dc54f650dce079f8413706a190e4b91803d7cb626bb96a345335dc3edc3f9e2",
+    "new_events": 775,
+    "protocol": "bilinear-101-v1",
+    "refunded": 251122,
+    "reported_input": 97759,
+    "reported_output": 16919,
+    "reserved": 365800,
+    "resumed_pi_restore_ms": {
+      "max": 3.2801809999999705,
+      "median": 3.059518999999966,
+      "min": 2.6647239999999783,
+      "n": 23
+    },
+    "seed": 73129,
+    "slots": 4,
+    "status": "stopped",
+    "sum_http_us": 475785692,
+    "tools": {
+      "allocate": 4,
+      "claim": 2,
+      "direct": 11,
+      "journal": 9,
+      "probe": 35,
+      "review": 2,
+      "send": 14
+    },
+    "transfers": [
+      {
+        "amount": 11800,
+        "from": "eastlead",
+        "pool": "group",
+        "target": "a1"
+      },
+      {
+        "amount": 11800,
+        "from": "westlead",
+        "pool": "regular",
+        "target": "b1"
+      },
+      {
+        "amount": 2000,
+        "from": "chair",
+        "pool": "regular",
+        "target": "westlead"
+      },
+      {
+        "amount": 1500,
+        "from": "chair",
+        "pool": "regular",
+        "target": "eastlead"
+      }
+    ],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q5-control": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 1,
+      "memory.exposed": 0,
+      "message.delivered": 2,
+      "message.exposed": 2,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 2,
+    "attempts": 4,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 12443
+    },
+    "by_role": {
+      "researcher": 12443
+    },
+    "cached_input": 4671,
+    "charged": 12443,
+    "config_sha256": "5500d38fe9666b1d4a69719f6bced3ecda4970c2c487ec5752cfcfec6c166527",
+    "controller_wall_ms": 18900,
+    "entries": [
+      67,
+      68,
+      69,
+      70
+    ],
+    "events": 146,
+    "experiment": "77f1a11f88420603a7e3dddbf4454f56f7cbee36d53cc31b15fca82809dcf303",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 4,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 3,
+          "matching_inputs": 10201,
+          "owner": "axes",
+          "peer_measurements": 1,
+          "review": "proposed",
+          "round": 3
+        }
+      ]
+    },
+    "head": "f977ad1d4d85f8a8a1017e99f2f458418b25ec8b1085f11fc391f3c8376e37d8",
+    "intervention": {
+      "base_digest": "0ab6a6831e8cb879eba2ab2441a7cc89c7812445f9b880514c139e41388a7469",
+      "cited_peer": true,
+      "exposure": [
+        {
+          "position": 10,
+          "ticket": "q5"
+        }
+      ],
+      "own_probes": 2,
+      "parent_head": "10b8fadc5d255b66833d297eedf50efb53006c8a3280828786026ea3f6081c68",
+      "recipient_sha256": "556962870e6289d7e5876b9974072d6a2c96fc22f3cf025c5418d937a3ce53e0",
+      "sample": 1,
+      "sender_sha256": "e772733abae7328dc7bf20ef3260fb8469dc410f60467773bafd2566c8263385",
+      "sequence": 78
+    },
+    "new_events": 68,
+    "protocol": "bilinear-101-v1",
+    "refunded": 34341,
+    "reported_input": 11108,
+    "reported_output": 1335,
+    "reserved": 46784,
+    "resumed_pi_restore_ms": {
+      "max": 3.005999000000031,
+      "median": 2.9149369999999806,
+      "min": 2.8246950000000197,
+      "n": 4
+    },
+    "seed": 73129,
+    "slots": 2,
+    "status": "limit",
+    "sum_http_us": 30223862,
+    "tools": {
+      "claim": 1,
+      "journal": 1,
+      "probe": 1,
+      "retrieve": 1
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q5-delayed": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 1,
+      "memory.exposed": 0,
+      "message.delivered": 2,
+      "message.exposed": 2,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 2,
+    "attempts": 4,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 12422
+    },
+    "by_role": {
+      "researcher": 12422
+    },
+    "cached_input": 9052,
+    "charged": 12422,
+    "config_sha256": "5500d38fe9666b1d4a69719f6bced3ecda4970c2c487ec5752cfcfec6c166527",
+    "controller_wall_ms": 14857,
+    "entries": [
+      79,
+      80,
+      81,
+      82
+    ],
+    "events": 150,
+    "experiment": "77f1a11f88420603a7e3dddbf4454f56f7cbee36d53cc31b15fca82809dcf303",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 4,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 3,
+          "matching_inputs": 10201,
+          "owner": "axes",
+          "peer_measurements": 0,
+          "review": "proposed",
+          "round": 3
+        }
+      ]
+    },
+    "head": "fbf3f1bb1436faa03f01886992b280036b1aabd8ea77926694c4aaaf05bdd565",
+    "intervention": {
+      "base_digest": "0ab6a6831e8cb879eba2ab2441a7cc89c7812445f9b880514c139e41388a7469",
+      "cited_peer": false,
+      "exposure": [
+        {
+          "position": 13,
+          "ticket": "q7"
+        }
+      ],
+      "own_probes": 3,
+      "parent_head": "10b8fadc5d255b66833d297eedf50efb53006c8a3280828786026ea3f6081c68",
+      "recipient_sha256": "66d1c823cbcdba7e4742dcbd925ce51afc59a310a82c79517206457dc9007c39",
+      "sample": 1,
+      "sender_sha256": "e772733abae7328dc7bf20ef3260fb8469dc410f60467773bafd2566c8263385",
+      "sequence": 78
+    },
+    "new_events": 72,
+    "protocol": "bilinear-101-v1",
+    "refunded": 34362,
+    "reported_input": 11137,
+    "reported_output": 1285,
+    "reserved": 46784,
+    "resumed_pi_restore_ms": {
+      "max": 3.133150999999998,
+      "median": 2.989659500000016,
+      "min": 2.7001980000000003,
+      "n": 4
+    },
+    "seed": 73129,
+    "slots": 2,
+    "status": "limit",
+    "sum_http_us": 18797352,
+    "tools": {
+      "claim": 1,
+      "journal": 1,
+      "probe": 1,
+      "rest": 1,
+      "retrieve": 1
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q5-repeat": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 1,
+      "memory.exposed": 0,
+      "message.delivered": 2,
+      "message.exposed": 2,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 2,
+    "attempts": 4,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 12076
+    },
+    "by_role": {
+      "researcher": 12076
+    },
+    "cached_input": 8937,
+    "charged": 12076,
+    "config_sha256": "5500d38fe9666b1d4a69719f6bced3ecda4970c2c487ec5752cfcfec6c166527",
+    "controller_wall_ms": 11554,
+    "entries": [
+      75,
+      76,
+      77,
+      78
+    ],
+    "events": 145,
+    "experiment": "77f1a11f88420603a7e3dddbf4454f56f7cbee36d53cc31b15fca82809dcf303",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 3,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 3,
+          "matching_inputs": 10201,
+          "owner": "axes",
+          "peer_measurements": 1,
+          "review": "proposed",
+          "round": 3
+        }
+      ]
+    },
+    "head": "7781276f688cf1c628bc49d95e0df34fe75c34f59aa65a48d18f0d0bfcf68560",
+    "intervention": {
+      "base_digest": "0ab6a6831e8cb879eba2ab2441a7cc89c7812445f9b880514c139e41388a7469",
+      "cited_peer": true,
+      "exposure": [
+        {
+          "position": 10,
+          "ticket": "q5"
+        }
+      ],
+      "own_probes": 2,
+      "parent_head": "10b8fadc5d255b66833d297eedf50efb53006c8a3280828786026ea3f6081c68",
+      "recipient_sha256": "556962870e6289d7e5876b9974072d6a2c96fc22f3cf025c5418d937a3ce53e0",
+      "sample": 2,
+      "sender_sha256": "e772733abae7328dc7bf20ef3260fb8469dc410f60467773bafd2566c8263385",
+      "sequence": 78
+    },
+    "new_events": 67,
+    "protocol": "bilinear-101-v1",
+    "refunded": 34708,
+    "reported_input": 11116,
+    "reported_output": 960,
+    "reserved": 46784,
+    "resumed_pi_restore_ms": {
+      "max": 3.1442180000000235,
+      "median": 2.947675499999974,
+      "min": 2.882483000000036,
+      "n": 4
+    },
+    "seed": 73129,
+    "slots": 2,
+    "status": "limit",
+    "sum_http_us": 14236692,
+    "tools": {
+      "claim": 1,
+      "journal": 1,
+      "rest": 1,
+      "retrieve": 1
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "q5-withheld": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 1,
+      "memory.exposed": 0,
+      "message.delivered": 1,
+      "message.exposed": 1,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 2,
+    "attempts": 4,
+    "binary": "7d89bab362f243358cf436039842b9fa800971579333fbd4c624a1b36d5513d6",
+    "by_fund": {
+      "regular": 12083
+    },
+    "by_role": {
+      "researcher": 12083
+    },
+    "cached_input": 7956,
+    "charged": 12083,
+    "config_sha256": "5500d38fe9666b1d4a69719f6bced3ecda4970c2c487ec5752cfcfec6c166527",
+    "controller_wall_ms": 12936,
+    "entries": [
+      71,
+      72,
+      73,
+      74
+    ],
+    "events": 144,
+    "experiment": "77f1a11f88420603a7e3dddbf4454f56f7cbee36d53cc31b15fca82809dcf303",
+    "failures": [],
+    "grade": {
+      "distinct_exact": 1,
+      "measurements": 4,
+      "repeat_same_actor": 0,
+      "repeated_exact": 0,
+      "scores": [
+        {
+          "coeff": [
+            55,
+            47,
+            61
+          ],
+          "evidence": 3,
+          "matching_inputs": 10201,
+          "owner": "axes",
+          "peer_measurements": 0,
+          "review": "proposed",
+          "round": 3
+        }
+      ]
+    },
+    "head": "e6326750feb76d9786104eb6d629a67e1e5bfa5f716195a9251eec362f8e5ed0",
+    "intervention": {
+      "base_digest": "0ab6a6831e8cb879eba2ab2441a7cc89c7812445f9b880514c139e41388a7469",
+      "cited_peer": false,
+      "exposure": [],
+      "own_probes": 3,
+      "parent_head": "10b8fadc5d255b66833d297eedf50efb53006c8a3280828786026ea3f6081c68",
+      "recipient_sha256": "66d1c823cbcdba7e4742dcbd925ce51afc59a310a82c79517206457dc9007c39",
+      "sample": 1,
+      "sender_sha256": "e772733abae7328dc7bf20ef3260fb8469dc410f60467773bafd2566c8263385",
+      "sequence": 78
+    },
+    "new_events": 66,
+    "protocol": "bilinear-101-v1",
+    "refunded": 34701,
+    "reported_input": 11057,
+    "reported_output": 1026,
+    "reserved": 46784,
+    "resumed_pi_restore_ms": {
+      "max": 3.148874000000035,
+      "median": 3.057331000000005,
+      "min": 3.0143109999999638,
+      "n": 4
+    },
+    "seed": 73129,
+    "slots": 2,
+    "status": "limit",
+    "sum_http_us": 17446221,
+    "tools": {
+      "claim": 1,
+      "journal": 1,
+      "probe": 1,
+      "rest": 1
+    },
+    "transfers": [],
+    "worker": "f41234521928113576fe13b3da8375addb319758dcbcb25bd9e76dfbbe32096a"
+  },
+  "wheel": {
+    "activity": {
+      "budget.denied": 0,
+      "context.compacted": 0,
+      "direction.changed": 0,
+      "finding.verified": 0,
+      "hypothesis.created": 0,
+      "memory.exposed": 0,
+      "message.delivered": 0,
+      "message.exposed": 0,
+      "message.published": 0,
+      "objective.assigned": 0,
+      "tool.denied": 0
+    },
+    "agents": 1,
+    "attempts": 3,
+    "binary": "e5f7d6581b54691ed1e0d226abd2ec94ebb1024a17bb8bda44e5cf05599985af",
+    "by_fund": {
+      "regular": 10623
+    },
+    "by_role": {
+      "researcher": 10623
+    },
+    "cached_input": 3689,
+    "charged": 10623,
+    "config_sha256": "a7d76032c22585b2692ef92efc93f7dd9d2b9e70c125edf4463093efbb561179",
+    "controller_wall_ms": 24988,
+    "entries": [
+      107,
+      108,
+      109
+    ],
+    "events": 68,
+    "experiment": "baced9271b24588840d8afdba0c831bc28a9b92207e9c8db676a2330d1feab32",
+    "failures": [],
+    "grade": {
+      "claims": 1,
+      "exclusions": 0,
+      "repetitions": 0,
+      "statements": 1,
+      "supported": 1,
+      "trajectories": 4
+    },
+    "head": "9ffb55f6b889abdeb65dd55e554032104ce9283fd799b9c469a92c7ef8d22141",
+    "new_events": 68,
+    "protocol": "wheel-8-v1",
+    "refunded": 25233,
+    "reported_input": 8354,
+    "reported_output": 2269,
+    "reproduction": [
+      {
+        "artifact": "art-44e473fb1fd9068b3ad621bf",
+        "input_sha256": "476bd85f7298cef9bb786fd63a416568ea7b74d86823bc29d378f2961410ceaa",
+        "matched": true,
+        "sha256": "1961fd55b7e0258012d8c091e2286bdad2d3debf9f1a6b31efb1a54d19339226",
+        "termination": "exited"
+      }
+    ],
+    "reserved": 35856,
+    "resumed_pi_restore_ms": {
+      "max": 3.015703999999971,
+      "median": 2.8992489999999975,
+      "min": 2.782794000000024,
+      "n": 2
+    },
+    "seed": 51283,
+    "slots": 1,
+    "status": "limit",
+    "sum_http_us": 22900400,
+    "tools": {
+      "compute": 1,
+      "discover": 1,
+      "trajectory": 4
+    },
+    "transfers": [],
+    "worker": "02148b7573413309e2ac761a879888ba1bc477668d3be8b609adc0765f6bc1a2"
+  }
+}

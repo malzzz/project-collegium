@@ -15,7 +15,7 @@ import sys
 import time
 from urllib.parse import urlsplit
 
-from projection import compact, digest, direct, packet, project
+from projection import iso, compact, digest, direct, packet, project
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_PACKET = 32
@@ -73,6 +73,7 @@ class Langfuse:
         proc = subprocess.run(
             [self.cli, "api", *args, "--json"],
             capture_output=True,
+            check=False,
             timeout=30,
             cwd="/",
             env=dict(PATH=os.environ["PATH"], **self.cfg),
@@ -228,22 +229,30 @@ class Outbox:
             flush()
         return dict(counts)
 
-    def readback(self, spans):
+    def readback(self, spans, strict=False):
         expected = {key(s): s for s in spans}
         sessions = {values(s)["langfuse.session.id"] for s in expected.values()}
         rows = {}
         duplicates = []
+        unexpected = 0
         for session in sessions:
             for item in self.client.observations(session):
                 oid = (item["traceId"], item["id"])
                 if oid not in expected:
+                    unexpected += 1
                     continue
                 if oid in rows:
                     duplicates.append(oid)
                 rows[oid] = item
         report = compare(expected, rows)
         report["duplicates"] = len(duplicates)
-        if not (duplicates or report["mismatch"] or report["missing"]):
+        report["unexpected"] = unexpected
+        if not (
+            duplicates
+            or report["mismatch"]
+            or report["missing"]
+            or (strict and unexpected)
+        ):
             # A lost acknowledgement is resolved by evidence of presence, never a blind replay.
             for s in expected.values():
                 self.state(s)
@@ -272,20 +281,33 @@ def compare(expected, rows):
         meta = item.get("metadata") or {}
         bad = []
 
-        def check(key, ok):
+        def check(key, ok, bad=bad):
             if not ok:
                 bad.append(key)
 
         check("name", item.get("name") == s["name"])
+        for tag in ("start", "end"):
+            check(
+                tag,
+                item.get(tag + "Time")
+                == iso(int(s[tag + "TimeUnixNano"]) // 1_000_000),
+            )
         check("type", item.get("type") == obs.upper())
         check("parent", item.get("parentObservationId") == s.get("parentSpanId"))
         check("session", item.get("sessionId") == fields["langfuse.session.id"])
         check("user", item.get("userId") == fields["langfuse.user.id"])
         check("level", item.get("level") == fields["langfuse.observation.level"])
         check("trace", item.get("traceName") == fields["langfuse.trace.name"])
-        check("no-input", item.get("input") is None)
-        if not fields.get("langfuse.observation.output"):
-            check("no-output", item.get("output") is None)
+        for port in ("input", "output"):
+            approved = fields.get("langfuse.observation." + port)
+            actual_port = item.get(port)
+            if approved is None:
+                check("no-" + port, actual_port is None)
+            else:
+                check(
+                    "details-" + port,
+                    actual_port == approved or actual_port == json.loads(approved),
+                )
         for k, v in fields.items():
             if k.startswith("langfuse.observation.metadata."):
                 tag = k.rsplit(".", 1)[1]
@@ -308,6 +330,14 @@ def compare(expected, rows):
             check(
                 "model", item.get("model") == fields["langfuse.observation.model.name"]
             )
+            requested = json.loads(fields["langfuse.observation.model.parameters"])
+            # Langfuse v4 represents boolean model parameters as lowercase strings.
+            actual_params = item.get("modelParameters") or {}
+            expected_params = {
+                k: (str(v).lower() if type(v) is bool else v)
+                for k, v in requested.items()
+            }
+            check("parameters", actual_params == expected_params)
             actual = item.get("usageDetails") or {}
             check(
                 "usage",
@@ -319,8 +349,8 @@ def compare(expected, rows):
             check("cost", item.get("totalCost") in (None, 0))
             check(
                 "ttft",
-                bool(item.get("completionStartTime"))
-                == bool(fields.get("langfuse.observation.completion_start_time")),
+                item.get("completionStartTime")
+                == fields.get("langfuse.observation.completion_start_time"),
             )
             totals[0] += actual.get("input", 0)
             totals[1] += actual.get("output", 0)
@@ -379,6 +409,13 @@ def sources(args):
                 if e["kind"] == "state.commit" and e["data"]["quiescent"]
             )
             events = events[: last + 1]
+        pins = {
+            e["data"]["llama"]["manifest_sha256"]
+            for e in events
+            if e["kind"] == "model.selected" and e["data"].get("llama")
+        }
+        if pins and (manifest is None or pins != {digest(compact(manifest), 64)}):
+            raise ValueError("measured telemetry requires the matching phase manifest")
         yield from project(events, manifest, args.measurements)
 
 
@@ -389,9 +426,14 @@ def main():
     parser.add_argument("--phase", type=Path)
     parser.add_argument("--direct", action="store_true")
     parser.add_argument(
+        "--strict-sessions",
+        action="store_true",
+        help="Require complete observation sets, including every branch.",
+    )
+    parser.add_argument(
         "--measurements",
         action="store_true",
-        help="Include only numeric synthetic probe outputs.",
+        help="Include typed synthetic measurements, trajectories and numeric claim vectors.",
     )
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
     parser.add_argument("--cli", type=Path)
@@ -405,7 +447,12 @@ def main():
     if not args.databases and not (args.direct and args.phase):
         parser.error("specify research databases or --direct with --phase")
     if args.action == "check":
-        print(json.dumps(dict(observations=sum(1 for _ in sources(args)))))
+        ids = Counter(key(s) for s in sources(args))
+        print(
+            json.dumps(
+                dict(observations=len(ids), copied_prefix=sum(ids.values()) - len(ids))
+            )
+        )
         return 0
     if not args.outbox or not args.cli or not 1 <= args.cycles <= 600:
         parser.error("live actions require --outbox and --cli and 1..600 cycles")
@@ -432,8 +479,10 @@ def main():
                     )
                 )
             else:
-                result = box.readback(sources(args))
-                bad = any(result[k] for k in ("missing", "mismatch", "duplicates"))
+                result = box.readback(sources(args), strict=args.strict_sessions)
+                bad = any(result[k] for k in ("missing", "mismatch", "duplicates")) or (
+                    args.strict_sessions and bool(result["unexpected"])
+                )
             print(json.dumps(result, sort_keys=True), flush=True)
             if args.action == "reconcile" and not bad:
                 break
