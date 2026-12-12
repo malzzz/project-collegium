@@ -63,9 +63,10 @@ class Branches(Harness):
         self.call("branch", self.tmp / "bad.sqlite", "--at", "1", fails=True)
 
 
-def stream(usage, text="measurement"):
+def stream(usage, text="measurement", tools=None):
     chunks = []
-    for delta, finish in [({"role": "assistant", "content": text}, None), ({}, "stop")]:
+    start = {"role": "assistant", "tool_calls": tools} if tools else {"role": "assistant", "content": text}
+    for delta, finish in [(start, None), ({}, "tool_calls" if tools else "stop")]:
         value = dict(id="test", model="fixture", created=1, object="chat.completion.chunk",
                      choices=[dict(index=0, delta=delta, finish_reason=finish)])
         if finish and usage:
@@ -108,7 +109,15 @@ class Faults(Harness):
                 self.send_header("Content-Type", "text/event-stream")
                 self.end_headers()
                 usage = {"missing": None, "overrun": (6500, 100)}.get(mode, (22, 4))
-                data = stream(usage)
+                calls = None
+                if mode in ("unknown", "invalid", "many"):
+                    calls = []
+                    for i in range(6 if mode == "many" else 1):
+                        args = {} if mode == "invalid" else {"kind": "note", "text": "proposal"}
+                        name = "unavailable" if mode == "unknown" else "journal"
+                        calls.append(dict(index=i, id=f"c{i}", type="function",
+                                          function=dict(name=name, arguments=json.dumps(args))))
+                data = stream(usage, tools=calls)
                 try:
                     self.wfile.write(data[:40] if mode == "cut" else data)
                 except (BrokenPipeError, ConnectionResetError):
@@ -143,9 +152,13 @@ class Faults(Harness):
         proc.communicate(timeout=10)
         self.release.set()
         self.assertEqual(self.call("inspect")["pending"], 1)
+        self.assertEqual(self.call("inspect","usage")["outstanding"],{"q1":6512})
         result = self.call("resume", "--allow-loopback")
         self.assertEqual((result["requests"], result["turns"], result["spent"]), (2, 1, 6512 + 26))
         self.assertEqual(len(self.events("run.recovered")), 1)
+        usage=self.call("inspect","usage")
+        self.assertEqual(usage["overlapping_debits"]["retry"],26)
+        self.assertEqual(usage["overlapping_debits"]["failed"],6512)
         self.assertEqual(len(self.requests), 2)
 
     def test_worker_kill(self):
@@ -286,3 +299,32 @@ class Faults(Harness):
         self.assertEqual(charges[1]["data"]["refund"], 6512)
         self.assertEqual(result["spent"], 6600)
         self.assertEqual(self.call("verify")["summary"], result)
+
+    def invalid_batch(self, mode):
+        self.config["limits"].update(retries=0)
+        self.endpoint([mode])
+        result = self.call("run", "--allow-loopback")
+        self.assertEqual((result["status"], result["spent"]), ("failed", 26))
+        self.assertEqual(len(self.requests), 1)
+        self.assertFalse(self.events("tool.executed"))
+        self.assertFalse(self.call("inspect", "agent", "ada")["journal"])
+        self.assertEqual(len(self.events("attempt.failed")), 1)
+
+    def test_tool_validation_cannot_spend_twice(self):
+        self.invalid_batch("invalid")
+
+    def test_unknown_tool_cannot_spend_twice(self):
+        self.invalid_batch("unknown")
+
+    def test_oversized_batch_discards_staged_tools(self):
+        self.invalid_batch("many")
+        self.assertEqual(len(self.events("tool.staged")), 4)
+
+    def test_request_guard_refuses_oversized_context(self):
+        self.config["limits"].update(retries=0)
+        self.config["models"]["fixture"]["input"] = 1
+        self.endpoint(["unexpected"])
+        result = self.call("run", "--allow-loopback")
+        self.assertFalse(self.requests)
+        self.assertEqual(result["spent"], 0)
+        self.assertIn("outside grant", self.events("attempt.failed")[0]["data"]["error"])

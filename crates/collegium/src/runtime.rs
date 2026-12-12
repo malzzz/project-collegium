@@ -175,6 +175,19 @@ impl Pi {
                 && estimate <= job.model.input,
             "request outside grant (estimated input {estimate})"
         );
+        let names: std::collections::BTreeSet<_> = body["tools"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|v| v["function"]["name"].as_str())
+            .collect();
+        let expected = job.input["tools"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(Value::as_str)
+            .collect();
+        ensure!(names == expected, "provider tool set differs from grant");
         let messages = body["messages"]
             .as_array()
             .ok_or_else(|| eyre!("missing messages"))?;

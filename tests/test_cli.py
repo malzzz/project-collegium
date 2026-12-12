@@ -114,6 +114,12 @@ class Lab(Harness):
             self.assertEqual(e["actor"], req["actor"])
             messages = json.loads(req["data"]["body"])["messages"]
             self.assertEqual(messages[e["data"]["position"]]["content"], e["data"]["rendered"])
+        usage = self.call("inspect", "usage")
+        self.assertEqual(result["spent"], sum(usage["by_role"].values()))
+        self.assertEqual(usage["by_source"], {"fixture_estimate":result["spent"]})
+        self.assertGreater(usage["overlapping_debits"]["communication"], 0)
+        self.assertEqual(usage["overlapping_debits"]["management"],
+                         usage["by_role"]["director"] + usage["by_role"]["manager"])
         funds = {e["data"]["fund"] for e in self.events("budget.consumed")}
         self.assertEqual(funds, {"regular", "exploration", "personal"})
         self.assertFalse(self.events("attempt.failed"))
@@ -147,3 +153,27 @@ class Lab(Harness):
             self.assertEqual(child["parentSpanId"], parent["spanId"])
             self.assertEqual(child["traceId"], parent["traceId"])
             self.assertEqual(len(child["traceId"]), 32)
+
+    def test_doctor_and_zero_tool_idle(self):
+        result = self.call("doctor")
+        self.assertTrue(result["sandbox"]["session"])
+        self.assertIn("journal", result["sandbox"]["tools"])
+        self.assertNotIn("bash", result["sandbox"]["tools"])
+        self.assertFalse(self.db.exists())
+        self.config["profiles"]["lab"]["tools"] = []
+        self.config["limits"].update(rounds=2, requests=2, parallelism=1)
+        self.config["population"] = self.config["population"][:1]
+        self.create()
+        result = self.call("run")
+        self.assertEqual((result["status"], result["turns"]), ("limit", 2))
+        self.assertFalse(self.events("tool.executed"))
+        self.assertEqual([e["data"]["response"]["text"] for e in self.events("agent.response")],
+                         ["Idle", "Idle"])
+
+    def test_cannot_replace_run_or_mutate_terminal_model(self):
+        self.create()
+        self.call("create", self.tmp / "config.json", fails=True)
+        self.call("run")
+        self.call("signal", "cancel", "ada", fails=True)
+        self.call("assign", "ada", "fixture", fails=True)
+        self.assertEqual(self.call("verify")["summary"]["turns"], 6)

@@ -2,127 +2,249 @@
 import { createInterface } from "node:readline";
 import { isDeepStrictEqual } from "node:util";
 import {
-  createAgentSession, DefaultResourceLoader, type FileEntry, ModelRuntime,
-  SessionManager, SettingsManager, type ToolDefinition
+  createAgentSession,
+  DefaultResourceLoader,
+  type FileEntry,
+  ModelRuntime,
+  SessionManager,
+  SettingsManager,
+  type ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
 import { arr, int, obj, opt, type Schema, str } from "@earendil-works/pi-schema";
 
 interface Grant {
   entries: FileEntry[];
   tools: string[];
-  model: {id:string, input:number, output:number, temperature:number};
+  model: { id: string; input: number; output: number; temperature: number };
   instruction: string;
   prompt: string;
   injections: string[];
-  compact?: {summary:string,tokens:number};
+  compact?: { summary: string; tokens: number };
 }
-const lines = createInterface({input:process.stdin, terminal:false})[Symbol.asyncIterator]();
+const lines = createInterface({ input: process.stdin, terminal: false })[Symbol.asyncIterator]();
 async function receive() {
-  const {value,done} = await lines.next();
+  const { value, done } = await lines.next();
   if (done) throw Error("broker disconnected");
   return JSON.parse(value);
 }
-function emit(data:object) {
-  return new Promise<void>((resolve,reject)=>process.stdout.write(JSON.stringify(data)+"\n",e=>e?reject(e):resolve()));
+function emit(data: object) {
+  return new Promise<void>((resolve, reject) =>
+    process.stdout.write(JSON.stringify(data) + "\n", (e) => (e ? reject(e) : resolve())),
+  );
 }
-const text = str({minLength:1,maxLength:2048});
-const id = str({minLength:1,maxLength:128});
-const unsigned = int({minimum:0, maximum:1_000_000_000});
-const coeff = arr(int({minimum:0,maximum:100}),{minItems:3,maxItems:3});
-const specs:Record<string,[string,Schema]> = {
-  journal:["Record an objective, hypothesis, revision, investigation, question, abandoned, observation, or note. Use ref for revisions.",obj({kind:id,text,ref:opt(id)})],
-  probe:["Measure the device at x and y in 0..100. The receipt contains a durable artifact.",obj({x:unsigned,y:unsigned})],
-  claim:["Propose three coefficients in objective order. Cite your experimental artifact ids.",obj({coeff,evidence:arr(id),text})],
-  review:["Reproduce a claim from a message using its claim id and coefficients. Supply a verdict and explanation.",obj({claim:id,coeff,text})],
-  send:["Publish an observation, hypothesis, negative, contradiction, request, experiment or validation. Target agent, group, all or exchange. Mode steer, deferred or passive. Unique key per logical submission.",obj({key:id,to:id,kind:id,text,mode:opt(id),priority:opt(unsigned),refs:opt(arr(id))})],
-  allocate:["Request a token transfer from your discretionary funds to a direct report, or from your group pool to a local researcher.",obj({target:id,amount:unsigned,pool:opt(id),from:opt(id)})],
-  direct:["Set a new assigned objective for a direct report. Does not change its funds.",obj({target:id,text})],
-  remember:["Store a personal, group or institution memory.",obj({scope:id,text})],
-  recall:["Search accessible memory by substring, optionally by scope.",obj({query:str(),scope:opt(id)})],
-  archive:["Save an immutable artifact in your private workspace.",obj({name:id,text})],
-  retrieve:["Retrieve referenced artifact by id.",obj({id})],
-  attend:["Act on a mailbox id. Choose examine, defer, store, clarify, forward (with target), or ignore.",obj({id,action:id,target:opt(id)})],
-  search:["Select matching exchange publications by substring.",obj({query:str()})],
-  rest:["Suspend your own work for a bounded number of rounds. This does not complete an objective.",obj({rounds:unsigned})]
+const text = str({ minLength: 1, maxLength: 2048 });
+const id = str({ minLength: 1, maxLength: 128 });
+const unsigned = int({ minimum: 0, maximum: 1_000_000_000 });
+const coeff = arr(int({ minimum: 0, maximum: 100 }), { minItems: 3, maxItems: 3 });
+const specs: Record<string, [string, Schema]> = {
+  journal: [
+    "Record an objective, hypothesis, revision, investigation, question, abandoned, observation, or note. Use ref for revisions.",
+    obj({ kind: id, text, ref: opt(id) }),
+  ],
+  probe: [
+    "Measure the device at x and y in 0..100. The receipt contains a durable artifact.",
+    obj({ x: unsigned, y: unsigned }),
+  ],
+  claim: [
+    "Propose three coefficients in objective order. Cite your experimental artifact ids.",
+    obj({ coeff, evidence: arr(id), text }),
+  ],
+  review: [
+    "Reproduce a claim from a message using its claim id and coefficients. Supply a verdict and explanation.",
+    obj({ claim: id, coeff, text }),
+  ],
+  send: [
+    "Publish an observation, hypothesis, negative, contradiction, request, experiment or validation. Target agent, group, all or exchange. Mode steer, deferred or passive. Unique key per logical submission.",
+    obj({ key: id, to: id, kind: id, text, mode: opt(id), priority: opt(unsigned), refs: opt(arr(id)) }),
+  ],
+  allocate: [
+    "Request a token transfer from your discretionary funds to a direct report, or from your group pool to a local researcher.",
+    obj({ target: id, amount: unsigned, pool: opt(id), from: opt(id) }),
+  ],
+  direct: [
+    "Set a new assigned objective for a direct report. Does not change its funds.",
+    obj({ target: id, text }),
+  ],
+  remember: ["Store a personal, group or institution memory.", obj({ scope: id, text })],
+  recall: [
+    "Search accessible memory by substring, optionally by scope.",
+    obj({ query: str(), scope: opt(id) }),
+  ],
+  archive: ["Save an immutable artifact in your private workspace.", obj({ name: id, text })],
+  retrieve: ["Retrieve referenced artifact by id.", obj({ id })],
+  attend: [
+    "Act on a mailbox id. Choose examine, defer, store, clarify, forward (with target), or ignore.",
+    obj({ id, action: id, target: opt(id) }),
+  ],
+  search: ["Select matching exchange publications by substring.", obj({ query: str() })],
+  rest: [
+    "Suspend your own work for a bounded number of rounds. This does not complete an objective.",
+    obj({ rounds: unsigned }),
+  ],
 };
-async function main(job:Grant) {
+async function main(job: Grant) {
   const cwd = process.cwd();
   const dir = "/tmp/pi";
-  const runtime = await ModelRuntime.create({authPath:dir+"/auth.json",modelsPath:dir+"/models.json"});
-  const {id: modelId, input, output, temperature} = job.model;
-  const baseUrl="http://broker.invalid/v1";
-  runtime.registerProvider("collegium", {
-    baseUrl, api:"openai-completions", apiKey:"fixture",
-    models:[{id:modelId, name:modelId, reasoning:false, input:["text"],
-      cost:{input:0,output:0,cacheRead:0,cacheWrite:0},contextWindow:input+output,maxTokens:output}]
+  const runtime = await ModelRuntime.create({
+    authPath: dir + "/auth.json",
+    modelsPath: dir + "/models.json",
   });
-  const model=runtime.getModel("collegium",modelId);
+  const { id: modelId, input, output, temperature } = job.model;
+  const baseUrl = "http://broker.invalid/v1";
+  runtime.registerProvider("collegium", {
+    baseUrl,
+    api: "openai-completions",
+    apiKey: "fixture",
+    models: [
+      {
+        id: modelId,
+        name: modelId,
+        reasoning: false,
+        input: ["text"],
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+        contextWindow: input + output,
+        maxTokens: output,
+      },
+    ],
+  });
+  const model = runtime.getModel("collegium", modelId);
   if (!model) throw Error("model missing");
-  let hookBody:unknown;
-  let requests=0;
+  let hookBody: unknown;
+  let requests = 0;
   // Observe the serialized OpenAI request. There is no network fallback. Reject
   // missing hooks and extra provider retries even when Pi swallows a hook error.
   globalThis.fetch = async (url, init) => {
-    if (++requests!==1 || String(url)!==baseUrl+"/chat/completions" || init?.method!=="POST"
-      || typeof init.body!=="string" || !hookBody || !isDeepStrictEqual(JSON.parse(init.body),hookBody)) {
+    if (
+      ++requests !== 1 ||
+      String(url) !== baseUrl + "/chat/completions" ||
+      init?.method !== "POST" ||
+      typeof init.body !== "string" ||
+      !hookBody ||
+      !isDeepStrictEqual(JSON.parse(init.body), hookBody)
+    ) {
       throw Error("ungranted request or hooks did not match transport");
     }
-    await emit({kind:"request",body:init.body});
-    const reply=await receive();
-    if (typeof reply.sse!=="string") throw Error("broker refused inference");
-    return new Response(reply.sse,{status:200,headers:{"Content-Type":"text/event-stream"}});
+    await emit({ kind: "request", body: init.body });
+    const reply = await receive();
+    if (typeof reply.sse !== "string") throw Error("broker refused inference");
+    return new Response(reply.sse, { status: 200, headers: { "Content-Type": "text/event-stream" } });
   };
-  const settingsManager=SettingsManager.inMemory({
-    retry:{enabled:false,provider:{maxRetries:0}}, compaction:{enabled:false}, cacheWarming:"off"
+  const settingsManager = SettingsManager.inMemory({
+    retry: { enabled: false, provider: { maxRetries: 0 } },
+    compaction: { enabled: false },
+    cacheWarming: "off",
   });
-  const resourceLoader=new DefaultResourceLoader({
-    cwd, agentDir:dir, noExtensions:true,noSkills:true,noContextFiles:true,noPromptTemplates:true,
-    noThemes:true,settingsManager,systemPrompt:job.instruction,extensionFactories:[pi=>{
-      pi.on("context",event=>({messages:[...event.messages,...job.injections.map(content=>({
-        role:"user" as const,content,timestamp:0
-      }))]}));
-      pi.on("before_provider_request",event=>{
-        const body={...event.payload as Record<string,unknown>,max_tokens:output,temperature} as Record<string,unknown>;
-        delete body.max_completion_tokens;
-        hookBody=JSON.parse(JSON.stringify(body));
-        return body;
-      });
-    }]
+  const resourceLoader = new DefaultResourceLoader({
+    cwd,
+    agentDir: dir,
+    noExtensions: true,
+    noSkills: true,
+    noContextFiles: true,
+    noPromptTemplates: true,
+    noThemes: true,
+    settingsManager,
+    systemPrompt: job.instruction,
+    extensionFactories: [
+      (pi) => {
+        pi.on("context", (event) => ({
+          messages: [
+            ...event.messages,
+            ...job.injections.map((content) => ({
+              role: "user" as const,
+              content,
+              timestamp: 0,
+            })),
+          ],
+        }));
+        pi.on("before_provider_request", (event) => {
+          const body = {
+            ...(event.payload as Record<string, unknown>),
+            max_tokens: output,
+            temperature,
+          } as Record<string, unknown>;
+          delete body.max_completion_tokens;
+          hookBody = JSON.parse(JSON.stringify(body));
+          return body;
+        });
+      },
+    ],
   });
   await resourceLoader.reload();
-  const manager=SessionManager.inMemory(cwd,undefined,job.entries.length?job.entries:undefined);
-  if (job.compact) manager.appendCompaction(job.compact.summary,null,job.compact.tokens);
-  const intents:object[]=[];
-  const customTools:ToolDefinition[]=job.tools.map(name=>{
-    const [description,parameters]=specs[name];
-    return {name,label:name,description,parameters,executionMode:"sequential",
-      execute:async(call,args)=>{
-        const intent={call,name,args};
+  const manager = SessionManager.inMemory(cwd, undefined, job.entries.length ? job.entries : undefined);
+  if (job.compact) manager.appendCompaction(job.compact.summary, null, job.compact.tokens);
+  const intents: object[] = [];
+  const customTools: ToolDefinition[] = job.tools.map((name) => {
+    const [description, parameters] = specs[name];
+    return {
+      name,
+      label: name,
+      description,
+      parameters,
+      executionMode: "sequential",
+      execute: async (call, args) => {
+        const intent = { call, name, args };
         intents.push(intent);
-        await emit({kind:"tool",intent});
-        return {content:[{type:"text",text:"Staged for policy review. Check the next receipt."}],
-          details:{},terminate:true};
-      }};
+        await emit({ kind: "tool", intent });
+        return {
+          content: [{ type: "text", text: "Staged for policy review. Check the next receipt." }],
+          details: {},
+          terminate: true,
+        };
+      },
+    };
   });
-  const {session}=await createAgentSession({cwd,agentDir:dir,model,modelRuntime:runtime,resourceLoader,
-    sessionManager:manager,settingsManager,tools:job.tools,customTools,thinkingLevel:"off"});
+  const { session } = await createAgentSession({
+    cwd,
+    agentDir: dir,
+    model,
+    modelRuntime: runtime,
+    resourceLoader,
+    sessionManager: manager,
+    settingsManager,
+    tools: job.tools,
+    customTools,
+    thinkingLevel: "off",
+  });
   try {
-    if (!isDeepStrictEqual(session.getActiveToolNames().sort(),[...job.tools].sort())) throw Error("tool drift");
+    if (!isDeepStrictEqual(session.getActiveToolNames().sort(), [...job.tools].sort()))
+      throw Error("tool drift");
     await session.prompt(job.prompt);
-    const last=session.messages.findLast(m=>m.role==="assistant");
-    if (!last || requests!==1 || !["stop","toolUse"].includes(last.stopReason)) {
-      throw Error("Pi turn failed: "+(last?.errorMessage??last?.stopReason??"no assistant"));
+    const last = session.messages.findLast((m) => m.role === "assistant");
+    if (!last || requests !== 1 || !["stop", "toolUse"].includes(last.stopReason)) {
+      throw Error("Pi turn failed: " + (last?.errorMessage ?? last?.stopReason ?? "no assistant"));
     }
-    await emit({kind:"complete",entries:[manager.getHeader(),...manager.getEntries()],
-      count:intents.length,usage:last.usage,stop:last.stopReason,text:session.getLastAssistantText()??"",
-      session:manager.getSessionId(),leaf:manager.getLeafId(),
-      node:process.version});
-  } finally { session.dispose(); }
+    await emit({
+      kind: "complete",
+      entries: [manager.getHeader(), ...manager.getEntries()],
+      count: intents.length,
+      usage: last.usage,
+      stop: last.stopReason,
+      text: session.getLastAssistantText() ?? "",
+      session: manager.getSessionId(),
+      leaf: manager.getLeafId(),
+      node: process.version,
+    });
+  } finally {
+    session.dispose();
+  }
 }
 try {
-  await main(await receive());
+  if (process.argv[2] === "--doctor") {
+    const [major, minor] = process.versions.node.split(".").map(Number);
+    if (major < 22 || (major === 22 && minor < 19)) throw Error("Node 22.19+ required");
+    const manager = SessionManager.inMemory();
+    await emit({
+      node: process.version,
+      tools: Object.keys(specs).sort(),
+      cwd: process.cwd(),
+      session: !!manager.getSessionId(),
+      offline: process.env.PI_OFFLINE === "1",
+    });
+  } else {
+    await main(await receive());
+  }
   process.exit(0);
 } catch (error) {
-  await emit({kind:"failure",message:String(error).slice(0,1024)});
+  await emit({ kind: "failure", message: String(error).slice(0, 1024) });
   process.exit(1);
 }

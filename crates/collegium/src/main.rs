@@ -1,20 +1,20 @@
 mod audit;
 mod branch;
-mod fixture_lab;
-mod memory;
-mod science;
-mod telemetry;
-use memory::Consolidator;
 mod communication;
 mod config;
 mod engine;
 mod fixture;
+mod fixture_lab;
+mod memory;
 mod policy;
 mod runtime;
+mod science;
 mod state;
 mod store;
+mod telemetry;
 use clap::{Parser, Subcommand, ValueEnum};
 use eyre::{Result, ensure};
+use memory::Consolidator;
 use serde_json::{Value, json};
 use state::World;
 use std::{fs, path::PathBuf};
@@ -30,21 +30,26 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Action {
-    Create {
-        config: PathBuf,
-    },
-    #[command(alias = "resume", alias = "start")]
+    /// Check the installed Pi versions, sandbox and worker protocol without inference.
+    Doctor,
+    /// Validate a definition and initialize a new, exclusive experiment database.
+    Create { config: PathBuf },
+    /// Execute until suspension or the first terminal limit.
+    #[command(visible_aliases = ["resume","start"])]
     Run {
         #[arg(long)]
         rounds: Option<u32>,
+        /// Allow explicitly configured unauthenticated 127.0.0.1 inference.
         #[arg(long)]
         allow_loopback: bool,
     },
+    /// Show summary, agent ID, agents, budget, usage, pending, messages, artifacts, claims, memories, config or state.
     Inspect {
         #[arg(default_value = "summary")]
         view: String,
         agent: Option<String>,
     },
+    /// Queue a boundary control. Pause, wake and cancel require an agent id.
     Signal {
         action: Control,
         agent: Option<String>,
@@ -52,10 +57,8 @@ enum Action {
     /// Extract recent private notes without an inference call.
     Consolidate,
     /// Assign a declared model at a suspended or initial boundary.
-    Assign {
-        agent: String,
-        model: String,
-    },
+    Assign { agent: String, model: String },
+    /// Write full event JSONL, or an offline OTLP JSON projection without message text.
     Export {
         #[arg(long)]
         otlp: bool,
@@ -74,13 +77,13 @@ enum Action {
         #[arg(long)]
         edit: Vec<String>,
     },
+    /// Verify the chain, replay projections and reconcile charges and exposures.
     Verify {
         #[arg(long)]
         input: Option<PathBuf>,
     },
-    Trace {
-        key: String,
-    },
+    /// Inspect the linked evidence for one message (m...) or request (q...).
+    Trace { key: String },
 }
 #[derive(Clone, ValueEnum, Debug)]
 enum Control {
@@ -103,19 +106,54 @@ fn root() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."))
 }
 fn provenance() -> Result<Value> {
+    let npm = fs::read(root().join("package-lock.json"))?;
+    let lock: Value = serde_json::from_slice(&npm)?;
+    let mut versions = serde_json::Map::new();
+    for package in ["pi-coding-agent", "pi-ai", "pi-schema"] {
+        let path = format!("node_modules/@earendil-works/{package}");
+        let spec: Value =
+            serde_json::from_slice(&fs::read(root().join(&path).join("package.json"))?)?;
+        ensure!(
+            spec["version"].is_string() && spec["version"] == lock["packages"][&path]["version"],
+            "Pi installation differs from lock file"
+        );
+        versions.insert(package.to_string(), spec["version"].clone());
+    }
     Ok(json!({"version":env!("CARGO_PKG_VERSION"),
         "os":std::env::consts::OS,"arch":std::env::consts::ARCH,
         "binary":hash(fs::read(std::env::current_exe()?)?),
         "worker":hash(fs::read(root().join("dist/worker.js"))?),
         "cargo":hash(include_bytes!("../../../Cargo.lock")),
-        "npm":hash(fs::read(root().join("package-lock.json"))?),
-        "pi":"1.10.0"}))
+        "npm":hash(npm),"pi":versions,"sqlite":rusqlite::version()}))
 }
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
     let path = &cli.db;
     let result = match cli.command {
+        Action::Doctor => {
+            let pi = runtime::Pi::new(&root(), false)?;
+            let result = tokio::time::timeout(
+                std::time::Duration::from_secs(15),
+                pi.sandbox().args(["/app/worker.mjs", "--doctor"]).output(),
+            )
+            .await??;
+            ensure!(
+                result.status.success(),
+                "sandboxed worker initialization failed"
+            );
+            let report: Value = serde_json::from_slice(&result.stdout)?;
+            let mut expected = config::TOOLS.to_vec();
+            expected.sort_unstable();
+            ensure!(
+                report["tools"] == json!(expected)
+                    && report["session"] == true
+                    && report["offline"] == true
+                    && report["cwd"] == "/work",
+                "worker protocol mismatch"
+            );
+            json!({"sandbox":report,"provenance":provenance()?})
+        }
         Action::Create { config } => {
             let mut log = Log::default();
             let w = World::new(
@@ -176,6 +214,10 @@ async fn main() -> Result<()> {
             let db = Store::open(path)?;
             let w = db.replay(None)?;
             ensure!(
+                matches!(w.status.as_str(), "created" | "suspended" | "running"),
+                "run is terminal"
+            );
+            ensure!(
                 match action {
                     Control::Suspend | Control::Stop => agent.is_none(),
                     _ => agent.as_ref().is_some_and(|id| w.agents.contains_key(id)),
@@ -183,6 +225,9 @@ async fn main() -> Result<()> {
                 "invalid control target"
             );
             json!({"queued":db.signal(&format!("{action:?}").to_lowercase(),agent.as_deref())?})
+        }
+        Action::Inspect { ref view, .. } if view == "usage" => {
+            telemetry::usage(&Store::open(path)?.events(None)?)?
         }
         Action::Inspect { view, agent } => {
             let w = Store::open(path)?.replay(None)?;

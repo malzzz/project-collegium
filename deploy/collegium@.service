@@ -1,0 +1,29 @@
+[Unit]
+Description=Collegium synthetic research run %i
+ConditionPathExists=/var/lib/collegium/%i.sqlite
+After=local-fs.target
+
+[Service]
+Type=exec
+User=collegium
+Group=collegium
+WorkingDirectory=/opt/collegium
+StateDirectory=collegium
+StateDirectoryMode=0700
+UMask=0077
+Environment=COLLEGIUM_ROOT=/opt/collegium
+Environment=PATH=/opt/collegium/node/bin:/usr/bin:/bin
+ExecStart=/opt/collegium/bin/collegium --db /var/lib/collegium/%i.sqlite resume
+Restart=no
+KillMode=control-group
+TimeoutStopSec=30s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+IPAddressDeny=any
+TasksMax=512
+MemoryMax=8G

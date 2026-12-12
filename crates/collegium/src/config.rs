@@ -228,17 +228,24 @@ impl Config {
                 m.group.as_ref().is_none_or(|g| valid_id(g)),
                 "invalid group"
             );
+        }
+        let members: BTreeMap<_, _> = self.population.iter().map(|m| (&m.id, m)).collect();
+        let mut validated = BTreeSet::new();
+        for m in &self.population {
             let mut seen = BTreeSet::new();
             let mut cursor = m;
-            while let Some(boss) = &cursor.reports_to {
-                ensure!(
-                    seen.insert(boss)
-                        && ids.contains(boss.as_str())
-                        && self.profile(boss).role.leads(),
-                    "invalid reporting chain"
-                );
-                cursor = self.member(boss);
+            while !validated.contains(&cursor.id) {
+                ensure!(seen.insert(&cursor.id), "cyclic reporting chain");
+                let Some(boss) = &cursor.reports_to else {
+                    break;
+                };
+                let Some(next) = members.get(boss) else {
+                    eyre::bail!("unknown manager")
+                };
+                ensure!(self.profiles[&next.profile].role.leads(), "invalid manager");
+                cursor = next;
             }
+            validated.extend(seen);
         }
         let groups: BTreeSet<_> = self
             .population

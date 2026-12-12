@@ -331,3 +331,92 @@ async fn disposable_workspaces_do_not_share_files_or_network() {
         assert!(status.success());
     }
 }
+
+#[test]
+fn definitions_fail_before_any_run() {
+    let base = lab().config;
+    let mut c = base.clone();
+    c.population[0].reports_to = Some("lead-a".into());
+    assert!(c.validate().is_err());
+    let mut c = base.clone();
+    c.population[0].reports_to = Some("missing".into());
+    assert!(c.validate().is_err());
+    let mut c = base.clone();
+    c.population[0].reports_to = Some("lead-b".into());
+    c.population
+        .iter_mut()
+        .find(|m| m.id == "lead-b")
+        .unwrap()
+        .profile = "undefined".into();
+    assert!(c.validate().is_err());
+    let mut c = base.clone();
+    c.profiles
+        .get_mut("researcher")
+        .unwrap()
+        .tools
+        .push("bash".into());
+    assert!(c.validate().is_err());
+    let mut c = base.clone();
+    c.limits.parallelism = 0;
+    assert!(c.validate().is_err());
+    let mut c = base.clone();
+    c.allocation.personal = base.limits.total_tokens;
+    assert!(World::new(c, Value::Null, &mut Log::default()).is_err());
+    let mut c = base;
+    c.population
+        .iter_mut()
+        .find(|m| m.id == "lead-b")
+        .unwrap()
+        .reports_to = Some("lead-a".into());
+    assert!(c.validate().is_ok());
+}
+#[test]
+fn unsubsidized_hypothesis_and_revision_history() {
+    let mut w = lab();
+    let a = act(
+        &mut w,
+        "a1",
+        "journal",
+        json!({"kind":"hypothesis","text":"new conjecture"}),
+    );
+    let key = &a["result"]["id"];
+    for (kind, text) in [
+        ("revision", "restrict scope"),
+        ("investigation", "measure"),
+        ("abandoned", "inconsistent"),
+    ] {
+        assert_eq!(
+            act(
+                &mut w,
+                "a1",
+                "journal",
+                json!({"kind":kind,"ref":key,"text":text})
+            )["ok"],
+            true
+        );
+    }
+    assert_eq!(w.agents["a1"].journal.len(), 4);
+    assert!(w.agents["lead-a"].journal.is_empty());
+    assert_eq!(
+        act(
+            &mut w,
+            "a2",
+            "journal",
+            json!({"kind":"revision","ref":key,"text":"unknown"})
+        )["ok"],
+        false
+    );
+    assert_eq!(
+        act(
+            &mut w,
+            "a2",
+            "direct",
+            json!({"target":"a1","text":"change"})
+        )["ok"],
+        false
+    );
+    assert_eq!(
+        act(&mut w, "a2", "rest", json!({"rounds":2}))["result"]["until"],
+        3
+    );
+}

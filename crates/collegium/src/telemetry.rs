@@ -78,3 +78,86 @@ pub fn project(events: &[Event]) -> Result<Value> {
         "scopeSpans":[{"scope":{"name":"collegium.offline","version":env!("CARGO_PKG_VERSION")},"spans":spans}]}]}),
     )
 }
+
+/// These are overlapping attribution dimensions. A manager responding to mail
+/// during a retry has one debit and appears in three slices.
+pub fn usage(events: &[Event]) -> Result<Value> {
+    use crate::config::Map;
+    use std::collections::BTreeSet;
+    let mut retries = BTreeSet::new();
+    let mut communication = BTreeSet::new();
+    let mut failed = BTreeSet::new();
+    let mut roles = BTreeMap::new();
+    let mut actors: Map<u64> = Map::new();
+    let mut sources: Map<u64> = Map::new();
+    let mut funds: Map<u64> = Map::new();
+    let mut slices: Map<u64> = Map::new();
+    let mut total = 0u64;
+    let mut by_role: Map<u64> = Map::new();
+    let mut pending = BTreeMap::new();
+    let mut tokens: Map<[u64; 2]> = Map::new();
+    for e in events {
+        let key = e.cause.as_deref().unwrap_or_default();
+        match e.kind.as_str() {
+            "agent.created" => {
+                roles.insert(
+                    e.actor.as_deref().unwrap(),
+                    e.data["role"].as_str().unwrap(),
+                );
+            }
+            "budget.reserved" => {
+                pending.insert(key, e.data["cap"].as_u64().unwrap());
+                if e.data["retry"].as_u64().unwrap_or_default() > 0 {
+                    retries.insert(key);
+                }
+            }
+            "tool.staged"
+                if matches!(
+                    e.data["name"].as_str(),
+                    Some("send" | "direct" | "attend" | "search")
+                ) =>
+            {
+                communication.insert(key);
+            }
+            "message.exposed" => {
+                communication.insert(key);
+            }
+            "attempt.failed" => {
+                failed.insert(key);
+            }
+            _ => (),
+        }
+    }
+    for e in events.iter().filter(|e| e.kind == "budget.consumed") {
+        let q = e.cause.as_deref().unwrap();
+        let id = e.actor.as_deref().unwrap();
+        let role = roles[id];
+        let source = e.data["source"].as_str().unwrap();
+        let n = e.data["spent"].as_u64().unwrap();
+        total += n;
+        pending.remove(q);
+        *actors.entry(id.into()).or_default() += n;
+        *by_role.entry(role.into()).or_default() += n;
+        *sources.entry(source.into()).or_default() += n;
+        *funds
+            .entry(e.data["fund"].as_str().unwrap().into())
+            .or_default() += n;
+        for (name, applies) in [
+            ("management", matches!(role, "director" | "manager")),
+            ("communication", communication.contains(q)),
+            ("retry", retries.contains(q)),
+            ("failed", failed.contains(q)),
+        ] {
+            *slices.entry(name.into()).or_default() += if applies { n } else { 0 };
+        }
+        if let Some(pair) = e.data["usage"].as_array() {
+            let counts = tokens.entry(source.into()).or_default();
+            counts[0] += pair[0].as_u64().unwrap();
+            counts[1] += pair[1].as_u64().unwrap();
+        }
+    }
+    Ok(
+        json!({"spent":total,"outstanding":pending,"by_actor":actors,"by_role":by_role,"by_source":sources,
+              "by_fund":funds,"input_output_by_source":tokens,"overlapping_debits":slices,"compaction_inference":0}),
+    )
+}
