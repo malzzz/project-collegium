@@ -15,6 +15,7 @@ mod runtime;
 mod science;
 mod state;
 mod store;
+mod study;
 mod telemetry;
 mod wheel;
 use clap::{Parser, Subcommand, ValueEnum};
@@ -40,7 +41,11 @@ enum Action {
     /// Render the first wave locally without dispatch. Private, like a full export.
     Preview,
     /// Create a separate qualification ledger once, outside experiment branches.
-    PhaseInit { manifest: PathBuf },
+    PhaseInit {
+        manifest: PathBuf,
+        #[arg(long)]
+        ii_b: bool,
+    },
     /// Show conservative cumulative trained-model admission and observed usage.
     PhaseStatus,
     /// Retain uncertain charges but free expired slots after checking the server is idle.
@@ -105,6 +110,12 @@ enum Action {
         sample: u64,
         #[arg(long)]
         edit: Vec<String>,
+        /// Optional prospective completion policy file for a matched II-B treatment.
+        #[arg(long)]
+        allowances: Option<PathBuf>,
+        /// Count a new series stage without charging the historical prefix.
+        #[arg(long)]
+        stage: Option<String>,
     },
     /// Verify the chain, replay projections and reconcile charges and exposures.
     Verify {
@@ -160,8 +171,8 @@ async fn main() -> Result<()> {
     let cli = Cli::parse();
     let path = &cli.db;
     let result = match cli.command {
-        Action::PhaseInit { manifest } => {
-            phase::Phase::init(path, serde_json::from_slice(&fs::read(manifest)?)?)?
+        Action::PhaseInit { manifest, ii_b } => {
+            phase::Phase::init(path, serde_json::from_slice(&fs::read(manifest)?)?, ii_b)?
         }
         Action::PhaseRecover { allow_loopback } => {
             ensure!(allow_loopback, "phase recovery requires --allow-loopback");
@@ -234,6 +245,12 @@ async fn main() -> Result<()> {
                 allow_loopback || w.config.models.values().all(|m| m.loopback_port.is_none()),
                 "local inference requires --allow-loopback"
             );
+            if let Some(study) = &w.config.study {
+                ensure!(
+                    study.schedule == study::Schedule::S0,
+                    "async treatment unavailable"
+                );
+            }
             let mut pi = runtime::Pi::new(&root(), allow_loopback)?;
             if w.config.models.values().any(|m| m.llama.is_some()) {
                 let p = phase::Phase::open(
@@ -334,13 +351,26 @@ async fn main() -> Result<()> {
             destination,
             at,
             edit,
+            allowances,
+            stage,
             sample,
         } => {
             let edits = edit
                 .iter()
                 .map(|s| serde_json::from_str(s))
                 .collect::<serde_json::Result<Vec<_>>>()?;
-            branch::fork(&Store::open(path)?, &destination, at, edits, sample)?
+            let treatment = allowances
+                .map(|file| -> Result<_> { Ok(serde_json::from_slice(&fs::read(file)?)?) })
+                .transpose()?;
+            branch::fork(
+                &Store::open(path)?,
+                &destination,
+                at,
+                edits,
+                sample,
+                treatment,
+                stage,
+            )?
         }
         Action::Trace { key } => audit::trace(&Store::open(path)?.events(None)?, &key)?,
         Action::Verify { input } => {

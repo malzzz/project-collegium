@@ -129,6 +129,8 @@ pub struct Memory {
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub study: Option<crate::study::Study>,
     pub name: String,
     pub objective: String,
     pub seed: u64,
@@ -157,6 +159,7 @@ pub const TOOLS: &[&str] = &[
     "attend",
     "search",
     "rest",
+    "allowance",
     "compute",
     "trajectory",
     "discover",
@@ -210,7 +213,7 @@ impl Config {
                     m.loopback_port.is_some()
                         && l.parallelism <= crate::phase::SLOTS
                         && l.timeout_ms <= crate::phase::DEADLINE
-                        && m.output <= 1536
+                        && m.output <= if self.study.is_some() { 4096 } else { 1536 }
                         && llama.manifest_sha256.len() == 64
                         && llama.manifest_sha256.bytes().all(|x| x.is_ascii_hexdigit())
                         && matches!(llama.effort.as_str(), "low" | "high" | "xhigh" | "off")
@@ -308,6 +311,9 @@ impl Config {
                 .all(|g| groups.contains(g)),
             "unknown group link"
         );
+        if let Some(study) = &self.study {
+            study.validate(self)?;
+        }
         let mem = &self.memory;
         ensure!(
             mem.scopes

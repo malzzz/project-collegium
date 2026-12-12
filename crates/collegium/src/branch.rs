@@ -88,6 +88,8 @@ pub fn fork(
     at: Option<i64>,
     edits: Vec<Intervention>,
     sample: u64,
+    allowances: Option<crate::study::Allowances>,
+    stage: Option<String>,
 ) -> Result<Value> {
     let history = db.events(at)?;
     let head = history.last().ok_or_else(|| eyre!("empty history"))?;
@@ -107,6 +109,25 @@ pub fn fork(
     let lineage = json!({"sequence":head.seq,"parent_head":head.hash,"base_digest":head.data["digest"],
         "sample":sample,"edits":edits,"parent_control_watermark":w.control});
     log.system("branch.created", lineage.clone());
+    if allowances.is_some() || stage.is_some() {
+        let study = w
+            .config
+            .study
+            .as_mut()
+            .ok_or_else(|| eyre::eyre!("requires a study"))?;
+        if let Some(stage) = stage {
+            study.stage = stage;
+        }
+        if let Some(policy) = allowances {
+            ensure!(
+                w.agents.values().all(|a| a.next_output.is_none()),
+                "outstanding allowance"
+            );
+            study.allowances = policy;
+        }
+        w.config.validate()?;
+        log.system("treatment.changed",json!({"study":w.config.study,"config_hash":crate::store::hash(serde_json::to_vec(&w.config)?)}));
+    }
     for edit in &edits {
         change(&mut w, &history, edit, &mut log)?;
     }

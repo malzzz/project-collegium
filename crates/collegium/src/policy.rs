@@ -16,7 +16,7 @@ pub fn supervision(w: &World, id: &str) -> Value {
             let a=&w.agents[&p.id];
             json!({"id":p.id,"group":p.group,"role":w.config.profile(&p.id).role,"turns":a.turns,
                 "suspended":a.suspended,"cancelled":a.cancelled,"spent":a.wallet.spent,"regular":a.wallet.regular,
-                "grant":w.config.model(&p.id).cap(),"published":a.sent})
+                "grant":crate::study::cap(w,&p.id),"published":a.sent})
         }).collect();
     let contacts: Vec<_> = w
         .config
@@ -139,6 +139,7 @@ fn execute(w: &mut World, t: &Ticket, name: &str, args: &Value, log: &mut Log) -
     match name {
         "journal" => journal(w, t, args, log),
         "trajectory" | "discover" => crate::wheel::apply(w, t, name, args, log),
+        "allowance" => crate::study::recommend(w, t, args, log),
         "compute" => crate::computation::compute(w, t, args, log),
         "probe" | "claim" | "review" => crate::science::apply(w, t, name, args, log),
         "remember" | "recall" | "archive" | "retrieve" => {

@@ -48,6 +48,8 @@ pub struct Agent {
     pub wallet: Purse,
     pub sent: u32,
     pub last_input: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_output: Option<u64>,
 }
 impl Agent {
     pub fn inactive(&self) -> bool {

@@ -12,6 +12,16 @@ use std::{
 
 pub const SLOTS: usize = 4;
 pub const DEADLINE: u64 = 75_000;
+const II_B_LIMITS: [u64; 4] = [256, 2_000_000, 128_000, 14_400_000];
+pub const STAGES: [(&str, u64); 7] = [
+    ("Q6", 36),
+    ("Q7", 12),
+    ("Q8", 18),
+    ("Q9", 72),
+    ("Q10", 30),
+    ("Q11", 12),
+    ("diagnostic", 76),
+];
 const LIMITS: [u64; 4] = [128, 2_000_000, 64_000, 10_800_000];
 
 pub struct Phase {
@@ -19,10 +29,11 @@ pub struct Phase {
     _lock: File,
     pub manifest: Value,
     pub fingerprint: String,
+    pub iib: bool,
 }
 
 impl Phase {
-    pub fn init(path: &Path, manifest: Value) -> Result<Value> {
+    pub fn init(path: &Path, manifest: Value, iib: bool) -> Result<Value> {
         ensure!(
             manifest["alias"].is_string()
                 && manifest["port"]
@@ -54,6 +65,9 @@ impl Phase {
             prompt INTEGER, completion INTEGER, status TEXT, overrun INTEGER);
         CREATE TRIGGER frozen BEFORE UPDATE ON entries WHEN old.ended IS NOT NULL BEGIN SELECT RAISE(ABORT,'immutable'); END;
         CREATE TRIGGER retained BEFORE DELETE ON entries BEGIN SELECT RAISE(ABORT,'immutable'); END;")?;
+        if iib {
+            db.execute_batch("PRAGMA user_version=2;")?;
+        }
         db.execute("INSERT INTO deployment VALUES (?)", [manifest.to_string()])?;
         drop(db);
         Self::open(path)?.status()
@@ -64,12 +78,25 @@ impl Phase {
         db.execute_batch("PRAGMA synchronous=FULL;")?;
         let manifest: String =
             db.query_row("SELECT manifest FROM deployment", [], |row| row.get(0))?;
+        let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
+        ensure!(version == 0 || version == 2, "unknown series");
         Ok(Self {
+            iib: version == 2,
             db,
             _lock: lock,
             fingerprint: hash(&manifest),
             manifest: serde_json::from_str(&manifest)?,
         })
+    }
+    fn limits(&self) -> [u64; 4] {
+        if self.iib { II_B_LIMITS } else { LIMITS }
+    }
+    fn count(&self, stage: &str) -> Result<u64> {
+        Ok(self.db.query_row(
+            "SELECT count(*) FROM entries WHERE source=?",
+            [stage],
+            |r| r.get(0),
+        )?)
     }
     pub fn port(&self) -> u16 {
         self.manifest["port"].as_u64().unwrap() as u16
@@ -122,10 +149,15 @@ impl Phase {
             [],
             |r| Ok([r.get(0)?, r.get(1)?, r.get(2)?]),
         )?;
-        Ok(
-            json!({"manifest_sha256":self.fingerprint,"dimensions":["attempts","input","output","request_ms"],
-            "limits":LIMITS,"charged":spent,"observed":observed,"unknown":spent[0]-observed[0],"overspent_attempts":excess,"pending":pending}),
-        )
+        let mut status = json!({"manifest_sha256":self.fingerprint,"dimensions":["attempts","input","output","request_ms"],
+            "limits":self.limits(),"charged":spent,"observed":observed,"unknown":spent[0]-observed[0],"overspent_attempts":excess,"pending":pending});
+        if self.iib {
+            status["series"] = json!("II-B");
+            for (stage, limit) in STAGES {
+                status["stages"][stage] = json!({"used":self.count(stage)?,"cap":limit});
+            }
+        }
+        Ok(status)
     }
     pub fn reserve(
         &self,
@@ -140,10 +172,24 @@ impl Phase {
             excess == 0 && pending < SLOTS as u64,
             "phase overrun or no free slots"
         );
+        if self.iib {
+            let limit = STAGES.iter().find(|s| s.0 == source).map_or(0, |s| s.1);
+            ensure!(
+                self.count(source)? < limit,
+                "unavailable or exhausted study stage"
+            );
+            ensure!(
+                !spent
+                    .iter()
+                    .zip(self.limits())
+                    .any(|(n, limit)| *n >= limit),
+                "phase ceiling reached"
+            );
+        }
         for ((prev, add), cap) in spent
             .into_iter()
             .zip([1, input, output, DEADLINE])
-            .zip(LIMITS)
+            .zip(self.limits())
         {
             ensure!(
                 add <= cap.saturating_sub(prev) && add > 0,
@@ -179,13 +225,44 @@ impl Phase {
 mod tests {
     use super::*;
     #[test]
+    fn separate_stage_and_occupancy_bounds() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let file = dir.path().join("series.sqlite");
+        let manifest = json!({"alias":"q","port":1,"slot_tokens":12288,"engine_revision":"a".repeat(40),
+            "weights_revision":"b".repeat(40),"template_sha256":"0".repeat(64)});
+        Phase::init(&file, manifest, true)?;
+        let p = Phase::open(&file)?;
+        assert!(p.reserve("unlisted", "q1", "{}", 12, 10).is_err());
+        for _ in 0..12 {
+            let i = p.reserve("Q7", "q1", "{}", 12, 10)?;
+            p.finish(i, "", &Value::Null, None, "lost")?;
+        }
+        assert!(p.reserve("Q7", "q1", "{}", 12, 10).is_err());
+        assert!(p.reserve("Q8", "q1", "{}", 1, 128000).is_err());
+        assert!(p.reserve("Q8", "q1", "{}", 2_000_000, 1).is_err());
+        for stage in ["Q6", "Q8", "Q9", "Q10", "Q11", "diagnostic"] {
+            let n = STAGES.iter().find(|(id, _)| *id == stage).unwrap().1;
+            for _ in 0..n {
+                if p.status()?["charged"][3] == 14_400_000 {
+                    break;
+                }
+                let i = p.reserve(stage, "q1", "{}", 1, 1)?;
+                p.finish(i, "", &Value::Null, None, "lost")?;
+            }
+        }
+        assert_eq!(p.status()?["charged"][0], 192);
+        assert!(p.reserve("diagnostic", "q1", "{}", 1, 1).is_err());
+        Ok(())
+    }
+
+    #[test]
     fn bounds_survive_reopen_and_do_not_refund_lost_responses() -> Result<()> {
         let tmp = tempfile::tempdir()?;
         let path = tmp.path().join("phase.sqlite");
         let m = json!({"alias":"mock","slot_tokens":4096,"port":1234,"engine_revision":"aaaaaaaaaaaa",
             "weights_revision":"000000000000","template_sha256":"ffffffffffff","transport":"loopback"});
-        Phase::init(&path, m.clone())?;
-        assert!(Phase::init(&path, m).is_err());
+        Phase::init(&path, m.clone(), false)?;
+        assert!(Phase::init(&path, m, false).is_err());
         let phase = Phase::open(&path)?;
         assert!(Phase::open(&path).is_err());
         assert!(phase.reserve("direct", "x", "{}", 2_000_001, 1).is_err());

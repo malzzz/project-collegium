@@ -24,7 +24,7 @@ use tokio::{
 pub struct Job<'a> {
     pub ticket: &'a Ticket,
     pub halt: &'a std::cell::Cell<bool>,
-    pub model: &'a Model,
+    pub model: Model,
     pub input: Value,
     pub prepare_us: u64,
     pub timeout_ms: u64,
@@ -33,6 +33,7 @@ pub struct Job<'a> {
 #[derive(Debug, Default)]
 pub struct Outcome {
     pub sent: bool,
+    pub length: bool,
     pub mismatch: bool,
     pub storage_failure: bool,
     pub usage: Option<(u64, u64)>,
@@ -51,6 +52,7 @@ pub struct Pi {
     client: reqwest::Client,
     pub allow_loopback: bool,
     phase: Option<Phase>,
+    stage: String,
 }
 impl Pi {
     pub fn new(root: &Path, allow_loopback: bool) -> Result<Self> {
@@ -71,6 +73,7 @@ impl Pi {
             client,
             allow_loopback,
             phase: None,
+            stage: "institution".to_string(),
         })
     }
     pub fn sandbox(&self) -> Command {
@@ -165,6 +168,20 @@ impl Pi {
                     && m.cap() <= p.context(),
                 "model does not match pinned deployment"
             );
+        }
+        ensure!(
+            p.iib == config.study.is_some(),
+            "study and phase series mismatch"
+        );
+        if let Some(study) = &config.study {
+            self.stage = study.stage.clone();
+            for member in &config.population {
+                let m = config.model(&member.id);
+                ensure!(
+                    m.input + study.allowances.ceiling(m.output) <= p.context(),
+                    "study capacity exceeds slot"
+                );
+            }
         }
         p.check_slots(config.limits.parallelism)?;
         self.client = provider::client(Some(&p))?;
@@ -279,7 +296,7 @@ impl Pi {
                 "measured input outside grant"
             );
             ensure!(!job.halt.get(), "dispatch revoked");
-            entry = Some(p.reserve("institution", &t.id, raw, count, job.model.output)?);
+            entry = Some(p.reserve(&self.stage, &t.id, raw, count, job.model.output)?);
         }
         let preflight_us = provider::micros(prep);
         let txn = Instant::now();
@@ -326,6 +343,7 @@ impl Pi {
         let mismatch = out.usage.is_some_and(|(i, o)| {
             i + o > t.cap || measured.is_some_and(|n| i != n || o > job.model.output)
         });
+        out.length = info["finish"] == "length";
         out.mismatch = mismatch;
         if mismatch {
             job.halt.set(true);

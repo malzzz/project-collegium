@@ -3,84 +3,139 @@ use crate::{
     runtime::{Job, Outcome, Runtime},
     state::*,
     store::{Log, Store},
+    study::{self, AllowancePolicy},
 };
 use eyre::{Result, ensure};
 use futures::{StreamExt, stream};
 use serde_json::json;
 
+pub(crate) fn funding(w: &World, id: &str) -> Option<Fund> {
+    let a = &w.agents[id];
+    let cap = study::cap(w, id);
+    let cadence = w.config.allocation.explore_every;
+    let p = &a.wallet;
+    let preferred = cadence != 0 && (a.turns + 1).is_multiple_of(cadence);
+    if (preferred || p.regular < cap) && p.exploration >= cap {
+        Some(Fund::Exploration)
+    } else if (preferred || p.regular < cap) && p.personal >= cap {
+        Some(Fund::Personal)
+    } else if p.regular >= cap {
+        Some(Fund::Regular)
+    } else {
+        None
+    }
+}
+
+pub(crate) fn admit(w: &mut World, id: &str, fund: Fund, log: &mut Log) {
+    let cap = study::cap(w, id);
+    let a = w.agents.get_mut(id).unwrap();
+    let p = &mut a.wallet;
+    *p.balance(fund) -= cap;
+    w.requests += 1;
+    let mut ticket = Ticket {
+        id: format!("q{}", w.requests),
+        actor: id.to_owned(),
+        cap,
+        fund,
+        selected: vec![],
+        retrieved: vec![],
+    };
+    log.record(
+        id,
+        "budget.reserved",
+        &ticket.id,
+        json!({"fund":fund,"cap":cap,"round":w.round,"retry":a.failures}),
+    );
+    if let Some(stage) = &w.config.study {
+        log.record(id,"allowance.selected",&ticket.id,json!({"stage":stage.stage,"input":w.config.model(id).input,
+                "output":cap-w.config.model(id).input,"retry":a.failures,"treatment":stage.allowances.recovery}));
+    }
+    ticket.selected =
+        communication::choose(w, id, &ticket.id, &w.config.communication.attention, log);
+    ticket.retrieved = memory::context(w, id, &memory::Scoped, &memory::Recent);
+    if !ticket.retrieved.is_empty() {
+        log.record(
+            id,
+            "memory.retrieved",
+            &ticket.id,
+            json!({"via":"context","records":ticket.retrieved}),
+        );
+    }
+    w.pending.push(ticket);
+}
+
 fn reserve(w: &mut World, log: &mut Log) {
     communication::deliver(w, log);
-    let l = &w.config.limits;
-    let cadence = w.config.allocation.explore_every;
-    for member in &w.config.population {
-        if w.requests >= l.requests {
-            break;
-        }
-        let id = &member.id;
-        let a = w.agents.get_mut(id).unwrap();
+    let ids: Vec<_> = w.config.population.iter().map(|p| p.id.clone()).collect();
+    let mut eligible = Vec::new();
+    for id in &ids {
+        let a = &w.agents[id];
         if a.inactive() || a.suspended || a.next_round > w.round {
             continue;
         }
-        let cap = w.config.model(id).cap();
-        let p = &mut a.wallet;
-        let preferred = cadence != 0 && (a.turns + 1).is_multiple_of(cadence);
-        let fund = if (preferred || p.regular < cap) && p.exploration >= cap {
-            Fund::Exploration
-        } else if (preferred || p.regular < cap) && p.personal >= cap {
-            Fund::Personal
-        } else if p.regular >= cap {
-            Fund::Regular
-        } else {
+        if let Some(fund) = funding(w, id) {
+            eligible.push((id.clone(), fund));
+            if w.config.study.is_some() {
+                log.push(
+                    Some(id),
+                    "agent.ready",
+                    None,
+                    json!({"round":w.round,"turn":a.turns,"since":crate::store::now()}),
+                );
+            }
+        }
+    }
+    for id in &ids {
+        if w.requests >= w.config.limits.requests {
+            break;
+        }
+        let a = &w.agents[id];
+        if a.inactive() || a.suspended || a.next_round > w.round {
+            continue;
+        }
+        let Some(fund) = funding(w, id) else {
             log.push(
                 Some(id),
                 "budget.exhausted",
                 None,
-                json!({"cap":cap,"wallet":p}),
+                json!({"cap":study::cap(w,id),"wallet":a.wallet}),
             );
-            a.next_round = w.round + 1;
+            w.agents.get_mut(id).unwrap().next_round = w.round + 1;
             continue;
         };
-        *p.balance(fund) -= cap;
-        w.requests += 1;
-        let mut ticket = Ticket {
-            id: format!("q{}", w.requests),
-            actor: id.clone(),
-            cap,
-            fund,
-            selected: vec![],
-            retrieved: vec![],
-        };
-        log.record(
-            id,
-            "budget.reserved",
-            &ticket.id,
-            json!({"fund":fund,"cap":cap,"round":w.round,"retry":a.failures}),
-        );
-        ticket.selected =
-            communication::choose(w, id, &ticket.id, &w.config.communication.attention, log);
-        ticket.retrieved = memory::context(w, id, &memory::Scoped, &memory::Recent);
-        if !ticket.retrieved.is_empty() {
-            log.record(
-                id,
-                "memory.retrieved",
-                &ticket.id,
-                json!({"via":"context","records":ticket.retrieved}),
-            );
+        if w.config.study.is_some() {
+            let ticket = format!("q{}", w.requests + 1);
+            let options:Vec<_>=eligible.iter().filter(|(other,_)| !w.pending.iter().any(|t|&t.actor==other))
+                .map(|(actor,balance)|json!({"id":actor,"fund":balance,"protected":*balance!=Fund::Regular,"wallet":w.agents[actor].wallet,
+                    "priority":0,"wait_ms":0,"cost":study::cap(w,actor),"reason":if actor==id{"roster"}else{"roster_queue"}})).collect();
+            log.record(id,"scheduler.decision",&ticket,json!({"policy":"S0/1","selected":id,"eligible":options,
+             "turn":a.turns,"wait_ms":0,"physical_free":w.config.limits.parallelism.saturating_sub(w.pending.len()),"reason":"roster"}));
         }
-        w.pending.push(ticket);
+        admit(w, id, fund, log);
     }
 }
+
 fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<bool>) -> Job<'a> {
     let started = std::time::Instant::now();
     let id = &t.actor;
     let a = &w.agents[id];
     let profile = w.config.profile(id);
-    let model = w.config.model(id);
+    let mut model = w.config.model(id).clone();
+    model.output = t.cap - model.input;
     let l = &w.config.limits;
-    let prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
+    let mut prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
         "protocol":w.config.evaluation,"objective":w.config.objective,"assigned":a.objective,"fund":t.fund,
         "workspace":memory::index(w,id),"receipts":a.receipts,"available":a.wallet,"institution":policy::supervision(w,id),
         "purpose":if t.fund==Fund::Regular{"research"}else{"protected independent exploration"}});
+    if w.config.study.as_ref().is_some_and(|s| s.blind_balances) {
+        prompt.as_object_mut().unwrap().remove("available");
+        for report in prompt["institution"]["reports"].as_array_mut().unwrap() {
+            let r = report.as_object_mut().unwrap();
+            for k in ["regular", "grant", "spent"] {
+                r.remove(k);
+            }
+        }
+    }
     let mut input = json!({"tools":profile.tools,"entries":a.entries,"model":model,
         "instruction":profile.instruction,"prompt":prompt.to_string(),"injections":t.selected.iter().map(|mid|w.messages[mid].render(id)).chain(t.retrieved.iter().cloned()).collect::<Vec<_>>()});
     if l.compact_every > 0 && a.turns > 0 && a.turns.is_multiple_of(l.compact_every) {
@@ -168,6 +223,7 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
             a.last_input = outcome.usage.unwrap_or_default().0;
             a.turns += 1;
             a.failures = 0;
+            a.next_output = None;
             a.next_round = w.round + 1;
             a.receipts.clear();
             log.record(
@@ -182,7 +238,19 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
             }
         } else {
             a.failures += 1;
-            let retry = a.failures <= w.config.limits.retries;
+            let mut retry = a.failures <= w.config.limits.retries;
+            if outcome.length
+                && let Some(s) = &w.config.study
+            {
+                let current = t.cap - w.config.model(id).input;
+                let next = s.allowances.on_length(current);
+                retry &= next.is_some() && !outcome.mismatch;
+                if retry {
+                    a.next_output = next;
+                }
+                log.record(id,"allowance.limited",&t.id,json!({"previous":current,"next":if retry{next}else{None},"policy":s.allowances.recovery,
+                    "discarded_batch":true,"retry":retry}));
+            }
             log.record(id,"attempt.failed",&t.id,json!({"error":outcome.error,"retry":retry,"staged_discarded":outcome.intents.len()}));
             if !retry {
                 a.failed = true;
@@ -200,9 +268,17 @@ fn settle(w: &mut World, results: Vec<Outcome>, log: &mut Log) -> Result<()> {
     Ok(())
 }
 
+pub(crate) fn record_view(db: &Store, w: &World, job: &Job<'_>, cut: i64) -> Result<()> {
+    let t = job.ticket;
+    let study = w.config.study.as_ref().unwrap();
+    db.raw(&t.actor,"inference.view",&t.id,json!({"cut":cut,"input_hash":crate::store::hash(serde_json::to_vec(&job.input)?),
+         "turn":w.agents[&t.actor].turns,"stage":study.stage,"organization":study.organization,
+         "schedule":study.schedule,"model":job.model.id,"output":job.model.output,
+         "selected":t.selected,"memory":t.retrieved.len(),"objective":crate::store::hash(&w.agents[&t.actor].objective)}))
+}
 /// Refill each physical slot independently. Reorder only at the durable
 /// boundary so a slow provider never determines who receives a grant first.
-async fn wave(db: &Store, w: &World, runtime: &impl Runtime) -> Result<Vec<Outcome>> {
+async fn wave(db: &Store, w: &World, runtime: &impl Runtime, cut: i64) -> Result<Vec<Outcome>> {
     let halt = &std::cell::Cell::new(false);
     let mut inflight = stream::iter(w.pending.iter().enumerate().map(|(i, t)| async move {
         let outcome = if halt.get() {
@@ -211,7 +287,20 @@ async fn wave(db: &Store, w: &World, runtime: &impl Runtime) -> Result<Vec<Outco
                 ..Default::default()
             }
         } else {
-            runtime.execute(db, job(w, t, halt)).await
+            let job = job(w, t, halt);
+            if w.config.study.is_some()
+                && let Err(e) = record_view(db, w, &job, cut)
+            {
+                return (
+                    i,
+                    Outcome {
+                        storage_failure: true,
+                        error: Some(e.to_string()),
+                        ..Default::default()
+                    },
+                );
+            }
+            runtime.execute(db, job).await
         };
         (i, outcome)
     }))
@@ -344,7 +433,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                     !a.inactive()
                         && !a.suspended
                         && a.next_round > w.round
-                        && p.regular.max(p.personal).max(p.exploration) >= w.config.model(id).cap()
+                        && p.regular.max(p.personal).max(p.exploration) >= study::cap(&w, id)
                 })
                 .map(|(_, a)| a.next_round)
                 .min();
@@ -357,8 +446,8 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
             }
             continue;
         }
-        db.commit(&mut before, &w, std::mem::take(&mut log))?;
-        let results = wave(db, &w, runtime).await?;
+        let cut = db.commit(&mut before, &w, std::mem::take(&mut log))?;
+        let results = wave(db, &w, runtime, cut).await?;
         settle(&mut w, results, &mut log)?;
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
     }

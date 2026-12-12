@@ -117,3 +117,9 @@ Built 36e6bf98f5012903b94d7d47e11d18d102cdfa8e from git archive under a new dire
 Branched locally from b97a720, verified against origin/phase-ii-a. The previous handoff predates that push. The designated user service is healthy, idle and unchanged. Verified binary and service hashes, engine checkout, template, driver, context, slot count and cumulative counters. The pinned server selects explicit n_predict over its 1536 default at server-context.cpp:2103. Verify larger caps empirically. No new inference yet.
 
 Reviewed Agensh f7b6569, paper 2609.26781 and Gas City 16499eb. See ADR 004. Committed visibility and stale-intent design in ADR 005 before runtime work. Projected Q4 timings with immutable access to its separate event file. Four-slot fixed-work simulation suggests modest makespan savings but significant shifts in queue delays. See the Phase II-B protocol and machine-readable scenarios. The II-A campaign ledger remains closed.
+
+## II-B M1 · Admission controls
+
+Added a separate versioned ledger initialized via phase-init --ii-b. A study requires this ledger and an II-A profile cannot bind to it. Independent stage, aggregate, token, occupancy and outstanding-slot checks precede inference. The original series defaults remain unchanged. The measured ceiling for an opted-in study is 4,096 and the context must cover the maximum. Added fixed, ordinary retry and length-specific expansion policies plus a bounded one-turn recommendation. A recommendation still requires an affordable purse and a fresh ticket.
+
+The controlled HTTP tests through Pi rejected both complete and malformed calls in a length-truncated batch. Matched branch bodies agreed, fixed stopped, ordinary stayed at the original cap and expanded required a new reservation. Added a blind-balances option to avoid a treatment difference leaking through wallet fields. Added S0 decision and grant view events on opt-in studies only.

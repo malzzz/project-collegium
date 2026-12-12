@@ -52,6 +52,10 @@ const specs: Record<string, [string, Schema]> = {
     "Submit a partial transition table. operation A or B. kind map asserts targets, exclude rules them out. Provide eight targets in state order 0..7. Use -1 for unknown. Cite trajectory artifact IDs in evidence.",
     obj({ operation:id, kind:id, targets:arr(int({minimum:-1,maximum:7}),{minItems:8,maxItems:8}),evidence:arr(id,{minItems:1,maxItems:24}) }),
   ],
+  allowance: [
+    "Recommend a larger completion maximum for your next turn only, subject to policy and available funds. This is not a grant.",
+    obj({tokens:unsigned,reason:text}),
+  ],
   compute: [
     "Run synthetic Python 3.12 with np (NumPy), sp (SymPy), math, statistics, random and a seed. Optional authorized artifact IDs map to contents in inputs. Print results. 2 CPU seconds, 512 MiB, 4096 bytes per stream. Next receipt gives the recorded status and artifact.",
     obj({ script: str({ minLength: 1, maxLength: 4096 }), artifacts: opt(arr(id, {maxItems: 4})), seed: opt(unsigned) }),

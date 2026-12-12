@@ -432,6 +432,7 @@ pub async fn probes(p: &Phase, cases: Vec<Probe>, slots: usize) -> Result<Value>
         (1..=SLOTS).contains(&slots) && (1..=16).contains(&cases.len()),
         "invalid batch size"
     );
+    ensure!(!p.iib, "II-B requires institutional grants");
     p.check_slots(slots)?;
     let client = client(Some(p))?;
     identify(&client, p).await?;
