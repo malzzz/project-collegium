@@ -67,6 +67,7 @@ class Langfuse:
         if len(projects) != 1 or projects[0].get("name") != "collegium":
             raise ValueError("wrong Langfuse destination")
         self.project = projects[0]["id"]
+        self.environment = ENVIRONMENT
         self.destination = digest(self.address.netloc + "/" + self.project)
 
     def read(self, *args):
@@ -94,7 +95,7 @@ class Langfuse:
                 "--session-id",
                 session,
                 "--environment",
-                ENVIRONMENT,
+                self.environment,
                 "--fields",
                 "core,basic,metadata,model,usage,time,trace_context,io",
                 "--limit",
@@ -286,6 +287,10 @@ def compare(expected, rows):
                 bad.append(key)
 
         check("name", item.get("name") == s["name"])
+        if fields["langfuse.environment"] == "collegium-ii-b":
+            check(
+                "environment", item.get("environment") == fields["langfuse.environment"]
+            )
         for tag in ("start", "end"):
             check(
                 tag,
@@ -457,6 +462,12 @@ def main():
     if not args.outbox or not args.cli or not 1 <= args.cycles <= 600:
         parser.error("live actions require --outbox and --cli and 1..600 cycles")
     client = Langfuse(args.env_file, args.cli)
+    if args.phase:
+        with closing(
+            sqlite3.connect(args.phase.resolve().as_uri() + "?mode=ro", uri=True)
+        ) as ledger:
+            if ledger.execute("PRAGMA user_version").fetchone()[0] == 2:
+                client.environment = "collegium-ii-b"
     with args.outbox.open("ab") as file, closing(sqlite3.connect(args.outbox)) as db:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         box = Outbox(db, client)

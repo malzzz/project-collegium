@@ -2,7 +2,7 @@
 
 ## Phase II-B in progress
 
-Local branch phase-ii-b based on published phase-ii-a at b97a720. Read ADRs 004 and 005, docs/research/phase-iib.md and the journal. Only runs/phase-iib may contain the new live campaign ledger and delivery journal. Do not reopen II-A ledger. The private user service is running. No inference in M0.
+Local branch phase-ii-b based on published phase-ii-a at b97a720. Read ADRs 004 and 005, docs/research/phase-iib.md and the journal. Only runs/phase-iib may contain the new live campaign ledger and delivery journal. Do not reopen II-A ledger. The private user service is running. No inference in M0. The Phase II-B ledger has been initialized. Use phase-status and preserve all historical admissions. Do not re-initialize.
 
 
 ## Current state

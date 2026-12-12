@@ -8,6 +8,14 @@ import re
 import sqlite3
 from contextlib import closing
 
+IIB_EVENTS = set(
+    """
+scheduler.decision agent.ready inference.view allowance.selected allowance.limited allowance.recommended
+treatment.changed worker.started institution.settled scheduler.idle study.checkpoint management.decision
+priority.changed priority.denied message.wake message.fanout manager.triggered relationship.changed
+relationship.denied membership.changed intervention.applied science.started science.finished
+""".split()
+)
 EVENTS = set(
     """
 agent.created agent.failed agent.response agent.resting artifact.created artifact.retrieved
@@ -90,6 +98,14 @@ def span(
         "langfuse.environment": "collegium-qualification",
         **extra,
     }
+    if filtered.get("phase") == "ii-b":
+        fields["langfuse.environment"] = "collegium-ii-b"
+        fields["langfuse.trace.name"] = (
+            "ii-b/"
+            + filtered.get("stage", "study")
+            + "/"
+            + fields["langfuse.trace.name"]
+        )
     fields.update(
         {"langfuse.observation.metadata." + k: v for k, v in filtered.items()}
     )
@@ -216,6 +232,53 @@ def event_fields(e, people, details):
             "round retry cap refund spent overshoot amount ready until elapsed_ms elapsed_us input maximum",
         )
     )
+    if k in IIB_EVENTS:
+        meta.update(
+            numeric(
+                d,
+                "turn wait_ms age physical_free output previous next cut requested version count admitted started_ms settled_ms slots priority active ready_at",
+            )
+        )
+        if k == "scheduler.decision":
+            meta["eligible_count"] = len(d.get("eligible", []))
+        for f in ("action", "reason", "trigger", "treatment"):
+            if d.get(f) in (
+                "admit",
+                "deny",
+                "request",
+                "review",
+                "publish",
+                "offer",
+                "accept",
+                "decline",
+                "propose",
+                "advertise",
+                "recommend",
+                "form",
+                "leave",
+                "join",
+                "priority",
+                "periodic",
+                "event",
+                "requested",
+                "continue",
+                "stop",
+                "pause",
+                "raise",
+                "fair",
+                "aged",
+                "protected",
+                "roster",
+                "retry",
+                "fixed",
+                "expand",
+                "arrival",
+                "quota",
+            ):
+                meta[f] = d[f]
+        for f in ("relation", "circle", "proposal"):
+            if isinstance(d.get(f), str):
+                meta[f] = digest(d[f])
     for f in ("action", "status", "fund", "source", "pool"):
         if category(d.get(f)):
             meta[f] = d[f]
@@ -287,6 +350,15 @@ def event_fields(e, people, details):
     return meta, extra
 
 
+def study_meta(study):
+    return dict(
+        phase="ii-b",
+        organization=identity(study.get("organization"), r"O[0-4]"),
+        stage=identity(study.get("stage"), r"Q(?:[6-9]|10|11)|diagnostic"),
+        schedule=identity(study.get("schedule"), r"S[0-3]"),
+    )
+
+
 def project(events, manifest=None, details=False):
     """One session per family. Prefix events keep their original span IDs on every fork."""
     root = events[0]["hash"]
@@ -297,6 +369,14 @@ def project(events, manifest=None, details=False):
         experiment=identity(events[0]["data"]["config_hash"], r"[a-f0-9]{64}"),
         branch=root[:32],
     )
+    first = next((e for e in events if e["kind"] == "state.commit"), None)
+    initial = (
+        first["data"]["patch"][0]["value"]["config"].get("study") if first else None
+    )
+    included = EVENTS
+    if initial:
+        family.update(study_meta(initial))
+        included = EVENTS | IIB_EVENTS
     people = {}
     tickets = defaultdict(list)
     boundaries = []
@@ -311,6 +391,8 @@ def project(events, manifest=None, details=False):
                 if d["member"].get("group")
                 else None,
             )
+        if initial and k == "treatment.changed":
+            family.update(study_meta(d["study"]))
         if k == "branch.created":
             family = {
                 **family,
@@ -327,7 +409,7 @@ def project(events, manifest=None, details=False):
         item = (e, {**family, **people.get(actor, {})})
         if q:
             tickets[q].append(item)
-        elif k in EVENTS:
+        elif k in included:
             outside.append(item)
     for q, items in tickets.items():
         by = {e["kind"]: e for e, _ in items}
@@ -349,6 +431,21 @@ def project(events, manifest=None, details=False):
             "source": category(charge["source"]),
             "round": number(grant["data"]["round"]),
         }
+        if initial:
+            chosen = by.get("scheduler.decision", {}).get("data", {})
+            cap = by.get("allowance.selected", {}).get("data", {})
+            meta.update(
+                trajectory=digest(root + grant["actor"], 32),
+                scheduler=identity(chosen.get("policy"), r"S[0-3]/[0-9]+"),
+                allowance=number(cap.get("output")),
+                wait_ms=number(chosen.get("wait_ms")),
+                physical_free=number(chosen.get("physical_free")),
+                turn=number(chosen.get("turn")),
+                admission_cut=number(
+                    by.get("inference.view", {}).get("data", {}).get("cut")
+                ),
+                treatment=identity(cap.get("treatment"), "fixed|retry|expand"),
+            )
         failed = "attempt.failed" in by
         yield span(
             trace,
@@ -386,7 +483,7 @@ def project(events, manifest=None, details=False):
             )
         for e, m in items:
             k = e["kind"]
-            if k in EVENTS:
+            if k in included:
                 fields, extra = event_fields(e, people, details)
                 yield span(
                     trace,
