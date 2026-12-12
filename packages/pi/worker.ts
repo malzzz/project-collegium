@@ -273,7 +273,7 @@ async function main(job: Grant) {
   const customTools: ToolDefinition[] = job.tools.map((name) => {
     let [description, parameters] = specs[name];
     if (job.projection?.clarified && name === "discover") {
-      description = "File a partial result, not a journal note. For operation A or B, kind map asserts targets and exclude rules them out. Give 8 entries in source order 0..7, -1 unknown. evidence requires actual trajectory artifact IDs from receipts, including calibration and support. Optional methods accepts successful computation artifact IDs whose raw input IDs all appear in evidence. A computation alone is insufficient. The receipt confirms filing only.";
+      description = "File a complete or partial finding. Journal entries stay private. For A or B, kind map asserts targets and exclude rules them out. Provide 8 entries in source order 0..7 with -1 for unknown. In evidence give only trajectory artifact IDs from receipts, including calibration and support. Optional methods accepts a successful computation ID only if its artifacts parameter named at least one trajectory and every input ID appears in evidence. Omit methods for scripts using copied values. A receipt confirms filing only.";
       parameters = obj({
         operation: id, kind: id,
         targets: arr(int({minimum:-1,maximum:7}),{minItems:8,maxItems:8}),
