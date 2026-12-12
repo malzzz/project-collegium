@@ -3,6 +3,7 @@
 import hashlib
 import os
 import socketserver
+import subprocess
 from unittest.mock import patch
 import json
 import sqlite3
@@ -10,7 +11,7 @@ import threading
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from test_cli import Harness
+from test_cli import Harness, BIN
 
 
 def stream(mode):
@@ -93,6 +94,11 @@ class Measured(Harness):
         self.context = 1000
         self.ledger = self.tmp / "phase.sqlite"
         self.count = 70
+        self.release = threading.Event()
+        self.arrived = threading.Event()
+        self.addCleanup(self.release.set)
+        self.busy = False
+        self.deferred = 0
         owner = self
 
         class Service(BaseHTTPRequestHandler):
@@ -111,7 +117,13 @@ class Measured(Harness):
                 self.wfile.write(body)
 
             def do_GET(self):
-                if self.path == "/props":
+                if self.path == "/slots":
+                    self.reply([dict(is_processing=owner.busy)] * 4)
+                elif self.path == "/metrics":
+                    self.reply(
+                        f"llamacpp:requests_processing 0\nllamacpp:requests_deferred {owner.deferred}\n".encode()
+                    )
+                elif self.path == "/props":
                     self.reply(
                         dict(
                             model_alias="mock-q",
@@ -132,6 +144,11 @@ class Measured(Harness):
                 elif self.path == "/v1/chat/completions":
                     owner.sent.append(raw)
                     mode = owner.modes.pop(0)
+                    if mode == "hang":
+                        if len(owner.sent) == 4:
+                            owner.arrived.set()
+                        owner.release.wait(15)
+                        return
                     if mode == "busy":
                         self.send_error(503)
                     else:
@@ -312,6 +329,67 @@ class Measured(Harness):
                     self.assertEqual(self.measured, self.sent)
             finally:
                 server.shutdown()
+
+    def test_all_slots_orphaned_and_recovered_without_refund(self):
+        self.config["population"] = [
+            dict(id=f"p{i}", profile="lab", remit="Run measured test.")
+            for i in range(4)
+        ]
+        self.config["limits"].update(parallelism=4, retries=1, requests=8)
+        self.modes = ["hang"] * 4 + ["ok"] * 4
+        self.create()
+        args = ["run", "--allow-loopback", "--phase", self.ledger]
+        with subprocess.Popen(
+            [BIN, "--db", self.db, *args],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        ) as child:
+            try:
+                self.assertTrue(self.arrived.wait(10))
+                self.assertIn(
+                    "writer busy",
+                    self.call(
+                        "phase-recover", "--allow-loopback", db=self.ledger, fails=True
+                    ),
+                )
+            finally:
+                child.kill()
+                child.communicate()
+                self.release.set()
+        self.assertIn("pending phase slots", self.call(*args, fails=True))
+        self.assertEqual(len(self.sent), 4)
+        before = self.call("phase-status", db=self.ledger)
+        self.assertEqual(before["pending"], 4)
+        self.assertEqual(before["charged"], [4, 280, 800, 300000])
+
+        def recover(fails=True):
+            return self.call(
+                "phase-recover", "--allow-loopback", db=self.ledger, fails=fails
+            )
+
+        self.assertIn("not expired", recover())
+        # Advance the fixture's abandoned reservations beyond their hard deadline.
+        with closing(sqlite3.connect(self.ledger)) as db:
+            db.execute("UPDATE entries SET started=started-76000 WHERE ended IS NULL")
+            db.commit()
+        self.busy = True
+        self.assertIn("busy", recover())
+        self.busy = False
+        self.deferred = 1
+        self.assertIn("queue", recover())
+        self.deferred = 0
+        closed = recover(False)
+        self.assertEqual(closed["closed"], 4)
+        self.assertEqual(closed["ledger"]["charged"], before["charged"])
+        self.assertEqual(closed["ledger"]["unknown"], 4)
+        self.assertEqual(recover(False)["closed"], 0)
+        self.assertEqual(self.call(*args)["spent"], 4 * (280 + 101))
+        self.assertEqual(len(self.sent), 8)
+        self.assertEqual(len(self.events("tool.executed")), 4)
+        self.assertEqual(
+            self.call("phase-status", db=self.ledger)["observed"], [4, 280, 124]
+        )
+        self.assertEqual(self.call("verify")["summary"]["turns"], 4)
 
     def test_unavailable_server(self):
         self.create()

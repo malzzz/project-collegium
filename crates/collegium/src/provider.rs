@@ -82,6 +82,41 @@ fn post(client: &Client, port: u16, route: &str, raw: &str) -> reqwest::RequestB
         .header("Content-Type", "application/json")
         .body(raw.to_owned())
 }
+pub async fn recover(p: &Phase) -> Result<Value> {
+    let client = client(Some(p))?;
+    identify(&client, p).await?;
+    let slots = bounded(client.get(url(p.port(), "slots")).send().await?, 2_097_152).await?;
+    ensure!(
+        slots
+            .as_array()
+            .is_some_and(|v| v.len() == SLOTS && v.iter().all(|s| s["is_processing"] == false)),
+        "provider still busy or slots unavailable"
+    );
+    let response = client.get(url(p.port(), "metrics")).send().await?;
+    ensure!(response.status().is_success(), "metrics unavailable");
+    let mut stream = response.bytes_stream();
+    let mut metrics = vec![];
+    while let Some(chunk) = stream.next().await {
+        metrics.extend_from_slice(&chunk?);
+        ensure!(metrics.len() <= 262144, "oversize metrics");
+    }
+    let text = std::str::from_utf8(&metrics)?;
+    for counter in ["llamacpp:requests_processing", "llamacpp:requests_deferred"] {
+        let mut values = text
+            .lines()
+            .filter_map(|l| l.split_once(' '))
+            .filter(|(name, _)| *name == counter);
+        ensure!(
+            values
+                .next()
+                .is_some_and(|(_, v)| v.trim().parse::<f64>() == Ok(0.0))
+                && values.next().is_none(),
+            "provider still busy or queue unknown"
+        );
+    }
+    let closed = p.close_expired()?;
+    Ok(json!({"closed":closed,"ledger":p.status()?}))
+}
 pub async fn measure(client: &Client, port: u16, raw: &str) -> Result<u64> {
     ensure!(raw.len() <= 2_097_152, "oversize request");
     let data = bounded(
@@ -397,6 +432,7 @@ pub async fn probes(p: &Phase, cases: Vec<Probe>, slots: usize) -> Result<Value>
         (1..=SLOTS).contains(&slots) && (1..=16).contains(&cases.len()),
         "invalid batch size"
     );
+    p.check_slots(slots)?;
     let client = client(Some(p))?;
     identify(&client, p).await?;
     let start = Instant::now();

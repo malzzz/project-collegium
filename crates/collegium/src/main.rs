@@ -43,6 +43,11 @@ enum Action {
     PhaseInit { manifest: PathBuf },
     /// Show conservative cumulative trained-model admission and observed usage.
     PhaseStatus,
+    /// Retain uncertain charges but free expired slots after checking the server is idle.
+    PhaseRecover {
+        #[arg(long)]
+        allow_loopback: bool,
+    },
     /// Explicit direct HTTP controls. Use --db for the shared phase ledger.
     ProviderProbe {
         batch: PathBuf,
@@ -157,6 +162,10 @@ async fn main() -> Result<()> {
     let result = match cli.command {
         Action::PhaseInit { manifest } => {
             phase::Phase::init(path, serde_json::from_slice(&fs::read(manifest)?)?)?
+        }
+        Action::PhaseRecover { allow_loopback } => {
+            ensure!(allow_loopback, "phase recovery requires --allow-loopback");
+            provider::recover(&phase::Phase::open(path)?).await?
         }
         Action::PhaseStatus => phase::Phase::open(path)?.status()?,
         Action::ProviderProbe {

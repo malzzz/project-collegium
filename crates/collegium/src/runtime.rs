@@ -166,6 +166,7 @@ impl Pi {
                 "model does not match pinned deployment"
             );
         }
+        p.check_slots(config.limits.parallelism)?;
         self.client = provider::client(Some(&p))?;
         provider::identify(&self.client, &p).await?;
         self.phase = Some(p);

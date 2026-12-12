@@ -86,6 +86,35 @@ impl Phase {
             coalesce(sum(overrun),0),count(*)-count(ended) FROM entries",[],|r|
             Ok(([r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?],r.get(4)?,r.get(5)?)))?)
     }
+    pub fn check_slots(&self, slots: usize) -> Result<()> {
+        let (_, _, pending) = self.totals()?;
+        ensure!(
+            pending + slots as u64 <= SLOTS as u64,
+            "pending phase slots would block the run. Inspect phase-status and use phase-recover after expiry"
+        );
+        Ok(())
+    }
+    /// Called under the exclusive phase lock after checking an idle deployment.
+    /// Neither timeout, token nor attempt charges are released.
+    pub fn close_expired(&self) -> Result<usize> {
+        let at = now();
+        let before = self.totals()?.0;
+        let tx = self.db.unchecked_transaction()?;
+        let active: i64 = tx.query_row(
+            "SELECT count(*) FROM entries WHERE ended IS NULL AND started+deadline>?",
+            [at],
+            |r| r.get(0),
+        )?;
+        ensure!(active == 0, "phase request deadline has not expired");
+        let count=tx.execute("UPDATE entries SET ended=started+deadline, status='lost', reply='', metrics=?, overrun=0
+            WHERE ended IS NULL AND prompt IS NULL AND completion IS NULL", [json!({"error":"lost before settlement","recovered_ms":at,"sha256":hash("")}).to_string()])?;
+        ensure!(
+            self.totals()?.0 == before,
+            "recovery changed the phase debit"
+        );
+        tx.commit()?;
+        Ok(count)
+    }
     pub fn status(&self) -> Result<Value> {
         let (spent, excess, pending) = self.totals()?;
         let observed: [u64; 3] = self.db.query_row(
