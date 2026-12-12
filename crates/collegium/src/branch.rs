@@ -1,0 +1,125 @@
+//! A branch keeps the verified prefix and applies only prospective changes.
+use crate::{
+    communication::Status,
+    state::World,
+    store::{Event, Log, Store},
+};
+use eyre::{Result, ensure, eyre};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::{collections::BTreeSet, path::Path};
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct Intervention {
+    pub message: String,
+    pub recipient: String,
+    #[serde(flatten)]
+    pub change: Change,
+}
+#[derive(Debug, Serialize, Deserialize, Clone)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Change {
+    Withhold,
+    Delay { rounds: u32 },
+    Replace { text: String },
+    Summarize { text: String },
+    Mask,
+}
+pub fn checkpoints(events: &[Event]) -> Value {
+    json!(events.iter().filter(|e|e.kind=="state.commit" && e.data["quiescent"]==true)
+        .map(|e|json!({"sequence":e.seq,"round":e.data["round"],"hash":e.hash,"state":e.data["digest"]})).collect::<Vec<_>>())
+}
+fn change(w: &mut World, history: &[Event], edit: &Intervention, log: &mut Log) -> Result<()> {
+    let id = &edit.recipient;
+    let mid = &edit.message;
+    let m = w
+        .messages
+        .get_mut(mid)
+        .ok_or_else(|| eyre!("unknown publication"))?;
+    let route = m
+        .routes
+        .get_mut(id)
+        .ok_or_else(|| eyre!("no route for this recipient"))?;
+    ensure!(
+        matches!(
+            route.status,
+            Status::Stored | Status::Delivered | Status::Queued
+        ),
+        "route already resolved"
+    );
+    // A lost provider response cannot establish non-exposure.
+    let decisions: BTreeSet<_> = history
+        .iter()
+        .filter(|e| {
+            e.kind == "attention.decision"
+                && e.actor.as_ref() == Some(id)
+                && e.cause.as_ref() == Some(mid)
+                && e.data["action"] == "examine"
+        })
+        .filter_map(|e| e.data["ticket"].as_str())
+        .collect();
+    ensure!(
+        !history.iter().any(|e| e.kind == "provider.dispatch"
+            && e.cause.as_deref().is_some_and(|q| decisions.contains(q))),
+        "possible previous exposure, branch earlier"
+    );
+    match &edit.change {
+        Change::Withhold => route.status = Status::Withheld,
+        Change::Delay { rounds } => {
+            ensure!(*rounds > 0, "delay must be positive");
+            route.ready = route.ready.max(w.round).saturating_add(*rounds);
+            route.status = Status::Queued;
+        }
+        Change::Replace { text } | Change::Summarize { text } => {
+            ensure!(
+                !text.is_empty() && text.len() <= 8192,
+                "invalid replacement"
+            );
+            route.substitute = Some(text.clone());
+        }
+        Change::Mask => route.masked = true,
+    }
+    log.record(id, "intervention.applied", mid, json!(edit));
+    Ok(())
+}
+pub fn fork(
+    db: &Store,
+    path: &Path,
+    at: Option<i64>,
+    edits: Vec<Intervention>,
+    sample: u64,
+) -> Result<Value> {
+    let history = db.events(at)?;
+    let head = history.last().ok_or_else(|| eyre!("empty history"))?;
+    ensure!(
+        at.is_none_or(|n| n == head.seq)
+            && head.kind == "state.commit"
+            && head.data["quiescent"] == true,
+        "a quiescent state.commit is required"
+    );
+    let mut w = Store::project(&history)?;
+    ensure!(
+        w.pending.is_empty() && matches!(w.status.as_str(), "created" | "suspended" | "running"),
+        "select an earlier, resumable checkpoint"
+    );
+    let mut before = serde_json::to_value(&w)?;
+    let mut log = Log::default();
+    let lineage = json!({"sequence":head.seq,"parent_head":head.hash,"base_digest":head.data["digest"],
+        "sample":sample,"edits":edits,"parent_control_watermark":w.control});
+    log.system("branch.created", lineage.clone());
+    for edit in &edits {
+        change(&mut w, &history, edit, &mut log)?;
+    }
+    // Control requests are external operator input. The new branch starts
+    // with an empty command queue and inherits all applied controls.
+    w.control = 0;
+    w.lineage = lineage.clone();
+    let dst = Store::create(path)?;
+    dst.append(Log(history))?;
+    ensure!(
+        dst.events(None)?.last().unwrap().hash == lineage["parent_head"],
+        "history copy failed"
+    );
+    let sequence = dst.commit(&mut before, &w, log)?;
+    Ok(json!({"lineage":lineage,"checkpoint":sequence}))
+}

@@ -29,6 +29,7 @@ pub struct Job<'a> {
 #[derive(Debug, Default)]
 pub struct Outcome {
     pub sent: bool,
+    pub storage_failure: bool,
     pub usage: Option<(u64, u64)>,
     pub result: Option<Value>,
     pub intents: Vec<Value>,
@@ -197,30 +198,32 @@ impl Pi {
             Some(port) => self.provider(port, raw).await?,
         };
         out.usage = usage(&sse);
-        db.raw(
+        let mut log = crate::store::Log::default();
+        log.record(
             &t.actor,
             "provider.response",
             &t.id,
             json!({"usage":out.usage,"sha256":hash(&sse)}),
-        )?;
+        );
         for (i, id) in t.selected.iter().enumerate() {
-            db.raw(
+            log.record(
                 &t.actor,
                 "message.exposed",
                 &t.id,
                 json!({"id":id,"rendered":injections[i],
                 "position":messages.len()-injections.len()+i,"request_sha256":hash(raw)}),
-            )?;
+            );
         }
         for (i, rendered) in t.retrieved.iter().enumerate() {
-            db.raw(
+            log.record(
                 &t.actor,
                 "memory.exposed",
                 &t.id,
                 json!({"rendered":rendered,
                 "position":messages.len()-t.retrieved.len()+i,"request_sha256":hash(raw)}),
-            )?;
+            );
         }
+        db.append(log)?;
         Ok(sse)
     }
     async fn invoke(&self, db: &Store, job: &Job<'_>, out: &mut Outcome) -> Result<Value> {
@@ -230,6 +233,7 @@ impl Pi {
             .arg("/app/worker.mjs")
             .spawn()
             .wrap_err("spawn isolated Pi")?;
+        db.raw(&t.actor, "worker.started", &t.id, json!({"pid":child.id()}))?;
         let mut stdin = child.stdin.take().unwrap();
         let mut stdout = BufReader::new(child.stdout.take().unwrap()).lines();
         stdin
@@ -293,7 +297,10 @@ impl Runtime for Pi {
         .await
         {
             Ok(Ok(msg)) => out.result = Some(msg),
-            Ok(Err(e)) => out.error = Some(format!("{e:#}")),
+            Ok(Err(e)) => {
+                out.storage_failure = e.downcast_ref::<rusqlite::Error>().is_some();
+                out.error = Some(format!("{e:#}"));
+            }
             Err(_) => out.error = Some("worker deadline exceeded".into()),
         }
         out.elapsed_ms = start.elapsed().as_millis() as u64;

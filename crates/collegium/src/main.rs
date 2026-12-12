@@ -1,3 +1,5 @@
+mod audit;
+mod branch;
 mod memory;
 mod telemetry;
 use memory::Consolidator;
@@ -56,7 +58,25 @@ enum Action {
         #[arg(long)]
         otlp: bool,
     },
-    Verify,
+    /// List valid transaction boundaries (choose a nonterminal one).
+    Checkpoints,
+    /// Copy a verified prefix. Repeat --edit for each JSON intervention.
+    Branch {
+        destination: PathBuf,
+        #[arg(long)]
+        at: Option<i64>,
+        #[arg(long, default_value_t = 0)]
+        sample: u64,
+        #[arg(long)]
+        edit: Vec<String>,
+    },
+    Verify {
+        #[arg(long)]
+        input: Option<PathBuf>,
+    },
+    Trace {
+        key: String,
+    },
 }
 #[derive(Clone, ValueEnum, Debug)]
 enum Control {
@@ -188,9 +208,27 @@ async fn main() -> Result<()> {
             }
             return Ok(());
         }
-        Action::Verify => {
-            let events = Store::open(path)?.events(None)?;
-            let w = Store::project(&events)?;
+        Action::Checkpoints => branch::checkpoints(&Store::open(path)?.events(None)?),
+        Action::Branch {
+            destination,
+            at,
+            edit,
+            sample,
+        } => {
+            let edits = edit
+                .iter()
+                .map(|s| serde_json::from_str(s))
+                .collect::<serde_json::Result<Vec<_>>>()?;
+            branch::fork(&Store::open(path)?, &destination, at, edits, sample)?
+        }
+        Action::Trace { key } => audit::trace(&Store::open(path)?.events(None)?, &key)?,
+        Action::Verify { input } => {
+            let events = if let Some(input) = input {
+                audit::load(&input)?
+            } else {
+                Store::open(path)?.events(None)?
+            };
+            let w = audit::verify(&events)?;
             json!({"verified":events.len(),"hash":events.last().unwrap().hash,"summary":summary(&w)})
         }
     };

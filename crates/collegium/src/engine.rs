@@ -176,6 +176,16 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
     );
     let mut before = serde_json::to_value(&w)?;
     let mut log = Log::default();
+    log.system(
+        "run.started",
+        json!({"from":w.status,"provenance":crate::provenance()?}),
+    );
+    for (id, a) in &w.agents {
+        if !a.entries.is_empty() && !a.cancelled && !a.suspended {
+            log.push(Some(id), "session.resumed", None, json!({"round":w.round}));
+        }
+    }
+    w.status = "running".into();
     if !w.pending.is_empty() {
         let events = db.events(None)?;
         let lost = w
@@ -185,6 +195,15 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
                 sent: events
                     .iter()
                     .any(|e| e.kind == "provider.dispatch" && e.cause.as_ref() == Some(&t.id)),
+                usage: events
+                    .iter()
+                    .find(|e| e.kind == "provider.response" && e.cause.as_ref() == Some(&t.id))
+                    .and_then(|e| serde_json::from_value(e.data["usage"].clone()).ok()),
+                intents: events
+                    .iter()
+                    .filter(|e| e.kind == "tool.staged" && e.cause.as_ref() == Some(&t.id))
+                    .map(|e| e.data.clone())
+                    .collect(),
                 error: Some("interrupted wave".into()),
                 ..Default::default()
             })
@@ -193,8 +212,7 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
         log.system("run.recovered", json!({}));
     }
     let until = w.round.saturating_add(rounds.unwrap_or(u32::MAX));
-    log.system("run.started", json!({"from":w.status}));
-    w.status = "running".into();
+
     loop {
         for (key, action, id) in db.controls(w.control)? {
             w.control = key;
@@ -229,20 +247,43 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
             }
         }
         if w.status != "running" {
+            if w.status == "suspended" {
+                for (id, a) in &w.agents {
+                    if !a.cancelled {
+                        log.push(
+                            Some(id),
+                            "session.suspended",
+                            None,
+                            json!({"round":w.round}),
+                        );
+                    }
+                }
+            }
             log.system("run.boundary", json!({"status":w.status,"round":w.round}));
             db.commit(&mut before, &w, log)?;
             return Ok(w);
         }
         reserve(&mut w, &mut log);
         if w.pending.is_empty() {
-            if w.agents
-                .values()
-                .any(|a| !a.cancelled && !a.suspended && a.next_round > w.round + 1)
-            {
-                w.round += 1;
-                continue;
+            let next = w
+                .agents
+                .iter()
+                .filter(|(id, a)| {
+                    let p = &a.wallet;
+                    !a.cancelled
+                        && !a.suspended
+                        && a.next_round > w.round
+                        && p.regular.max(p.personal).max(p.exploration) >= w.config.model(id).cap()
+                })
+                .map(|(_, a)| a.next_round)
+                .min();
+            if let Some(n) = next {
+                let resume = n.min(until).min(w.config.limits.rounds);
+                log.system("round.idle", json!({"from":w.round,"until":resume}));
+                w.round = resume;
+            } else {
+                w.status = "exhausted".into();
             }
-            w.status = "exhausted".into();
             continue;
         }
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
@@ -250,6 +291,9 @@ pub async fn run(db: &Store, runtime: &impl Runtime, rounds: Option<u32>) -> Res
             .buffered(w.config.limits.parallelism)
             .collect::<Vec<_>>()
             .await;
+        if let Some(outcome) = results.iter().find(|o| o.storage_failure) {
+            eyre::bail!("storage failure, wave left pending: {:?}", outcome.error);
+        }
         settle(&mut w, results, &mut log);
         db.commit(&mut before, &w, std::mem::take(&mut log))?;
     }

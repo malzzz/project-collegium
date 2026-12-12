@@ -23,3 +23,9 @@ The initial institutional fixture ran three logical rounds with four physical sl
 ## M3 · Research instrumentation
 
 Scoped memory and artifact authorization checked in Rust. The real SDK exercise added two private workspaces, stored personal memories, compacted, consolidated offline twice (second was a no-op), changed one agent's model and resumed. Six memory exposures, four authorized artifact reads. No cross-agent marker appeared in recorded requests. OTLP projection had twelve spans for six dispatches, nested and stripped of the private markers. No live service test. See architecture/state.md.
+
+## M4 · Branching and recovery
+
+First intervention parsing failed because strict field rejection interacted with a flattened tagged enum. Corrected the representation. Added a copied verified prefix, per-route interventions and prior-dispatch guard. Fixed recovery to retain usage from completed responses. Grouped confirmation of a provider response and its exposures in one transaction. An initial idle-round check could strand a researcher due to wake on the next round. Replaced it with a bounded jump to the next funded agent.
+
+15 release-mode CLI integration tests passed in 26.263 seconds. These include six matched variants, real worker and orchestrator termination, 503, truncated SSE, unknown usage, 88-token reported overrun, worker deadline, cancellation and storage failures injected using aborting SQLite triggers. A failed settlement left a staged call but no journal mutation. Retry charged both attempts and committed one note. verify also replays JSONL, detects a mutated export and reconciles exposure positions and budget events. See architecture/recovery.md.

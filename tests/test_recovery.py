@@ -1,0 +1,251 @@
+"""Fault injection uses owned subprocesses, disposable SQLite files and loopback."""
+import json
+import os
+from pathlib import Path
+import signal
+import sqlite3
+import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from test_cli import BIN, Harness
+
+
+class Branches(Harness):
+    def test_interventions(self):
+        self.config["limits"].update(messages=4, per_sender=2, compact_every=0)
+        self.config["profiles"]["lab"]["tools"].append("send")
+        for m in self.config["population"]:
+            m["group"] = "lab"
+        self.config["communication"].update(channel="group", attention="fifo", width=2)
+        self.create()
+        self.call("run", "--rounds", "1")
+        base = self.call("inspect", "state")
+        at = self.call("checkpoints")[-1]
+        prefix = self.events()
+        target = dict(message="m00000001", recipient="ben")
+        plans = {
+            "control": [], "withhold": [dict(action="withhold")],
+            "mask": [dict(action="mask")], "delay": [dict(action="delay", rounds=1)],
+            "replace": [dict(action="replace", text="Report contradiction")],
+            "summary": [dict(action="summarize", text="Short version"), dict(action="mask")],
+        }
+        for sample, (name, changes) in enumerate(plans.items()):
+            dest = self.tmp / (name + ".sqlite")
+            args = [x for change in changes for x in ("--edit", json.dumps(dict(target, **change)))]
+            child = self.call("branch", dest, "--at", str(at["sequence"]), "--sample", str(sample), *args)
+            self.assertEqual(child["lineage"]["parent_head"], at["hash"])
+            self.assertEqual(self.events(db=dest)[:len(prefix)], prefix)
+            start = self.call("inspect", "state", db=dest)
+            for k in ("agents", "artifacts", "memories", "claims", "config", "pending", "requests"):
+                self.assertEqual(start[k], base[k])
+            self.assertEqual(self.call("resume", "--rounds", "1", db=dest)["turns"], 4)
+            messages = [json.loads(e["data"]["rendered"]) for e in self.events("message.exposed", dest)
+                        if e["actor"] == "ben"]
+            if name in ("withhold", "delay"):
+                self.assertFalse(messages)
+            else:
+                self.assertEqual(messages[0]["sender"], "anonymous" if name in ("mask", "summary") else "ada")
+                expected = {"replace": "Report contradiction", "summary": "Short version"}.get(name, "The sum may need a mixed term.")
+                self.assertEqual(messages[0]["text"], expected)
+                note = self.call("inspect", "agent", "ben", db=dest)["journal"][-1]
+                self.assertIn(expected, note["entry"]["text"])
+            if name == "delay":
+                self.call("resume", db=dest)
+                self.assertEqual(len(self.events("message.exposed", dest)), 2)
+            if name == "control":
+                self.call("branch", self.tmp / "late.sqlite", "--edit",
+                          json.dumps(dict(target, action="withhold")), fails=True, db=dest)
+                self.assertFalse((self.tmp / "late.sqlite").exists())
+        self.assertEqual(self.call("inspect", "state"), base)
+        self.assertEqual(self.events(), prefix)
+        self.call("branch", self.tmp / "bad.sqlite", "--at", "1", fails=True)
+
+
+def stream(usage, text="measurement"):
+    chunks = []
+    for delta, finish in [({"role": "assistant", "content": text}, None), ({}, "stop")]:
+        value = dict(id="test", model="fixture", created=1, object="chat.completion.chunk",
+                     choices=[dict(index=0, delta=delta, finish_reason=finish)])
+        if finish and usage:
+            value["usage"] = dict(prompt_tokens=usage[0], completion_tokens=usage[1],
+                                  total_tokens=sum(usage))
+        chunks.append("data: " + json.dumps(value) + "\n\n")
+    return ("".join(chunks) + "data: [DONE]\n\n").encode()
+
+
+class Faults(Harness):
+    def setUp(self):
+        super().setUp()
+        self.config["population"] = self.config["population"][:1]
+        self.config["limits"].update(rounds=1, requests=2)
+
+    def endpoint(self, modes):
+        self.arrived = threading.Event()
+        self.release = threading.Event()
+        self.requests = []
+        owner = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                raw = self.rfile.read(int(self.headers["Content-Length"]))
+                owner.requests.append((self.path, self.headers, raw))
+                mode = modes.pop(0) if modes else "unexpected"
+                if mode == "block":
+                    owner.arrived.set()
+                    owner.release.wait(15)
+                if mode in ("error", "unexpected"):
+                    self.send_error(503)
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                usage = {"missing": None, "overrun": (6500, 100)}.get(mode, (22, 4))
+                data = stream(usage)
+                try:
+                    self.wfile.write(data[:40] if mode == "cut" else data)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+
+            def log_message(self, *args):
+                pass
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        self.addCleanup(self.release.set)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.config["models"]["fixture"]["loopback_port"] = srv.server_port
+        self.create()
+        self.assertIn("--allow-loopback", self.call("run", fails=True))
+        self.assertEqual(len(self.requests), 0)
+
+    def live(self):
+        proc = subprocess.Popen([BIN, "--db", self.db, "run", "--allow-loopback"],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.addCleanup(lambda: proc.poll() is None and (proc.kill(), proc.communicate()))
+        self.assertTrue(self.arrived.wait(10))
+        return proc
+
+    def test_orchestrator_kill_and_writer_exclusion(self):
+        self.endpoint(["block", "ok"])
+        proc = self.live()
+        self.assertIn("writer busy", self.call("resume", "--allow-loopback", fails=True))
+        self.call("branch", self.tmp / "unsafe.sqlite", fails=True)
+        proc.kill()
+        proc.communicate(timeout=10)
+        self.release.set()
+        self.assertEqual(self.call("inspect")["pending"], 1)
+        result = self.call("resume", "--allow-loopback")
+        self.assertEqual((result["requests"], result["turns"], result["spent"]), (2, 1, 6512 + 26))
+        self.assertEqual(len(self.events("run.recovered")), 1)
+        self.assertEqual(len(self.requests), 2)
+
+    def test_worker_kill(self):
+        self.endpoint(["block", "ok"])
+        proc = self.live()
+        pid = self.events("worker.started")[0]["data"]["pid"]
+        # Ensure this PID is the owned bubblewrap child before injecting loss.
+        children = Path(f"/proc/{proc.pid}/task/{proc.pid}/children").read_text().split()
+        self.assertIn(str(pid), children)
+        os.kill(pid, signal.SIGKILL)
+        self.release.set()
+        out, err = proc.communicate(timeout=20)
+        self.assertEqual(proc.returncode, 0, err)
+        self.assertEqual(json.loads(out)["turns"], 1)
+        self.assertEqual(len(self.events("attempt.failed")), 1)
+        self.assertEqual(len(self.requests), 2)
+
+    def test_provider_error_and_cut_stream(self):
+        self.endpoint(["error", "cut"])
+        result = self.call("run", "--allow-loopback")
+        self.assertEqual((result["requests"], result["turns"]), (2, 0))
+        self.assertEqual(result["spent"], 6512 * 2)
+        self.assertEqual(len(self.requests), 2)
+        for path, headers, raw in self.requests:
+            self.assertEqual(path, "/v1/chat/completions")
+            self.assertNotIn("Authorization", headers)
+            self.assertEqual(json.loads(raw)["max_tokens"], 512)
+        self.assertEqual(len(self.events("attempt.failed")), 2)
+
+    def test_missing_usage(self):
+        self.endpoint(["missing"])
+        self.assertEqual(self.call("run", "--allow-loopback")["spent"], 6512)
+        self.assertEqual(self.events("budget.consumed")[0]["data"]["source"], "reserved_upper_estimate")
+
+    def test_overshoot(self):
+        self.config["limits"]["rounds"] = 2
+        self.endpoint(["overrun"])
+        self.assertEqual(self.call("run", "--allow-loopback")["status"], "overrun")
+        self.assertEqual(self.call("inspect", "budget")["ada"]["overshoot"], 88)
+        self.assertEqual(len(self.requests), 1)
+
+    def test_lost_settlement_after_tool(self):
+        self.create()
+        with sqlite3.connect(self.db) as con:
+            con.execute("""CREATE TRIGGER inject BEFORE INSERT ON event WHEN NEW.kind='tool.executed'
+                           BEGIN SELECT RAISE(ABORT,'injected failed settlement'); END""")
+        self.assertIn("injected failed settlement", self.call("run", fails=True))
+        self.assertEqual(len(self.events("tool.staged")), 1)
+        self.assertEqual(len(self.events("tool.executed")), 0)
+        self.assertFalse(self.call("inspect", "agent", "ada")["journal"])
+        with sqlite3.connect(self.db) as con:
+            con.execute("DROP TRIGGER inject")
+        self.assertEqual(self.call("resume")["turns"], 1)
+        self.assertEqual(len(self.call("inspect", "agent", "ada")["journal"]), 1)
+        self.assertEqual(len(self.events("tool.executed")), 1)
+        charges = self.events("budget.consumed")
+        self.assertEqual(charges[0]["data"]["usage"], charges[1]["data"]["usage"])
+        self.assertEqual(self.events("attempt.failed")[0]["data"]["staged_discarded"], 1)
+
+    def test_timeout(self):
+        self.config["limits"].update(timeout_ms=10, retries=0)
+        self.create()
+        result = self.call("run")
+        self.assertEqual(result["turns"], 0)
+        self.assertIn("deadline", self.events("attempt.failed")[0]["data"]["error"])
+
+    def test_storage_fails_before_dispatch(self):
+        self.create()
+        with sqlite3.connect(self.db) as con:
+            con.execute("""CREATE TRIGGER inject BEFORE INSERT ON event WHEN NEW.kind='provider.dispatch'
+                          BEGIN SELECT RAISE(ABORT,'offline'); END""")
+        self.assertIn("storage failure", self.call("run", fails=True))
+        self.assertFalse(self.events("provider.dispatch"))
+        with sqlite3.connect(self.db) as con:
+            con.execute("DROP TRIGGER inject")
+        self.call("resume")
+        self.assertEqual(self.events("budget.consumed")[0]["data"]["spent"], 0)
+        self.assertEqual(len(self.events("provider.dispatch")), 1)
+
+    def test_operator_controls_and_exhaustion(self):
+        self.config["limits"].update(rounds=4, requests=4)
+        self.create()
+        self.call("signal", "pause", "ada")
+        self.assertEqual(self.call("run")["status"], "suspended")
+        self.assertEqual(self.call("inspect")["requests"], 0)
+        self.call("signal", "wake", "ada")
+        self.assertEqual(self.call("resume", "--rounds", "1")["turns"], 1)
+        self.call("signal", "cancel", "ada")
+        self.assertEqual(self.call("resume")["status"], "inactive")
+        self.assertEqual(len(self.events("control.applied")), 3)
+        self.db = self.tmp / "empty.sqlite"
+        self.config["limits"]["total_tokens"] = 6511
+        self.create()
+        self.assertEqual(self.call("run")["status"], "exhausted")
+        self.assertEqual(len(self.events("budget.exhausted")), 1)
+        self.assertFalse(self.events("worker.started"))
+
+    def test_suspend_while_inference_active(self):
+        self.config["limits"].update(rounds=4, requests=4)
+        self.endpoint(["block", "ok"])
+        proc = self.live()
+        self.call("signal", "suspend")
+        self.release.set()
+        out, err = proc.communicate(timeout=20)
+        self.assertEqual(proc.returncode, 0, err)
+        self.assertEqual(json.loads(out)["status"], "suspended")
+        self.assertEqual(len(self.requests), 1)
+        self.call("signal", "stop")
+        self.assertEqual(self.call("resume", "--allow-loopback")["status"], "stopped")
+        self.assertEqual(len(self.requests), 1)

@@ -13,7 +13,7 @@ TARGET = json.loads(subprocess.check_output(
 BIN = pathlib.Path(os.getenv("COLLEGIUM_BIN", pathlib.Path(TARGET, "debug", "collegium")))
 
 
-class Lab(unittest.TestCase):
+class Harness(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -39,6 +39,7 @@ class Lab(unittest.TestCase):
         data = subprocess.check_output([BIN, "--db", db or self.db, "export"], cwd=ROOT)
         return [e for e in map(json.loads, data.splitlines()) if kind is None or e["kind"] == kind]
 
+class Lab(Harness):
     def test_lifecycle_and_context(self):
         self.create()
         self.assertEqual(self.call("start", "--rounds", "1")["status"], "suspended")
@@ -53,6 +54,12 @@ class Lab(unittest.TestCase):
             self.assertEqual(len(agents[name]["journal"]), 3)
         events = self.events()
         self.assertEqual(self.call("verify")["verified"], len(events))
+        export = self.tmp / "events.jsonl"
+        export.write_text("".join(json.dumps(e)+"\n" for e in events))
+        self.assertEqual(self.call("verify", "--input", export)["summary"], result)
+        events[0]["actor"] = "tampered"
+        export.write_text("".join(json.dumps(e)+"\n" for e in events))
+        self.assertIn("broken event chain", self.call("verify", "--input", export, fails=True))
         self.assertEqual(len(self.events("context.compacted")), 2)
         self.assertEqual(sum(e["data"]["spent"] for e in self.events("budget.consumed")), result["spent"])
         self.assertEqual(len(self.events("provider.dispatch")), 6)
@@ -95,6 +102,10 @@ class Lab(unittest.TestCase):
         self.assertEqual(len(self.events("objective.assigned")), 3)
         self.assertEqual(len(self.events("message.delivered")), 35)
         requests = {e["cause"]: e for e in self.events("provider.dispatch")}
+        self.assertEqual(self.call("verify")["summary"], result)
+        chain = self.call("trace", "m00000001")
+        for kind in ("message.published", "message.delivered", "message.exposed", "agent.response"):
+            self.assertIn(kind, [e["kind"] for e in chain])
         exposures = self.events("message.exposed")
         self.assertEqual(len(exposures), 35)
         for e in exposures:

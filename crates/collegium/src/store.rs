@@ -33,7 +33,7 @@ pub struct Event {
     pub hash: String,
 }
 impl Event {
-    fn digest(&self) -> Result<String> {
+    pub fn digest(&self) -> Result<String> {
         Ok(hash(serde_json::to_vec(&(
             self.seq,
             self.at_ms,
