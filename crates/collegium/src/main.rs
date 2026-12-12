@@ -48,17 +48,25 @@ enum Action {
         manifest: PathBuf,
         #[arg(long)]
         ii_b: bool,
+        #[arg(long, conflicts_with = "ii_b")]
+        ii_c0: bool,
     },
+    /// Permanently close an inactive II-C.0 series.
+    PhaseSeal,
     /// Show conservative cumulative trained-model admission and observed usage.
     PhaseStatus,
     /// Retain uncertain charges but free expired slots after checking the server is idle.
     PhaseRecover {
+        #[arg(long)]
+        backend: Option<String>,
         #[arg(long)]
         allow_loopback: bool,
     },
     /// Explicit direct HTTP controls. Use --db for the shared phase ledger.
     ProviderProbe {
         batch: PathBuf,
+        #[arg(long)]
+        backend: Option<String>,
         #[arg(long, default_value_t = 1)]
         slots: usize,
         #[arg(long)]
@@ -182,26 +190,44 @@ async fn main() -> Result<()> {
     let cli = Cli::parse();
     let path = &cli.db;
     let result = match cli.command {
-        Action::PhaseInit { manifest, ii_b } => {
-            phase::Phase::init(path, serde_json::from_slice(&fs::read(manifest)?)?, ii_b)?
+        Action::PhaseInit {
+            manifest,
+            ii_b,
+            ii_c0,
+        } => {
+            let manifest = serde_json::from_slice(&fs::read(manifest)?)?;
+            if ii_c0 {
+                phase::Phase::init_c0(path, manifest)?
+            } else {
+                phase::Phase::init(path, manifest, ii_b)?
+            }
         }
-        Action::PhaseRecover { allow_loopback } => {
+        Action::PhaseSeal => phase::Phase::open(path)?.seal()?,
+        Action::PhaseRecover {
+            allow_loopback,
+            backend,
+        } => {
             ensure!(allow_loopback, "phase recovery requires --allow-loopback");
-            provider::recover(&phase::Phase::open(path)?).await?
+            let mut p = phase::Phase::open(path)?;
+            p.select(backend.as_deref())?;
+            provider::recover(&p).await?
         }
         Action::PhaseStatus => phase::Phase::open(path)?.status()?,
         Action::ProviderProbe {
             batch,
+            backend,
             slots,
             allow_loopback,
         } => {
             ensure!(allow_loopback, "direct probe requires --allow-loopback");
-            provider::probes(
-                &phase::Phase::open(path)?,
-                serde_json::from_slice(&fs::read(batch)?)?,
-                slots,
-            )
-            .await?
+            let cases = serde_json::from_slice(&fs::read(batch)?)?;
+            let mut p = phase::Phase::open(path)?;
+            p.select(backend.as_deref())?;
+            p.begin()?;
+            let mut result = provider::probes(&p, cases, slots).await?;
+            p.end()?;
+            result["ledger"] = p.status()?;
+            result
         }
         Action::Preview => {
             engine::preview(

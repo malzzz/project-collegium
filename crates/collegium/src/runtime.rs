@@ -174,7 +174,7 @@ impl Pi {
             );
         }
         ensure!(
-            p.iib == config.study.is_some(),
+            !p.c0 && p.iib == config.study.is_some(),
             "study and phase series mismatch"
         );
         if let Some(study) = &config.study {
@@ -300,7 +300,7 @@ impl Pi {
                 "measured input outside grant"
             );
             ensure!(!job.halt.get(), "dispatch revoked");
-            match p.reserve(&self.stage, &t.id, raw, count, job.model.output) {
+            match p.reserve_at(&self.stage, &t.id, raw, count, job.model.output, 0) {
                 Ok(key) => entry = Some(key),
                 Err(err) if p.iib && err.downcast_ref::<rusqlite::Error>().is_none() => {
                     out.series_limit = true;

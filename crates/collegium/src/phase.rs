@@ -8,8 +8,20 @@ use std::{
     fs::{File, OpenOptions},
     os::unix::fs::OpenOptionsExt,
     path::Path,
+    time::Instant,
 };
 
+pub const C0_LIMITS: [u64; 4] = [1024, 48_000_000, 1_500_000, 86_400_000];
+pub const C0_WALL_MS: u64 = 43_200_000;
+pub const C0_STAGES: [(&str, u64); 7] = [
+    ("direct", 64),
+    ("calibration", 192),
+    ("apparatus", 120),
+    ("sustained", 168),
+    ("history", 100),
+    ("community", 240),
+    ("reserve", 140),
+];
 pub const SLOTS: usize = 4;
 pub const DEADLINE: u64 = 75_000;
 const II_B_LIMITS: [u64; 4] = [256, 2_000_000, 128_000, 14_400_000];
@@ -30,10 +42,13 @@ pub struct Phase {
     pub manifest: Value,
     pub fingerprint: String,
     pub iib: bool,
+    pub c0: bool,
+    pub backend: String,
+    session: Option<(i64, Instant)>,
 }
 
 impl Phase {
-    pub fn init(path: &Path, manifest: Value, iib: bool) -> Result<Value> {
+    fn validate(manifest: &Value) -> Result<()> {
         ensure!(
             manifest["alias"].is_string()
                 && manifest["port"]
@@ -41,7 +56,7 @@ impl Phase {
                     .is_some_and(|x| (1..=65535).contains(&x))
                 && manifest["slot_tokens"]
                     .as_u64()
-                    .is_some_and(|x| (256..=1_000_000).contains(&x))
+                    .is_some_and(|x| (256..=1_048_576).contains(&x))
                 && ["engine_revision", "weights_revision", "template_sha256"]
                     .iter()
                     .all(|k| {
@@ -51,6 +66,46 @@ impl Phase {
                     }),
             "invalid model manifest"
         );
+        Ok(())
+    }
+    pub fn init(path: &Path, manifest: Value, iib: bool) -> Result<Value> {
+        Self::validate(&manifest)?;
+        ensure!(manifest["series"].is_null(), "use explicit series flag");
+        Self::create(path, manifest, if iib { 2 } else { 0 })
+    }
+    pub fn init_c0(path: &Path, manifest: Value) -> Result<Value> {
+        ensure!(
+            manifest["series"] == "II-C.0",
+            "expected II-C.0 deployment set"
+        );
+        let profiles = manifest["profiles"]
+            .as_object()
+            .ok_or_else(|| eyre::eyre!("profiles missing"))?;
+        ensure!(!profiles.is_empty(), "empty deployment set");
+        for (key, m) in profiles {
+            Self::validate(m)?;
+            let slots = m["slots"].as_u64().unwrap_or(0);
+            let workers = m["workers"].as_u64().unwrap_or(0);
+            let deadline = m["deadline_ms"].as_u64().unwrap_or(0);
+            let bound = match key.as_str() {
+                "mac" => 900_000,
+                "deep" => 3_600_000,
+                "rtx" => DEADLINE,
+                _ => eyre::bail!("unknown backend"),
+            };
+            ensure!(
+                (1..=4).contains(&slots)
+                    && (1..=4).contains(&workers)
+                    && workers * slots <= 4
+                    && (1000..=bound).contains(&deadline)
+                    && (m["transport"] == "ssh-unix"
+                        || (m["transport"] == "loopback" && m["alias"] == "synthetic")),
+                "invalid calibration backend"
+            );
+        }
+        Self::create(path, manifest, 3)
+    }
+    fn create(path: &Path, manifest: Value, version: u64) -> Result<Value> {
         OpenOptions::new()
             .create_new(true)
             .write(true)
@@ -65,8 +120,20 @@ impl Phase {
             prompt INTEGER, completion INTEGER, status TEXT, overrun INTEGER);
         CREATE TRIGGER frozen BEFORE UPDATE ON entries WHEN old.ended IS NOT NULL BEGIN SELECT RAISE(ABORT,'immutable'); END;
         CREATE TRIGGER retained BEFORE DELETE ON entries BEGIN SELECT RAISE(ABORT,'immutable'); END;")?;
-        if iib {
-            db.execute_batch("PRAGMA user_version=2;")?;
+        db.pragma_update(None, "user_version", version)?;
+        if version == 3 {
+            db.execute_batch("
+            CREATE TABLE sessions(id INTEGER PRIMARY KEY, backend TEXT NOT NULL, started INTEGER NOT NULL, ended INTEGER);
+            ALTER TABLE entries ADD COLUMN backend TEXT;
+            ALTER TABLE entries ADD COLUMN worker INTEGER;
+            ALTER TABLE entries ADD COLUMN session INTEGER;
+            CREATE TRIGGER frozen_session BEFORE UPDATE ON sessions WHEN old.ended IS NOT NULL BEGIN SELECT RAISE(ABORT,'immutable'); END;
+            CREATE TRIGGER retain_session BEFORE DELETE ON sessions BEGIN SELECT RAISE(ABORT,'immutable'); END;
+            CREATE TRIGGER frozen_deployment BEFORE UPDATE ON deployment BEGIN SELECT RAISE(ABORT,'immutable'); END;
+            CREATE TRIGGER retain_deployment BEFORE DELETE ON deployment BEGIN SELECT RAISE(ABORT,'immutable'); END;
+            CREATE TABLE closure(ended INTEGER PRIMARY KEY);
+            CREATE TRIGGER forbid_generation BEFORE INSERT ON entries WHEN EXISTS(SELECT 1 FROM closure) BEGIN SELECT RAISE(ABORT,'series closed'); END;
+            CREATE TRIGGER retain_closure BEFORE DELETE ON closure BEGIN SELECT RAISE(ABORT,'immutable'); END;")?;
         }
         db.execute("INSERT INTO deployment VALUES (?)", [manifest.to_string()])?;
         drop(db);
@@ -79,9 +146,12 @@ impl Phase {
         let manifest: String =
             db.query_row("SELECT manifest FROM deployment", [], |row| row.get(0))?;
         let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        ensure!(version == 0 || version == 2, "unknown series");
+        ensure!(matches!(version, 0 | 2 | 3), "unknown series");
         Ok(Self {
             iib: version == 2,
+            c0: version == 3,
+            backend: String::new(),
+            session: None,
             db,
             _lock: lock,
             fingerprint: hash(&manifest),
@@ -89,7 +159,113 @@ impl Phase {
         })
     }
     fn limits(&self) -> [u64; 4] {
-        if self.iib { II_B_LIMITS } else { LIMITS }
+        if self.c0 {
+            C0_LIMITS
+        } else if self.iib {
+            II_B_LIMITS
+        } else {
+            LIMITS
+        }
+    }
+    fn stage_limit(&self, stage: &str) -> u64 {
+        let stages = if self.c0 { &C0_STAGES } else { &STAGES };
+        stages.iter().find(|s| s.0 == stage).map_or(0, |s| s.1)
+    }
+    pub fn slots(&self) -> usize {
+        if self.c0 {
+            self.manifest["slots"].as_u64().unwrap_or(0) as usize
+        } else {
+            SLOTS
+        }
+    }
+    pub fn workers(&self) -> usize {
+        if self.c0 {
+            self.manifest["workers"].as_u64().unwrap_or(0) as usize
+        } else {
+            1
+        }
+    }
+    pub fn deadline(&self) -> u64 {
+        if self.c0 {
+            self.manifest["deadline_ms"].as_u64().unwrap_or(0)
+        } else {
+            DEADLINE
+        }
+    }
+    pub fn select(&mut self, backend: Option<&str>) -> Result<()> {
+        if !self.c0 {
+            ensure!(backend.is_none(), "backend selection requires II-C.0");
+            return Ok(());
+        }
+        let key = backend.ok_or_else(|| eyre::eyre!("explicit backend required"))?;
+        ensure!(
+            self.backend.is_empty() && self.manifest["profiles"][key].is_object(),
+            "unknown or changed backend"
+        );
+        self.manifest = self.manifest["profiles"][key].take();
+        self.backend = key.into();
+        Ok(())
+    }
+    fn closed(&self) -> Result<bool> {
+        Ok(self
+            .db
+            .query_row("SELECT EXISTS(SELECT 1 FROM closure)", [], |r| r.get(0))?)
+    }
+    pub fn seal(&self) -> Result<Value> {
+        ensure!(
+            self.c0 && !self.closed()? && self.totals()?.2 == 0 && self.active()? == 0,
+            "series unavailable or unsettled"
+        );
+        self.db.execute("INSERT INTO closure VALUES(?)", [now()])?;
+        self.status()
+    }
+    fn active(&self) -> Result<u64> {
+        Ok(self.db.query_row(
+            "SELECT count(*) FROM sessions WHERE ended IS NULL",
+            [],
+            |r| r.get(0),
+        )?)
+    }
+    fn wall_ms(&self) -> Result<u64> {
+        let monotonic = self
+            .session
+            .map_or(0, |(_, s)| s.elapsed().as_millis() as u64);
+        Ok(self.db.query_row("SELECT coalesce(sum(CASE WHEN ended IS NULL THEN max(?-started,?,1) ELSE max(ended-started,1) END),0) FROM sessions",params![now(),monotonic],|r|r.get(0))?)
+    }
+    fn wall_ready(&self) -> Result<bool> {
+        Ok(!self.c0
+            || (!self.closed()?
+                && self.wall_ms()?.saturating_add(self.deadline() + 30_000) <= C0_WALL_MS))
+    }
+    pub fn begin(&mut self) -> Result<()> {
+        if self.c0 {
+            ensure!(
+                !self.backend.is_empty()
+                    && self.session.is_none()
+                    && self.active()? == 0
+                    && self.totals()?.2 == 0,
+                "active or interrupted calibration. Check service before recovery"
+            );
+            ensure!(self.wall_ready()?, "active wall limit or closed campaign");
+            let start = Instant::now();
+            self.db.execute(
+                "INSERT INTO sessions(backend,started) VALUES (?,?)",
+                params![self.backend, now()],
+            )?;
+            self.session = Some((self.db.last_insert_rowid(), start));
+        }
+        Ok(())
+    }
+    pub fn end(&mut self) -> Result<()> {
+        if let Some((id, start)) = self.session {
+            ensure!(
+                self.totals()?.2 == 0,
+                "unsettled provider request, check service"
+            );
+            ensure!(self.db.execute("UPDATE sessions SET ended=max(?,started+?,started+1) WHERE id=? AND ended IS NULL",params![now(),start.elapsed().as_millis() as u64,id])?==1,"invalid session");
+            self.session = None;
+        }
+        Ok(())
     }
     fn count(&self, stage: &str) -> Result<u64> {
         Ok(self.db.query_row(
@@ -116,7 +292,7 @@ impl Phase {
     pub fn check_slots(&self, slots: usize) -> Result<()> {
         let (_, _, pending) = self.totals()?;
         ensure!(
-            pending + slots as u64 <= SLOTS as u64,
+            slots <= self.slots() * self.workers() && pending + slots as u64 <= SLOTS as u64,
             "pending phase slots would block the run. Inspect phase-status and use phase-recover after expiry"
         );
         Ok(())
@@ -139,21 +315,36 @@ impl Phase {
             self.totals()?.0 == before,
             "recovery changed the phase debit"
         );
+        if self.c0 {
+            ensure!(
+                tx.query_row(
+                    "SELECT count(*) FROM sessions WHERE ended IS NULL AND backend!=?",
+                    [&self.backend],
+                    |r| r.get::<_, u64>(0)
+                )? == 0,
+                "wrong backend for recovery"
+            );
+            tx.execute(
+                "UPDATE sessions SET ended=max(?,started+1) WHERE ended IS NULL",
+                [at],
+            )?;
+        }
         tx.commit()?;
         Ok(count)
     }
     /// This early check avoids launching another worker after a hard stop.
     /// The serialized reservation below is still mandatory for concurrent slots.
     pub fn can_admit(&self, stage: &str) -> Result<bool> {
-        if !self.iib {
+        if !self.iib && !self.c0 {
             return Ok(true);
         }
-        let limit = STAGES.iter().find(|s| s.0 == stage).map_or(0, |s| s.1);
+        let limit = self.stage_limit(stage);
         let (used, excess, _) = self.totals()?;
         Ok(excess == 0
             && self.count(stage)? < limit
             && used.iter().zip(self.limits()).all(|(n, max)| *n < max)
-            && used[3] + DEADLINE <= self.limits()[3])
+            && used[3] + self.deadline() <= self.limits()[3]
+            && self.wall_ready()?)
     }
     pub fn status(&self) -> Result<Value> {
         let (spent, excess, pending) = self.totals()?;
@@ -170,9 +361,20 @@ impl Phase {
                 status["stages"][stage] = json!({"used":self.count(stage)?,"cap":limit});
             }
         }
+        if self.c0 {
+            status["series"] = json!("II-C.0");
+            status["wall_ms"] = json!(self.wall_ms()?);
+            status["wall_limit_ms"] = json!(C0_WALL_MS);
+            status["active"] = json!(self.active()?);
+            status["closed"] = json!(self.closed()?);
+            for (stage, limit) in C0_STAGES {
+                status["stages"][stage] = json!({"used":self.count(stage)?,"cap":limit});
+            }
+        }
         Ok(status)
     }
-    pub fn reserve(
+    #[cfg(test)]
+    fn reserve(
         &self,
         source: &str,
         ticket: &str,
@@ -180,13 +382,24 @@ impl Phase {
         input: u64,
         output: u64,
     ) -> Result<i64> {
+        self.reserve_at(source, ticket, raw, input, output, 0)
+    }
+    pub fn reserve_at(
+        &self,
+        source: &str,
+        ticket: &str,
+        raw: &str,
+        input: u64,
+        output: u64,
+        worker: usize,
+    ) -> Result<i64> {
         let (spent, excess, pending) = self.totals()?;
         ensure!(
             excess == 0 && pending < SLOTS as u64,
             "phase overrun or no free slots"
         );
-        if self.iib {
-            let limit = STAGES.iter().find(|s| s.0 == source).map_or(0, |s| s.1);
+        if self.iib || self.c0 {
+            let limit = self.stage_limit(source);
             ensure!(
                 self.count(source)? < limit,
                 "unavailable or exhausted study stage"
@@ -201,7 +414,7 @@ impl Phase {
         }
         for ((prev, add), cap) in spent
             .into_iter()
-            .zip([1, input, output, DEADLINE])
+            .zip([1, input, output, self.deadline()])
             .zip(self.limits())
         {
             ensure!(
@@ -209,8 +422,25 @@ impl Phase {
                 "phase admission limit"
             );
         }
-        self.db.execute("INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline) VALUES (?,?,?,?,?,?,?,?)",
+        if self.c0 {
+            let (session, _) = self
+                .session
+                .ok_or_else(|| eyre::eyre!("no active campaign invocation"))?;
+            let active: usize = self.db.query_row(
+                "SELECT count(*) FROM entries WHERE ended IS NULL AND worker=?",
+                [worker],
+                |r| r.get(0),
+            )?;
+            ensure!(
+                worker < self.workers() && active < self.slots() && self.wall_ready()?,
+                "worker, closure or active wall limit"
+            );
+            self.db.execute("INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline,backend,worker,session) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                params![now(),source,ticket,raw,hash(raw),input,output,self.deadline(),self.backend,worker,session])?;
+        } else {
+            self.db.execute("INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline) VALUES (?,?,?,?,?,?,?,?)",
             params![now(),source,ticket,raw,hash(raw),input,output,DEADLINE])?;
+        }
         Ok(self.db.last_insert_rowid())
     }
     pub fn finish(
@@ -225,12 +455,22 @@ impl Phase {
         ensure!(
             self.db.execute(
                 "UPDATE entries SET ended=?,metrics=?,reply=?,prompt=?,completion=?,status=?,
-            overrun=coalesce(? > measured OR ? > maximum,0) WHERE id=? AND ended IS NULL",
-                params![now(), metrics.to_string(), reply, i, o, status, i, o, id]
+            overrun=coalesce(? > measured OR ? > maximum OR (? AND ? != measured),0) WHERE id=? AND ended IS NULL",
+                params![now(), metrics.to_string(), reply, i, o, status, i, o, self.c0, i, id]
             )? == 1,
             "invalid phase settlement"
         );
         Ok(())
+    }
+}
+
+impl Drop for Phase {
+    fn drop(&mut self) {
+        // If SQLite refuses the close or a dispatch is unresolved, the live session
+        // remains charged and bars any new session until explicit recovery.
+        if let Err(e) = self.end() {
+            eprintln!("campaign requires inspection: {e}");
+        }
     }
 }
 
@@ -300,6 +540,94 @@ mod tests {
         }
         assert!(phase.reserve("direct", "x", "{}", 1, 1).is_err());
         assert_eq!(phase.status()?["charged"][0], 128);
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod calibration {
+    use super::*;
+    fn series(dir: &Path) -> Result<Phase> {
+        let m: Value = serde_json::from_str(include_str!("../../../deploy/mac/manifest.json"))?;
+        let file = dir.join("cap");
+        Phase::init_c0(&file, m)?;
+        let mut p = Phase::open(&file)?;
+        p.select(Some("mac"))?;
+        p.begin()?;
+        Ok(p)
+    }
+    #[test]
+    fn account_across_profiles_and_seal_once() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("cap");
+        let mut p = series(dir.path())?;
+        for i in 0..4 {
+            p.reserve_at("community", "q", "{}", 200_000, 8192, i)?;
+        }
+        assert!(p.reserve_at("community", "q", "{}", 1, 1, 1).is_err());
+        assert!(p.end().is_err());
+        for i in 1..=4 {
+            p.finish(i, "", &Value::Null, Some((200_000, 14)), "ok")?;
+        }
+        p.end()?;
+        drop(p);
+        let mut p = Phase::open(&path)?;
+        p.select(Some("rtx"))?;
+        p.begin()?;
+        assert!(p.reserve("Q6", "unused", "{}", 1, 1).is_err());
+        let id = p.reserve("direct", "x", "{}", 10, 128)?;
+        p.finish(id, "", &Value::Null, None, "failed")?;
+        p.end()?;
+        let s = p.seal()?;
+        assert_eq!(s["charged"][1], 800_010);
+        assert_eq!(s["charged"][2], 184);
+        assert!(s["charged"][3].as_u64().unwrap() >= 75_004);
+        assert_eq!(s["observed"], json!([4, 800000, 56]));
+        assert!(p.begin().is_err());
+        assert!(p.seal().is_err());
+        Ok(())
+    }
+    #[test]
+    fn cumulative_limits_and_discrepancy_stop() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let p = series(dir.path())?;
+        let id = p.reserve("direct", "s", "{}", 2, 1)?;
+        assert!(p.reserve("direct", "s", "{}", 2, 1).is_err());
+        p.finish(id, "", &Value::Null, Some((2, 1)), "ok")?;
+        assert!(p.reserve("direct", "x", "{}", 47_999_999, 2).is_err());
+        assert!(p.reserve("direct", "x", "{}", 2, 1_500_000).is_err());
+        let id = p.reserve("direct", "s", "{}", 3, 1)?;
+        p.finish(id, "", &Value::Null, Some((2, 1)), "ok")?;
+        assert!(!p.can_admit("direct")?);
+        assert_eq!(p.status()?["overspent_attempts"], 1);
+        assert!(p.reserve("calibration", "x", "{}", 1, 1).is_err());
+        Ok(())
+    }
+    #[test]
+    fn time_and_loss_are_conservative() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let p = series(dir.path())?;
+        let id = p.reserve("direct", "s", "{}", 2, 2)?;
+        assert!(p.close_expired().is_err());
+        // Simulate an owner dying, then expire the outstanding request.
+        drop(p);
+        let mut p = Phase::open(&dir.path().join("cap"))?;
+        p.select(Some("mac"))?;
+        assert!(p.begin().is_err());
+        p.db.execute(
+            "UPDATE entries SET started=started-deadline-1 WHERE id=?",
+            [id],
+        )?;
+        let charges = p.status()?["charged"].clone();
+        assert_eq!(p.close_expired()?, 1);
+        assert_eq!(p.status()?["charged"], charges);
+        p.begin()?;
+        p.db.execute(
+            "UPDATE sessions SET started=started-43200000 WHERE ended IS NULL",
+            [],
+        )?;
+        assert!(p.reserve("direct", "s", "{}", 2, 2).is_err());
+        assert!(!p.can_admit("community")?);
         Ok(())
     }
 }

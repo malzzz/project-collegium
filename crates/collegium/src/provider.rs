@@ -16,13 +16,22 @@ fn url(port: u16, route: &str) -> String {
 }
 
 pub fn client(phase: Option<&Phase>) -> Result<Client> {
+    client_at(phase, 0)
+}
+pub fn client_at(phase: Option<&Phase>, worker: usize) -> Result<Client> {
     let mut builder = Client::builder();
     if let Some(p) = phase {
         match p.manifest["transport"].as_str() {
             Some("ssh-unix") => {
                 use std::os::unix::fs::{FileTypeExt, PermissionsExt};
-                let path = std::env::var_os("COLLEGIUM_SOCKET")
-                    .ok_or_else(|| eyre!("private SSH socket required"))?;
+                ensure!(worker < p.workers(), "worker outside manifest");
+                let key = if worker == 0 {
+                    "COLLEGIUM_SOCKET".to_owned()
+                } else {
+                    format!("COLLEGIUM_SOCKET_{worker}")
+                };
+                let path =
+                    std::env::var_os(key).ok_or_else(|| eyre!("private SSH socket required"))?;
                 let meta = std::fs::symlink_metadata(&path)?;
                 ensure!(
                     meta.file_type().is_socket() && meta.permissions().mode() & 0o077 == 0,
@@ -38,7 +47,9 @@ pub fn client(phase: Option<&Phase>) -> Result<Client> {
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
         .retry(reqwest::retry::never())
-        .timeout(Duration::from_millis(DEADLINE))
+        .timeout(Duration::from_millis(phase.map_or(DEADLINE, |p| {
+            p.deadline().saturating_sub(if p.c0 { 500 } else { 0 })
+        })))
         .build()?)
 }
 
@@ -62,7 +73,8 @@ pub async fn identify(client: &Client, p: &Phase) -> Result<()> {
     ensure!(
         props["model_alias"] == m["alias"]
             && props["default_generation_settings"]["n_ctx"] == m["slot_tokens"]
-            && props["total_slots"] == SLOTS
+            && props["total_slots"] == p.slots()
+            && (!p.c0 || m["build"].is_null() || props["build_info"] == m["build"])
             && props["build_info"]
                 .as_str()
                 .unwrap_or("")
@@ -83,42 +95,44 @@ fn post(client: &Client, port: u16, route: &str, raw: &str) -> reqwest::RequestB
         .body(raw.to_owned())
 }
 pub async fn recover(p: &Phase) -> Result<Value> {
-    let client = client(Some(p))?;
-    identify(&client, p).await?;
-    let slots = bounded(client.get(url(p.port(), "slots")).send().await?, 2_097_152).await?;
-    ensure!(
-        slots
-            .as_array()
-            .is_some_and(|v| v.len() == SLOTS && v.iter().all(|s| s["is_processing"] == false)),
-        "provider still busy or slots unavailable"
-    );
-    let response = client.get(url(p.port(), "metrics")).send().await?;
-    ensure!(response.status().is_success(), "metrics unavailable");
-    let mut stream = response.bytes_stream();
-    let mut metrics = vec![];
-    while let Some(chunk) = stream.next().await {
-        metrics.extend_from_slice(&chunk?);
-        ensure!(metrics.len() <= 262144, "oversize metrics");
-    }
-    let text = std::str::from_utf8(&metrics)?;
-    for counter in ["llamacpp:requests_processing", "llamacpp:requests_deferred"] {
-        let mut values = text
-            .lines()
-            .filter_map(|l| l.split_once(' '))
-            .filter(|(name, _)| *name == counter);
+    for index in 0..p.workers() {
+        let client = client_at(Some(p), index)?;
+        identify(&client, p).await?;
+        let slots = bounded(client.get(url(p.port(), "slots")).send().await?, 2_097_152).await?;
         ensure!(
-            values
-                .next()
-                .is_some_and(|(_, v)| v.trim().parse::<f64>() == Ok(0.0))
-                && values.next().is_none(),
-            "provider still busy or queue unknown"
+            slots.as_array().is_some_and(
+                |v| v.len() == p.slots() && v.iter().all(|s| s["is_processing"] == false)
+            ),
+            "provider still busy or slots unavailable"
         );
+        let response = client.get(url(p.port(), "metrics")).send().await?;
+        ensure!(response.status().is_success(), "metrics unavailable");
+        let mut stream = response.bytes_stream();
+        let mut metrics = vec![];
+        while let Some(chunk) = stream.next().await {
+            metrics.extend_from_slice(&chunk?);
+            ensure!(metrics.len() <= 262144, "oversize metrics");
+        }
+        let text = std::str::from_utf8(&metrics)?;
+        for counter in ["llamacpp:requests_processing", "llamacpp:requests_deferred"] {
+            let mut values = text
+                .lines()
+                .filter_map(|l| l.split_once(' '))
+                .filter(|(name, _)| *name == counter);
+            ensure!(
+                values
+                    .next()
+                    .is_some_and(|(_, v)| v.trim().parse::<f64>() == Ok(0.0))
+                    && values.next().is_none(),
+                "provider still busy or queue unknown"
+            );
+        }
     }
     let closed = p.close_expired()?;
     Ok(json!({"closed":closed,"ledger":p.status()?}))
 }
 pub async fn measure(client: &Client, port: u16, raw: &str) -> Result<u64> {
-    ensure!(raw.len() <= 2_097_152, "oversize request");
+    ensure!(raw.len() <= 8_388_608, "oversize request");
     let data = bounded(
         post(client, port, "v1/chat/completions/input_tokens", raw)
             .send()
@@ -361,6 +375,8 @@ pub struct Probe {
     cancel: bool,
     #[serde(default)]
     reject_context: bool,
+    #[serde(default)]
+    worker: usize,
 }
 async fn direct(client: &Client, p: &Phase, test: Probe) -> Result<Value> {
     let body: Value = serde_json::from_str(&test.body)?;
@@ -370,7 +386,7 @@ async fn direct(client: &Client, p: &Phase, test: Probe) -> Result<Value> {
         .ok_or_else(|| eyre!("explicit stream flag required"))?;
     ensure!(
         body["model"] == p.manifest["alias"]
-            && (1..=1536).contains(&max)
+            && (1..=if p.c0 { 16384 } else { 1536 }).contains(&max)
             && body.as_object().is_some_and(|o| o.keys().all(|k| matches!(
                 k.as_str(),
                 "model"
@@ -410,7 +426,7 @@ async fn direct(client: &Client, p: &Phase, test: Probe) -> Result<Value> {
         },
         "context limit"
     );
-    let id = p.reserve("direct", &test.label, &test.body, n, max)?;
+    let id = p.reserve_at("direct", &test.label, &test.body, n, max, test.worker)?;
     let reply = send(client, p.port(), &test.body, streaming, test.cancel).await;
     let mut data = reply.info;
     data["count_us"] = json!(measured);
@@ -434,14 +450,22 @@ pub async fn probes(p: &Phase, cases: Vec<Probe>, slots: usize) -> Result<Value>
     );
     ensure!(!p.iib, "II-B requires institutional grants");
     p.check_slots(slots)?;
-    let client = client(Some(p))?;
-    identify(&client, p).await?;
+    let mut clients = std::collections::BTreeMap::new();
+    for case in &cases {
+        ensure!(case.worker < p.workers(), "invalid probe worker");
+        if let std::collections::btree_map::Entry::Vacant(entry) = clients.entry(case.worker) {
+            let client = client_at(Some(p), case.worker)?;
+            identify(&client, p).await?;
+            entry.insert(client);
+        }
+    }
     let start = Instant::now();
-    let results: Vec<_> = stream::iter(
-        cases
-            .into_iter()
-            .map(|case| timeout(Duration::from_millis(DEADLINE), direct(&client, p, case))),
-    )
+    let results: Vec<_> = stream::iter(cases.into_iter().map(|case| {
+        timeout(
+            Duration::from_millis(p.deadline()),
+            direct(&clients[&case.worker], p, case),
+        )
+    }))
     .buffer_unordered(slots)
     .collect()
     .await;
