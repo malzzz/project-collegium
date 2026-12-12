@@ -1,0 +1,191 @@
+"""A sustained, completely synthetic rehearsal. Never load any operator endpoints."""
+
+import json
+import os
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
+
+from iib_fixture import state
+from test_cli import BIN, ROOT, Harness
+
+sys.path.insert(0, str(ROOT / "experiments/iic0"))
+import meter
+import reconstruct
+from controls import compact, digest
+from design import config
+from diagnostics import evaluate
+
+
+class Long(Harness):
+    @patch.dict(os.environ, COLLEGIUM_BIN=str(BIN))
+    def test_sustained_history_branch_and_independent_reconstruction(self):
+        requests = []
+
+        # Each fake completion has consistent counters, but the text-size
+        # routine below is deliberately not a real tokenizer.
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def write(self, data):
+                encoded = data if isinstance(data, bytes) else compact(data).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(encoded)))
+                self.send_header(
+                    "Content-Type",
+                    "text/event-stream"
+                    if isinstance(data, bytes)
+                    else "application/json",
+                )
+                self.end_headers()
+                self.wfile.write(encoded)
+
+            def do_GET(self):
+                if self.path != "/props":
+                    return self.send_error(404)
+                self.write(
+                    dict(
+                        model_alias="synthetic",
+                        total_slots=1,
+                        build_info="b1-abcdef0",
+                        chat_template="test",
+                        default_generation_settings=dict(n_ctx=262144),
+                    )
+                )
+
+            def do_POST(self):
+                raw = self.rfile.read(int(self.headers["Content-Length"]))
+                count = (len(raw) + 3) // 4
+                if self.path == "/v1/chat/completions/input_tokens":
+                    return self.write(dict(input_tokens=count))
+                if self.path != "/v1/chat/completions":
+                    return self.send_error(404)
+                body = json.loads(raw)
+                t = state(body)["turn"]
+                requests.append((t, count))
+                note = ("old-study-" + str(t) + " # ") + "Δ字 " * 185
+                action = dict(
+                    type="function",
+                    index=0,
+                    id="call_" + str(t),
+                    function=dict(
+                        name="journal", arguments=compact(dict(kind="note", text=note))
+                    ),
+                )
+                prev = (
+                    min(count - 1, requests[-2][1])
+                    if len(requests) > 1 and body["cache_prompt"]
+                    else 0
+                )
+                chunks = [
+                    dict(
+                        choices=[
+                            dict(
+                                index=0,
+                                delta=dict(
+                                    role="assistant",
+                                    reasoning_content="retained reasoning " + str(t),
+                                ),
+                            )
+                        ]
+                    ),
+                    dict(choices=[dict(index=0, delta=dict(tool_calls=[action]))]),
+                    dict(
+                        choices=[dict(index=0, delta={}, finish_reason="tool_calls")],
+                        timings=dict(
+                            predicted_n=250, prompt_n=count - prev, cache_n=prev
+                        ),
+                        usage=dict(
+                            prompt_tokens=count,
+                            completion_tokens=250,
+                            total_tokens=count + 250,
+                            prompt_tokens_details=dict(cached_tokens=prev),
+                        ),
+                    ),
+                ]
+                self.write(
+                    (
+                        "".join(
+                            "data: "
+                            + compact(
+                                dict(
+                                    id="message",
+                                    object="chat.completion.chunk",
+                                    model="synthetic",
+                                    **c,
+                                )
+                            )
+                            + "\n\n"
+                            for c in chunks
+                        )
+                        + "data: [DONE]\n\n"
+                    ).encode()
+                )
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        threading.Thread(
+            target=lambda: server.serve_forever(poll_interval=0.02), daemon=True
+        ).start()
+        m = dict(
+            alias="synthetic",
+            port=server.server_port,
+            transport="loopback",
+            engine_revision="abcdef0" * 6,
+            weights_revision="b" * 40,
+            slot_tokens=262144,
+            workers=1,
+            slots=1,
+            deadline_ms=900000,
+            template_sha256=digest("test"),
+        )
+        manifest = dict(series="II-C.0", profiles=dict(mac=m))
+        f = self.tmp / "profiles.json"
+        f.write_text(compact(manifest))
+        ledger = self.tmp / "phase.sqlite"
+        pin = self.call("phase-init", f, "--ii-c0", db=ledger)["manifest_sha256"]
+        self.config = config("fixture", 811, "high", stage="sustained", turns=32)
+        model = self.config["models"]["stock"]
+        model.update(id="synthetic", loopback_port=server.server_port)
+        model["llama"]["manifest_sha256"] = pin
+        self.create()
+        run = ["run", "--phase", ledger, "--allow-loopback"]
+        self.call(*run, "--rounds", "24")
+        checkpoint = self.call("verify")["hash"]
+        short = self.tmp / "recent.sqlite"
+        self.call("branch", short, "--history", "M1", "--stage", "history")
+        self.assertEqual(self.call(*run)["turns"], 32)
+        self.assertEqual(self.call(*run, "--rounds", "3", db=short)["turns"], 27)
+        self.assertGreater(requests[31][1], 16384)
+        self.assertLess(requests[32][1] * 3, requests[31][1])
+        with (
+            patch.dict(meter.MANIFEST, manifest, clear=True),
+            patch.dict(meter.PROFILES, manifest["profiles"], clear=True),
+        ):
+            rows, sessions, closure = meter.read(ledger)
+            self.assertIsNone(closure)
+            self.assertEqual(meter.validate_limits(rows, sessions)["count"], 35)
+            seen = {}
+            for db in (self.db, short):
+                history = self.events(db=db)
+                self.assertIn(checkpoint, [e["hash"] for e in history])
+                summary, charges = reconstruct.check_history(history, rows, seen=seen)
+                self.assertEqual(summary["dispatches"], len(charges))
+                result = evaluate(db, rows)
+                self.assertEqual(
+                    result["summary"]["resource"]["attempts"],
+                    32 if db == self.db else 3,
+                )
+            self.assertEqual(len(seen), 35)
+            self.assertEqual(summary["omitted_turns"], 66)
+            bad = dict(rows[1], prompt=rows[1]["prompt"] + 1)
+            with self.assertRaises(ValueError):
+                meter.parse(bad)
+            first = self.events()
+            dispatch = next(e for e in first if e["kind"] == "provider.dispatch")
+            dispatch["data"]["sha256"] = "0" * 64
+            with self.assertRaises(ValueError):
+                reconstruct.check_history(first, rows)

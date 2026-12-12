@@ -1,0 +1,159 @@
+"""Truth, inference from available data, computation, citations and peer review differ."""
+
+import sys
+import unittest
+from collections import Counter
+from unittest.mock import patch
+
+from iib_fixture import sse, state
+from test_cli import BIN, ROOT
+from test_iic0_provider import C0
+
+sys.path.insert(0, str(ROOT / "experiments/iic0"))
+sys.path.insert(0, str(ROOT / "experiments/iib"))
+import diagnostics
+from controls import compact
+from design import INDIVIDUAL, WORLDS, config, prespecified
+from q6_report import read_provider
+
+
+class Protocol(unittest.TestCase):
+    def test_intervention_and_counterbalance(self):
+        trials = prespecified()
+        self.assertEqual(len(INDIVIDUAL), 9)
+        self.assertEqual(
+            Counter(x[0] for x in INDIVIDUAL), Counter({s: 3 for s in WORLDS})
+        )
+        self.assertTrue(
+            all(len({e for _, e in INDIVIDUAL[i::3]}) == 3 for i in range(3))
+        )
+        planned = []
+        for seed, effort in INDIVIDUAL:
+            trial = trials[f"w{seed}-{effort}"]
+            del (
+                trial["name"],
+                trial["seed"],
+                trial["models"]["stock"]["llama"]["effort"],
+            )
+            planned.append(compact(trial))
+        self.assertEqual(len(set(planned)), 1)
+        peers = [
+            config("fixed", 660097, "high", social=k, stage="community", turns=24)
+            for k in ("C1", "C2")
+        ]
+        for cfg in peers:
+            self.assertEqual(
+                len(set(cfg["study"]["calibration"]["workers"].values())), 4
+            )
+            del cfg["study"]["calibration"]["social"]
+        first, second = [cfg["profiles"]["scholar"].pop("instruction") for cfg in peers]
+        self.assertTrue(second.startswith(first))
+        self.assertEqual(peers[0], peers[1])
+
+    def test_no_inferred_predictions(self):
+        self.assertFalse(
+            list(diagnostics.prediction("A(0)=2 maybe\n1\n{0:3}\nB[5]=3\nring = [1,1]"))
+        )
+        self.assertEqual(
+            list(
+                diagnostics.prediction(
+                    '{"A":{"5":1},"B":{"7":0}}\nA(6)=2\nB [1,-1,-1,-1,-1,-1,-1,-1]'
+                )
+            ),
+            [("A", 5, 1), ("B", 7, 0), ("A", 6, 2), ("B", 0, 1)],
+        )
+        self.assertFalse(list(diagnostics.prediction("A [0]*8\nA __import__('sys')")))
+
+
+class Scoring(C0):
+    @patch.dict("os.environ", COLLEGIUM_BIN=str(BIN))
+    def test_denial_error_and_later_correction(self):
+        self.setup_c0(turns=6)
+        self.config.update(evaluation="wheel-8-v1", seed=811)
+        self.config["study"].update(
+            stage="calibration",
+            blind_balances=True,
+            calibration=dict(
+                backend="mac",
+                workers={"x": 0},
+                history="M0",
+                social="C1",
+                scaffold="none",
+            ),
+        )
+        self.config["profiles"]["lab"]["tools"] = [
+            "trajectory",
+            "compute",
+            "discover",
+            "journal",
+        ]
+        self.create()
+        data = []
+
+        def claim(target, refs):
+            return (
+                "discover",
+                dict(
+                    operation="A",
+                    kind="map",
+                    targets=[target] + [-1] * 7,
+                    evidence=refs,
+                ),
+            )
+
+        def respond(actor, n, body):
+            if n == 1:
+                return sse(
+                    [
+                        ("journal", dict(kind="hypothesis", text="A(0)=4")),
+                        ("trajectory", dict(word="TTTTTTT")),
+                        ("trajectory", dict(word="ATT")),
+                    ]
+                )
+            if n == 2:
+                data.extend(
+                    r["result"]["artifact"]
+                    for r in state(body)["receipts"]
+                    if "artifact" in r["result"]
+                )
+                return sse(
+                    [
+                        ("compute", dict(script="print('A(0)=1')", artifacts=data)),
+                        claim(4, data),
+                    ]
+                )
+            if n == 3:
+                return sse([claim(1, data[:1]), claim(1, ["fake"])])
+            if n == 4:
+                return sse([claim(1, data)])
+            if n == 5:
+                return sse([claim(1, data), ("trajectory", dict(word="ATT"))])
+            return sse([], text="complete")
+
+        self.reply = respond
+        self.execute()
+        self.ledger.rename(self.tmp / "phase.sqlite")
+        result = diagnostics.evaluate(self.db, read_provider(self.tmp))
+        stats = result["summary"]
+        counts = stats["effects"]
+        self.assertEqual(stats["unique_submission_support"], 1)
+        self.assertEqual(stats["corrections"], 1)
+        self.assertEqual(result["corrections"][0]["turns"], 2)
+        self.assertEqual(stats["unresolved_false"], 0)
+        self.assertEqual(stats["tagged_correct_distinct"], 1)
+        self.assertEqual(stats["hypotheses_followed_by_tests"], 1)
+        for key in (
+            "false",
+            "false_despite_forced_answer",
+            "repeated_supported",
+            "repeated_trial",
+            "unsupported_true",
+            "denied_filings",
+            "true_with_citation_gap",
+            "tagged_correct",
+        ):
+            self.assertEqual(counts[key], 1, key)
+        self.assertEqual([r["supported"] for r in result["curve"]], [0, 0, 0, 1, 1, 1])
+        self.assertEqual([r["unfiled"] for r in result["curve"]], [1, 1, 0, 0, 0, 0])
+        self.assertEqual(stats["resource"]["output"], 6 * 21)
+        self.assertFalse(counts["claim.reviewed"])

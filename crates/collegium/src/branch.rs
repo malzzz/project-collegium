@@ -121,8 +121,13 @@ pub fn fork(
     );
     let mut before = serde_json::to_value(&w)?;
     let mut log = Log::default();
-    let lineage = json!({"sequence":head.seq,"parent_head":head.hash,"base_digest":head.data["digest"],
+    let mut lineage = json!({"sequence":head.seq,"parent_head":head.hash,"base_digest":head.data["digest"],
         "sample":sample,"edits":edits,"parent_control_watermark":w.control});
+    if crate::calibration::get(&w.config).is_some() {
+        for (id, a) in &w.agents {
+            lineage["base_turns"][id] = json!(a.turns);
+        }
+    }
     log.system("branch.created", lineage.clone());
     if allowances.is_some()
         || stage.is_some()

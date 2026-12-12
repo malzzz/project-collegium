@@ -324,6 +324,31 @@ def depth(client, k):
     return body, r
 
 
+def effort_check(base, backend):
+    with closing(Inspect(base, backend)) as c:
+        before = c.counters()
+        response = {}
+        for effort in ("low", "medium", "high", "xhigh", "default", "off"):
+            body = request("How many?", effort, 316)
+            if effort == "default":
+                del body["chat_template_kwargs"], body["reasoning_budget_tokens"]
+            c.request(
+                "POST",
+                "/apply-template",
+                compact(body).encode(),
+                {"Content-Type": "application/json"},
+            )
+            res = c.getresponse()
+            raw = json.loads(res.read())
+            response[effort] = dict(
+                status=res.status,
+                render=digest(raw["prompt"]) if "prompt" in raw else None,
+            )
+        require(before == c.counters(), "render generation drift")
+        save(base / "private" / f"efforts-{backend}.json", response)
+        print(compact(response))
+
+
 def preflight(base, backend, depths):
     with closing(Inspect(base, backend)) as c:
         before = c.counters()
@@ -425,7 +450,16 @@ def main():
     p.add_argument("base", type=Path)
     p.add_argument("backend", choices=PROFILES)
     p.add_argument(
-        "action", choices=["render", "short", "depth", "parallel", "cancel", "oversize"]
+        "action",
+        choices=[
+            "render",
+            "effort",
+            "short",
+            "depth",
+            "parallel",
+            "cancel",
+            "oversize",
+        ],
     )
     p.add_argument("items", nargs="*")
     p.add_argument("--authorize-local-generation", action="store_true")
@@ -433,6 +467,8 @@ def main():
     os.umask(0o077)
     b = args.base.resolve()
     m = args.backend
+    if args.action == "effort":
+        return effort_check(b, m)
     if args.action == "render":
         return preflight(b, m, [int(x) for x in args.items])
     require(args.authorize_local_generation, "generation requires authorization")

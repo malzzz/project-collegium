@@ -140,6 +140,14 @@ pub(crate) fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<boo
     let profile = w.config.profile(id);
     let mut model = w.config.model(id).clone();
     model.output = study::output(w, id);
+    // An unrelated trajectory or sibling cannot supply a warm prefix to
+    // the first request. The server still has to confirm zero cache reads.
+    if crate::calibration::get(&w.config).is_some()
+        && (a.turns == 0 || w.lineage["base_turns"][id] == a.turns)
+        && let Some(q) = &mut model.llama
+    {
+        q.disable_cache = true;
+    }
     let l = &w.config.limits;
     let mut prompt = json!({"agent":id,"role":profile.role,"turn":a.turns,"round":w.round,
         "protocol":w.config.evaluation,"objective":w.config.objective,"assigned":a.objective,"fund":t.fund,

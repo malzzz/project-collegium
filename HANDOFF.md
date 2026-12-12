@@ -58,3 +58,7 @@ python3 experiments/iib/verify_series.py runs/phase-iib --check docs/qualificati
 ```
 
 The evidence verifier reruns the recorded Q8 computation in the sandbox. No model or tracing endpoint is used. The new [causal contract](docs/adr/005-causal-scheduling.md) and [scheduler guide](docs/architecture/asynchronous.md) supplement the original [runtime](docs/adr/001-runtime.md), [ownership](docs/adr/002-ownership.md), [recovery](docs/architecture/recovery.md), [measured admission](docs/architecture/provider.md) and [tracing](docs/architecture/tracing.md) contracts. Keep [Phase I](docs/qualification/phase-i.md) and [Phase II-A](docs/qualification/phase-iia.md) reproducible.
+
+## II-C.0 investigation in progress
+
+The new campaign lives under runs/phase-iic0 only. The old series are sealed. See [the calibration contract](docs/architecture/calibration.md) and [the scoring rules](docs/research/phase-iic0-scoring.md). SSH for the Mac is malzzz@macpro. The installed engine directory is /Users/malzzz/macpro-llama/v1.1.1-tosh. Use the separate [stock launcher](deploy/mac/serve.sh) and [manifest](deploy/mac/manifest.json). During direct controls the temporary private layer-split launch is in ~/collegium-c0-deep. The single-device processes will use ~/collegium-c0-mac. Keep the SSH operator and both ends of the private socket outside Pi and scientific workers. Preserve the earlier RTX user unit.

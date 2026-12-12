@@ -193,6 +193,8 @@ class History(C0):
             self.assertEqual(end["turns"], 12, self.events("attempt.failed", db=child))
             checked = self.events(db=child)
             self.assertEqual(initial, checked[: len(initial)])
+            self.assertFalse(self.raw[-2][1]["cache_prompt"])
+            self.assertTrue(self.raw[-1][1]["cache_prompt"])
             old = self.raw[-2][1]["messages"]
             self.assertEqual(sum(m["role"] == "assistant" for m in old), n)
             self.assertIn("permitted-observation", str(self.raw[-1][1]))
