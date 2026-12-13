@@ -222,17 +222,27 @@ if __name__ == "__main__":
         type=Path,
         nargs="?",
     )
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--inkling-iq4",
         action="store_true",
         help="Verify the separate IQ4_NL follow-up.",
     )
-    args = parser.parse_args()
-    manifest = (
-        json.loads((DEPLOY / "inkling-iq4.json").read_text())
-        if args.inkling_iq4
-        else MANIFEST
+    group.add_argument(
+        "--inkling-recommended",
+        action="store_true",
+        help="Verify the IQ4_NL top-k off, top-p 1 pair.",
     )
-    study = "inkling-iq4" if args.inkling_iq4 else "model-screening"
+    args = parser.parse_args()
+    study = "model-screening"
+    if args.inkling_iq4:
+        study = "inkling-iq4"
+    elif args.inkling_recommended:
+        study = "inkling-recommended"
+    manifest = (
+        MANIFEST
+        if study == "model-screening"
+        else json.loads((DEPLOY / (study + ".json")).read_text())
+    )
     root = args.root or ROOT / "docs/qualification/data" / study
     print(json.dumps(verify(root, manifest=manifest)))

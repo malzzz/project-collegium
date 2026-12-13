@@ -59,6 +59,24 @@ def preflight(base, key):
     with closing(inspect(base, key)) as c:
         before = idle(c)
         cold, report = c.render(raw)
+        if key == "inkling" and c.m["server_defaults"]["top_k"] == 0:
+            fields = (
+                "temperature",
+                "top_p",
+                "top_k",
+                "min_p",
+                "presence_penalty",
+                "repeat_penalty",
+            )
+            params = c.props["default_generation_settings"]["params"]
+            actual = {k: params[k] for k in fields}
+            require(
+                actual
+                == {k: raw[k] for k in fields}
+                == {k: c.m["server_defaults"][k] for k in fields},
+                "sampler drift",
+            )
+            report["server_sampler"] = actual
         require(
             report["tokens"] + 4096 <= c.m["slot_tokens"]
             and all(k["function"]["name"] in cold for k in raw["tools"]),
@@ -108,6 +126,8 @@ def cutoff(base, key, repair=False):
     )
     b.update(model=PROFILES[key]["alias"], cache_prompt=False)
     if key == "inkling":
+        sampler = PROFILES[key]["server_defaults"]
+        b.update(top_k=sampler["top_k"], top_p=sampler["top_p"])
         b.pop("reasoning_budget_tokens")
         b["chat_template_kwargs"] = dict(reasoning_effort="high")
     if repair:
@@ -243,4 +263,4 @@ def subject(base, key, additional=False):
         "no provider clearance",
     )
     for seed in [660101] if additional else order(key):
-        run(base, key, seed)
+        run(base, key, seed, solo=len(PROFILES) == 1)

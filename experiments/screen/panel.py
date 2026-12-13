@@ -43,7 +43,12 @@ def definition(key, world=None, *, repair=False):
     m.update(id=p["alias"], input=p["slot_tokens"] - 4096, loopback_port=p["port"])
     m["llama"]["manifest_sha256"] = PIN
     if key == "inkling":
-        m["llama"].update(inkling=True, thinking_tokens=0)
+        m["llama"].update(
+            inkling=True,
+            thinking_tokens=0,
+            top_k=p["server_defaults"]["top_k"],
+            top_p=p["server_defaults"]["top_p"],
+        )
     d["limits"].update(timeout_ms=p["deadline_ms"] - 5000, requests=2 if check else 18)
     if check:
         d["limits"].update(retries=0)

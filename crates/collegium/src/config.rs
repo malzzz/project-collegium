@@ -243,7 +243,9 @@ impl Config {
                         }
                         && llama.thinking_tokens < m.output
                         && (0.01..=1.0).contains(&llama.top_p)
-                        && (1..=512).contains(&llama.top_k)
+                        // llama.cpp treats zero as disabling the filter. This option is
+                        // qualified only for the explicit Inkling screening profile.
+                        && (llama.top_k <= 512 && (llama.top_k != 0 || llama.inkling))
                         && (-2.0..=2.0).contains(&llama.presence_penalty),
                     "invalid measured model configuration"
                 );

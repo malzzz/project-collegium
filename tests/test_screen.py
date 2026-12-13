@@ -77,8 +77,30 @@ class Screening(Harness):
                 "create", path, db=self.tmp / (modification + ".sqlite"), fails=True
             )
 
-    @patch.dict(os.environ, COLLEGIUM_BIN=str(BIN))
     def test_native_receipt_telemetry_and_replay(self):
+        self.check_receipt(20, 0.95)
+
+    def test_inkling_recommended_sampler_survives_pi_and_replay(self):
+        baseline = json.loads((panel.DEPLOY / "inkling-iq4.json").read_text())
+        expected = json.loads((panel.DEPLOY / "inkling-recommended.json").read_text())
+        baseline["profiles"]["inkling"]["server_defaults"].update(top_k=0, top_p=1)
+        self.assertEqual(baseline, expected)
+        with patch.dict(panel.PROFILES, expected["profiles"]):
+            self.check_receipt(0, 1)
+
+    def test_zero_top_k_only_available_to_inkling(self):
+        for key, top_k in (("stock", 0), ("inkling", 513)):
+            d = panel.definition(key, 660041)
+            d["models"]["subject"]["llama"]["top_k"] = top_k
+            file = self.tmp / (key + ".json")
+            file.write_text(compact(d))
+            error = self.call(
+                "create", file, db=self.tmp / (key + ".sqlite"), fails=True
+            )
+            self.assertIn("invalid measured model configuration", error)
+
+    @patch.dict(os.environ, COLLEGIUM_BIN=str(BIN))
+    def check_receipt(self, top_k, top_p):
         requests = []
 
         class Handler(BaseHTTPRequestHandler):
@@ -199,6 +221,14 @@ class Screening(Harness):
         hist = events(self.db)
         rows = read_provider(self.tmp)
         self.assertEqual(len(requests), 2)
+        for request in requests:
+            self.assertEqual(
+                [
+                    request[k]
+                    for k in ("temperature", "top_k", "top_p", "min_p", "seed")
+                ],
+                [1, top_k, top_p, 0, 1719],
+            )
         self.assertTrue(evidence.receipt(hist))
         self.assertEqual(
             check_history(hist, rows, manifest=manifest)[0]["prior_turns"], 1
