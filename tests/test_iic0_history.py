@@ -345,3 +345,46 @@ class History(C0):
             2,
         )
         self.assertEqual(self.status()["observed"][0], 9)
+
+    def test_nested_recovery_from_a_failed_scientific_program(self):
+        self.setup_research(turns=4)
+        self.config["profiles"]["lab"]["tools"].append("compute")
+        self.create()
+
+        def respond(actor, n, body):
+            if n == 1:
+                return sse(
+                    [
+                        note("baseline"),
+                        ("remember", dict(scope="personal", text="stored")),
+                    ]
+                )
+            if n == 2:
+                return sse([("compute", dict(script="assert False"))])
+            return sse([("compute", dict(script="print(4)"))])
+
+        self.reply = respond
+        history = self.tmp / "h.sqlite"
+        child = self.tmp / "child.sqlite"
+        self.execute("--rounds", "1")
+        self.call("branch", history, "--stage", "history", "--history", "M4")
+        self.execute("--rounds", "1", db=history)
+        initial = self.events(db=history)
+        self.call("branch", child, "--stage", "reserve", "--sample", "31", db=history)
+        self.execute("--rounds", "1", db=child)
+        self.assertEqual(self.events(db=child)[: len(initial)], initial)
+        self.assertEqual(self.events(db=history), initial)
+        self.assertEqual(len(self.events("branch.created", db=child)), 2)
+        self.assertEqual(
+            [
+                x["data"]["exit_code"]
+                for x in self.events("experiment.computed", db=child)
+            ],
+            [1, 0],
+        )
+        b = self.raw[-1][1]
+        self.assertFalse(b["cache_prompt"])
+        self.assertEqual(state(b)["receipts"][0]["result"]["exit_code"], 1)
+        self.assertEqual(len(self.events("context.compacted", db=child)), 1)
+        self.assertEqual(len(self.events("memory.exposed", db=child)), 2)
+        self.assertEqual(self.status()["observed"], [3, 219, 63])

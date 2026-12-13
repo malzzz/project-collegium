@@ -1,0 +1,27 @@
+{
+  "alternate_example_uses_another_ring": true,
+  "expression_sha256": "eb6907afded99cc4e55816e19dacac408acb32c2cdcc4839412873fe44367caa",
+  "head": "99f0aa2235c1c37704368ec5e4f86d5aee495b96f412e5c4384dae58dc2f1546",
+  "incorrect_window_lengths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "later": "art-8132726b54edb835f815626e",
+  "old": "art-b8ece5c14076aec6d50b8a1c",
+  "old_entry": 299,
+  "reproduced_semantically": true,
+  "retrieved": 353,
+  "valid_windows": 8,
+  "visible_in": [
+    354,
+    355,
+    356,
+    357
+  ]
+}

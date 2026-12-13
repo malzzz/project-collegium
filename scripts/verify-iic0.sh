@@ -60,4 +60,11 @@ fi
 if [[ -f "$D/operation.json" || -f "$R/research/i3-mixed.cuts" ]]; then
     compare_collegium_record operation operation verify
 fi
+compare_collegium_record recurrence recurrence diagnose --reproduce
+if [[ -f "$D/recovery.json" || -f "$R/research/r3.sqlite" ]]; then
+    compare_collegium_record recovery recurrence verify
+fi
+if [[ -f "$D/source.json" || -f "$R/private/source-plan.json" ]]; then
+    compare_collegium_record source source_probe verify
+fi
 echo "Private history, independent scores, execution outputs and stored readback matched."

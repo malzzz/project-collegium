@@ -8,12 +8,36 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/iic0"))
 import recall
-from continuity import literal_vectors
+from continuity import literal_vectors, locations
 from controls import compact, digest
 from meter import controlled
 
 
 class Readout(unittest.TestCase):
+    def test_id_location_is_separate_from_a_raw_receipt(self):
+        msgs = [
+            dict(
+                role="user",
+                content=compact(
+                    dict(
+                        agent="r0", turn=15, workspace=[dict(id="art-aa")], receipts=[]
+                    )
+                ),
+            ),
+            dict(role="user", content=compact(dict(memory="m1", text="art-bb"))),
+            dict(
+                role="assistant",
+                content="",
+                reasoning_content="art-bb",
+                tool_calls=[dict(function=dict(arguments='{"id":"art-bb"}'))],
+            ),
+        ]
+        self.assertEqual(locations(msgs, "art-aa"), ["workspace"])
+        self.assertEqual(
+            locations(msgs, "art-bb"), ["injection", "prior_reasoning", "prior_tool"]
+        )
+        self.assertEqual(locations(msgs, "art-cc"), [])
+
     def test_whole_vector_literal_uses_explicit_boundaries(self):
         w = {"A": list(range(8)), "B": list(reversed(range(8)))}
         t = "0,1,2,3,4,5,6,70 and [7, 6, 5, 4, 3, 2, 1, 0] and 10,1,2,3,4,5,6,7"

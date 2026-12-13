@@ -129,6 +129,34 @@ def available(messages, measurements):
     )
 
 
+def locations(messages, key):
+    """All observed carriers for a recovered ID, with no inferred attribution."""
+    sources = set()
+    indexed = dict(states(messages))
+    for i, m in enumerate(messages):
+        if i in indexed:
+            state = indexed[i]
+            if any(a["id"] == key for a in state["workspace"]):
+                sources.add("workspace")
+            if key in compact(state["receipts"]):
+                sources.add("receipt")
+            continue
+        if key in content(m):
+            if m["role"] == "user":
+                sources.add(
+                    "extract"
+                    if "Recent personal journal:" in content(m)
+                    else "injection"
+                )
+            else:
+                sources.add(m["role"])
+        if key in (m.get("reasoning_content") or ""):
+            sources.add("prior_reasoning")
+        if key in compact(m.get("tool_calls", [])):
+            sources.add("prior_tool")
+    return sorted(sources)
+
+
 def score_segment(base, path, raw, rows, prefix, cut, opening):
     seq = len(prefix)
     by = group(raw)
@@ -167,15 +195,35 @@ def score_segment(base, path, raw, rows, prefix, cut, opening):
     costs = Counter()
     use = Counter()
     observe = set()
+    recoveries = []
+    timings = Counter()
     previous = before[-1]
     for r in post:
         b = by[r["q"]]
+        row = rows[r["entry"]]
+        messages = json.loads(row["body"])["messages"]
+        t = json.loads(row["metrics"]).get("timings") or {}
+        timings.update(prefill=t.get("prompt_ms", 0), decode=t.get("predicted_ms", 0))
         costs.update(r["cost"])
         use.update(r["effects"])
+        if b["artifact.retrieved"]:
+            rendered = load(base / "renders" / f"{r['entry']}.json.gz")
+            verify(row, rendered)
         for item in b["artifact.retrieved"]:
             k = item["id"]
             use["old_retrieved"] += int(k in historical)
             use["omitted_raw_retrieved"] += int(k in remaining)
+            if k in historical:
+                recoveries.append(
+                    dict(
+                        entry=r["entry"],
+                        artifact=k,
+                        raw_trajectory=k in measured,
+                        omitted_receipt=k in remaining,
+                        locations=locations(messages, k),
+                        id_in_template=k in rendered["prompt"],
+                    )
+                )
         for item in b["experiment.trajectory"]:
             use["repeat_of_prefix"] += int(item["trajectory"]["word"] in words)
         for item in b["discovery.proposed"]:
@@ -184,10 +232,8 @@ def score_segment(base, path, raw, rows, prefix, cut, opening):
             use["omitted_raw_cited"] += len(remaining.keys() & ids)
         use["recall_denied"] += sum(t["tool"] == "recall" for t in b["tool.denied"])
         use["successful_turns"] += int(r["success"])
-        visible_now, _ = available(
-            json.loads(rows[r["entry"]]["body"])["messages"], measured
-        )
-        if rows[r["entry"]]["prompt"] is not None:
+        visible_now, _ = available(messages, measured)
+        if row["prompt"] is not None:
             observe.update(visible_now - visible)
         previous = r
         if previous["turn"] >= turns + 6:
@@ -198,6 +244,9 @@ def score_segment(base, path, raw, rows, prefix, cut, opening):
         support_before=before[-1]["supported"],
         support_after=previous["supported"],
         reintroduced_omitted_raw=len(observe),
+        retrieval_routes=recoveries,
+        observed_prefill_ms=round(timings["prefill"], 3),
+        observed_decode_ms=round(timings["decode"], 3),
         attempts=costs["attempts"],
         logical=costs["logical"],
         fresh=costs["fresh"],
@@ -208,6 +257,7 @@ def score_segment(base, path, raw, rows, prefix, cut, opening):
             k: use[k]
             for k in (
                 "successful_turns",
+                "no_tool_turn",
                 "trials",
                 "repeated_trial",
                 "repeat_of_prefix",
