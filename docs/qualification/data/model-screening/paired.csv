@@ -1,0 +1,11 @@
+world,panel,model,observed,both_at_horizon,delta_supported,delta_identifiable,delta_full_path,delta_cited_paths,delta_first_output,delta_sufficient_output,delta_complete_output,delta_first_wall_ms,delta_reported_output,delta_logical,delta_fresh,delta_cached,delta_occupancy_ms,delta_elapsed_ms,delta_turns,delta_programs_ok,delta_denied,delta_failed,delta_repeated_trial
+660041,primary,cap,1,1,-12,-12,0,-8,-5478,,,-138055,-5478,-24283,-7675,-16608,-140590,-138055,0,4,-2,-1,-25
+660047,primary,cap,1,1,9,9,0,0,-22313,,,-568646,-22172,-186109,-10200,-175909,-546058,-553596,0,-7,0,0,0
+660041,primary,deckard,1,1,0,0,0,0,-12290,-11653,-11591,-312991,-8227,-73704,-8107,-65597,-191046,-192343,0,0,4,-1,-26
+660047,primary,deckard,1,1,-7,9,0,-16,,,,,-4348,-32345,3924,-36269,-54441,-60900,0,-8,0,1,0
+660041,primary,inkling,0,0,,,,,,,,,,,,,,,,,,,
+660047,primary,inkling,0,0,,,,,,,,,,,,,,,,,,,
+660041,primary,lean,1,1,0,0,0,0,-27971,-11825,-27971,-721049,-17434,-123273,-11357,-111916,-409619,-412140,0,-5,-1,0,-26
+660047,primary,lean,1,0,-7,-7,-15,-16,,,,,-27558,-449086,-21648,-427438,-702387,-718111,-14,-9,0,3,0
+660041,primary,swift,1,1,0,0,0,0,-22267,-7575,-22267,-601577,-18542,-137575,-16144,-121431,-475647,-478125,0,-2,-1,-1,-26
+660047,primary,swift,1,1,9,9,0,0,-20141,,,-519049,-19221,-162613,-11725,-150888,-479397,-486504,0,-6,1,0,3

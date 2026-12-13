@@ -1,0 +1,115 @@
+{
+  "original": {
+    "allow": false,
+    "usage": {
+      "stock": {
+        "output": 68766,
+        "ms": 1769058
+      },
+      "swift": {
+        "output": 31078,
+        "ms": 815536
+      },
+      "cap": {
+        "output": 41151,
+        "ms": 1082952
+      },
+      "inkling": {
+        "output": 8628,
+        "ms": 610811
+      },
+      "lean": {
+        "output": 23810,
+        "ms": 658104
+      },
+      "deckard": {
+        "output": 56176,
+        "ms": 1522915
+      }
+    },
+    "finished": {
+      "stock-660041": 16,
+      "stock-660047": 16,
+      "swift-660041": 16,
+      "swift-660047": 16,
+      "cap-660041": 16,
+      "cap-660047": 16,
+      "inkling-660041": 0,
+      "lean-660041": 16,
+      "lean-660047": 2,
+      "deckard-660041": 16,
+      "deckard-660047": 16
+    },
+    "ledger": {
+      "active": 0,
+      "charged": [
+        172,
+        3244920,
+        229609,
+        6459376
+      ],
+      "closed": false,
+      "dimensions": [
+        "attempts",
+        "input",
+        "output",
+        "request_ms"
+      ],
+      "limits": [
+        360,
+        12000000,
+        800000,
+        21600000
+      ],
+      "manifest_sha256": "d25e58be8d8f0036594651f77ac1c06d2d1765a5a8d92861c9fa99f39d9f5151",
+      "observed": [
+        170,
+        3241152,
+        221417
+      ],
+      "overspent_attempts": 0,
+      "pending": 0,
+      "series": "II-C.0-E",
+      "stages": {
+        "check": {
+          "cap": 24,
+          "used": 12
+        },
+        "direct": {
+          "cap": 12,
+          "used": 6
+        },
+        "w660041": {
+          "cap": 108,
+          "used": 83
+        },
+        "w660047": {
+          "cap": 108,
+          "used": 71
+        },
+        "w660101": {
+          "cap": 108,
+          "used": 0
+        }
+      },
+      "unknown": 2,
+      "wall_limit_ms": 10800000,
+      "wall_ms": 3762445
+    }
+  },
+  "reconstructed": {
+    "stock-660041": 16,
+    "stock-660047": 16,
+    "swift-660041": 16,
+    "swift-660047": 16,
+    "cap-660041": 16,
+    "cap-660047": 16,
+    "inkling-660041": 0,
+    "inkling-660047": 0,
+    "lean-660041": 16,
+    "lean-660047": 2,
+    "deckard-660041": 16,
+    "deckard-660047": 16
+  },
+  "rechecked_allow": false
+}

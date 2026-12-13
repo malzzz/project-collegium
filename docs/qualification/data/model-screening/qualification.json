@@ -1,0 +1,68 @@
+{
+  "sources": {
+    "protocol": "2bfd7b263baf783c02007af02d04b42e4295b3f8",
+    "live_binary_and_first_operator": "b55dc89367dd0515dfa6d56f11f6d083add0e588",
+    "second_operator": "e184083321b7c85dc465d7edd7d459c7885a80cb",
+    "paired_operator": "7c241ef08ead753bfa1e2202df0153c3c22abf83",
+    "clean_fixture_and_replay": "7c241ef08ead753bfa1e2202df0153c3c22abf83",
+    "endpoint_review": "d3172e623eaa20bd4bf0d85385098b5b0ebd2fff"
+  },
+  "sha256": {
+    "runtime/collegium": "0ebd503a67020a7477022db41630f819c713c85480cb693636f5adeecde48871",
+    "runtime/worker.js": "f0b2769688801157363424a7d3280b152e441650b9d718b22d2f302b384677ab",
+    "locked/regression.log": "4adf15721856fa3a1fc2f92f8622ebb2c7492bd09fff96395bccd60e8d9e3f03",
+    "verification/final-suite.log": "2c2a10254a07b33ed312b7f4c5f71879ceb4fa2ba694c06cd595986f87d90466",
+    "verification/rebuild.log": "2d6724b0520248a0bbe21474217c26aab5295f952cefee0c696075a96324ed2e",
+    "verification/exit.log": "aa8cde28a1473532728f2d7d789a7a7cf6bfd214ed34f516ccf622f057940614"
+  },
+  "closure": {
+    "closed": true,
+    "live_generation_after_closure": false,
+    "mac_worker_processes_after": 0,
+    "local_forward_sockets_after": 0,
+    "free_mib_at_shutdown": [
+      31763,
+      31228,
+      30154,
+      32474
+    ],
+    "pre_post_gguf_header_records_equal": true
+  },
+  "clean_regression_evidence": "regression.json",
+  "focused_rust_repetitions": 6,
+  "tests_per_rust_repetition": 26,
+  "independent_solver_checks": 5,
+  "final_integration_checks": 152,
+  "full_private_numeric_rebuild_files": 21,
+  "clock_includes_loading": true,
+  "qualification_attempts": 18,
+  "research_attempts": 154,
+  "successful_turns": 146,
+  "early_endpoints": 3,
+  "delivery": {
+    "branches": 19,
+    "delivery_attempts": 5285,
+    "duplicates": 0,
+    "expected": 5285,
+    "failed": 14,
+    "generations": 172,
+    "identities": 19,
+    "local_usage": [
+      3241152,
+      221417
+    ],
+    "mismatch": 0,
+    "mismatch_fields": {},
+    "missing": 0,
+    "observation_digest": "2bf1fdd87c58cacb10d4bbd8f67b3539e2bc7809687d7f30472ab8e93e639fb1",
+    "observed_usage": [
+      3241152,
+      221417
+    ],
+    "seen": 5285,
+    "sessions": 19,
+    "traces": 378,
+    "unexpected": 0,
+    "unknown": 2
+  }
+}

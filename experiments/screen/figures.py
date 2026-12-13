@@ -52,7 +52,11 @@ def plot(folder, private=None):
     ]
 
     def finish(fig, name):
-        fig.savefig(folder / (name + ".svg"), metadata=dict(Date=None))
+        svg = folder / (name + ".svg")
+        fig.savefig(svg, metadata=dict(Date=None))
+        svg.write_text(
+            "".join(line.rstrip() + "\n" for line in svg.read_text().splitlines())
+        )
         if private:
             fig.savefig(private / (name + ".png"), dpi=105)
         plt.close(fig)

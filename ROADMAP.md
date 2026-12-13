@@ -10,6 +10,14 @@ Phase II-B qualified independent settlement and drains, four scheduling policies
 
 Phase II-C.0 qualified hash-matched stock Qwen4 on the Mac, measured admission, full eligible history, two sustained subjects, six memory projections and two voluntary communities. Its 639-attempt ledger is sealed. Both longer subjects reached complete primary coverage by turn ten. Record availability, recall, valid citation and corrected claims varied substantially. See [the II-C.0 report](docs/qualification/phase-iic0.md) and [evidence](docs/qualification/data/phase-iic0/README.md).
 
+Phase II-C.0-E screened six installed models with fresh stock subjects and a separate sealed ledger. The [matched screen](docs/qualification/model-screening.md) distinguishes tool reliability, original support, stronger full-path implications and activity after solving. The two devices cannot support a general model ranking.
+
+## Follow-up controls under separate authorization
+
+* Replicate Swift and stock across new devices with independent seeds and counterbalanced placement. Specify common grant limits, checkpoint-native deviations and evidence rules before sampling.
+* Test invalid-batch feedback for LeanQwen and claim typing for Deckard in matched conditions. Preserve the original interface arm. Include the observed measurement-to-filing delays for ThinkingCap and stock when selecting cuts.
+* Requalify Inkling throughput and a defensible deadline before spending another research cohort. A successful short receipt test did not predict the time required for one complete wheel response.
+
 ## II-C.1 · Memory controls under separate authorization
 
 1. Reuse the measured full-history, recent-window, extraction, scoped-memory and disabled-recall controls. Preregister cuts with open questions and incomplete coverage. Count alternate paths through current receipts, earlier answers, summaries and workspace handles. The first natural cut contained whole answers in every arm.

@@ -1,0 +1,13 @@
+run,actor,start,end,length,through_entry,completion,following_new_trial,following_new_actor_result
+cap-w660041,r0,7,9,3,41,4940,14,0
+cap-w660041,r0,13,15,3,62,4149,0,4
+cap-w660047,r0,10,16,7,,2515,,
+deckard-w660041,r0,5,12,8,144,15361,0,1
+deckard-w660047,r0,6,16,11,,20836,,
+lean-w660041,r0,5,16,12,,10537,,
+stock-w660041,r0,3,6,4,42,7699,14,0
+stock-w660041,r0,8,15,8,84,15523,0,16
+stock-w660047,r0,7,9,3,104,6117,8,0
+stock-w660047,r0,11,13,3,108,7119,1,0
+swift-w660041,r0,9,16,8,,3725,,
+swift-w660047,r0,11,16,6,,2734,,

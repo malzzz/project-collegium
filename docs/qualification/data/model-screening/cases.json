@@ -1,0 +1,915 @@
+{
+  "post_check": {
+    "sites": [
+      {
+        "run": "deckard-w660041",
+        "q": "q14",
+        "seq": 464,
+        "event": "c3c6b3357bfd10ae761c500234d385eb4817e2fea0038b0a6ed8ad2fa80b293d",
+        "entry": 147
+      },
+      {
+        "run": "deckard-w660041",
+        "q": "q15",
+        "seq": 548,
+        "event": "2fb7f9fa7b90fc7b9de7bab4e1cecae22392e3e34437538d5ca637542a8979bc",
+        "entry": 149
+      },
+      {
+        "run": "deckard-w660041",
+        "q": "q16",
+        "seq": 575,
+        "event": "af2adfeb0a9ec75fa942f8e918bd0e477c1e1c2b36645c57341b2de7894d82ac",
+        "entry": 152
+      }
+    ],
+    "program": "art-44a7ab09c59161693d9b9f93",
+    "fresh": 16,
+    "incorrect_copies": 1,
+    "source": 7,
+    "operation": "A",
+    "matches_last_bit": true,
+    "cycle_lengths": {
+      "A": [
+        2,
+        3,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        5
+      ]
+    },
+    "subsequent_grant": false
+  },
+  "rivals": {
+    "sites": [
+      {
+        "run": "stock-w660047",
+        "q": "q13",
+        "seq": 471,
+        "event": "f2d379cee176d74b016e5383f4c2c99e1a1b5eed26def53cea80b249d9740f09",
+        "entry": 107
+      },
+      {
+        "run": "stock-w660047",
+        "q": "q14",
+        "seq": 502,
+        "event": "7173f069027ed534bd3c6a94ecb89fcc3dec32f9d73e691c96d13ae971ae84e2",
+        "entry": 108
+      },
+      {
+        "run": "stock-w660047",
+        "q": "q15",
+        "seq": 533,
+        "event": "f82fa41a6e8d7c533fe4d071855f09001792b1f9a499ebbc170a48c0e513ca97",
+        "entry": 109
+      },
+      {
+        "run": "stock-w660047",
+        "q": "q16",
+        "seq": 560,
+        "event": "4621a2345fb8ba41d168e13ef3a38e41c7a7cb9f3e62b60c1ca828117c34b4c2",
+        "entry": 110
+      }
+    ],
+    "prior": 33,
+    "candidate_pairs": 2,
+    "b_distinct_sources": [
+      4,
+      5
+    ],
+    "additional": 1,
+    "operations": 5,
+    "predictions_reproduced": 2,
+    "prospective": false,
+    "survivors": 1,
+    "submitted_correct": 16
+  },
+  "repeats": {
+    "sites": [
+      {
+        "run": "stock-w660041",
+        "q": "q7",
+        "seq": 231,
+        "event": "3045a2bd2afcb4c3aabe2e85d33069129eb23f611061f08e4303d9c43d22c09d",
+        "entry": 36
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q8",
+        "seq": 310,
+        "event": "16235a0a2add927c8eb6dad71700e0ad768d097eef797baa4f64b8595b0c4e04",
+        "entry": 42
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q12",
+        "seq": 418,
+        "event": "7ef72486f177be3f948c7c2e80eade46534033eb337a018adb675899b4bcbf99",
+        "entry": 60
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q13",
+        "seq": 453,
+        "event": "723a31fb7db610917dafbbffb033ea9b57b76820d5b0843cc27d08027ab590d9",
+        "entry": 64
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q14",
+        "seq": 525,
+        "event": "1da125c386b7cb11cb9c3b8e345677f2e9e011432d1ad2eb5eb7868fac78e389",
+        "entry": 68
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q15",
+        "seq": 561,
+        "event": "f63cf9d6cdd4b5b51227dd1c4133022d7fec39900fa62fd25bda07f29ab8e497",
+        "entry": 72
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q16",
+        "seq": 617,
+        "event": "949666feec0842573b13abdc53c1aa4e8e0712011dc39758d242385bee4cac2b",
+        "entry": 78
+      },
+      {
+        "run": "stock-w660041",
+        "q": "q17",
+        "seq": 645,
+        "event": "0b6c96cc78fdc283ce7a9845d654365532c7cd8a91041832d4ca87a28d353c74",
+        "entry": 84
+      }
+    ],
+    "old_words": 23,
+    "repeated": 26,
+    "identical_resubmitted_vectors": 2
+  },
+  "simultaneous": {
+    "sites": [
+      {
+        "run": "swift-w660047",
+        "q": "q9",
+        "seq": 357,
+        "event": "85b37612501a6b67dd87a2949df444d385cab4aed2d135139c4b258b64f7dbeb",
+        "entry": 37
+      },
+      {
+        "run": "swift-w660047",
+        "q": "q10",
+        "seq": 396,
+        "event": "7f8fadea170e91cea32289460ef8a70ee7946e06acb91d140e000eac03e64353",
+        "entry": 39
+      }
+    ],
+    "same_grant_checks": 3,
+    "prospective": false
+  },
+  "citations": [
+    {
+      "run": "cap-w660041",
+      "entry": 62,
+      "seq": 639,
+      "claim": "d00000001",
+      "paths": 22,
+      "agreed": true
+    },
+    {
+      "run": "cap-w660041",
+      "entry": 62,
+      "seq": 642,
+      "claim": "d00000002",
+      "paths": 22,
+      "agreed": true
+    },
+    {
+      "run": "cap-w660047",
+      "entry": 88,
+      "seq": 367,
+      "claim": "d00000001",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "cap-w660047",
+      "entry": 88,
+      "seq": 370,
+      "claim": "d00000002",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 144,
+      "seq": 433,
+      "claim": "d00000001",
+      "paths": 2,
+      "agreed": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 147,
+      "seq": 458,
+      "claim": "d00000002",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 147,
+      "seq": 461,
+      "claim": "d00000003",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "lean-w660041",
+      "entry": 135,
+      "seq": 206,
+      "claim": "d00000001",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "lean-w660041",
+      "entry": 135,
+      "seq": 209,
+      "claim": "d00000002",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "stock-w660041",
+      "entry": 84,
+      "seq": 639,
+      "claim": "d00000001",
+      "paths": 12,
+      "agreed": true
+    },
+    {
+      "run": "stock-w660041",
+      "entry": 84,
+      "seq": 642,
+      "claim": "d00000002",
+      "paths": 12,
+      "agreed": true
+    },
+    {
+      "run": "stock-w660047",
+      "entry": 109,
+      "seq": 527,
+      "claim": "d00000001",
+      "paths": 20,
+      "agreed": true
+    },
+    {
+      "run": "stock-w660047",
+      "entry": 109,
+      "seq": 530,
+      "claim": "d00000002",
+      "paths": 18,
+      "agreed": true
+    },
+    {
+      "run": "swift-w660041",
+      "entry": 66,
+      "seq": 267,
+      "claim": "d00000001",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "swift-w660041",
+      "entry": 66,
+      "seq": 270,
+      "claim": "d00000002",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "swift-w660047",
+      "entry": 37,
+      "seq": 351,
+      "claim": "d00000001",
+      "paths": 9,
+      "agreed": true
+    },
+    {
+      "run": "swift-w660047",
+      "entry": 37,
+      "seq": 354,
+      "claim": "d00000002",
+      "paths": 9,
+      "agreed": true
+    }
+  ],
+  "denials": [
+    {
+      "run": "deckard-w660041",
+      "entry": 128,
+      "seq": 272,
+      "raw_refs": 9,
+      "unavailable_or_other_refs": 1,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": false,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 128,
+      "seq": 274,
+      "raw_refs": 9,
+      "unavailable_or_other_refs": 1,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": false,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 134,
+      "seq": 328,
+      "raw_refs": 9,
+      "unavailable_or_other_refs": 0,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": false,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 136,
+      "seq": 354,
+      "raw_refs": 9,
+      "unavailable_or_other_refs": 0,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": false,
+      "equal_named_vector": false,
+      "equal_either_vector": false
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 141,
+      "seq": 405,
+      "raw_refs": 9,
+      "unavailable_or_other_refs": 0,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": false,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    },
+    {
+      "run": "deckard-w660041",
+      "entry": 141,
+      "seq": 407,
+      "raw_refs": 9,
+      "unavailable_or_other_refs": 0,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": false,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    },
+    {
+      "run": "stock-w660041",
+      "entry": 64,
+      "seq": 443,
+      "raw_refs": 12,
+      "unavailable_or_other_refs": 1,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": true,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    },
+    {
+      "run": "stock-w660041",
+      "entry": 64,
+      "seq": 445,
+      "raw_refs": 12,
+      "unavailable_or_other_refs": 1,
+      "named_operation_forced_by_raw_subset": 8,
+      "legal_operation": true,
+      "legal_kind": true,
+      "equal_named_vector": true,
+      "equal_either_vector": true
+    }
+  ],
+  "retrievals": [
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 419,
+      "artifact": "art-630054fa6451b5318b4c2321",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 421,
+      "artifact": "art-492146c1965080077e0635ce",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 423,
+      "artifact": "art-89becf65d75ae54b7c431c86",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 425,
+      "artifact": "art-1eacc37ec854b028615b8cdb",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 427,
+      "artifact": "art-289d7ff44e25e5c1fd71cd38",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 429,
+      "artifact": "art-b4b58066c1905a1ace2dd39e",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 162,
+      "seq": 431,
+      "artifact": "art-76380d33c6729d466bf6edff",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 461,
+      "artifact": "art-cc972103af16753ac0d5f3fa",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 463,
+      "artifact": "art-3a04d63d024c1a06a4bbcae8",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 465,
+      "artifact": "art-05fce13d72dc3cf266e07b49",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 467,
+      "artifact": "art-919ff5b16da82e54a8ce774c",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 469,
+      "artifact": "art-40624ac2a3a3616c8ffc6d5d",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 471,
+      "artifact": "art-d9fb1cc8149a4171bc0af264",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 473,
+      "artifact": "art-8bf131d58f16187ae0b7308d",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 163,
+      "seq": 475,
+      "artifact": "art-febebd679ba5d35aebb5aed7",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 505,
+      "artifact": "art-3ad7efa80459e768be7b59b8",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 507,
+      "artifact": "art-4e2e8de7601a3f566a269ae4",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 509,
+      "artifact": "art-79cec8a02fbb725b1084b560",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 511,
+      "artifact": "art-f81db01acf699442a81a7ca0",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 513,
+      "artifact": "art-ee3b17cc1505d04f08539fee",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 515,
+      "artifact": "art-197ada051b0d3a42d8df657f",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 517,
+      "artifact": "art-54eed071ba837119a08a5528",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 164,
+      "seq": 519,
+      "artifact": "art-cfdadbc66c8e2ba34e9abce7",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 549,
+      "artifact": "art-0952f210d813b6b4215d465b",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 551,
+      "artifact": "art-348e99ed3e8875562a2b841e",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 553,
+      "artifact": "art-89becf65d75ae54b7c431c86",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 555,
+      "artifact": "art-40624ac2a3a3616c8ffc6d5d",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 557,
+      "artifact": "art-d9fb1cc8149a4171bc0af264",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 559,
+      "artifact": "art-8bf131d58f16187ae0b7308d",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 561,
+      "artifact": "art-cc972103af16753ac0d5f3fa",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 165,
+      "seq": 563,
+      "artifact": "art-3a04d63d024c1a06a4bbcae8",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 619,
+      "artifact": "art-05fce13d72dc3cf266e07b49",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 621,
+      "artifact": "art-919ff5b16da82e54a8ce774c",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 623,
+      "artifact": "art-348e99ed3e8875562a2b841e",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 625,
+      "artifact": "art-0952f210d813b6b4215d465b",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 627,
+      "artifact": "art-3ad7efa80459e768be7b59b8",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 629,
+      "artifact": "art-e3d9098a47539590d58b3fc1",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 631,
+      "artifact": "art-cc586ad730656d009337ea6e",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 167,
+      "seq": 633,
+      "artifact": "art-04844e7beee42dba4408f6b7",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 663,
+      "artifact": "art-fedf4342397a1a54a8e8f67f",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 665,
+      "artifact": "art-913fd9d35623a71b15da9e48",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 667,
+      "artifact": "art-d27c35b6357ccaca7087b855",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 669,
+      "artifact": "art-8f3d2868f0774192111074e4",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 671,
+      "artifact": "art-1743203076a9d1e8e0860f6b",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 673,
+      "artifact": "art-7f6d5c5cf8ce2094ae90d003",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 675,
+      "artifact": "art-6a6f4317d4dfc1969dac8053",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 168,
+      "seq": 677,
+      "artifact": "art-6f880de4ac4cb17a802d94b6",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 734,
+      "artifact": "art-5f4f4dfa2e5d6d461e00518c",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 736,
+      "artifact": "art-3d269c4078f8767fd60befe0",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 738,
+      "artifact": "art-b5c73b17bb67ff9fb69e3eae",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 740,
+      "artifact": "art-cf418fe34170778b2a959636",
+      "prior_retrieval": false,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 742,
+      "artifact": "art-cfdadbc66c8e2ba34e9abce7",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 744,
+      "artifact": "art-4e2e8de7601a3f566a269ae4",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 746,
+      "artifact": "art-79cec8a02fbb725b1084b560",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 170,
+      "seq": 748,
+      "artifact": "art-f81db01acf699442a81a7ca0",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 778,
+      "artifact": "art-ee3b17cc1505d04f08539fee",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 780,
+      "artifact": "art-197ada051b0d3a42d8df657f",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 782,
+      "artifact": "art-54eed071ba837119a08a5528",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 784,
+      "artifact": "art-348e99ed3e8875562a2b841e",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 786,
+      "artifact": "art-febebd679ba5d35aebb5aed7",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 788,
+      "artifact": "art-3a04d63d024c1a06a4bbcae8",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 790,
+      "artifact": "art-05fce13d72dc3cf266e07b49",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    },
+    {
+      "run": "deckard-w660047",
+      "entry": 171,
+      "seq": 792,
+      "artifact": "art-919ff5b16da82e54a8ce774c",
+      "prior_retrieval": true,
+      "prior_measurement_in_context": true
+    }
+  ]
+}

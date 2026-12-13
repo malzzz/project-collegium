@@ -2,6 +2,14 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Phase II-C.0-E · Local model screening
+
+**All six supplied checkpoints passed a real Pi tool and receipt check.** On the two matched wheel devices, Swift filed every transition with 30,876 reported completion tokens. Stock spent 68,639. The original grading rule supported 23 of stock's 32 correct targets. An independent full-path check established all 32 from their citations. One LeanQwen trajectory stopped on invalid batches and both Inkling investigations hit the wall deadline. The study identifies follow-up cases on two selected devices.
+
+[Comparative report](docs/qualification/model-screening.md) · [Discovery curves](docs/qualification/data/model-screening/discovery.svg) · [Timing](docs/qualification/data/model-screening/timing.svg) · [Tables and checks](docs/qualification/data/model-screening/README.md) · [Deployment manifest](deploy/mac/screen/manifest.json) · [Predeclared design](docs/research/model-screening.md)
+
+The screening ledger is sealed at 172 attempts. Run `python3 experiments/screen/verify.py` to check the compact results offline. Keep the earlier campaigns closed. See [the handoff](HANDOFF.md) for custody, private reproduction and service state.
+
 ## Phase II-C.0 · Scientific calibration
 
 **The stock Qwen4 campaign is closed at 639 attempts.** Each of two held-out researchers solved the wheel, then continued to 48 or 64 turns. The long trajectories exposed real prediction and self-correction as well as extended repetition. In a leaderless community one actor tested a peer's entire candidate while 576 possible devices were still consistent with its own measurements. These are descriptive results from a small number of worlds.

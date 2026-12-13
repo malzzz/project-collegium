@@ -1,0 +1,7 @@
+model,profile,attempts,cutoff,receipt,passed,charged_output,charged_ms,research_reports,forced,median_prefill_tps,median_decode_tps
+stock,collegium-stock-b1df9b26,3,1,1,1,127,6544,33,28,223.512,45.885
+swift,collegium-swift-e2e73f9e,3,1,1,1,202,8066,32,8,229.771,44.919
+cap,collegium-cap-bbe51ca5,3,1,1,1,162,7086,32,5,233.504,45.122
+inkling,collegium-inkling-bf3fae55,3,1,1,1,436,130811,0,,,
+lean,collegium-lean-955ff3b1,3,1,1,1,163,7596,22,5,283.228,42.116
+deckard,collegium-deckard-0b1b7d20,3,1,1,1,112,5888,33,23,251.099,43.23
