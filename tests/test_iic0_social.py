@@ -65,7 +65,26 @@ class Community(C0):
                                     text="See the reset trace",
                                     refs=[k],
                                 ),
-                            )
+                            ),
+                            (
+                                "send",
+                                dict(
+                                    to="east",
+                                    kind="observation",
+                                    key="g",
+                                    text="private label",
+                                ),
+                            ),
+                            (
+                                "send",
+                                dict(
+                                    to="all",
+                                    kind="observation",
+                                    key="q",
+                                    text="private ref",
+                                    refs=["c0"],
+                                ),
+                            ),
                         ]
                     )
                 cal[actor] = k
@@ -116,9 +135,17 @@ class Community(C0):
             )
         )
         self.assertEqual(len(graph["members"]), 4)
-        self.assertEqual(sum(x["send_attempts"] for x in graph["members"]), 1)
+        intents = social.intentions("four", hist, w, outcome, read_provider(self.tmp))
         self.assertEqual(
-            sum(x["send_denied"] + x["send_discarded"] for x in graph["members"]), 0
+            [a["outcome"] for a in intents], ["accepted", "denied", "denied"]
+        )
+        self.assertEqual(intents[1]["route"], "named_group")
+        self.assertEqual(intents[2]["reason"], "frozen_reference")
+        self.assertEqual(intents[2]["refs_matching_prior_call"], 1)
+        self.assertNotIn("private", str(intents))
+        self.assertEqual(sum(x["send_attempts"] for x in graph["members"]), 3)
+        self.assertEqual(
+            sum(x["send_denied"] + x["send_discarded"] for x in graph["members"]), 2
         )
         self.assertEqual(sum(x.get("exposed", 0) for x in graph["pairs"]), 3)
         self.assertEqual(sum(x.get("peer_citation", 0) for x in graph["pairs"]), 3)

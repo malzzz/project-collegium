@@ -135,3 +135,138 @@ def analyze(name, hist, w, analysis):
                 )
             )
     return dict(members=members, pairs=pairs, peer_use=records)
+
+
+def intentions(name, hist, w, analysis, ledger):
+    """Classify parsed attempts even when a message never reached publication."""
+    from diagnostics import group, wire_calls
+
+    if len(w["agents"]) <= 1:
+        return []
+    members = {m["id"]: m for m in w["config"]["population"]}
+    allowed = ("send", "relate", "attend", "search")
+    vocab = (
+        "observation",
+        "hypothesis",
+        "negative",
+        "contradiction",
+        "request",
+        "experiment",
+        "validation",
+        "collaboration",
+        "review_request",
+        "advertise",
+        "recommend",
+        "request_review",
+        "propose",
+        "form",
+        "leave",
+        "accept",
+        "decline",
+        "examine",
+        "store",
+        "defer",
+        "ignore",
+        "forward",
+        "clarify",
+    )
+    errors = {
+        "reference absent at admission": "frozen_reference",
+        "no permitted route": "route",
+        "reference unavailable": "reference",
+        "fanout quota": "fanout",
+        "publication quota exhausted": "quota",
+        "invalid message kind": "kind",
+        "unknown delivery mode": "mode",
+        "submission key conflict": "key",
+        "mail absent at admission": "mail",
+        "proposal absent at admission": "proposal",
+    }
+    by = group(hist)
+    previous = {}
+    paid = Counter()
+    result = []
+    for step in analysis["curve"]:
+        if not step["dispatched"]:
+            continue
+        actor, q = step["actor"], step["q"]
+        bucket = by[q]
+        row = ledger[step["entry"]]
+        prior = previous.get(actor, {})
+        if step["new"]:
+            calls, _ = wire_calls(row["reply"])
+            receipts = {
+                d["call"]: d
+                for k in ("tool.executed", "tool.denied")
+                for d in bucket[k]
+            }
+            old = None
+            for pos, c in enumerate(calls):
+                tool = c["name"]
+                if tool not in allowed:
+                    continue
+                args = c["args"]
+                dest = args.get("to" if tool == "send" else "target")
+                if dest is None:
+                    target = None
+                elif dest in ("group", "exchange", "all"):
+                    target = dest
+                elif isinstance(dest, str) and dest in members:
+                    target = "self" if dest == actor else "participant"
+                elif dest == members[actor].get("group"):
+                    target = "named_group"
+                elif isinstance(dest, str) and dest.startswith("circle:"):
+                    target = "circle"
+                else:
+                    target = "other"
+                value = args.get("kind" if tool == "send" else "action")
+                kind = value if value in vocab else None if value is None else "other"
+                refs = args.get("refs") if isinstance(args.get("refs"), list) else []
+                if old is None:
+                    old = {
+                        v["id"]
+                        for m in json.loads(row["body"])["messages"]
+                        for v in m.get("tool_calls", [])
+                    }
+                ack = receipts.get(c["call"])
+                require(bool(ack) == step["success"], "missing social receipt")
+                status = (
+                    "discarded" if not ack else "accepted" if ack["ok"] else "denied"
+                )
+                cause = (
+                    errors.get(ack["error"], "other") if status == "denied" else None
+                )
+                message = None
+                if status == "accepted" and tool == "send":
+                    message = ack["result"]["message"]
+                    require(message in w["messages"], "untracked message")
+                    if ack["result"].get("duplicate"):
+                        status = "duplicate"
+                result.append(
+                    dict(
+                        run=name,
+                        actor=actor,
+                        entry=step["entry"],
+                        position=pos,
+                        opportunity=bucket["inference.view"][0]["turn"] + 1,
+                        settled_ms=step["ms"],
+                        tool=tool,
+                        kind=kind,
+                        route=target,
+                        recipient=dest if target == "participant" else None,
+                        prior_actor_output=paid[actor],
+                        grant_output=row["completion"],
+                        prior_identifiable=prior.get("actor_recoverable", 0),
+                        prior_supported=prior.get("actor_supported", 0),
+                        outcome=status,
+                        reason=cause,
+                        message=message,
+                        refs=len(refs),
+                        refs_matching_prior_call=sum(
+                            isinstance(x, str) and x in old for x in refs
+                        ),
+                    )
+                )
+        paid[actor] += step["cost"]["output"]
+        previous[actor] = step
+    return result
