@@ -306,6 +306,8 @@ def evaluate(path, ledger):
     activities = []
     peer = []
     observations = {}
+    prior_jobs = set()
+    prior_stdout = set()
     last_visit = {}
     first_contact = None
     first_result = None
@@ -430,6 +432,9 @@ def evaluate(path, ledger):
         for item in bucket["experiment.computed"]:
             script = item["artifact"]
             artifact = w["artifacts"][script]["content"]
+            job = (actor, item["input_sha256"])
+            d["repeated_job"] += int(job in prior_jobs)
+            prior_jobs.add(job)
             d["programs"] += 1
             ok = (
                 artifact["termination"] == "exited"
@@ -440,6 +445,10 @@ def evaluate(path, ledger):
             d["programs_failed"] += int(not ok)
             d["explicit_script_inputs"] += int(bool(artifact["job"]["inputs"]))
             d["programs_truncated"] += int(artifact["truncated"])
+            if ok and artifact["stdout"].get("text"):
+                output = (actor, artifact["stdout"]["text"])
+                d["repeated_successful_output"] += int(output in prior_stdout)
+                prior_stdout.add(output)
             if not ok:
                 stderr = artifact["stderr"].get("text", "")
                 kinds = re.findall(
@@ -677,3 +686,68 @@ def evaluate(path, ledger):
         filings=activities,
         communications=peer,
     )
+
+
+def intervals(name, analysis):
+    """Disjoint actor-level slices. Reaching a turn never means another replicate.
+
+    Use original settlement order. Each new attempt belongs to exactly one row,
+    whether it produced a committed turn or stopped the trajectory. Prefix rows
+    establish the starting state only.
+    """
+    actors = defaultdict(list)
+    for r in analysis["curve"]:
+        if r["dispatched"]:
+            actors[r["actor"]].append(r)
+    fields = (
+        "new_statement_for_actor new_evidence repeated_trial revisited_trial programs programs_failed "
+        "repeated_job repeated_successful_output retrievals repeated_retrievals filings denied_filings repeated_supported "
+        "correction false negative_result question.opened investigation.abandoned "
+        "agent.resting memory.written memory.retrieved message.published message.exposed "
+        "alternative_or_revision method_activity no_new_trial_or_result denied discarded"
+    ).split()
+    for actor, rows in actors.items():
+        before = defaultdict(int)
+        costs = Counter()
+        effects = Counter()
+        start = None
+        for j, r in enumerate(rows):
+            if not r["new"]:
+                before = r
+                continue
+            if start is None:
+                start = before
+            costs.update(r["cost"])
+            effects.update(r["effects"])
+            if r["success"]:
+                effects["turns"] += 1
+                if before["actor_supported"] == 16:
+                    effects["after_full"] += 1
+            if j == len(rows) - 1 or (r["success"] and r["turn"] in CHECKS):
+                yield dict(
+                    run=name,
+                    actor=actor,
+                    after_turn=start["turn"],
+                    through_turn=r["turn"],
+                    turns=effects["turns"],
+                    last_entry=r["entry"],
+                    terminal=(j == len(rows) - 1),
+                    end_ms=r["ms"],
+                    attempts=costs["attempts"],
+                    output=costs["output"],
+                    charged_output=costs["output_charged"],
+                    logical=costs["logical"],
+                    fresh=costs["fresh"],
+                    unknown=costs["unknown"],
+                    after_full=effects["after_full"],
+                    context=r["cost"]["logical"],
+                    actor_supported=r["actor_supported"],
+                    actor_identifiable=r["actor_recoverable"],
+                    actor_unfiled=r["unfiled"],
+                    institution_supported=r["supported"],
+                    **{k: effects[k] for k in fields},
+                )
+                costs.clear()
+                effects.clear()
+                start = None
+            before = r

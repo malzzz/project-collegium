@@ -18,7 +18,7 @@ from pathlib import Path
 from statistics import median
 
 from controls import LEDGER, MANIFEST, ROOT, cli, compact, digest, require, save
-from diagnostics import evaluate, events
+from diagnostics import evaluate, events, intervals
 from meter import provider_summary, read, validate_limits
 from provenance import linkage
 from reconstruct import check_history, templates
@@ -268,6 +268,7 @@ def series(base, archive=None, final=False, reproduce=False):
         overhead.extend(timings)
         analysis = evaluate(path, rows)
         summary = analysis["summary"]
+        out["periods"].extend(intervals(name, analysis))
         out["executions"].extend(outputs.records(name, raw, state))
         out["submissions"].extend(submission.diagnose(name, raw, state, rows, analysis))
         for label, data in social.analyze(name, raw, state, analysis).items():

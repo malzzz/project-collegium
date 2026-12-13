@@ -9,6 +9,7 @@ from blocks import eligibility
 from controls import compact
 from difficulty import definitions, goal
 from expansion import definitions as extra
+from operating import normalized
 from treatments import WORLDS
 
 
@@ -39,6 +40,28 @@ class Adaptive(unittest.TestCase):
         self.assertEqual(len(set(help_levels)), 1)
         for task, n in [("one", 1), ("three", 3), ("A", 8), ("both", 16)]:
             self.assertEqual(sum(goal(op, i, task) for op in "AB" for i in range(8)), n)
+
+    def test_opening_only_removes_encouragement(self):
+        from treatments import ENCOURAGE
+
+        def opening(a, b=""):
+            return compact(
+                dict(
+                    cache_prompt=False,
+                    messages=[
+                        dict(role="system", content=a),
+                        dict(role="user", content=b),
+                    ],
+                )
+            )
+
+        first = normalized("c1", opening("standard"))
+        self.assertEqual(first, normalized("c2", opening("standard" + ENCOURAGE)))
+        self.assertNotEqual(
+            first, normalized("c2", opening("standard" + ENCOURAGE, ENCOURAGE))
+        )
+        with self.assertRaises(ValueError):
+            normalized("c1", opening("standard" + ENCOURAGE))
 
     def test_selection_rule(self):
         def row(n, early):

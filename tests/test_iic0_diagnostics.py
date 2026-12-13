@@ -19,6 +19,35 @@ from treatments import INDIVIDUAL, WORLDS, config, prespecified
 
 
 class Protocol(unittest.TestCase):
+    def test_ancestral_spend_is_omitted_and_failure_after_checkpoint_is_retained(self):
+        def step(i, new, turn, ok, score):
+            return dict(
+                actor="x",
+                dispatched=True,
+                new=new,
+                turn=turn,
+                entry=i,
+                ms=20 * i,
+                success=ok,
+                actor_supported=score,
+                actor_recoverable=16,
+                unfiled=0,
+                supported=score,
+                effects={},
+                cost=dict(attempts=1, logical=i * 107, output=8),
+            )
+
+        samples = [
+            step(5, False, 5, True, 16),
+            step(6, True, 6, True, 16),
+            step(7, True, 6, False, 16),
+        ]
+        pieces = list(diagnostics.intervals("cut", dict(curve=samples)))
+        self.assertEqual([x["turns"] for x in pieces], [1, 0])
+        self.assertEqual([x["after_full"] for x in pieces], [1, 0])
+        self.assertEqual(sum(x["output"] for x in pieces), 16)
+        self.assertTrue(pieces[-1]["terminal"])
+
     def test_no_repair_of_an_ambiguous_operation_or_false_target(self):
         bad = dict(operation="A record", targets=[-1] * 7 + [0], kind="map")
         self.assertNotIn("correct", submission.labels(bad, diagnostics.truth(811), []))
@@ -134,10 +163,10 @@ class Scoring(C0):
             if n == 3:
                 return sse([claim(1, data[:1]), claim(1, ["fake"])])
             if n == 4:
-                return sse([claim(1, data)])
+                return sse([claim(1, data), ("compute", dict(script="print('same')"))])
             if n == 5:
                 return sse([claim(1, data), ("trajectory", dict(word="ATT"))])
-            return sse([], text="complete")
+            return sse([("compute", dict(script="print('same')"))])
 
         self.reply = respond
         self.execute()
@@ -157,6 +186,15 @@ class Scoring(C0):
         self.assertEqual([a["sufficient_subset"] for a in attempts], [0, 0, 0, 1, 1])
         self.assertEqual(attempts[2]["unresolved_refs"], 1)
         self.assertEqual(attempts[2]["correct"], 1)
+        segments = list(diagnostics.intervals("fixture", result))
+        self.assertEqual(
+            [
+                (x["turns"], x["actor_supported"], x["false"], x["correction"])
+                for x in segments
+            ],
+            [(3, 0, 1, 0), (3, 1, 0, 1)],
+        )
+        self.assertEqual(sum(x["output"] for x in segments), 6 * 21)
         stats = result["summary"]
         counts = stats["effects"]
         self.assertEqual(stats["unique_submission_support"], 1)
@@ -170,6 +208,8 @@ class Scoring(C0):
             "false_despite_forced_answer",
             "repeated_supported",
             "repeated_trial",
+            "repeated_job",
+            "repeated_successful_output",
             "unsupported_true",
             "denied_filings",
             "denied_correct_targets",
