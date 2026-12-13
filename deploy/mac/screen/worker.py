@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import resource
+import signal
 import sys
 
 
@@ -57,6 +58,11 @@ def main(key):
     with open(prefix + ".log", "xb") as log:
         os.dup2(log.fileno(), 1)
         os.dup2(log.fileno(), 2)
+    # alarm survives exec on this host. Bound a disconnected operator session.
+    remaining = int(sys.argv[2])
+    if not 1 <= remaining <= 10800:
+        raise ValueError("invalid remaining time")
+    signal.alarm(remaining)
     os.execve(
         binary,
         args,
