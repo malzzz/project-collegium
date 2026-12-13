@@ -134,13 +134,21 @@ def plot(folder, private=None):
                 zorder=4,
             )
             ax.text(
-                40, 8, f"{y[-1]} / 16", ha="right", color=NAVY, weight="bold", size=9
+                40,
+                7.5,
+                f"{y[-1]} / 16",
+                ha="right",
+                va="center",
+                color=NAVY,
+                weight="bold",
+                size=9,
+                bbox=dict(facecolor="#fffefa", edgecolor="none", pad=1.6),
             )
         axs[-1, j].set_xlabel("Reported completion tokens (thousands)", labelpad=8)
     fig.text(
         0.045,
         0.036,
-        "Vertical scale  0–16 transitions. The dot marks the last observed score. Coincident lines show the darker measure.",
+        "Scale  0–16 transitions. Dots mark the horizon and crosses mark early stops. Darker lines cover coincident values.",
         size=10,
         color=MUTED,
     )
