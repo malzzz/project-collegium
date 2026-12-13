@@ -89,5 +89,15 @@
   "new_words_for_actor": 10,
   "on_predicted_words": 9,
   "peer_artifact_retrievals": 0,
-  "recipient": "r2"
+  "recipient": "r2",
+  "terminal_recheck": {
+    "actual_source": 0,
+    "artifact": "art-9651fd0547ebe93799c741de",
+    "earlier_proof": "indirect",
+    "entry": 526,
+    "exact_reproduction": true,
+    "expected_source": 7,
+    "observed_ticks": 8,
+    "other_entries_correct": 15
+  }
 }
