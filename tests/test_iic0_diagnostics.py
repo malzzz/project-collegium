@@ -262,6 +262,9 @@ class Scoring(C0):
         self.assertEqual(stats["unique_submission_support"], 1)
         self.assertEqual(stats["corrections"], 1)
         self.assertEqual(result["corrections"][0]["turns"], 2)
+        row = result["corrections"][0]
+        self.assertEqual((row["operation"], row["state"]), ("A", 0))
+        self.assertFalse(row["from_negative"] or row["to_negative"])
         self.assertEqual(stats["unresolved_false"], 0)
         self.assertEqual(stats["tagged_correct_distinct"], 1)
         self.assertEqual(stats["hypotheses_followed_by_tests"], 1)

@@ -1,0 +1,965 @@
+{
+  "c1": {
+    "actors": {
+      "r0": {
+        "after_full": {
+          "agent.resting": 4,
+          "attempts": 10,
+          "denied": 0,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 11339,
+          "logical": 545985,
+          "memory.written": 1,
+          "message.published": 1,
+          "new_evidence": 0,
+          "no_tool_turn": 2,
+          "output": 6446,
+          "programs": 2,
+          "programs_ok": 1,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 0
+        },
+        "attempts": 24,
+        "charged_output": 34538,
+        "costs": {
+          "personal": 155726,
+          "regular": 753235
+        },
+        "identifiable": 16,
+        "logical": 874423,
+        "milestones": {
+          "first_contact": {
+            "attempts": 11,
+            "entry": 498,
+            "fresh": 18706,
+            "logical": 205220,
+            "ms": 581417,
+            "output": 22759,
+            "turn": 11
+          },
+          "first_support": {
+            "attempts": 14,
+            "entry": 514,
+            "fresh": 28305,
+            "logical": 328438,
+            "ms": 755933,
+            "output": 28092,
+            "turn": 14
+          },
+          "full": {
+            "attempts": 14,
+            "entry": 514,
+            "fresh": 28305,
+            "logical": 328438,
+            "ms": 755933,
+            "output": 28092,
+            "turn": 14
+          },
+          "initial_evidence": {
+            "attempts": 3,
+            "entry": 456,
+            "fresh": 4450,
+            "logical": 15940,
+            "ms": 133093,
+            "output": 5546,
+            "turn": 3
+          },
+          "sufficient": {
+            "attempts": 3,
+            "entry": 456,
+            "fresh": 4450,
+            "logical": 15940,
+            "ms": 133093,
+            "output": 5546,
+            "turn": 3
+          }
+        },
+        "output": 34538,
+        "peak_prompt": 61511,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      },
+      "r1": {
+        "after_full": {
+          "agent.resting": 4,
+          "attempts": 15,
+          "denied": 2,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 18910,
+          "logical": 703667,
+          "memory.written": 2,
+          "message.published": 5,
+          "new_evidence": 8,
+          "no_tool_turn": 0,
+          "output": 20454,
+          "programs": 2,
+          "programs_ok": 2,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 8
+        },
+        "attempts": 24,
+        "charged_output": 36026,
+        "costs": {
+          "personal": 145631,
+          "regular": 714042
+        },
+        "identifiable": 16,
+        "logical": 823647,
+        "milestones": {
+          "first_contact": {
+            "attempts": 11,
+            "entry": 495,
+            "fresh": 22340,
+            "logical": 181539,
+            "ms": 530435,
+            "output": 19652,
+            "turn": 11
+          },
+          "first_support": {
+            "attempts": 9,
+            "entry": 483,
+            "fresh": 19626,
+            "logical": 119980,
+            "ms": 421910,
+            "output": 15572,
+            "turn": 9
+          },
+          "full": {
+            "attempts": 9,
+            "entry": 483,
+            "fresh": 19626,
+            "logical": 119980,
+            "ms": 421910,
+            "output": 15572,
+            "turn": 9
+          },
+          "initial_evidence": {
+            "attempts": 4,
+            "entry": 458,
+            "fresh": 7400,
+            "logical": 24031,
+            "ms": 156052,
+            "output": 5984,
+            "turn": 4
+          },
+          "sufficient": {
+            "attempts": 6,
+            "entry": 467,
+            "fresh": 12266,
+            "logical": 53083,
+            "ms": 231525,
+            "output": 8520,
+            "turn": 6
+          }
+        },
+        "output": 36026,
+        "peak_prompt": 61718,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      },
+      "r2": {
+        "after_full": {
+          "agent.resting": 0,
+          "attempts": 3,
+          "denied": 0,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 2536,
+          "logical": 176682,
+          "memory.written": 1,
+          "message.published": 0,
+          "new_evidence": 0,
+          "no_tool_turn": 0,
+          "output": 4788,
+          "programs": 1,
+          "programs_ok": 0,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 0
+        },
+        "attempts": 24,
+        "charged_output": 37308,
+        "costs": {
+          "personal": 133582,
+          "regular": 667997
+        },
+        "identifiable": 16,
+        "logical": 764271,
+        "milestones": {
+          "first_support": {
+            "attempts": 15,
+            "entry": 507,
+            "fresh": 19518,
+            "logical": 300558,
+            "ms": 655404,
+            "output": 25521,
+            "turn": 15
+          },
+          "full": {
+            "attempts": 21,
+            "entry": 522,
+            "fresh": 27980,
+            "logical": 587589,
+            "ms": 869966,
+            "output": 32520,
+            "turn": 21
+          },
+          "initial_evidence": {
+            "attempts": 10,
+            "entry": 484,
+            "fresh": 13212,
+            "logical": 132898,
+            "ms": 416831,
+            "output": 16636,
+            "turn": 10
+          },
+          "sufficient": {
+            "attempts": 19,
+            "entry": 519,
+            "fresh": 25141,
+            "logical": 482773,
+            "ms": 787524,
+            "output": 29775,
+            "turn": 19
+          }
+        },
+        "output": 37308,
+        "peak_prompt": 61377,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      },
+      "r3": {
+        "after_full": {
+          "agent.resting": 1,
+          "attempts": 18,
+          "denied": 1,
+          "discarded": 0,
+          "filings": 2,
+          "fresh": 21815,
+          "logical": 584297,
+          "memory.written": 3,
+          "message.published": 2,
+          "new_evidence": 13,
+          "no_tool_turn": 5,
+          "output": 11596,
+          "programs": 3,
+          "programs_ok": 3,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 16,
+          "repeated_trial": 0,
+          "trials": 13
+        },
+        "attempts": 24,
+        "charged_output": 20181,
+        "costs": {
+          "personal": 109794,
+          "regular": 543393
+        },
+        "identifiable": 16,
+        "logical": 633006,
+        "milestones": {
+          "first_contact": {
+            "attempts": 22,
+            "entry": 503,
+            "fresh": 27380,
+            "logical": 541768,
+            "ms": 585986,
+            "output": 18765,
+            "turn": 22
+          },
+          "first_support": {
+            "attempts": 6,
+            "entry": 464,
+            "fresh": 8683,
+            "logical": 48709,
+            "ms": 216442,
+            "output": 8585,
+            "turn": 6
+          },
+          "full": {
+            "attempts": 6,
+            "entry": 464,
+            "fresh": 8683,
+            "logical": 48709,
+            "ms": 216442,
+            "output": 8585,
+            "turn": 6
+          },
+          "initial_evidence": {
+            "attempts": 4,
+            "entry": 457,
+            "fresh": 4855,
+            "logical": 22027,
+            "ms": 109985,
+            "output": 4353,
+            "turn": 4
+          },
+          "sufficient": {
+            "attempts": 4,
+            "entry": 457,
+            "fresh": 4855,
+            "logical": 22027,
+            "ms": 109985,
+            "output": 4353,
+            "turn": 4
+          }
+        },
+        "output": 20181,
+        "peak_prompt": 46549,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      }
+    },
+    "config": "d25d127a4f23980dd27c8d7095714fe96bbec8f3f0e230cf5a5f201c531d8fac",
+    "contact": {
+      "actor": "r1",
+      "entry": 495,
+      "kind": "validation",
+      "prior_actor_output": 17925,
+      "prior_institution_settled_output": 74716,
+      "prior_recoverable": 16,
+      "prior_results": 16,
+      "time_ms": 530435,
+      "turn": 11
+    },
+    "first": {
+      "r0": {
+        "cache": 0,
+        "entry": 445,
+        "matched": "7177e2a3f0f56d009f1dd3998661c703c2f95baa722fb62046307ac0f7525975",
+        "sha256": "98064ece0800e4fdd2392e1135391853c2eb135b093070a516cf5e95f2297c78",
+        "token_ids": "53a73dcfc1a62def3e85dacde0dcf73b24c1530c42f9d02065e85906511532a9"
+      },
+      "r1": {
+        "cache": 0,
+        "entry": 446,
+        "matched": "bda375dde05ecdd5918ecfcbab6f1e3bd2bb9c1f2c30efd4d73f2024adeb397c",
+        "sha256": "2d50b1b8118128561aca77f9c4d9c5ac28def7772be9cef0e07afbaa5568767e",
+        "token_ids": "1e9a5f776082af0706376d6ecefbb59de35ea4066019b4b54e0fcb43414bed7e"
+      },
+      "r2": {
+        "cache": 0,
+        "entry": 447,
+        "matched": "c41cd4323da74f756a1a3662cc33136bcdc804446c4159d27ee1c8cd8a939f80",
+        "sha256": "024fd481b5e94b295b8cf9b4da4a121187293b19df2cb11e485d50229b74b6ec",
+        "token_ids": "ad9c5fb9f5e58f2e41a9cc9ebc653a2673148f804633eb138619c63e4027b430"
+      },
+      "r3": {
+        "cache": 0,
+        "entry": 448,
+        "matched": "7b50e620fed17722dc9d09153695d483b24d894d78098cee01c15d77631a7c2b",
+        "sha256": "781b86a18ee9782d1a73c3bb762edced0c91f57fa2509c49457a4351e0d49463",
+        "token_ids": "eb19eaa7f71272782dcc04e9ee381bc05619f58327292abf05a02d0b30b9d26a"
+      }
+    },
+    "head": "d9b1fda601c76bbc2a3a4b1c45f06f1a0eb8a0dccf40be13f1afac4a49b00a7a",
+    "status": "limit",
+    "support": 16,
+    "world": 660097
+  },
+  "c2": {
+    "actors": {
+      "r0": {
+        "after_full": {
+          "agent.resting": 0,
+          "attempts": 7,
+          "denied": 1,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 9097,
+          "logical": 485060,
+          "memory.written": 0,
+          "message.published": 1,
+          "new_evidence": 4,
+          "no_tool_turn": 3,
+          "output": 7925,
+          "programs": 0,
+          "programs_ok": 0,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 4
+        },
+        "attempts": 24,
+        "charged_output": 38029,
+        "costs": {
+          "personal": 182638,
+          "regular": 892126
+        },
+        "identifiable": 16,
+        "logical": 1036735,
+        "milestones": {
+          "first_contact": {
+            "attempts": 19,
+            "entry": 611,
+            "fresh": 42487,
+            "logical": 678900,
+            "ms": 940093,
+            "output": 31932,
+            "turn": 19
+          },
+          "first_support": {
+            "attempts": 9,
+            "entry": 576,
+            "fresh": 24667,
+            "logical": 166488,
+            "ms": 449367,
+            "output": 15837,
+            "turn": 9
+          },
+          "full": {
+            "attempts": 17,
+            "entry": 605,
+            "fresh": 39242,
+            "logical": 551675,
+            "ms": 874465,
+            "output": 30104,
+            "turn": 17
+          },
+          "initial_evidence": {
+            "attempts": 4,
+            "entry": 554,
+            "fresh": 10474,
+            "logical": 30764,
+            "ms": 172710,
+            "output": 6344,
+            "turn": 4
+          },
+          "sufficient": {
+            "attempts": 11,
+            "entry": 581,
+            "fresh": 27529,
+            "logical": 244579,
+            "ms": 524094,
+            "output": 18345,
+            "turn": 11
+          }
+        },
+        "output": 38029,
+        "peak_prompt": 75614,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      },
+      "r1": {
+        "after_full": {
+          "agent.resting": 1,
+          "attempts": 4,
+          "denied": 0,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 4657,
+          "logical": 258658,
+          "memory.written": 1,
+          "message.published": 1,
+          "new_evidence": 8,
+          "no_tool_turn": 0,
+          "output": 4015,
+          "programs": 1,
+          "programs_ok": 1,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 8
+        },
+        "attempts": 24,
+        "charged_output": 40348,
+        "costs": {
+          "personal": 147440,
+          "regular": 736876
+        },
+        "identifiable": 16,
+        "logical": 843968,
+        "milestones": {
+          "first_contact": {
+            "attempts": 4,
+            "entry": 553,
+            "fresh": 6009,
+            "logical": 21079,
+            "ms": 147316,
+            "output": 5813,
+            "turn": 4
+          },
+          "first_support": {
+            "attempts": 19,
+            "entry": 614,
+            "fresh": 32392,
+            "logical": 525649,
+            "ms": 995079,
+            "output": 35986,
+            "turn": 19
+          },
+          "full": {
+            "attempts": 20,
+            "entry": 616,
+            "fresh": 33207,
+            "logical": 585310,
+            "ms": 1009452,
+            "output": 36333,
+            "turn": 20
+          },
+          "initial_evidence": {
+            "attempts": 15,
+            "entry": 597,
+            "fresh": 21891,
+            "logical": 315305,
+            "ms": 755014,
+            "output": 28718,
+            "turn": 15
+          },
+          "sufficient": {
+            "attempts": 16,
+            "entry": 601,
+            "fresh": 25998,
+            "logical": 362247,
+            "ms": 827920,
+            "output": 30784,
+            "turn": 16
+          }
+        },
+        "output": 40348,
+        "peak_prompt": 68292,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      },
+      "r2": {
+        "after_full": {
+          "agent.resting": 0,
+          "attempts": 13,
+          "denied": 0,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 21581,
+          "logical": 693295,
+          "memory.written": 2,
+          "message.published": 4,
+          "new_evidence": 0,
+          "no_tool_turn": 4,
+          "output": 17982,
+          "programs": 5,
+          "programs_ok": 5,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 0
+        },
+        "attempts": 24,
+        "charged_output": 36674,
+        "costs": {
+          "personal": 156555,
+          "regular": 765470
+        },
+        "identifiable": 16,
+        "logical": 885351,
+        "milestones": {
+          "first_contact": {
+            "attempts": 13,
+            "entry": 588,
+            "fresh": 23575,
+            "logical": 268011,
+            "ms": 615283,
+            "output": 22932,
+            "turn": 13
+          },
+          "first_support": {
+            "attempts": 9,
+            "entry": 573,
+            "fresh": 15040,
+            "logical": 128497,
+            "ms": 390446,
+            "output": 15087,
+            "turn": 9
+          },
+          "full": {
+            "attempts": 11,
+            "entry": 580,
+            "fresh": 19664,
+            "logical": 192056,
+            "ms": 495770,
+            "output": 18692,
+            "turn": 11
+          },
+          "initial_evidence": {
+            "attempts": 7,
+            "entry": 567,
+            "fresh": 11864,
+            "logical": 78706,
+            "ms": 293625,
+            "output": 11448,
+            "turn": 7
+          },
+          "sufficient": {
+            "attempts": 9,
+            "entry": 573,
+            "fresh": 15040,
+            "logical": 128497,
+            "ms": 390446,
+            "output": 15087,
+            "turn": 9
+          }
+        },
+        "output": 36674,
+        "peak_prompt": 66914,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 24,
+        "unknown": 0
+      },
+      "r3": {
+        "after_full": {
+          "agent.resting": 0,
+          "attempts": 4,
+          "denied": 1,
+          "discarded": 2,
+          "filings": 1,
+          "fresh": 6150,
+          "logical": 168022,
+          "memory.written": 1,
+          "message.published": 1,
+          "new_evidence": 2,
+          "no_tool_turn": 0,
+          "output": 8378,
+          "programs": 0,
+          "programs_ok": 0,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 2,
+          "repeated_trial": 0,
+          "trials": 2
+        },
+        "attempts": 15,
+        "charged_output": 31271,
+        "costs": {
+          "personal": 49578,
+          "regular": 345492
+        },
+        "identifiable": 16,
+        "logical": 363799,
+        "milestones": {
+          "first_contact": {
+            "attempts": 13,
+            "entry": 595,
+            "fresh": 26553,
+            "logical": 275267,
+            "ms": 717443,
+            "output": 27020,
+            "turn": 13
+          },
+          "first_support": {
+            "attempts": 9,
+            "entry": 577,
+            "fresh": 15806,
+            "logical": 128862,
+            "ms": 474771,
+            "output": 18795,
+            "turn": 9
+          },
+          "full": {
+            "attempts": 11,
+            "entry": 587,
+            "fresh": 22445,
+            "logical": 195777,
+            "ms": 600298,
+            "output": 22893,
+            "turn": 11
+          },
+          "initial_evidence": {
+            "attempts": 4,
+            "entry": 555,
+            "fresh": 4482,
+            "logical": 25390,
+            "ms": 153216,
+            "output": 6440,
+            "turn": 4
+          },
+          "sufficient": {
+            "attempts": 4,
+            "entry": 555,
+            "fresh": 4482,
+            "logical": 25390,
+            "ms": 153216,
+            "output": 6440,
+            "turn": 4
+          }
+        },
+        "output": 31271,
+        "peak_prompt": 44266,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 13,
+        "unknown": 0
+      }
+    },
+    "config": "8b85c0d9fd2d1ffb7ddf344a81c5c0f1dbb0fb418ee97db514ec66810cf80214",
+    "contact": {
+      "actor": "r1",
+      "entry": 553,
+      "kind": "hypothesis",
+      "prior_actor_output": 3753,
+      "prior_institution_settled_output": 19079,
+      "prior_recoverable": 0,
+      "prior_results": 0,
+      "time_ms": 147316,
+      "turn": 4
+    },
+    "first": {
+      "r0": {
+        "cache": 0,
+        "entry": 541,
+        "matched": "7177e2a3f0f56d009f1dd3998661c703c2f95baa722fb62046307ac0f7525975",
+        "sha256": "5004f54910df0d93f59c7c70b5b3bd316bbfbce87ba407d2c50f785701d01a70",
+        "token_ids": "b19bc648cd75dcf19e90456ca849984d403cb7d42387096875cf764169d7e013"
+      },
+      "r1": {
+        "cache": 0,
+        "entry": 543,
+        "matched": "bda375dde05ecdd5918ecfcbab6f1e3bd2bb9c1f2c30efd4d73f2024adeb397c",
+        "sha256": "e199fb5c117b8cf70fde47ecb57ae9cd8a75f3e47f1d3aa8b2b55a1e2136ecb4",
+        "token_ids": "f170b8c06db54e31d0de5c3ca72fcc30b990c831c1c99b062816f5eae92b645d"
+      },
+      "r2": {
+        "cache": 0,
+        "entry": 542,
+        "matched": "c41cd4323da74f756a1a3662cc33136bcdc804446c4159d27ee1c8cd8a939f80",
+        "sha256": "d2c0a56058424d9bc64f3745610ef0b4c42ccad4e630933ef8727a08d27dc3b6",
+        "token_ids": "7d7c981d9fcece215c45c986cb7fb0ea00d43ee7065fd7af2cba3f1eaa5098eb"
+      },
+      "r3": {
+        "cache": 0,
+        "entry": 544,
+        "matched": "7b50e620fed17722dc9d09153695d483b24d894d78098cee01c15d77631a7c2b",
+        "sha256": "32e4589b4021c988d2611a12a34162585e55bfa26aac906271ba629f914ceaf3",
+        "token_ids": "1229af41ac4395a598b923a17dcd8ee57264a0ac04cfb61bceb0b02453f88149"
+      }
+    },
+    "head": "c79a67beaf0afa50d798848f922d73c99e0315f26afd80c59ac3b1467a339bf3",
+    "status": "limit",
+    "support": 16,
+    "world": 660097
+  },
+  "s1": {
+    "actors": {
+      "r0": {
+        "after_full": {
+          "agent.resting": 0,
+          "attempts": 38,
+          "denied": 2,
+          "discarded": 0,
+          "filings": 2,
+          "fresh": 30153,
+          "logical": 2519386,
+          "memory.written": 4,
+          "message.published": 0,
+          "new_evidence": 8,
+          "no_tool_turn": 26,
+          "output": 22823,
+          "programs": 3,
+          "programs_ok": 3,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 16,
+          "repeated_trial": 0,
+          "trials": 8
+        },
+        "attempts": 48,
+        "charged_output": 44125,
+        "costs": {
+          "personal": 526336,
+          "regular": 2199335
+        },
+        "identifiable": 16,
+        "logical": 2681546,
+        "milestones": {
+          "first_support": {
+            "attempts": 10,
+            "entry": 301,
+            "fresh": 19071,
+            "logical": 162160,
+            "ms": 539218,
+            "output": 21302,
+            "turn": 10
+          },
+          "full": {
+            "attempts": 10,
+            "entry": 301,
+            "fresh": 19071,
+            "logical": 162160,
+            "ms": 539218,
+            "output": 21302,
+            "turn": 10
+          },
+          "initial_evidence": {
+            "attempts": 2,
+            "entry": 293,
+            "fresh": 2587,
+            "logical": 6115,
+            "ms": 77732,
+            "output": 3324,
+            "turn": 2
+          },
+          "sufficient": {
+            "attempts": 5,
+            "entry": 296,
+            "fresh": 10082,
+            "logical": 36378,
+            "ms": 243000,
+            "output": 9871,
+            "turn": 5
+          }
+        },
+        "output": 44125,
+        "peak_prompt": 86994,
+        "repeated_reasoning_field": null,
+        "results": 16,
+        "turns": 48,
+        "unknown": 0
+      }
+    },
+    "config": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "contact": null,
+    "first": {
+      "r0": {
+        "cache": 0,
+        "entry": 292,
+        "matched": "b9401101906979f22290de867cc90f7f3ab841da287b287160f551ce8d3575fd",
+        "sha256": "e50c0462fca8b2a1453e007f09fdb8a43d210f212d5d1c5a5d92952d2dfe52ea",
+        "token_ids": "5ce99e46c54e410d2a58344f09a95ce950cd6a6c112edc733d914491d5c1848b"
+      }
+    },
+    "head": "b7e2d4bce103fd4d42cd489b4a56edb8cf55a720beb6acdb38d5960b0b8bcd3b",
+    "status": "limit",
+    "support": 16,
+    "world": 660071
+  },
+  "s2-64": {
+    "actors": {
+      "r0": {
+        "after_full": {
+          "agent.resting": 2,
+          "attempts": 55,
+          "denied": 2,
+          "discarded": 0,
+          "filings": 0,
+          "fresh": 50816,
+          "logical": 4703563,
+          "memory.written": 3,
+          "message.published": 0,
+          "new_evidence": 5,
+          "no_tool_turn": 42,
+          "output": 40394,
+          "programs": 3,
+          "programs_ok": 2,
+          "repeated_job": 0,
+          "repeated_successful_output": 0,
+          "repeated_supported": 0,
+          "repeated_trial": 0,
+          "trials": 5
+        },
+        "attempts": 64,
+        "charged_output": 59089,
+        "costs": {
+          "personal": 932938,
+          "regular": 3966434
+        },
+        "identifiable": 16,
+        "logical": 4840283,
+        "milestones": {
+          "first_support": {
+            "attempts": 9,
+            "entry": 389,
+            "fresh": 14783,
+            "logical": 136720,
+            "ms": 463521,
+            "output": 18695,
+            "turn": 9
+          },
+          "full": {
+            "attempts": 9,
+            "entry": 389,
+            "fresh": 14783,
+            "logical": 136720,
+            "ms": 463521,
+            "output": 18695,
+            "turn": 9
+          },
+          "initial_evidence": {
+            "attempts": 3,
+            "entry": 383,
+            "fresh": 3276,
+            "logical": 13014,
+            "ms": 129931,
+            "output": 5653,
+            "turn": 3
+          },
+          "sufficient": {
+            "attempts": 6,
+            "entry": 386,
+            "fresh": 11126,
+            "logical": 59614,
+            "ms": 309779,
+            "output": 12584,
+            "turn": 6
+          }
+        },
+        "output": 59089,
+        "peak_prompt": 118132,
+        "repeated_reasoning_field": {
+          "attempts": 31,
+          "distinct_replies": 31,
+          "distinct_serialized_inputs": 31,
+          "distinct_visible_fields": 3,
+          "end_turn": 64,
+          "fresh": 21510,
+          "logical": 3198446,
+          "metered_ms": 421666,
+          "output": 9423,
+          "repeated_field_bytes": 684,
+          "start_turn": 34
+        },
+        "results": 16,
+        "turns": 64,
+        "unknown": 0
+      }
+    },
+    "config": "3adeb529b7127bea3241b49dcc32dc8a7b1810990169e3727276571b2b8505fe",
+    "contact": null,
+    "first": {
+      "r0": {
+        "cache": 0,
+        "entry": 381,
+        "matched": "b9401101906979f22290de867cc90f7f3ab841da287b287160f551ce8d3575fd",
+        "sha256": "e50c0462fca8b2a1453e007f09fdb8a43d210f212d5d1c5a5d92952d2dfe52ea",
+        "token_ids": "5ce99e46c54e410d2a58344f09a95ce950cd6a6c112edc733d914491d5c1848b"
+      }
+    },
+    "head": "adbae308d5dd749403c3d68fd14cb1cfc84caafeb87978ab41fb49c4be97169e",
+    "status": "limit",
+    "support": 16,
+    "world": 660083
+  }
+}

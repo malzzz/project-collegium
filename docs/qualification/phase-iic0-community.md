@@ -8,6 +8,8 @@ Both configurations use asynchronous fair scheduling, four GPUs, one fixed repli
 
 The no-communication controls are individual studies on other worlds. C1 offers communication tools without an instruction to collaborate. C2 explicitly encourages sharing and seeking expertise. These are single whole institutions, run in that order. C2 is not a test of spontaneous willingness to communicate. Neither four participants nor their turns constitute four independent replications of an organizational intervention.
 
+![Who received each message, saw it in context and explicitly used a peer artifact](data/phase-iic0/mail.svg)
+
 ## C1 · Social tools available
 
 **The first accepted publication came after complete institutional coverage.** The distinction matters for interpreting this pilot. r3 achieved 16 supported entries on its sixth turn, 216.442 active seconds into the run. At that settlement the institution had recorded 32,373 completion tokens. There were no prior publications. The first published message was a validation from r1 on its eleventh turn after 530.435 seconds. Before that grant settled, r1 had spent 17,925 completion tokens and had 16 supported results of its own. Prior settled institutional output was 74,716. Concurrent work in progress was not part of that count.
@@ -44,3 +46,56 @@ This is stronger evidence of potential transfer than a mailbox event. It is stil
 The institution spent 3,095,347 logical input tokens, 139,194 freshly processed positions and 128,053 completions. The personal purses supplied 544,733 inclusive tokens. The four slots accumulated 3,529.598 request seconds over a 1,388.339 s active session. The ratio to four times active time was 63.6%. When r3 finished all 24 turns, r0, r1 and r2 had completed 12, 13 and 14. Rest choices and differences in grant duration left just one request active for 539 seconds in aggregate. There were no failed generations. Four of 26 executed programs failed. The system treated these as recorded research outcomes.
 
 The pairwise overlap in distinct experiments ranged from zero shared words for r1 and r2 to 18 for r0 and r2. Both operation families were sampled by all actors early. Repeated exchanges between two researchers are compatible with informal interest but do not by themselves establish durable specialization or leadership.
+
+## C2 · Encouraged collaboration
+
+The four initial request comparisons matched by actor after removing the specified encouragement from the system instructions. The comparison preserved the objective, remits, protocol, tools, grants, seed, provider and physical assignment. C1 finished before C2 began. Neither order nor differing subsequent evidence was randomized away. See [the actual opening comparisons, milestones and expenditure](data/phase-iic0/operating.json).
+
+The first publication was a hypothesis from r1 on that actor's fourth turn after 147.316 active seconds. Before settlement it had used 3,753 earlier completion tokens and had no identifiable positive transition. The corresponding institutional count was 19,079. C2's first supported entries followed on r2's ninth turn, at 390.446 seconds and 54,431 settled output tokens. It filed all eight A entries. r0 added three B entries and r2 later contributed the remaining five distinct B entries. The institution reached 16 at 495.770 seconds and 72,324 output tokens. Those contributions do not require joint authorship of a proof.
+
+| Researcher | Distinct measured words | First sufficient turn | First supported turn | First full turn | Publications | Output | Completed turns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| r0 | 41 | 11 | 9 | 17 | 1 | 38,029 | 24 |
+| r1 | 33 | 16 | 19 | 20 | 4 | 40,348 | 24 |
+| r2 | 38 | 9 | 9 | 11 | 4 | 36,674 | 24 |
+| r3 | 20 | 4 | 9 | 11 | 1 | 31,271 | 13 |
+
+Nine successful sends and one clarification produced ten publications. Two other sends were denied. There were four observations, three validations, one hypothesis, one request and one contradiction. Eighteen deliveries led to 13 distinct recipient exposures, each selected once. Counting later historical copies gave 126 appearances. There was no explicit cross-author evidence use through the artifact tools. No social relationship was proposed or accepted, no coordinator was recommended, and there were no recorded exchange searches. One formal hypothesis was entered in a private journal. A conversational hypothesis and a formal journal entry are different categories.
+
+### An erroneous hypothesis and a specific response
+
+All four researchers had measured the signal after eight ticks before r1 published. The apparatus returns one initial bit **plus** one bit per operation. The eighth reading is the state after seven ticks. Here it was 1. The ninth reading, after eight ticks, was 0, identical to reset. The initial r1 message interpreted the difference at the eighth reading as evidence against a fixed sensor on the eight states. That hypothesis was inconsistent with the assignment and with its own measurement. We classified the interpretation by local inspection. The [numerical audit](data/phase-iic0/c2-case.json) checks the underlying records, presence of the index markers in the messages, and actual wire exposure.
+
+r2 received the hypothesis on its fifth turn. On turn thirteen it sent r1 a targeted observation identifying the indexing problem and the two correct transition tables. The publications were separated by 467.967 active seconds. The answer reached r1 on turn fourteen. None of its prior nine distinct observations individually or together forced a map entry under the full-path check. The previous provider inputs lacked either complete literal sequence. In this grant r1 requested clarification and issued a program containing both correct maps, the correct sensor ring and the exact nine earlier observations. All nine checks passed on independent replay. Its subsequent input carried the computation receipt. It went on to measure more words and file both maps with its own evidence.
+
+This is a verifiable exchange about an error. r1 already had its own nine-bit receipt, and later messages offered additional information. The timing and the literal check cannot establish a changed hidden belief or the necessity of that peer contact.
+
+### Typed errors, correction and terminal failure
+
+The 15 accepted filings contained 106 numerical statements. One hundred were supported, comprising 77 positive entries and 23 exclusions. They reduced to 16 distinct positive entries and 21 distinct exclusions. Two true entries lacked sufficient cited support. Four statements were false and refuted by their own cited data. Keep those errors separate from the informal message about sensor indexing.
+
+* r0 asserted wrong B destinations for sources 1, 3 and 6 on turn twelve. Its own evidence already fixed all 16 entries. A contradiction containing the true vectors reached r0 on turn sixteen. Five turns and 282.950 active seconds after the error, the same subject submitted supported corrections for all three. The correct information was available through multiple paths.
+* On turn eleven r3 filed the correct B map but also excluded the actual destination of B at source six in the same batch. The same-turn inconsistency did not qualify as a later correction. No qualifying later submission closed it. The institutional answer was already complete.
+
+On its fourteenth opportunity r3 attempted an archive text of 2,541 characters against the advertised 2,048 limit. The separately authorized retry sent 2,877 characters. Both returned complete usage and a parsed tool call, yet both failed Pi validation. The broker refused the ungranted continuation. **Both grants remained charged.** They consumed 88,532 logical input and 4,251 completion tokens. Neither archive was written. The actor stopped at 13 accepted turns. The other three reached 24. The largest observed input was 75,614 tokens. No C2 response reached the 4,096 completion cap.
+
+### Institution-level comparison
+
+| Observation | C1 available | C2 encouraged |
+| --- | ---: | ---: |
+| Successful turns / grants | 96 / 96 | 85 / 87 |
+| First accepted publication, seconds | 530.435 | 147.316 |
+| Full coverage, seconds | 216.442 | 495.770 |
+| Logical / fresh input | 3,095,347 / 139,194 | 3,129,853 / 156,043 |
+| Output | 128,053 | 146,322 |
+| Personal protected expenditure | 544,733 | 536,211 |
+| Request seconds / active seconds | 3,529.598 / 1,388.339 | 4,091.555 / 1,145.250 |
+| Measured request share of configured capacity | 63.6% | 89.3% |
+| Supported positive entries, distinct | 16 | 16 |
+| Distinct supported exclusions | 0 | 21 |
+| Executed programs / failures | 26 / 4 | 37 / 4 |
+| Publications / addressed deliveries | 9 / 15 | 10 / 18 |
+| Distinct messages reaching a recipient | 13 | 13 |
+| Typed false statements / later corrections | 0 / 0 | 4 / 3 |
+
+Earlier communication and later coverage occurred together in C2. It also had a shorter wall interval, fewer successful turns, more output, greater overlap of requests, one failed participant and more exclusions. No one of these observations establishes an effect of encouragement. One institution per treatment cannot separate treatment, schedule and particular model responses. Repeated exchanges and references to specific problems were possible without management. We did not observe new formal roles, persistent coalitions or a basis to infer informal leadership.

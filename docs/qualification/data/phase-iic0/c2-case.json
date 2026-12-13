@@ -1,0 +1,48 @@
+{
+  "after_eight": 0,
+  "earlier_own_words": 9,
+  "eighth": 1,
+  "exact_map_vectors": 2,
+  "exposures": [
+    {
+      "actor": "r2",
+      "entry": 560,
+      "settled_ms": 226994,
+      "ticket": "q20",
+      "turn": 5
+    },
+    {
+      "actor": "r1",
+      "entry": 593,
+      "settled_ms": 688132,
+      "ticket": "q53",
+      "turn": 14
+    }
+  ],
+  "forced_before": 0,
+  "head": "c79a67beaf0afa50d798848f922d73c99e0315f26afd80c59ac3b1467a339bf3",
+  "measured_checks_passed": 9,
+  "original": "q13",
+  "original_ms": 147316,
+  "prior_sensor_receipt": true,
+  "prior_tick_observers": [
+    "r0",
+    "r1",
+    "r2",
+    "r3"
+  ],
+  "publication_gap_ms": 467967,
+  "readings": 9,
+  "received_by": 597,
+  "reset": 0,
+  "response": "q48",
+  "response_ms": 615283,
+  "same_grant_program": {
+    "artifact": "art-783465c33ec55f8939a9835e",
+    "entry": 593,
+    "input_sha256": "addf1478d8c8381cff6fcb15f2907513405d819c1afe5ebc804f1653c9b2a47a",
+    "reproduced": true,
+    "ticket": "q53"
+  },
+  "ticks": 8
+}

@@ -145,6 +145,10 @@ def inspect_claims(records, which, diagnostic, claim, turn, elapsed, available):
                             actor=key[0],
                             from_claim=prior,
                             to_claim=claim,
+                            operation=k[1],
+                            state=k[2],
+                            from_negative=k[3],
+                            to_negative=neg,
                             turns=turn - start,
                             ms=elapsed - time,
                         )

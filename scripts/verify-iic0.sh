@@ -55,6 +55,7 @@ compare_collegium_record scope-cases scope_cases --reproduce
 compare_collegium_record s1-checks followthrough --reproduce
 compare_collegium_record s2-checks s2_case --reproduce
 compare_collegium_record c1-case contact_case --reproduce
+compare_collegium_record c2-case cycle_case --reproduce
 compare_collegium_record operating operating
 compare_collegium_record history continuity
 if [[ -f "$D/recall.json" || -f "$R/private/recall-m2.json" ]]; then
