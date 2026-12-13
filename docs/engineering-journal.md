@@ -483,3 +483,11 @@ Keep one clock, one journal and the original endpoint controls. Recover only aft
 ### Independent analysis decisions
 
 The earlier narrow printed-vector rule missed a Swift program that printed an operation, a vector and a trailing permutation check. Extend the exploratory text detector for labelled eight-number lists and keep unlabelled literal occurrences separate. Check scripts, typed claims, denials and private writings separately. Earlier printed projections and official scores are unchanged. A computed comparison and a measurement from the same grant are not prospective evidence under the locked rule.
+
+### Interim cross-checks
+
+Clean archive 9a3443d completed all prior suites and the screening runtime fixtures. Three Pi probes, 25 Rust tests, 144 CLI and integration tests, five independent solver checks, 2,036 original turns, 13 organization treatments, 14 stress fixtures and 27 earlier definitions. Compact verification of the II-C.0 baseline passed. A second live readback matched 2,731 observations and 93 generations. The first 200 verified deliveries and seven additional scans of sent records incurred no duplicate delivery.
+
+For Swift entry 11, sorting keys on a semantically equivalent JSON document changed the renderer from 1,644 to 1,662 positions. Preserved both counts and digests in a non-generating control. The raw body matched the actual billing and repeated render. The original token-count contract remains authoritative. All 35 reported calls on each of the initial Swift and ThinkingCap workers matched the installed server's integer task counts.
+
+An offline replay test for an unknown stage initially raised KeyError rather than the intended explicit denial. Corrected validation to use zero capacity for unknown stages. The five new offline checks cover pending overlap and charge reconstruction, output grid censoring, label recognition, paired comparisons and prevention of resampling. See [ADR 007](adr/007-screening.md).

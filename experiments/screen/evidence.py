@@ -1,6 +1,5 @@
 """Offline verification shared with the opt-in operator. Never make a provider call."""
 
-import json
 import sqlite3
 from contextlib import closing
 
