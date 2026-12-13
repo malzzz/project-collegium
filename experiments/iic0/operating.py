@@ -63,6 +63,7 @@ def summarize(steps, buckets):
             k: after[k]
             for k in (
                 "attempts",
+                "no_tool_turn",
                 "output",
                 "logical",
                 "fresh",

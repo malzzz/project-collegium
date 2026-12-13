@@ -362,6 +362,12 @@ def evaluate(path, ledger):
         )
         d["recovered"] = d["retry"] * int(success)
         d["owner_loss"] = int(row["status"] == "lost")
+        d["no_tool_turn"] = int(success and not calls)
+        for tool in ("send", "relate", "search", "attend"):
+            attempts_for_tool = sum(c["name"] == tool for c in calls)
+            d[tool + "_attempts"] = attempts_for_tool
+            d[tool + "_discarded"] = attempts_for_tool * int(not success)
+            d[tool + "_denied"] = sum(c["tool"] == tool for c in bucket["tool.denied"])
         d["file_attempts"] = sum(c["name"] in ("claim", "discover") for c in calls)
         d["denied_filings"] = sum(
             c["tool"] in ("claim", "discover") for c in bucket["tool.denied"]
@@ -703,7 +709,7 @@ def intervals(name, analysis):
         "new_statement_for_actor new_evidence repeated_trial revisited_trial programs programs_failed "
         "repeated_job repeated_successful_output retrievals repeated_retrievals filings denied_filings repeated_supported "
         "correction false negative_result question.opened investigation.abandoned "
-        "agent.resting memory.written memory.retrieved message.published message.exposed "
+        "agent.resting no_tool_turn memory.written memory.retrieved message.published message.exposed "
         "alternative_or_revision method_activity no_new_trial_or_result denied discarded"
     ).split()
     for actor, rows in actors.items():

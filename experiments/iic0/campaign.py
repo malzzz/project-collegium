@@ -17,9 +17,10 @@ from contextlib import closing
 from pathlib import Path
 from statistics import median
 
+from continuity import literal_vectors
 from controls import LEDGER, MANIFEST, ROOT, cli, compact, digest, require, save
-from diagnostics import evaluate, events, intervals
-from meter import provider_summary, read, validate_limits
+from diagnostics import evaluate, events, intervals, truth
+from meter import parse, provider_summary, read, validate_limits
 from provenance import linkage
 from reconstruct import check_history, templates
 from service import bands, usage
@@ -292,15 +293,30 @@ def series(base, archive=None, final=False, reproduce=False):
                 dict(analysis=analysis, metrics=metrics, graph=graph),
             )
         unique = [r for r in analysis["curve"] if r["new"] and r["dispatched"]]
+        wheel = truth(cfg["seed"]) if cfg["evaluation"] == "wheel-8-v1" else None
+        prior_visible = defaultdict(set)
         for r in unique:
             require(r["entry"] not in segments, "more than one original grant")
             segments[r["entry"]] = name
+            flags = {}
+            if wheel and r["success"]:
+                text, _ = parse(rows[r["entry"]])
+                matches = literal_vectors(text, wheel)
+                flags = dict(
+                    visible_A=matches["A"],
+                    visible_B=matches["B"],
+                    repeated_visible=bool(
+                        text.strip() and text in prior_visible[r["actor"]]
+                    ),
+                )
+                prior_visible[r["actor"]].add(text)
             out["activity"].append(
                 dict(
                     run=name,
                     entry=r["entry"],
                     actor=r["actor"],
                     turn=r["turn"],
+                    **flags,
                     **r["effects"],
                 )
             )

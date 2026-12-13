@@ -116,6 +116,10 @@ class Community(C0):
             )
         )
         self.assertEqual(len(graph["members"]), 4)
+        self.assertEqual(sum(x["send_attempts"] for x in graph["members"]), 1)
+        self.assertEqual(
+            sum(x["send_denied"] + x["send_discarded"] for x in graph["members"]), 0
+        )
         self.assertEqual(sum(x.get("exposed", 0) for x in graph["pairs"]), 3)
         self.assertEqual(sum(x.get("peer_citation", 0) for x in graph["pairs"]), 3)
         self.assertEqual(len(graph["peer_use"]), 6)

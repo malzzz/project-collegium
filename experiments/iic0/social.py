@@ -103,6 +103,10 @@ def analyze(name, hist, w, analysis):
                 }
             )
             actor_data["successful_turns"] += int(t["success"])
+            for tool in ("send", "relate", "search", "attend"):
+                for suffix in ("attempts", "discarded", "denied"):
+                    metric = tool + "_" + suffix
+                    actor_data[metric] += t["effects"].get(metric, 0)
             actor_data["own_supported"] = t["actor_supported"]
             actor_data["recoverable"] = t["actor_recoverable"]
     members = []
