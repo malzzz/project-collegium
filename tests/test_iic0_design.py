@@ -51,3 +51,39 @@ class Adaptive(unittest.TestCase):
         self.assertTrue(eligibility([zero, early, early])["saturated"])
         chosen = eligibility([late, late, zero])
         self.assertFalse(chosen["floor"] or chosen["saturated"])
+
+    def test_extended_capacity_and_community_isolation(self):
+        from extended import build
+        from treatments import ENCOURAGE
+
+        for name, turns in [("s1", 48), ("s2-32", 32), ("s2-64", 64)]:
+            cfg = build(name)
+            self.assertEqual(cfg["limits"]["rounds"], turns)
+            self.assertEqual(cfg["limits"]["compact_every"], 0)
+            self.assertEqual(cfg["limits"]["parallelism"], 1)
+            self.assertEqual(cfg["study"]["calibration"]["history"], "M0")
+            self.assertEqual(cfg["communication"]["channel"], "isolated")
+            self.assertEqual(
+                cfg["allocation"]["personal"] * 4, cfg["limits"]["total_tokens"]
+            )
+            self.assertNotIn("send", cfg["profiles"]["scholar"]["tools"])
+        a, b = build("c1"), build("c2")
+        self.assertEqual(a["limits"]["parallelism"], 4)
+        self.assertEqual(a["limits"]["rounds"], 24)
+        self.assertEqual(a["limits"]["requests"], 120)
+        self.assertEqual(a["allocation"]["personal"] * 16, a["limits"]["total_tokens"])
+        self.assertEqual(a["study"]["schedule"], "S1")
+        self.assertEqual(a["memory"]["scopes"], ["personal"])
+        self.assertEqual(
+            set(a["study"]["calibration"]["workers"].values()), set(range(4))
+        )
+        self.assertEqual(len({member["remit"] for member in a["population"]}), 4)
+        self.assertIn(ENCOURAGE, b["profiles"]["scholar"]["instruction"])
+        self.assertNotIn(ENCOURAGE, a["profiles"]["scholar"]["instruction"])
+        b["profiles"]["scholar"]["instruction"] = b["profiles"]["scholar"][
+            "instruction"
+        ].replace(ENCOURAGE, "")
+        for value in (a, b):
+            value.pop("name")
+            value["study"]["calibration"].pop("social")
+        self.assertEqual(a, b)

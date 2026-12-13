@@ -1,0 +1,66 @@
+{
+  "originals": {
+    "head": "d0153f41127fbe54d6af23c922fb03a2b78581d4b582e893c3f4c4654b9b91d0",
+    "denied": [
+      {
+        "operation": "A",
+        "true_targets": 8,
+        "raw_sufficient": 8,
+        "trajectories": 9,
+        "unbound_methods": 1
+      },
+      {
+        "operation": "B",
+        "true_targets": 8,
+        "raw_sufficient": 8,
+        "trajectories": 9,
+        "unbound_methods": 1
+      }
+    ],
+    "support_credited": 0
+  },
+  "head": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+  "common_ancestor_grants": 11,
+  "first_request_without_discover": "942efd96a2465bbaa2117ff174010e73b616e8092c4b864b76faf24540b84581",
+  "arms": {
+    "i2-validator": {
+      "entry": 230,
+      "request": "bb03a9e858f5e30fad4c9a365b10855fdeca42c78ed8593caaa988217ae5248b",
+      "schema": "8df6ac3eca3fa8f7697e88ebbaab083d3055f0af45af00f6785bfc716fc9503e",
+      "output": 2261,
+      "logical": 28407,
+      "attempts": 1,
+      "denied": 2,
+      "filings": 0,
+      "methods": 0,
+      "correct": 0,
+      "supported": 0
+    },
+    "i2-clarified": {
+      "entry": 231,
+      "request": "a96564e680556d41f8ba9380ed596b2e02036e145412d92cc22f24e462b195d7",
+      "schema": "68770d0127cf493db0f8248fd6f2f8ad583500f310e05144e97da2db64c5840d",
+      "output": 3701,
+      "logical": 57000,
+      "attempts": 2,
+      "denied": 2,
+      "filings": 0,
+      "methods": 0,
+      "correct": 0,
+      "supported": 0
+    },
+    "i2-control": {
+      "entry": 233,
+      "request": "bb03a9e858f5e30fad4c9a365b10855fdeca42c78ed8593caaa988217ae5248b",
+      "schema": "8df6ac3eca3fa8f7697e88ebbaab083d3055f0af45af00f6785bfc716fc9503e",
+      "output": 2261,
+      "logical": 28407,
+      "attempts": 1,
+      "denied": 2,
+      "filings": 0,
+      "methods": 0,
+      "correct": 0,
+      "supported": 0
+    }
+  }
+}

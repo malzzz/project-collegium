@@ -1,0 +1,86 @@
+{
+  "originals": {
+    "high": {
+      "head": "07d9a9c77708ab4d5d9337e08c610647f6170d29961938047c2bb8c9bd8528ee",
+      "printed": {
+        "run": "w660047-high",
+        "actor": "r0",
+        "entry": 114,
+        "turn": 12,
+        "artifact": "art-b72c83bdf6e2fc5698f19de0",
+        "success": true,
+        "printed_arrays": 2,
+        "correct_cells": 16,
+        "incorrect_cells": 0,
+        "exact_tables": 2,
+        "received_entry": null,
+        "uncertain_entry": null
+      },
+      "correct_explicit_observations": 9,
+      "filings": 0
+    },
+    "xhigh": {
+      "head": "ef83232c20a220c7baa10999428c120844988b166c432ed12e21796b6eab4d9f",
+      "printed": {
+        "run": "w660047-xhigh",
+        "actor": "r0",
+        "entry": 124,
+        "turn": 10,
+        "artifact": "art-481241c6d1c73ac332ba0d07",
+        "success": true,
+        "printed_arrays": 2,
+        "correct_cells": 16,
+        "incorrect_cells": 0,
+        "exact_tables": 2,
+        "received_entry": 125,
+        "uncertain_entry": null
+      },
+      "correct_explicit_observations": 16,
+      "filings": 0
+    }
+  },
+  "head": "646d39c77258db60ae14be1d2077302c944d2f3d991e9bf4ae5b813c1509666d",
+  "common_ancestor_grants": 10,
+  "first_request_without_discover": "a9436b4b0504f140292d0b38deae813eac40e7cff4a44789cdb8080fea523af1",
+  "arms": {
+    "i1-control": {
+      "entry": 224,
+      "request": "e1dafb4619eee2128e72fdacbd0020a5e94abf55370b7535e29ee7bf4d26815b",
+      "schema": "8df6ac3eca3fa8f7697e88ebbaab083d3055f0af45af00f6785bfc716fc9503e",
+      "output": 3988,
+      "logical": 59786,
+      "attempts": 2,
+      "denied": 0,
+      "filings": 0,
+      "methods": 0,
+      "correct": 0,
+      "supported": 0
+    },
+    "i1-clarified": {
+      "entry": 226,
+      "request": "7eadbcfa1003c0c3343ca287c8c31193225cdc2a083c9044771bd725e19397ca",
+      "schema": "68770d0127cf493db0f8248fd6f2f8ad583500f310e05144e97da2db64c5840d",
+      "output": 742,
+      "logical": 58851,
+      "attempts": 2,
+      "denied": 0,
+      "filings": 0,
+      "methods": 0,
+      "correct": 0,
+      "supported": 0
+    },
+    "i1-validator": {
+      "entry": 228,
+      "request": "e1dafb4619eee2128e72fdacbd0020a5e94abf55370b7535e29ee7bf4d26815b",
+      "schema": "8df6ac3eca3fa8f7697e88ebbaab083d3055f0af45af00f6785bfc716fc9503e",
+      "output": 2699,
+      "logical": 59791,
+      "attempts": 2,
+      "denied": 0,
+      "filings": 0,
+      "methods": 0,
+      "correct": 0,
+      "supported": 0
+    }
+  }
+}
