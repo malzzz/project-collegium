@@ -10,8 +10,8 @@ import subprocess as sp
 import time
 import traceback
 
-from panel import ROOT, DEPLOY, PROFILES, PIN, WORLDS, optional, definition
-from conduct import inspect, idle, ms, status, subject
+from panel import ROOT, DEPLOY, PROFILES, PIN, WORLDS, optional, definition, order
+from conduct import inspect, idle, ms, status, subject, run, preflight
 from controls import save, cli, require, compact, digest
 from evidence import data, initial
 
@@ -118,8 +118,35 @@ if f.exists():
     command(remote, "/usr/bin/python3 -", input=code, text=True)
 
 
-def cohort(base, n, additional):
+def missing_pair(base, key):
+    """Only a never-started second world, after an interrupted first world."""
+    first, second = order(key)
+    previous = base / "research" / f"{key}-w{first}.sqlite"
+    require(
+        json.loads((base / "controls" / (key + ".pass")).read_text())["pin"] == PIN
+        and previous.is_file(),
+        "no qualified first arm",
+    )
+    require(
+        json.loads(previous.with_suffix(".timing").read_text())["verification"]
+        == cli(previous, "verify"),
+        "first arm unclear",
+    )
+    all_rows = list(data(base, key).values())
+    require(
+        any(r["source"] == f"w{first}" and r["status"] == "lost" for r in all_rows)
+        and all(r["ended"] and r["source"] != f"w{second}" for r in all_rows)
+        and not (base / "research" / f"{key}-w{second}.sqlite").exists(),
+        "no unstarted match after recovery",
+    )
+    return second
+
+
+def cohort(base, n, additional, match=None):
     keys = [k for k, p in PROFILES.items() if p["group"] == n]
+    if match:
+        keys = [match]
+        world = missing_pair(base, match)
     if additional:
         gate = json.loads((base / "controls/gate.json").read_text())
         require(gate["allow"], "held-out panel not affordable")
@@ -132,6 +159,8 @@ def cohort(base, n, additional):
         "campaign unavailable",
     )
     label = ("held" if additional else "primary") + str(n)
+    if match:
+        label = "paired-" + match
     folder = base / "loads" / label
     folder.mkdir()
     remote = f"/Users/malzzz/collegium-c0-screen-{label}-{ms()}"
@@ -185,7 +214,17 @@ def cohort(base, n, additional):
         else:
             raise RuntimeError(f"no matching healthy model: {k}")
         print("ready", k, ms() - start, flush=True)
-        subject(base, k, additional)
+        if match:
+            second = preflight(base, k)
+            first = json.loads((base / "controls" / (k + "-preview.json")).read_text())
+            require(
+                second["opening"]["token_sha256"] == first["opening"]["token_sha256"],
+                "renderer changed on reload",
+            )
+            save(folder / (k + ".preflight"), second)
+            run(base, k, world, solo=True)
+        else:
+            subject(base, k, additional)
         return True
 
     with (folder / "transport.log").open("wb") as stderr:
@@ -280,9 +319,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "action",
-        choices=("prepare", "start", "primary1", "primary2", "gate", "held1", "held2"),
+        choices=(
+            "prepare",
+            "start",
+            "primary1",
+            "primary2",
+            "gate",
+            "held1",
+            "held2",
+            "pair",
+        ),
     )
     p.add_argument("--authorize-local-generation", action="store_true")
+    p.add_argument("--model", choices=PROFILES)
     args = p.parse_args()
     base = BASE
     require(
@@ -312,6 +361,9 @@ def main():
             ),
             flush=True,
         )
+    elif args.action == "pair":
+        require(args.model, "model required")
+        cohort(base, PROFILES[args.model]["group"], False, args.model)
     elif args.action == "gate":
         eligible(base)
     else:

@@ -140,7 +140,7 @@ def cutoff(base, key, repair=False):
     )
 
 
-def run(base, key, world=None, *, repair=False):
+def run(base, key, world=None, *, repair=False, solo=False):
     d = definition(key, world, repair=repair)
     name = d["name"]
     db = base / "research" / (name + ".sqlite")
@@ -171,6 +171,30 @@ def run(base, key, world=None, *, repair=False):
         dict(after=after, elapsed=elapsed, verification=verified),
     )
     rows = data(base, key)
+    pending = [r for r in rows.values() if r["ended"] is None]
+    if pending:
+        # A worker timeout can drop a future before settlement. Never parse a
+        # pending row as a response or release its charge. Concurrent owners
+        # have to drain before the recovery handle can take the exclusive lock.
+        require(
+            solo and len(pending) == 1 and status(base)["active"] == 1,
+            "wait for exclusive recovery",
+        )
+        lost = pending[0]
+        delay = max(0, lost["started"] + lost["deadline"] + 50 - ms())
+        require(delay <= lost["deadline"] + 50, "clock discontinuity")
+        time.sleep(delay / 1000)
+        recovery = cli(
+            base / "phase.sqlite",
+            "phase-recover",
+            "--backend",
+            key,
+            "--allow-loopback",
+            env=prepared(base, key),
+        )
+        save(base / "controls" / f"entry{lost['id']}-recovery.json", recovery)
+        require(recovery["closed"] == 1, "missing recovery")
+        rows = data(base, key)
     collect(base, key, 0, profiles=PROFILES)
     hist, metrics, grants = history(db, rows)
     for grant in grants:

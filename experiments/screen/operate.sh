@@ -9,7 +9,7 @@ base=$PWD/runs/screen
 [[ -d "$base" && ! -L "$base" && "$(stat -c %a "$base")" = 700 ]]
 case "$1" in
     prepare) exec python3 experiments/screen/operator_run.py prepare ;;
-    start|primary1|primary2|gate|held1|held2) [[ "${2-}" = --authorize-local-generation ]] ;;
+    start|primary1|primary2|pair|gate|held1|held2) [[ "${2-}" = --authorize-local-generation ]] ;;
     *) exit 2 ;;
 esac
 log="$base/$1-$(date +%s%N).log"
@@ -20,6 +20,6 @@ systemd-run --user --wait --quiet --collect --unit="collegium-screen-$1-$$" --se
     --property=StandardError=inherit --property=Restart=no --property=RuntimeMaxSec=10800 \
     /usr/bin/env -i PATH="$PATH" HOME="$HOME" SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-}" \
     COLLEGIUM_ROOT="$PWD" COLLEGIUM_BIN="$(realpath "$COLLEGIUM_BIN")" \
-    python3 -u experiments/screen/operator_run.py "$1" --authorize-local-generation || rc=$?
+    python3 -u experiments/screen/operator_run.py "$@" || rc=$?
 tail -12 "$log"
 exit "$rc"

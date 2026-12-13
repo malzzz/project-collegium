@@ -469,3 +469,17 @@ An offline Pi preview found **six different initial prompts** under supposedly m
 ### Operator lock
 
 A two-grant throwaway instrument check requires a successful probe and a second committed notebook action that copies the receipt's measured integer. One eight-token cutoff uses the same deployment. One correction, if needed, can specify the exact receipt field for the check. No check or correction alters a wheel subject. An installed per-worker alarm supplements active supervision. The operational clock starts with v4 initialization before any model load. A clean archive regression began at 9a3443d. Local raw inventory, optional solver dependencies and test output are under the new protected root.
+
+### First cohort
+
+All 18 matched openings shared one message and tool digest. A disposable Unix socket double passed a complete 19-dispatch operator rehearsal. The only new live ledger began 11:50:10 UTC on December 13 with a three-hour continuous elapsed cap. The four initial profiles had different load times but all loaded at 131,072 positions. All passed the eight-token stop, explicit history marker and exact two-grant receipt. The dedicated project returned all 200 preliminary observations, including four expected length statuses, and reported 6,490 input and 927 completion tokens. The non-generating preview reserializes tool schemas in key order. Count and audit the original Pi wire per grant, including its original order. The preview is only a blinding and compatibility check.
+
+### Timeout at entry 20 and continuity rule
+
+The first Inkling world required 1,884 input positions. Entry 20 hit the 235-second worker timeout during generation after about 124 seconds of prefill. Slot 463 logged cancellation, release and no truncation. The original counters changed by 1,884 fresh and 744 generated positions. The broker has no complete SSE or usage report. Retain the full 4,096 output and 240,000 ms charge. The second local preparation was blocked by the unsettled reservation. No second dispatch occurred. The owner ended with zero successful turns. The operator then tried to validate an unfinished metrics field and raised TypeError. This secondary failure does not explain the original timeout.
+
+Keep one clock, one journal and the original endpoint controls. Recover only after expiry with the exclusive handle and verified idle service. Save the effective rendering while the server is present. A separately guarded pair operation permits only an unstarted second world after a settled loss and a verified first institution. It rechecks the profile, fresh opening and prior clearance. It never retries a terminated study. Allow only the original per-request deadline. Record reload overhead and classify missing research outcomes separately. Do not reuse the control sample or relax quotas. The optional matched third world no longer qualifies.
+
+### Independent analysis decisions
+
+The earlier narrow printed-vector rule missed a Swift program that printed an operation, a vector and a trailing permutation check. Extend the exploratory text detector for labelled eight-number lists and keep unlabelled literal occurrences separate. Check scripts, typed claims, denials and private writings separately. Earlier printed projections and official scores are unchanged. A computed comparison and a measurement from the same grant are not prospective evidence under the locked rule.
