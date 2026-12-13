@@ -43,6 +43,7 @@ print("Matched",source.name)
 ' "$D/$expected.json"
 }
 compare_collegium_record physical physical
+compare_collegium_record precision precision
 compare_collegium_record cases cases --reproduce
 compare_collegium_record restored-reasoning reasoning_case verify
 compare_collegium_record interface-journal interface verify --case i1
@@ -52,6 +53,7 @@ compare_collegium_record extra-cap cap_probe verify
 compare_collegium_record difficulty difficulty verify
 compare_collegium_record scope-cases scope_cases --reproduce
 compare_collegium_record s1-checks followthrough --reproduce
+compare_collegium_record s2-checks s2_case --reproduce
 compare_collegium_record operating operating
 compare_collegium_record history continuity
 if [[ -f "$D/recall.json" || -f "$R/private/recall-m2.json" ]]; then

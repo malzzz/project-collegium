@@ -152,3 +152,13 @@ For a full private check give that command the absolute path to the original sea
 The [M4 diagnostic](../../experiments/iic0/recurrence.py) accepts a series root followed by `diagnose --reproduce` for an offline reproduction of the historical computations. It also supports `prepare` and `verify` for the conditional R3 continuation. The authorized operator uses a new branch, the reserve stage and at most three successful opportunities under the same subject build. A historical error may return an unordered set in a different display order. Keep the exact replay check and the membership check separate.
 
 The K readouts use [source_probe.py](../../experiments/iic0/source_probe.py). On a new authorized series, `prepare --authorize-render` compares cold controls and omitted lines with the private, idle renderer. Then one `probe --arm NAME --authorize-local-generation` per authorized readout, following the recorded order. Collect each render before continuing. Only `verify` is needed for offline analysis of completed probes. It verifies the actual direct ledger requests against the independently rebuilt views, checks every token vector and inspects proposed syntax. It cannot submit effects or execute proposed scripts. No archived receipt or research database is edited. Neither compact source hash nor a similar substring alone establishes copying or causal influence.
+
+### Service counter precision
+
+For fresh live evidence only, in addition to the closure extracts, capture the actual integer engine task summaries. Run this [numeric filter](../../deploy/mac/slot_counts.py) on the remote host in each private process directory. For example, at the final idle replica boundary use the following command with a new output destination.
+
+```sh
+ssh malzzz@macpro 'cd ~/collegium-c0-mac && python3 - mac0 mac1 mac2 mac3' <deploy/mac/slot_counts.py >"$R/private/mac-slots.json"
+```
+
+The corresponding deep capture uses the split process directory and the single name deep. Keep both sets local. The [counter audit](../../experiments/iic0/precision.py) takes the private series root and no endpoint arguments. It matches each task's integer summary to its placement, opening count, usage and release. It separately checks the displayed aggregate counters at the operator boundaries, including rounding. Three unreported attempts are accounted using isolated pre-rounding differences for diagnosis only.

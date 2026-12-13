@@ -9,6 +9,7 @@ from test_cli import ROOT
 
 sys.path.insert(0, str(ROOT / "experiments/iic0"))
 from closures import align
+from precision import FIELDS, display, residual
 
 module = importlib.util.spec_from_file_location(
     "mac_log", ROOT / "deploy/mac/reasoning.py"
@@ -16,8 +17,39 @@ module = importlib.util.spec_from_file_location(
 mac_log = importlib.util.module_from_spec(module)
 module.loader.exec_module(mac_log)
 
+slot_spec = importlib.util.spec_from_file_location(
+    "slots", ROOT / "deploy/mac/slot_counts.py"
+)
+slots = importlib.util.module_from_spec(slot_spec)
+slot_spec.loader.exec_module(slots)
+
 
 class Markers(unittest.TestCase):
+    def test_integer_slot_reports_are_isolated(self):
+        head = "123.14.22.456 I slot print_timing: id  0 | task 1234 | "
+        log = [
+            head + "prompt eval time =  4.25 ms / 125 tokens (more)",
+            "unrelated private contents",
+            head + "  eval time = 6.26 ms / 4 tokens",
+            head + "  total time = 10.51 ms / 129 tokens",
+        ]
+        self.assertEqual(
+            slots.extract(log), {"1234": dict(fresh=125, output=4, sum=129)}
+        )
+        with self.assertRaises(ValueError):
+            slots.extract(log + log)
+
+    def test_display_rounding_not_used_to_invent_usage(self):
+        self.assertEqual(display(859432), 859432)
+        self.assertEqual(display(1234567), 1234570)
+        self.assertEqual(display(11284581), 11284600)
+        start = dict.fromkeys(FIELDS.values(), 400)
+        end = dict.fromkeys(FIELDS.values(), 410)
+        self.assertEqual(residual(start, end, dict(fresh=9))["fresh"], 1)
+        for val in (11284600, 410.1, 399):
+            with self.assertRaises(ValueError):
+                residual(start, dict(end, prompt_tokens_total=val), {})
+
     def test_qualified_single_slot_and_unknowns(self):
         prefix = "14.02.030.000 I "
         log = [
