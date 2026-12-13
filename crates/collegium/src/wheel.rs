@@ -30,7 +30,7 @@ impl Wheel {
         let sel = usize::from_str_radix(&h[..2], 16).unwrap() % 16;
         let base = if sel >= 8 { b"00011101" } else { b"00010111" };
         let ring = std::array::from_fn(|i| base[(sel + i) % 8] - b'0');
-        let maps = [b'A', b'B'].map(|op| {
+        let maps = (*b"AB").map(|op| {
             let mut states: [usize; 8] = std::array::from_fn(|s| s);
             states.sort_by_cached_key(|s| hash(format!("{key}:{}:{s}", op as char)));
             states
