@@ -83,3 +83,7 @@ The direct series used 54 requests. The three eight-token limits each returned l
 | Conservative total | 1,217,975 | 19,999 |
 
 Direct active time was 2,621.847 s and cumulative charged request occupancy was 5,268.669 s. Incomplete responses are not interpreted as complete exposures. The [first live receipt](data/phase-iic0/direct-receipt.json) shows the isolated tracing project returned all 54 generations. The later research interruption is a separate case.
+
+### Completion defaults and explicit requests
+
+The installed Mac source uses the command line's 4,096 predictions as a default. In tools/server/server-schema.cpp lines 46–50 and 494–500, max_tokens is a request alias for n_predict. In server-context.cpp at line 2343, the slot takes the supplied request value when present. The inspected file SHA-256 digests are a142e3ee190802f8afccf020185d8126a2c1c349fed4edd208e2618a9eb00c99 and 5cabbb8bc90a422a4d2ec57529ddcc001a7421dd1403534dd1388857ed12abc5 respectively. The paired E2 treatment requested 8,192 at the wire. That sample finished at 2,540. It did not demonstrate a successful generation longer than 4,096. The grant limit also cannot prevent a lower-level service bug from consuming excess resources before the broker sees a response.
