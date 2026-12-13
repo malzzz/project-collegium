@@ -270,7 +270,9 @@ def series(base, archive=None, final=False, reproduce=False):
         analysis = evaluate(path, rows)
         summary = analysis["summary"]
         out["periods"].extend(intervals(name, analysis))
-        out["executions"].extend(outputs.records(name, raw, state))
+        programs = outputs.records(name, raw, state)
+        out["executions"].extend(programs)
+        out["forecasts"].extend(outputs.forecasts(name, raw, state, programs))
         out["submissions"].extend(submission.diagnose(name, raw, state, rows, analysis))
         for label, data in social.analyze(name, raw, state, analysis).items():
             out[label].extend(data)

@@ -12,6 +12,7 @@ from test_iic0_provider import C0
 sys.path.insert(0, str(ROOT / "experiments/iic0"))
 sys.path.insert(0, str(ROOT / "experiments/iib"))
 import diagnostics
+import outputs
 import submission
 from controls import compact
 from q6_report import read_provider
@@ -121,6 +122,50 @@ class Protocol(unittest.TestCase):
 
 
 class Scoring(C0):
+    @patch.dict("os.environ", COLLEGIUM_BIN=str(BIN))
+    def test_forecasts_and_results_are_separate_events(self):
+        from hidden_wheel import trace
+
+        self.setup_c0(turns=2)
+        self.config.update(evaluation="wheel-8-v1", seed=811)
+        self.config["study"].update(
+            stage="calibration",
+            blind_balances=True,
+            calibration=dict(
+                backend="mac", workers={"x": 0}, social="C1", scaffold="none"
+            ),
+        )
+        self.config["profiles"]["lab"]["tools"] = ["trajectory", "compute"]
+        self.create()
+
+        def answer(actor, n, body):
+            if n == 1:
+                values = trace(diagnostics.truth(811), "AB")
+                bad = str(1 - int(values[0])) + trace(diagnostics.truth(811), "TA")[1:]
+                script = f"print('AB {values}'); print('TA {bad}'); print('T 00'); print('BA 000'); print('AB {values}')"
+                return sse(
+                    [("trajectory", dict(word="T")), ("compute", dict(script=script))]
+                )
+            return sse(
+                [("trajectory", dict(word="AB")), ("trajectory", dict(word="TA"))]
+            )
+
+        self.reply = answer
+        self.execute()
+        h = diagnostics.events(self.db)
+        w = self.call("inspect", "state")
+        records = outputs.records("case", h, w)
+        result = outputs.forecasts("case", h, w, records)
+        self.assertEqual([r["line"] for r in result], [1, 2, 4, 5])
+        self.assertEqual(result[-1]["trial"], result[0]["trial"])
+        self.assertTrue(result[-1]["prior_forecast"])
+        self.assertFalse(result[-1]["differs_from_earlier"])
+        self.assertTrue(result[0]["exact"])
+        self.assertFalse(result[1]["exact"] or result[2]["tested"])
+        self.assertEqual(result[0]["received"], result[0]["measured"])
+        self.assertLess(result[0]["entry"], result[0]["measured"])
+        self.assertFalse(w["claims"])
+
     @patch.dict("os.environ", COLLEGIUM_BIN=str(BIN))
     def test_denial_error_and_later_correction(self):
         self.setup_c0(turns=6)

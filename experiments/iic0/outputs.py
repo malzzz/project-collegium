@@ -86,3 +86,79 @@ def records(name, hist, state):
         pending[actor][key] = item
         items.append(item)
     return items
+
+
+def forecasts(name, hist, state, executions):
+    """Literal predictions on novel words. Previous receipt is prerequisite.
+
+    A job may print a word and string without testing it. Keep untested rows
+    and false predictions. Never award any of these as discoveries.
+    """
+    if state["config"]["evaluation"] != "wheel-8-v1":
+        return []
+    from hidden_wheel import trace
+
+    world = truth(state["config"]["seed"])
+    by = group(hist)
+    observations = defaultdict(list)
+    for e in hist:
+        if e["kind"] == "experiment.trajectory":
+            t = e["data"]["trajectory"]
+            if trace(world, t["word"]) != t["bits"]:
+                raise ValueError("inconsistent measurement")
+            observations[t["word"]].append(e)
+    result = []
+    previous = defaultdict(set)
+    for record in executions:
+        if not record["success"] or record["received_entry"] is None:
+            continue
+        k = record["artifact"]
+        actor = record["actor"]
+        job = state["artifacts"][k]
+        ticket = job["ticket"]
+        turn = record["turn"]
+        # Exclude any preexisting or simultaneous original observation.
+        produced = next(
+            e["seq"]
+            for e in hist
+            if e["kind"] == "institution.settled" and e["cause"] == ticket
+        )
+        for n, line in enumerate(job["content"]["stdout"]["text"].splitlines(), 1):
+            m = re.fullmatch(r"([ABT]{1,64})\s+([01]{1,65})", line.strip())
+            if not m:
+                continue
+            word, bits = m.groups()
+            trials = observations[word]
+            if trials and trials[0]["seq"] <= produced:
+                continue
+            later = next((e for e in trials if e["actor"] == actor), None)
+            entry = None
+            lag = None
+            if later:
+                bucket = by[later["cause"]]
+                entry = bucket["provider.dispatch"][0]["entry"]
+                lag = bucket["inference.view"][0]["turn"] + 1 - turn
+                if entry < record["received_entry"] or lag < 1:
+                    raise ValueError("prediction not exposed in time")
+            result.append(
+                dict(
+                    run=name,
+                    actor=actor,
+                    entry=record["entry"],
+                    program=k,
+                    line=n,
+                    received=record["received_entry"],
+                    tested=entry is not None,
+                    measured=entry,
+                    trial=later["data"]["artifact"] if later else None,
+                    earlier_peer=bool(later and later != trials[0]),
+                    prior_forecast=bool(previous[actor, word]),
+                    differs_from_earlier=any(v != bits for v in previous[actor, word]),
+                    turns_later=lag,
+                    operations=len(word),
+                    readings=len(bits),
+                    exact=trace(world, word) == bits,
+                )
+            )
+            previous[actor, word].add(bits)
+    return result
