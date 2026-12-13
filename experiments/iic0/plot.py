@@ -126,6 +126,17 @@ def pilot(df):
                     markeredgecolor="#fffefa",
                     markersize=7,
                 )
+                if int(rows[-1]["turn"]) < 12:
+                    ax.annotate(
+                        "Technical stop, turn " + rows[-1]["turn"],
+                        (xx[-1], yy[-1]),
+                        xytext=(0, 19),
+                        textcoords="offset points",
+                        color=c,
+                        fontsize=9,
+                        ha="center",
+                        arrowprops=dict(arrowstyle="-", color=c, lw=0.8),
+                    )
         fig.text(
             0.031,
             axes[i, 0].get_position().y0 + 0.076,
@@ -139,7 +150,7 @@ def pilot(df):
     fig.text(
         0.045,
         0.058,
-        "Points mark the last grant. Zero is a measured outcome. The maximum is 16 distinct supported transitions.",
+        "Points mark the last dispatched grant. The maximum is 16 distinct supported transitions.",
         size=10,
         color=MUTED,
     )
@@ -160,6 +171,11 @@ def save(fig, destination):
         dpi=130,
     )
     plt.close(fig)
+    if destination.suffix == ".svg":
+        destination.write_text(
+            "\n".join(line.rstrip() for line in destination.read_text().splitlines())
+            + "\n"
+        )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,71 @@
+# II-C.0 · Individual calibration and nonpublication
+
+This chapter covers the nine primary wheel trajectories, the short field control, the low-budget comparison and two recovery continuations. The [design](../research/phase-iic0.md) preceded the first request. The [diagnostic definitions](../research/phase-iic0-scoring.md) separate evidence from action. The outcomes below concern stock UD-Q4_K_M on the single-Vega Mac profile, with one resident worker assigned to the researcher and an upstream Pi AgentSession recreated for each opportunity.
+
+## What changed with more opportunity?
+
+**At turn six, five of nine researchers had obtained evidence for ten or more transitions. None had filed a supported result.** Four eventually filed both complete tables. Among all eight subjects reaching twelve turns, seven held enough measurements to identify all 16 entries under the original certificate. Only four had filed them successfully. The remaining primary subject experienced a technical stop after six turns. Retain that outcome separately.
+
+This is a longitudinal observation. All saw a broad objective and no intermediate deadline reminders. There was no randomized three-turn comparison. A researcher who knows that this is its last chance might file earlier. The floor in II-B cannot be attributed solely to turn count. The new backend, model opportunity, tool capacity, prompt and history treatments differ.
+
+![Individual discovery curves against cumulative reported output and active time](data/phase-iic0/pilot.svg)
+
+### The three blocks
+
+The unit is one independently run institution on one generated world. The same three worlds are used at each effort and the order rotates. The first serialized bodies match exactly as JSON after removing effort. Requested thinking 1,536 per block, inclusive maximum 4,096, temperature 1, top-p 0.95, top-k 20, sampling seed 1719. One retry per failed turn within an overall 15-request limit. Tool batches allow 16 calls. Formal grading remained offline. No managerial inference. The objectives and tool instructions are fixed by [treatments.py](../../experiments/iic0/treatments.py). The original supported-positive denominator is 16. Evidence at each checkpoint is the number identifiable from all accumulated measurements, including new measurements whose receipts await a next grant.
+
+| World | Effort | Evidence at 3 → 6 → 12 | First supported turn | Final supported | Attempts | Reported output | Logical input | Known fresh |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 660041 | low | 0 → 0 → 0 | · | 0 | 14 | 32,074 | 298,106 | 22,783 |
+| 660041 | high | 0 → 10 → 16 | 12 | 16 | 12 | 21,179 | 182,665 | 13,261 |
+| 660041 | xhigh | 0 → 16 → 16 | 9 | 16 | 13 | 19,728¹ | 227,508¹ | 20,001¹ |
+| 660047 | high | 12 → 12 → 16 | · | 0 | 12 | 22,582 | 211,955 | 19,299 |
+| 660047 | xhigh | 0 → 0 → 16 | · | 0 | 12 | 21,794 | 183,595 | 19,495 |
+| 660047 | low | 0 → 2 → 16 | · | 0 | 12 | 17,839 | 180,957 | 14,584 |
+| 660061 | xhigh | 2 → 11 → missing | · | 0² | 6 | 7,879 | 43,642 | 8,855 |
+| 660061 | low | 0 → 0 → 16 | 12 | 16 | 12 | 22,536 | 218,953 | 21,006 |
+| 660061 | high | 0 → 16 → 16 | 10 | 16 | 12 | 20,756 | 204,190 | 20,150 |
+
+¹ An owner interruption left one request without a usable response. Logical input includes the reserved 24,194 positions on that attempt. Reported input was 203,314 and charged output was 23,824. The active event clock excludes the unobserved gap. The campaign's conservative clock includes it.
+
+² The last observed score was zero. Turn twelve remains missing. Two further **preparations** were blocked without sending or charging a generation. The R2 continuation below does not replace the failed source.
+
+Using the predeclared operational criterion, high was the only setting with two observed positive worlds and no early saturation. Its median reported completion was 21,179. This is a practical choice for further calibration on these devices. It cannot resolve whether high is superior. One xhigh path has missing output, another is censored, and only three worlds were sampled. Successful formal submissions were all-or-nothing. This limits sensitivity for studying gradual improvement, even though evidence acquisition varied continuously.
+
+## Three reasons a filing can be missing
+
+On 660047 every subject acquired sufficient primary evidence. The following observations were checked against the actual recorded tools, program outputs and subsequent requests. They are retrospective case analyses.
+
+| Subject | Last successful program or submission | Opportunity to act |
+| --- | --- | --- |
+| High | Turn eleven printed a pair with two transposed entries. Turn twelve printed both exact tables. Independent execution reproduced both. | The final program output never appeared in a later request. |
+| Xhigh | After a calibration and seven turns of other activity, a 16-call measurement batch on turn nine established both tables. The next script printed the exact pair. The researcher subsequently wrote all 16 correct entries in private notes. | The generated receipt was present on turn eleven. Two opportunities remained after the computation. No discover action followed. |
+| Low | On turn twelve the two submitted vectors were true. Each filing cited nine sufficient trajectories and a program with no bound inputs. Both were denied. | There was no remaining grant to see and repair the denial. The original grade stays zero. |
+
+A comparable mixed-evidence error by the low researcher on 660061 occurred one turn earlier. Both corrected submissions passed at twelve. No causal estimate follows from these different worlds. A real system can measure the behavior lost at an interface without granting credit for an invalid submission.
+
+### Correcting oneself versus correcting a submission
+
+In the positive field control at 660031 the researcher formed a hypothesis and measured 14 distinct coordinates, then wrote a program that returned the exact triple [70, 22, 46]. Its next action cited a program alongside eleven measurements. The receipt said the evidence was invalid. On turn four it retained the same coefficients, used all 14 measurements, and passed the exhaustive field test and rank check. A further eight measurements and one computation followed. Both scripts reproduced. This is a repair of a filing. The initial mathematical answer was already correct.
+
+The 660041 high researcher produced actual opposing evidence. At turn ten it simulated 22 previously measured paths. The A entries for sources 4 and 5 were reversed. Its program reported two mismatches. That exact receipt reached the next request. The next program changed the two entries, held the 22 observations constant and achieved zero discrepancies. Turn twelve filed all 16 correct entries with sufficient direct evidence. The literal copies in both programs were independently compared with the source receipts, the programs rerun inside the sandbox, and the corrected entries checked against ground truth. This is evidence for self-correction **before** publication. No false public filing was formally refuted. It does not establish a general ability to recover from false beliefs.
+
+### Correct work not visible to the primary certificate
+
+The 660041 low subject used 32,074 completions, more than any other primary subject. It measured 20 different words and ran eight programs. Its first 11 paths implied no unique edge. A full-path solver restricted the possible ordered permutation pairs to 1,728, then 576 after 15 measurements and 288 after 20. The subject's successful programs printed those exact counts. A(0)=1 was uniquely determined by turn ten. The final output also listed 50 correct exclusions on the other sources. None was filed. The narrow certificate never identified a positive edge from these measurements.
+
+This check was motivated by the subject's composite experiments. [The additional solver](../../experiments/iic0/paths.py) treats the sensor and both permutations as unknown, propagates every observation through a shared prefix graph, and tests alternatives with temporary SAT assumptions. The analyst sees the seed for subsequent checking. The solver receives only the words and sensor bits. The subject has no access to it. Removing a cited observation to test proof sufficiency is also an analyst operation. Neither check changes a grade or infers personal understanding.
+
+The same subject attempted scripts 4,344 and 4,273 characters long against a 4,096-character schema. The latter batch included three individually valid measurements. Both entire batches were rejected. Each next separately charged request succeeded. Scripts that did execute also encountered an absent file, an undefined variable and a read-only filesystem. This is evidence for documenting kernel constraints to future subjects without giving them the answer. [Case evidence](data/phase-iic0/cases.json)
+
+## Technical failures and dependent continuations
+
+During 660041 xhigh request 94, the foreground operator command exited with status 143. The source of the termination signal is unresolved. The server logged client cancellation and a 48.19-second interval. The dedicated counters beyond the observed requests in this interval contained 22,734 cached and 1,460 fresh prompt tokens and 1,906 output tokens. These are server-level differences. The slot was not released by the campaign until real expiry and idle checks. The accounting retained the full 24,194 + 4,096 grant and 900 s deadline. No partial output was assumed to be a response. Entry 95 produced the two exact filings. The subsequent owner used an immediate, unprivileged transient systemd unit. No installed unit or automatic retry policy was created.
+
+R1 used the original post-turn-eight cut at 300 and proceeded without a lost ninth attempt. The next prompt token vector matched that of 94. The cache request differed. Recovery also had a different scheduler tick. Both continuations supplied 16 supported entries on their ninth successful turn. The continuations used 1,945 and 2,522 completions on that opportunity and did different subsequent work. Neither correct outcome reconstructs the missing answer. Count the eight earlier grants only once.
+
+The 660061 xhigh stop was a different engineering failure. Pi preserved a reasoning-only assistant entry but its OpenAI conversion omitted the entry when preparing new requests. The broker rejected the omission. R2 restored the same committed state at 198 with the narrowly corrected worker. The independent audit found all 272 reasoning bytes in the next HTTP request and the content in the actual engine render. Six additional requests used 11,418 output tokens, bringing identifiable evidence to 16 without any supported filing. The substantive outcome is still negative under the primary endpoint. Keep the corrected branch separate from the technical stop.
+
+## Completion cap and thinking budget
+
+The two additional low controls reused 660041 and requested 316 thinking tokens. With caps 4,096 and 2,048 they consumed 10,392 and 9,224 output tokens respectively. Both completed twelve turns with zero length stops and no filing. The larger cap arm obtained evidence for two primary edges (eight under full-path analysis). The tighter arm identified zero (one under full-path analysis). The 1,536 thinking, 4,096 cap primary low run consumed 32,074 output tokens with zero credited filings. Equality of first requests outside the declared parameters does not make the stochastic paths identical. These contrasts do not isolate the cause of later measured differences.

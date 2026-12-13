@@ -26,6 +26,7 @@ from reconstruct import check_history, templates
 sys.path.append(str(ROOT / "scripts/otel"))
 import outputs
 import projection
+import social
 import tool_audit
 from analysis import reconstruct
 from verify_series import hash_chain
@@ -265,6 +266,8 @@ def series(base, archive=None, final=False, reproduce=False):
         analysis = evaluate(path, rows)
         summary = analysis["summary"]
         out["executions"].extend(outputs.records(name, raw, state))
+        for label, data in social.analyze(name, raw, state, analysis).items():
+            out[label].extend(data)
         for label, data in linkage(name, raw, state, analysis).items():
             out[label].extend(data)
         metrics, graph = reconstruct(path)

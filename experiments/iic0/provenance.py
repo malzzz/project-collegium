@@ -105,6 +105,12 @@ def linkage(name, hist, state, analysis):
             if not receipt["new"]:
                 continue
             essential = critical(record, values)
+            own_values = [
+                v for k, v in values.items() if when[k]["actor"] == receipt["actor"]
+            ]
+            requires_peer = len(own_values) < len(values) and not forced(
+                record, own_values
+            )
             own = [k for k in essential if when[k]["actor"] == receipt["actor"]]
             actors = {when[k]["actor"] for k in essential}
             ages = [receipt["turn"] - when[k]["turn"] for k in own]
@@ -122,6 +128,7 @@ def linkage(name, hist, state, analysis):
                     critical=len(essential),
                     max_own_age=max(ages, default=None),
                     peer_critical=len(essential) - len(own),
+                    peer_set_required=requires_peer,
                     mixed_authorship=len(actors) > 1,
                     earlier_exclusion=bool(prior_neg.intersection(essential)),
                     earlier_false=bool(prior_wrong.intersection(essential)),
