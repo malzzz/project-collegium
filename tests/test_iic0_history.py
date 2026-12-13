@@ -2,10 +2,15 @@
 
 import json
 import sqlite3
+import sys
 from contextlib import closing
 
 from iib_fixture import note, sse, state
+from test_cli import ROOT
 from test_iic0_provider import C0
+
+sys.path.insert(0, str(ROOT / "experiments/iic0"))
+from continuity import compare_openings
 
 
 class History(C0):
@@ -181,6 +186,7 @@ class History(C0):
             self.execute("--rounds", "10")["turns"], 10, self.events("attempt.failed")
         )
         initial = self.events()
+        before = {}
         for mode, n in [
             ("M0", 10),
             ("M1", 3),
@@ -200,7 +206,8 @@ class History(C0):
             )
             self.assertFalse(self.raw[-2][1]["cache_prompt"])
             self.assertTrue(self.raw[-1][1]["cache_prompt"])
-            old = self.raw[-2][1]["messages"]
+            before[mode] = self.raw[-2][1]
+            old = before[mode]["messages"]
             self.assertEqual(sum(m["role"] == "assistant" for m in old), n)
             self.assertIn("permitted-observation", str(self.raw[-1][1]))
             self.assertEqual(
@@ -218,6 +225,9 @@ class History(C0):
                 len(self.events("tool.denied", db=child)), int(mode == "M5")
             )
         self.assertEqual(self.status()["observed"][0], 22)
+        self.assertEqual(len(compare_openings(before, 10, 1)), 64)
+        with self.assertRaises(ValueError):
+            compare_openings(dict(before, M2=before["M1"]), 10, 1)
 
     def test_history_keeps_large_multilingual_receipts_and_reasoning(self):
         self.setup_research(turns=6)
