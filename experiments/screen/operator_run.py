@@ -63,6 +63,30 @@ def command(remote, script, **opts):
     )
 
 
+def verified_turns(db):
+    """Require a verified quiescent endpoint even when the operator was interrupted."""
+    if not db.exists():
+        return None
+    record = cli(db, "verify")
+    summary = record["summary"]
+    require(
+        not summary["pending"]
+        and summary["status"] not in ("running", "suspended", "created"),
+        "not a terminal arm",
+    )
+    audit = db.with_suffix(".audit")
+    if not audit.exists():
+        # Keep the endpoint in the record. Missing disclosure or receipt
+        # verification must still block promotion to an optional world.
+        return summary["turns"] if summary["turns"] < 16 else None
+    saved = json.loads(audit.read_text())
+    require(
+        saved["head"] == record["hash"] and saved["turns"] == summary["turns"],
+        "endpoint summary drift",
+    )
+    return summary["turns"]
+
+
 def eligible(base):
     used = {}
     done = {}
@@ -82,9 +106,7 @@ def eligible(base):
                 ),
             )
             for w in WORLDS[:2]:
-                f = base / "research" / f"{k}-w{w}.audit"
-                if f.exists():
-                    done[k, w] = json.loads(f.read_text())["turns"]
+                done[k, w] = verified_turns(base / "research" / f"{k}-w{w}.sqlite")
     s = status(base)
     decision = dict(
         allow=optional(s, used, done),

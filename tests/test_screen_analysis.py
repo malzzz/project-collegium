@@ -10,7 +10,7 @@ from test_cli import ROOT
 sys.path.insert(0, str(ROOT / "experiments/screen"))
 import account
 from panel import PIN, PROFILES
-from operator_run import missing_pair
+from operator_run import missing_pair, verified_turns
 from controls import save
 from score import tagged, landmarks
 from release import contrasts
@@ -148,3 +148,21 @@ class PanelAnalysis(unittest.TestCase):
             (root / "research/inkling-w660041.sqlite").touch()
             with self.assertRaises(ValueError):
                 missing_pair(root, "inkling")
+
+    @patch("operator_run.cli")
+    def test_missing_operator_summary_keeps_censoring_explicit(self, verify):
+        with tempfile.TemporaryDirectory() as d:
+            db = Path(d) / "case.sqlite"
+            self.assertIsNone(verified_turns(db))
+            db.touch()
+            verify.return_value = dict(
+                hash="h", summary=dict(pending=0, status="series_limit", turns=0)
+            )
+            self.assertEqual(verified_turns(db), 0)
+            verify.return_value["summary"].update(turns=16, status="limit")
+            self.assertIsNone(verified_turns(db))
+            save(db.with_suffix(".audit"), dict(head="h", turns=16))
+            self.assertEqual(verified_turns(db), 16)
+            verify.return_value["hash"] = "drift"
+            with self.assertRaises(ValueError):
+                verified_turns(db)

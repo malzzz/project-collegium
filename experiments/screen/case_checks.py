@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from panel import WORLDS
 from controls import require, cli
+from continuity import states
 from diagnostics import events, group
 from paths import Circuit, pair_count, examine
 from witness import truth, trace, support
@@ -369,6 +370,41 @@ def post_check(base):
     )
 
 
+def retrievals(base):
+    """Exact availability of a later retrieved trajectory before the tool call."""
+    results = []
+    for path in sorted((base / "research").glob("*-w*.sqlite")):
+        h = events(path)
+        by = group(h)
+        seen = set()
+        for e in h:
+            if e["kind"] != "artifact.retrieved":
+                continue
+            dispatch = by[e["cause"]]["provider.dispatch"][0]
+            d = e["data"]
+            copies = [
+                s["turn"]
+                for _, s in states(json.loads(dispatch["body"])["messages"])
+                for item in s["receipts"]
+                if item["ok"]
+                and item["tool"] == "trajectory"
+                and item["result"]["artifact"] == d["id"]
+                and item["result"]["trajectory"] == d["content"]
+            ]
+            results.append(
+                dict(
+                    run=path.stem,
+                    entry=dispatch["entry"],
+                    seq=e["seq"],
+                    artifact=d["id"],
+                    prior_retrieval=d["id"] in seen,
+                    prior_measurement_in_context=bool(copies),
+                )
+            )
+            seen.add(d["id"])
+    return results
+
+
 def assess(base):
     return dict(
         post_check=post_check(base),
@@ -377,6 +413,7 @@ def assess(base):
         simultaneous=simultaneous(base),
         citations=citations(base),
         denials=rejected_vectors(base),
+        retrievals=retrievals(base),
     )
 
 
