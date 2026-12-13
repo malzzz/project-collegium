@@ -120,6 +120,100 @@ def fresh(folder, series, png):
     save(fig, folder, "fresh", png)
 
 
+def expenditure(folder, series, png):
+    """Disjoint pieces of the same inclusive bill on the two fresh worlds."""
+    fig, ax = plt.subplots(figsize=(11.8, 5.5))
+    fig.subplots_adjust(left=0.168, right=0.89, top=0.714, bottom=0.205)
+    fig.text(
+        0.04,
+        0.93,
+        "COLLEGIUM   /   II-C.0-E.2      •      FRESH INVESTIGATIONS",
+        weight="bold",
+        color=TEAL,
+    )
+    fig.text(0.04, 0.837, "Where the completion tokens went", weight="bold", size=20)
+    blocks = [
+        ("#244a6c", "Through sufficient evidence"),
+        ("#147968", "From evidence to filing"),
+        ("#efd9ad", "After filing"),
+    ]
+    fig.legend(
+        handles=[Line2D([], [], color=c, lw=10, label=s) for c, s in blocks],
+        loc="center left",
+        bbox_to_anchor=(0.04, 0.77),
+        frameon=False,
+        ncol=3,
+        fontsize=10,
+    )
+    order = ["A0", "A1", "A3", "A2"]
+    for j, stage in enumerate(order):
+        rows = series[stage]
+        sufficient = next(int(r["output"]) for r in rows if int(r["acquired"]) == 16)
+        complete = next(int(r["output"]) for r in rows if int(r["supported"]) == 16)
+        total = int(rows[-1]["output"])
+        y = 3 - j
+        label = (
+            ("A" if j < 2 else "B") + "   /   " + ("Stock" if j % 2 == 0 else "Swift")
+        )
+        ax.text(
+            -0.024,
+            y,
+            label,
+            va="center",
+            ha="right",
+            transform=ax.get_yaxis_transform(),
+            weight="bold",
+            size=11,
+        )
+        for pos, (a, b) in enumerate(
+            ((0, sufficient), (sufficient, complete), (complete, total))
+        ):
+            ax.barh(y, b - a, left=a, color=blocks[pos][0], height=0.56)
+            if b - a > 1900:
+                ax.text(
+                    (a + b) / 2,
+                    y,
+                    f"{b - a:,}",
+                    va="center",
+                    ha="center",
+                    size=10,
+                    weight="bold",
+                    color=INK if pos == 2 else "white",
+                )
+            else:
+                ax.text(
+                    (a + b) / 2,
+                    y + 0.31,
+                    f"{b - a:,}",
+                    va="bottom",
+                    ha="center",
+                    size=9,
+                    color=INK,
+                )
+        ax.text(total + 340, y, f"{total:,}", weight="bold", va="center", size=11)
+    ax.set_xlim(0, 30000)
+    ax.set_ylim(-0.65, 3.58)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#e2e7e5")
+    ax.axhline(1.5, lw=1, color="#d7dfde")
+    ax.xaxis.set_major_formatter("{x:,.0f}")
+    ax.set_xlabel(
+        "Completion tokens across 16 successful opportunities",
+        labelpad=10,
+        weight="bold",
+    )
+    fig.text(
+        0.04,
+        0.044,
+        "All four filed 16 supported transitions. The endpoint includes exploratory checks, record keeping and repeated responses.",
+        color=MUTED,
+        size=10,
+    )
+    save(fig, folder, "expenditure", png)
+
+
 def historical(folder, series, png):
     fig, ax = plt.subplots(figsize=(11.8, 5.9))
     fig.subplots_adjust(left=0.23, right=0.78, top=0.755, bottom=0.184)
@@ -237,5 +331,6 @@ if __name__ == "__main__":
         for r in csv.DictReader(f):
             series[r["stage"]].append(r)
     fresh(args.folder, series, args.png)
+    expenditure(args.folder, series, args.png)
     if series.get("H0"):
         historical(args.folder, series, args.png)

@@ -1,6 +1,7 @@
 """Content-free release from a sealed II-C.0-E.2 run. No network or model calls."""
 
 import argparse
+import csv
 from collections import Counter, defaultdict
 import json
 import os
@@ -232,6 +233,72 @@ def deployment(base):
     return summary, inventory
 
 
+def operational(ledger, native, tables):
+    """Read old public hashes only. Never import earlier responses into a run."""
+    root = (
+        Path(__file__).resolve().parents[2] / "docs/qualification/data/inkling-budget"
+    )
+    samples = {n["entry"]: n for n in read(root / "native.json")}
+    with (root / "attempts.csv").open() as f:
+        archived = {int(x["entry"]): x for x in csv.DictReader(f)}
+    with (root / "computations.csv").open() as f:
+        previous = list(csv.DictReader(f))
+    for stage, old in (("H0", 29), ("H2", 33)):
+        first = next((i for i, r in ledger.items() if r["source"] == stage), None)
+        if first is None:
+            continue
+        row = ledger[first]
+        require(
+            row["digest"] == archived[old]["request_sha256"],
+            "prior stock wire mismatch",
+        )
+        tables["prior_openings"].append(
+            dict(
+                stage=stage,
+                entry=first,
+                old_arm=archived[old]["arm"],
+                old_entry=old,
+                identical_request=True,
+                old_output=archived[old]["output"],
+                new_output=row["completion"],
+                same_sample_ids=native[first].get("sample_sha256")
+                == samples[old]["sample_sha256"],
+            )
+        )
+    for job in tables["computations"]:
+        if job["received_entry"] is not None:
+            user = json.loads(
+                content(
+                    json.loads(ledger[job["received_entry"]]["body"])["messages"][-1]
+                )
+            )
+            job["workspace_position"] = next(
+                (
+                    i
+                    for i, x in enumerate(user["workspace"], 1)
+                    if x["id"] == job["artifact"]
+                ),
+                None,
+            )
+        for old in previous:
+            if old["source_hash"] != job["source_hash"]:
+                continue
+            tables["job_matches"].append(
+                dict(
+                    stage=job["run"],
+                    entry=job["entry"],
+                    old_entry=int(old["entry"]),
+                    old_arm=old["run"],
+                    same_payload_without_clock=old["payload_without_clock"]
+                    == job["result_without_clock"],
+                    same_artifact=old["artifact"] == job["artifact"],
+                    elapsed_ms=job["elapsed_ms"],
+                    old_elapsed_ms=int(old["execution_ms"]),
+                    next_position=job.get("workspace_position"),
+                )
+            )
+
+
 def summaries(tables):
     """Do not substitute a partial endpoint for a missing cost to full coverage."""
     for suite in ("fresh", "history"):
@@ -337,6 +404,7 @@ def build(base, parent, reproduce=True, final=False):
     require([p["entry"] for p in timed] == list(ledger), "duplicate or missing grant")
     tables["attempts"] = timed
     summaries(tables)
+    operational(ledger, native, tables)
     for k in cohort("A"):
         if any(t["stage"] == k for t in timed):
             a = [t for t in timed if t["stage"] == k]

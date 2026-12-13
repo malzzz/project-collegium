@@ -286,3 +286,34 @@ class SwiftPanel(Harness):
         sessions[2]["gpu"] = 0
         with self.assertRaises(ValueError):
             replay_grants(prefix, sessions, 0, 6000)
+
+    def test_auxiliary_cycle_audit_is_literal(self):
+        from swift_science import cycles
+
+        model = {"A": [1, 2, 0, 4, 3, 5, 6, 7], "B": list(range(8))}
+        row = "A cycles: [(1, 2, 0), (3, 4), (5,), (6,), (7,)]\nA order: 6"
+        self.assertEqual(
+            cycles(row, model), dict(cycle_lists=1, valid_cycles=1, valid_orders=1)
+        )
+        self.assertEqual(cycles(row.replace("1, 2", "2, 1"), model)["valid_cycles"], 0)
+        self.assertEqual(
+            cycles(row.replace("order: 6", "order: 3"), model)["valid_orders"], 0
+        )
+        self.assertEqual(cycles(row.replace("(6,)", "(7,)"), model)["valid_cycles"], 0)
+
+    def test_warned_prefix_and_correct_output_are_independent(self):
+        from swift_science import annotated
+
+        world = dict(sensor=[0, 0, 0, 1, 0, 1, 1, 1], A=list(range(8)))
+        readings = {"TATT": "00001"}
+        text = "A(1): word=TATT bits=00001 triple=(0, 0, 1) -> 1\nmismatch 1 saw 0 expected 0 word TATT"
+        good, bad, check = annotated(text, readings, world)
+        self.assertEqual(good, {("A", 1)})
+        self.assertFalse(bad)
+        self.assertEqual(check["equal_warnings"], 1)
+        good, bad, check = annotated(
+            text.replace("-> 1", "-> 2").replace("saw 0", "saw 1"), readings, world
+        )
+        self.assertEqual(bad, {("A", 1)})
+        self.assertFalse(good)
+        self.assertEqual(check["equal_warnings"], 0)

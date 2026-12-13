@@ -3,6 +3,7 @@
 from collections import Counter
 import ast
 import json
+import math
 import re
 
 from swift_panel import ARMS, PROFILES, inherited, prior, research_db, read, history
@@ -13,6 +14,7 @@ from history_audit import content
 from meter import parse
 from score import tagged, ratio
 from witness import trace
+from continuity import literal_vectors
 
 TURNS = (3, 6, 9, 12, 16)
 BUDGETS = (5000, 10000, 15000, 20000, 30000, 40000)
@@ -252,6 +254,81 @@ def supplemental(text, actual, observed):
     return positive, wrong, checks
 
 
+def annotated(text, observed, actual):
+    """Second observed row format. Score printed destinations and audit warnings separately."""
+    totals = Counter()
+    good = set()
+    bad = set()
+    for line in text.splitlines():
+        m = re.fullmatch(
+            r"([AB])\(([0-7])\): word=([ABT]{1,64}) bits=([01]{4,65}) triple=\(([01]), ([01]), ([01])\) -> ([0-7])",
+            line,
+        )
+        if m:
+            op, i, w, b = m[1], int(m[2]), m[3], m[4]
+            t = "".join(m.groups()[4:7])
+            z = int(m[8])
+            if (
+                w == "T" * i + op + "TT"
+                and observed.get(w) == b
+                and b[i + 1 : i + 4] == t
+            ):
+                totals["rows"] += 1
+                target = (actual["sensor"] * 2)[z : z + 3]
+                (
+                    good
+                    if z == actual[op][i] and t == "".join(map(str, target))
+                    else bad
+                ).add((op, i))
+        if "mismatch" in line.lower():
+            w = re.search(r"word ([ABT]{1,64})$", line)
+            digits = re.findall(r"\d+", line)
+            if w and w[1] in observed and len(digits) == 3 and len(digits[0]) == 1:
+                i = int(digits[0])
+                if 0 < i <= len(w[1]) - len(w[1].lstrip("T")):
+                    totals["prefix_warnings"] += 1
+                    if (
+                        digits[1]
+                        == digits[2]
+                        == observed[w[1]][i]
+                        == str(actual["sensor"][i % 8])
+                    ):
+                        totals["equal_warnings"] += 1
+    return good, bad, totals
+
+
+def cycles(text, actual):
+    """Check an auxiliary printed cycle decomposition and order, independently."""
+    counts = Counter()
+    for op in "AB":
+        records = re.findall(
+            r"^" + op + r" cycles?: (\[[(0-7, )]{1,100}\])$", text, re.M
+        )
+        orders = re.findall(r"^" + op + r" order: ([0-9]{1,4})$", text, re.M)
+        if len(records) != 1:
+            continue
+        counts["cycle_lists"] += 1
+        try:
+            groups = ast.literal_eval(records[0])
+            if not all(isinstance(g, tuple) and len(g) > 0 for g in groups):
+                continue
+            if sorted(j for g in groups for j in g) != list(range(8)):
+                continue
+            if not all(
+                actual[op][j] == g[(i + 1) % len(g)]
+                for g in groups
+                for i, j in enumerate(g)
+            ):
+                continue
+            counts["valid_cycles"] += 1
+            counts["valid_orders"] += int(
+                len(orders) == 1 and math.lcm(*map(len, groups)) == int(orders[0])
+            )
+        except (ValueError, SyntaxError, TypeError):
+            continue
+    return {k: counts[k] for k in ("cycle_lists", "valid_cycles", "valid_orders")}
+
+
 def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
     import paths
 
@@ -268,6 +345,32 @@ def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
         )
     _, filings = paths.per_run(db, tables["calculations"])
     tables["statements"].extend(filings)
+    if inherited(name):
+        # Regrade only the listed pre-cut witnesses. No additional artifact may enter.
+        source = {
+            e["data"]["artifact"]: e["data"]["trajectory"]
+            for e in hist
+            if e["kind"] == "experiment.trajectory" and e["seq"] <= 141
+        }
+        for e in hist:
+            if e["kind"] != "discovery.proposed" or e["seq"] <= 141:
+                continue
+            d = e["data"]
+            cited = d["content"]["evidence"]
+            traces = [source[k] for k in cited if k in source]
+            subset = submission.labels(
+                d["content"], truth(state["config"]["seed"]), traces
+            )
+            tables["prior_proof"].append(
+                dict(
+                    stage=name,
+                    event=e["seq"],
+                    claim=d["id"],
+                    new_refs=len(cited) - len(traces),
+                    prior_refs=len(traces),
+                    prior_support=subset["sufficient_subset"],
+                )
+            )
     actual = truth(state["config"]["seed"])
     cells = set()
     correct_by_entry = {}
@@ -316,9 +419,57 @@ def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
         additional, mistakes, checked = supplemental(
             record["stdout"].get("text", "") if job["success"] else "", actual, observed
         )
+        g, b, audit = annotated(
+            record["stdout"].get("text", "") if job["success"] else "", observed, actual
+        )
+        additional.update(g)
+        mistakes.update(b)
         cells.update(pos | additional)
         if len(pos | additional) == 16 and not (wrong | mistakes):
             correct_by_entry[job["entry"]] = True
+        if inherited(name):
+            from inkling_results import compare_program
+
+            check = compare_program(
+                record["stdout"].get("text", ""),
+                record["job"]["script"],
+                record["stderr"].get("text", ""),
+                actual,
+                observed,
+            )
+            targets = Counter(
+                observed["T" * i + op + "TT"] for i in range(8) for op in "AB"
+            )
+            try:
+                tree = ast.parse(record["job"]["script"])
+                literals = Counter(
+                    n.value
+                    for n in ast.walk(tree)
+                    if isinstance(n, ast.Constant)
+                    and type(n.value) == str
+                    and re.fullmatch("[01]{4,}", n.value)
+                )
+                same_strings = sum((targets & literals).values())
+            except (ValueError, SyntaxError, RecursionError):
+                same_strings = None
+            tables["copied_readings"].append(
+                dict(
+                    stage=name,
+                    entry=job["entry"],
+                    artifact=key,
+                    matching_bitstrings=same_strings,
+                    **{
+                        k: check[k]
+                        for k in (
+                            "sensor_copy",
+                            "measurement_literals",
+                            "exact_copies",
+                            "converts_bits",
+                            "string_lookup_error",
+                        )
+                    },
+                )
+            )
         repeat = cli(db, "reproduce", key) if reproduce else {}
         tables["computations"].append(
             dict(
@@ -335,8 +486,13 @@ def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
                 ),
                 correct_labelled=len(pos),
                 incorrect_labelled=len(wrong),
+                **cycles(
+                    record["stdout"].get("text", "") if job["success"] else "", actual
+                ),
                 lookup_tables=checked["cycle_lookup"],
-                decoded_rows=checked["trace_rows"],
+                decoded_rows=checked["trace_rows"] + audit["rows"],
+                tick_prefix_warnings=audit["prefix_warnings"],
+                warnings_despite_equal_bits=audit["equal_warnings"],
                 printed_dicts=checked["dictionary"],
                 checked_correct=len(pos | additional),
                 checked_wrong=len(wrong | mistakes),
@@ -718,6 +874,18 @@ def trajectory(base, parent, stage, ledger, native, tables, panel, *, reproduce=
             interior_windows_64=mark.get("interior_windows_64"),
             repeated_windows_64=mark.get("repeated_windows_64"),
             visible_bytes=metadata.get("visible_bytes"),
+            explicit_type_mismatch=int(
+                bool(
+                    re.search(
+                        r"(?is)mismatch.{0,100}string.{0,40}int.{0,40}artifact", text
+                    )
+                )
+            ),
+            visible_reference_vectors=sum(
+                v > 0 for v in literal_vectors(text, actual).values()
+            )
+            if science
+            else None,
             reasoning_bytes=metadata.get("reasoning_bytes"),
             parsed=len(calls),
             broken=broken,
