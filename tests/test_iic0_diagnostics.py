@@ -19,6 +19,23 @@ from treatments import INDIVIDUAL, WORLDS, config, prespecified
 
 
 class Protocol(unittest.TestCase):
+    def test_sensor_cycle_matches_are_outside_the_primary_claim_language(self):
+        world = diagnostics.truth(660071)
+        reading = dict(word="TTTTTTT", bits="".join(map(str, world["sensor"])))
+        args = dict(operation="sensor", kind="cycle", targets=world["sensor"])
+        s = submission.labels(args, world, [reading])
+        self.assertTrue(s["sensor_match"] and s["sensor_matches_cited_cycle"])
+        self.assertFalse(s["operation_valid"])
+        self.assertNotIn("correct", s)
+        self.assertFalse(
+            submission.labels(args, world, [])["sensor_matches_cited_cycle"]
+        )
+        other = submission.labels(
+            dict(args, operation="map", kind="map", targets=world["A"]), world, []
+        )
+        self.assertTrue(other["matches_one_whole_table"])
+        self.assertNotIn("correct", other)
+
     def test_ancestral_spend_is_omitted_and_failure_after_checkpoint_is_retained(self):
         def step(i, new, turn, ok, score):
             return dict(

@@ -8,11 +8,17 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/iic0"))
 import recall
+from continuity import literal_vectors
 from controls import compact, digest
 from meter import controlled
 
 
 class Readout(unittest.TestCase):
+    def test_whole_vector_literal_uses_explicit_boundaries(self):
+        w = {"A": list(range(8)), "B": list(reversed(range(8)))}
+        t = "0,1,2,3,4,5,6,70 and [7, 6, 5, 4, 3, 2, 1, 0] and 10,1,2,3,4,5,6,7"
+        self.assertEqual(literal_vectors(t, w), {"A": 0, "B": 1})
+
     def setUp(self):
         world = recall.truth(177)
         self.data = [

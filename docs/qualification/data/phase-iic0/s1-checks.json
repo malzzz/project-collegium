@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "acquired": 9,
+      "after_both_filings": false,
+      "artifact": "art-89d25841d57b1073852dbcdf",
+      "entry": 302,
+      "exact_prior_copies": 4,
+      "input_sha256": "3f1798fb444b494605e5bd1a32cbdb8bf481b2ee6273df216385563dc9179b50",
+      "max_length": 8,
+      "novel_words": 4,
+      "reported_checks_match": true,
+      "reproduced": true,
+      "ticket": "q11"
+    },
+    {
+      "acquired": 14,
+      "after_both_filings": true,
+      "artifact": "art-9c506c96b7093d31a7f1b59c",
+      "entry": 306,
+      "exact_prior_copies": 8,
+      "input_sha256": "9cf7d1ee5352c6dcc25f6f55845f97e527a1c3eee2553f7628e862e945610f0f",
+      "max_length": 18,
+      "novel_words": 8,
+      "reported_checks_match": true,
+      "reproduced": true,
+      "ticket": "q15"
+    }
+  ],
+  "corrected_operation_fields": 2,
+  "literal_cycle_and_both_tables_in_personal_memory": true,
+  "sensor_attempts": [
+    {
+      "accepted": false,
+      "reference": "art-a6c692a6f6067c299faf67a7",
+      "ticket": "q11"
+    },
+    {
+      "accepted": false,
+      "reference": "art-a6c692a6f6067c299faf67a7",
+      "ticket": "q12"
+    }
+  ],
+  "verified": 16,
+  "word_generation": {
+    "artifact": "art-a17679dcaf8f43d2a9fdd965",
+    "entry": 304,
+    "input_sha256": "b9be857e9ae6226a47e213957b81270499e4eec787eda1a37d13bf99cd415287",
+    "reproduced": true,
+    "ticket": "q13"
+  }
+}

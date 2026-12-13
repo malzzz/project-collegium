@@ -23,6 +23,23 @@ def labels(args, world, trajectories):
         operation_bytes=len(op.encode()) if isinstance(op, str) else None,
         vector_valid=numeric,
     )
+    # Post-hoc content matches on values outside the accepted claim language.
+    # Neither a vector match nor a sensor measurement is a filed operation.
+    if numeric and not valid_op:
+        info["matches_one_whole_table"] = vector in (world["A"], world["B"])
+    if (
+        numeric
+        and isinstance(op, str)
+        and op.lower() == "sensor"
+        and kind in ("map", "cycle")
+        and set(vector) <= {0, 1}
+    ):
+        info["sensor_match"] = vector == world["sensor"]
+        info["sensor_matches_cited_cycle"] = any(
+            t["word"].startswith("TTTTTTT")
+            and "".join(map(str, vector)) == t["bits"][:8]
+            for t in trajectories
+        )
     if not (valid_op and valid_kind and numeric):
         return info
     active = [(i, v) for i, v in enumerate(vector) if v >= 0]

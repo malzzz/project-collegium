@@ -6,11 +6,12 @@ raw result in context. No attempt to grade prose or to reconstruct hidden belief
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
 from controls import compact, digest, require
-from diagnostics import evaluate, events, group, recoverable
+from diagnostics import evaluate, events, group, recoverable, truth
 from fork_history import ORDER
 from history_audit import content, load, verify
 from q6_report import read_provider
@@ -29,6 +30,19 @@ def states(messages):
             and {"receipts", "agent", "turn", "workspace"} <= item.keys()
         ):
             yield i, item
+
+
+def literal_vectors(text, world):
+    # Count copies of the exact eight destinations. This does not assert that
+    # a copy has the correct label, or that the model read or trusted it.
+    return {
+        op: len(
+            re.findall(
+                r"(?<!\d)" + r"\s*,\s*".join(map(str, world[op])) + r"(?!\d)", text
+            )
+        )
+        for op in ("A", "B")
+    }
 
 
 def compare_openings(openings, turns, records):
@@ -139,6 +153,7 @@ def score_segment(base, path, raw, rows, prefix, cut, opening):
         archived_word_ids_literal=sum(k in prompt for k in measured),
         opening_cache=json.loads(opening["metrics"])["timings"]["cache_n"],
         prompt_sha256=digest(prompt),
+        literal_copies=literal_vectors(prompt, truth(analysis["summary"]["seed"])),
     )
     curve = [r for r in analysis["curve"] if r["dispatched"]]
     earlier = {
