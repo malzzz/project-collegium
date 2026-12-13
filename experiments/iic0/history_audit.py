@@ -20,7 +20,7 @@ def content(m):
     return "".join(p["text"] for p in text)
 
 
-def check_prompt(body, prompt):
+def check_prompt(body, prompt, *, inkling=False):
     """Locate text by role in order, recording formatting transformations.
 
     The API template renders tool calls as function tags and typed arguments.
@@ -51,12 +51,28 @@ def check_prompt(body, prompt):
         present(m["role"], content(m), m["role"] in ("assistant", "system"))
         for tool in m.get("tool_calls", []):
             f = tool["function"]
-            present("function", "<function=" + f["name"] + ">")
+            if not inkling:
+                present("function", "<function=" + f["name"] + ">")
             params = (
                 json.loads(f["arguments"])
                 if isinstance(f["arguments"], str)
                 else f["arguments"]
             )
+            if inkling:
+                present(
+                    "function",
+                    "<|message_model|>" + f["name"] + "<|content_invoke_tool_json|>",
+                )
+                try:
+                    obj, size = json.JSONDecoder().raw_decode(prompt[pos:])
+                    pos += size
+                except ValueError:
+                    obj = {}
+                if obj == {"name": f["name"], "args": params}:
+                    counts["argument"] += len(params)
+                else:
+                    counts["argument_missing"] += 1
+                continue
             # llama.cpp can reorder JSON object keys on input. Check all fields
             # within this function independently of dict order.
             section = prompt[pos:].split("</function>", 1)[0]
@@ -79,8 +95,8 @@ def check_prompt(body, prompt):
     return dict(counts)
 
 
-def verify(row, artifact):
-    m = PROFILES[row["backend"]]
+def verify(row, artifact, *, profiles=PROFILES):
+    m = profiles[row["backend"]]
     ids = artifact["tokens"]
     prompt = artifact["prompt"]
     n = len(ids)
@@ -92,7 +108,9 @@ def verify(row, artifact):
         and (row["prompt"] is None or n == row["prompt"]),
         f"render mismatch {row['id']}",
     )
-    counts = check_prompt(json.loads(row["body"]), prompt)
+    counts = check_prompt(
+        json.loads(row["body"]), prompt, inkling=row["backend"] == "inkling"
+    )
     return dict(
         entry=row["id"],
         tokens=n,
@@ -107,12 +125,12 @@ def load(path):
         return json.load(f)
 
 
-def collect(base, backend, worker):
+def collect(base, backend, worker, *, profiles=PROFILES):
     out = base / "renders"
     out.mkdir(exist_ok=True)
     count = Counter()
     with (
-        closing(Inspect(base, backend, worker)) as c,
+        closing(Inspect(base, backend, worker, profiles=profiles)) as c,
         closing(
             sqlite3.connect((base / LEDGER).resolve().as_uri() + "?mode=ro", uri=True)
         ) as db,
@@ -140,7 +158,7 @@ def collect(base, backend, worker):
                 tokens=ids,
                 prompt=prompt,
             )
-            result = verify(row, artifact)
+            result = verify(row, artifact, profiles=profiles)
             tmp = final.with_suffix(".part")
             with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=3) as f:
                 json.dump(artifact, f, ensure_ascii=False)

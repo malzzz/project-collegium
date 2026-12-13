@@ -16,14 +16,14 @@ interface Grant {
   entries: FileEntry[];
   tools: string[];
   model: { id: string; input: number; output: number; temperature: number;
-    llama?: { effort: string; seed: number; thinking_tokens: number; preserve_thinking: boolean; disable_cache?: boolean;
+    llama?: { inkling?: boolean; effort: string; seed: number; thinking_tokens: number; preserve_thinking: boolean; disable_cache?: boolean;
       top_p: number; top_k: number; presence_penalty: number }
   };
   instruction: string;
   prompt: string;
   injections: string[];
   compact?: { summary: string; tokens: number };
-  projection?: { history: string; start: number; past: string[][]; clarified: boolean; stable_system?: boolean; operation_enum?: boolean };
+  projection?: { history: string; start: number; past: string[][]; clarified: boolean; stable_system?: boolean; blind_model?: boolean; operation_enum?: boolean };
 }
 const lines = createInterface({ input: process.stdin, terminal: false })[Symbol.asyncIterator]();
 async function receive() {
@@ -168,7 +168,10 @@ async function main(job: Grant) {
     authPath: dir + "/auth.json",
     modelsPath: dir + "/models.json",
   });
-  const { id: modelId, input, output, temperature } = job.model;
+  const { input, output, temperature } = job.model;
+  // Pi puts its model name in the system prompt. Keep the checkpoint on the
+  // broker wire while all subjects see the same neutral provider label.
+  const modelId = job.projection?.blind_model ? "collegium-subject" : job.model.id;
   const baseUrl = "http://broker.invalid/v1";
   runtime.registerProvider("collegium", {
     baseUrl,
@@ -244,6 +247,7 @@ async function main(job: Grant) {
             max_tokens: output,
             temperature,
           } as Record<string, unknown>;
+          if (job.projection?.blind_model) body.model = job.model.id;
           delete body.max_completion_tokens;
           restoreExposures(job, body);
           // Keep the generic SDK reasoning mapper off. Pin this serving template
@@ -252,12 +256,12 @@ async function main(job: Grant) {
           if (q) {
             Object.assign(body, {
               stream_options: { include_usage: true },
-              chat_template_kwargs: {
+              chat_template_kwargs: q.inkling ? { reasoning_effort: q.effort } : {
                 enable_thinking: q.effort !== "off",
                 reasoning_effort: q.effort,
                 preserve_thinking: q.preserve_thinking,
               },
-              reasoning_budget_tokens: q.thinking_tokens,
+              ...(q.inkling ? {} : { reasoning_budget_tokens: q.thinking_tokens }),
               seed: q.seed, top_p: q.top_p, top_k: q.top_k, min_p: 0,
               presence_penalty: q.presence_penalty, repeat_penalty: 1,
               cache_prompt: !q.disable_cache,

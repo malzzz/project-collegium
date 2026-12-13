@@ -45,6 +45,8 @@ pub struct Llama {
     pub thinking_tokens: u64,
     pub preserve_thinking: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub inkling: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub disable_cache: bool,
     pub seed: u32,
     pub top_p: f64,
@@ -231,7 +233,14 @@ impl Config {
                         && llama.manifest_sha256.len() == 64
                         && llama.manifest_sha256.bytes().all(|x| x.is_ascii_hexdigit())
                         && matches!(llama.effort.as_str(), "low" | "high" | "xhigh" | "off")
-                        && (llama.effort == "off") == (llama.thinking_tokens == 0)
+                        && if llama.inkling {
+                            crate::calibration::get(self).is_some_and(|c| c.backend == "inkling")
+                                && llama.thinking_tokens == 0
+                                && llama.effort == "high"
+                                && llama.preserve_thinking
+                        } else {
+                            (llama.effort == "off") == (llama.thinking_tokens == 0)
+                        }
                         && llama.thinking_tokens < m.output
                         && (0.01..=1.0).contains(&llama.top_p)
                         && (1..=512).contains(&llama.top_k)

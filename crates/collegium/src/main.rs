@@ -51,6 +51,8 @@ enum Action {
         ii_b: bool,
         #[arg(long, conflicts_with = "ii_b")]
         ii_c0: bool,
+        #[arg(long, conflicts_with_all = ["ii_c0","ii_b"])]
+        screen: bool,
     },
     /// Permanently close an inactive II-C.0 series.
     PhaseSeal,
@@ -204,9 +206,12 @@ async fn main() -> Result<()> {
             manifest,
             ii_b,
             ii_c0,
+            screen,
         } => {
             let manifest = serde_json::from_slice(&fs::read(manifest)?)?;
-            if ii_c0 {
+            if screen {
+                phase::Phase::init_screen(path, manifest)?
+            } else if ii_c0 {
                 phase::Phase::init_c0(path, manifest)?
             } else {
                 phase::Phase::init(path, manifest, ii_b)?
@@ -218,7 +223,7 @@ async fn main() -> Result<()> {
             backend,
         } => {
             ensure!(allow_loopback, "phase recovery requires --allow-loopback");
-            let mut p = phase::Phase::open(path)?;
+            let mut p = phase::Phase::open_for_recovery(path)?;
             p.select(backend.as_deref())?;
             provider::recover(&p).await?
         }

@@ -85,6 +85,11 @@ def iso(ms):
     )
 
 
+SCREEN = "ii-c0-model-screening"
+SCREEN_BACKEND = r"stock|swift|cap|lean|deckard|inkling"
+CALIBRATIONS = ("ii-c0", SCREEN)
+
+
 def span(
     trace, oid, label, kind, start, end, meta, parent=None, failed=False, attrs=None
 ):
@@ -100,7 +105,7 @@ def span(
         "langfuse.environment": "collegium-qualification",
         **extra,
     }
-    if filtered.get("phase") in ("ii-b", "ii-c0"):
+    if filtered.get("phase") in ("ii-b", *CALIBRATIONS):
         fields["langfuse.environment"] = "collegium-" + filtered["phase"]
         fields["langfuse.trace.name"] = (
             filtered["phase"]
@@ -153,7 +158,10 @@ def generation(
         raise ValueError("unrecognized deployment")
     name = (
         alias
-        if manifest and re.fullmatch(r"collegium-qwen4-[a-f0-9]{8}", alias)
+        if manifest
+        and re.fullmatch(
+            r"collegium-(?:qwen4|" + SCREEN_BACKEND + r")-[a-f0-9]{8}", alias
+        )
         else "local-" + digest(alias)
     )
     params = numeric(
@@ -185,7 +193,15 @@ def generation(
     )
     values.update(status="failed" if failed else "ok")
     if manifest:
-        if meta.get("phase") == "ii-c0":
+        if meta.get("phase") in CALIBRATIONS:
+            if meta.get("phase") == SCREEN:
+                values["quant"] = identity(
+                    manifest.get("quant"), r"(?:UD-)?Q[48]_K_(?:M|XL)"
+                )
+                values["gpu_index"] = number(manifest.get("gpu_index"))
+                values["architecture"] = identity(
+                    manifest.get("architecture"), r"inkling2_loop|qwen4exp"
+                )
             values["server_sha256"] = identity(
                 manifest.get("server_sha256"), r"[0-9a-f]{64}"
             )
@@ -394,15 +410,18 @@ def event_fields(e, people, details):
 def study_meta(study):
     cal = study.get("calibration")
     if cal:
+        model = identity(cal.get("backend"), SCREEN_BACKEND)
         return dict(
-            phase="ii-c0",
+            phase=SCREEN if model else "ii-c0",
             organization=identity(study.get("organization"), r"O[01]"),
             stage=identity(
                 study.get("stage"),
-                r"calibration|apparatus|sustained|history|community|reserve",
+                r"check|w660(?:041|047|101)"
+                if model
+                else r"calibration|apparatus|sustained|history|community|reserve",
             ),
             schedule=identity(study.get("schedule"), r"S1"),
-            backend=identity(cal.get("backend"), r"deep|mac|rtx"),
+            backend=model or identity(cal.get("backend"), r"deep|mac|rtx"),
             history=identity(cal.get("history"), r"M[0-5]"),
             scaffold=identity(cal.get("scaffold"), r"none|method|hint|procedure"),
             social=identity(cal.get("social"), r"C[0-2]"),
@@ -436,7 +455,7 @@ def project(events, manifest=None, details=False):
     if initial:
         family.update(study_meta(initial))
         included = EVENTS | IIB_EVENTS
-        if family["phase"] == "ii-c0":
+        if family["phase"] in CALIBRATIONS:
             included = included | C0_EVENTS
             config = first["data"]["patch"][0]["value"]["config"]
             family.update(
@@ -518,7 +537,7 @@ def project(events, manifest=None, details=False):
                 ),
                 treatment=identity(cap.get("treatment"), "fixed|retry|expand"),
             )
-        if meta.get("phase") == "ii-c0":
+        if meta.get("phase") in CALIBRATIONS:
             cut = by.get("context.projected", {}).get("data", {})
             meta.update(numeric(cut, "worker retained from_turn"))
             meta["reserved"] = number(
@@ -546,7 +565,7 @@ def project(events, manifest=None, details=False):
                 "measured_input": number(d.get("measured_input")),
                 "estimated_input": number(d.get("estimated_input")),
             }
-            if meta.get("phase") == "ii-c0" and reply is None:
+            if meta.get("phase") in CALIBRATIONS and reply is None:
                 gen.update(lost_reply=1, timing_basis="through_owner_reconciliation")
             yield generation(
                 trace,
@@ -613,7 +632,8 @@ def direct(ledger, manifest):
         sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro", uri=True)
     ) as db:
         db.row_factory = sqlite3.Row
-        c0 = db.execute("PRAGMA user_version").fetchone()[0] == 3
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        c0 = version in (3, 4)
         extra = ",backend,worker" if c0 else ""
         rows = db.execute(
             "SELECT id,started,ended,body,digest,metrics,prompt,completion,measured,maximum,status"
@@ -647,10 +667,12 @@ def direct(ledger, manifest):
             )
             deployment = manifest
             if c0:
-                backend = identity(row["backend"], r"deep|mac|rtx")
+                backend = identity(
+                    row["backend"], SCREEN_BACKEND if version == 4 else r"deep|mac|rtx"
+                )
                 deployment = manifest["profiles"][backend]
                 meta.update(
-                    phase="ii-c0",
+                    phase=SCREEN if version == 4 else "ii-c0",
                     backend=backend,
                     worker=number(row["worker"]),
                     stage="direct",

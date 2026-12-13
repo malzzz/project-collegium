@@ -11,6 +11,8 @@ use std::{
     time::Instant,
 };
 
+pub mod screen;
+
 pub const C0_LIMITS: [u64; 4] = [1024, 48_000_000, 1_500_000, 86_400_000];
 pub const C0_WALL_MS: u64 = 43_200_000;
 pub const C0_STAGES: [(&str, u64); 7] = [
@@ -43,6 +45,7 @@ pub struct Phase {
     pub fingerprint: String,
     pub iib: bool,
     pub c0: bool,
+    pub screen: bool,
     pub backend: String,
     session: Option<(i64, Instant)>,
 }
@@ -121,7 +124,7 @@ impl Phase {
         CREATE TRIGGER frozen BEFORE UPDATE ON entries WHEN old.ended IS NOT NULL BEGIN SELECT RAISE(ABORT,'immutable'); END;
         CREATE TRIGGER retained BEFORE DELETE ON entries BEGIN SELECT RAISE(ABORT,'immutable'); END;")?;
         db.pragma_update(None, "user_version", version)?;
-        if version == 3 {
+        if version >= 3 {
             db.execute_batch("
             CREATE TABLE sessions(id INTEGER PRIMARY KEY, backend TEXT NOT NULL, started INTEGER NOT NULL, ended INTEGER);
             ALTER TABLE entries ADD COLUMN backend TEXT;
@@ -135,21 +138,38 @@ impl Phase {
             CREATE TRIGGER forbid_generation BEFORE INSERT ON entries WHEN EXISTS(SELECT 1 FROM closure) BEGIN SELECT RAISE(ABORT,'series closed'); END;
             CREATE TRIGGER retain_closure BEFORE DELETE ON closure BEGIN SELECT RAISE(ABORT,'immutable'); END;")?;
         }
+        if version == 4 {
+            screen::setup(&db)?;
+        }
         db.execute("INSERT INTO deployment VALUES (?)", [manifest.to_string()])?;
         drop(db);
         Self::open(path)?.status()
     }
     pub fn open(path: &Path) -> Result<Self> {
-        let lock = Store::lock(path)?;
+        Self::load(path, false)
+    }
+    pub fn open_for_recovery(path: &Path) -> Result<Self> {
+        Self::load(path, true)
+    }
+    fn load(path: &Path, exclusive: bool) -> Result<Self> {
         let db = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
         db.execute_batch("PRAGMA synchronous=FULL;")?;
         let manifest: String =
             db.query_row("SELECT manifest FROM deployment", [], |row| row.get(0))?;
         let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        ensure!(matches!(version, 0 | 2 | 3), "unknown series");
+        ensure!(matches!(version, 0 | 2 | 3 | 4), "unknown series");
+        let lock = if version == 4 && !exclusive {
+            let f = File::open(path)?;
+            f.try_lock_shared()
+                .map_err(|e| eyre::eyre!("ledger recovery busy: {e}"))?;
+            f
+        } else {
+            Store::lock(path)?
+        };
         Ok(Self {
             iib: version == 2,
-            c0: version == 3,
+            c0: version >= 3,
+            screen: version == 4,
             backend: String::new(),
             session: None,
             db,
@@ -159,7 +179,9 @@ impl Phase {
         })
     }
     fn limits(&self) -> [u64; 4] {
-        if self.c0 {
+        if self.screen {
+            screen::LIMITS
+        } else if self.c0 {
             C0_LIMITS
         } else if self.iib {
             II_B_LIMITS
@@ -168,6 +190,12 @@ impl Phase {
         }
     }
     fn stage_limit(&self, stage: &str) -> u64 {
+        if self.screen {
+            return screen::STAGES
+                .iter()
+                .find(|s| s.0 == stage)
+                .map_or(0, |s| s.1 * 6);
+        }
         let stages = if self.c0 { &C0_STAGES } else { &STAGES };
         stages.iter().find(|s| s.0 == stage).map_or(0, |s| s.1)
     }
@@ -212,11 +240,22 @@ impl Phase {
             .query_row("SELECT EXISTS(SELECT 1 FROM closure)", [], |r| r.get(0))?)
     }
     pub fn seal(&self) -> Result<Value> {
+        let tx = self.screen_tx()?;
         ensure!(
             self.c0 && !self.closed()? && self.totals()?.2 == 0 && self.active()? == 0,
             "series unavailable or unsettled"
         );
-        self.db.execute("INSERT INTO closure VALUES(?)", [now()])?;
+        let mut end = now();
+        if self.screen {
+            let start: u64 = self
+                .db
+                .query_row("SELECT started FROM origin", [], |r| r.get(0))?;
+            end = end.max(i64::try_from(start + self.elapsed()?)?);
+        }
+        self.db.execute("INSERT INTO closure VALUES(?)", [end])?;
+        if let Some(t) = tx {
+            t.commit()?;
+        }
         self.status()
     }
     fn active(&self) -> Result<u64> {
@@ -227,6 +266,9 @@ impl Phase {
         )?)
     }
     fn wall_ms(&self) -> Result<u64> {
+        if self.screen {
+            return self.elapsed();
+        }
         let monotonic = self
             .session
             .map_or(0, |(_, s)| s.elapsed().as_millis() as u64);
@@ -235,9 +277,17 @@ impl Phase {
     fn wall_ready(&self) -> Result<bool> {
         Ok(!self.c0
             || (!self.closed()?
-                && self.wall_ms()?.saturating_add(self.deadline() + 30_000) <= C0_WALL_MS))
+                && self.wall_ms()?.saturating_add(self.deadline() + 30_000)
+                    <= if self.screen {
+                        screen::WALL
+                    } else {
+                        C0_WALL_MS
+                    }))
     }
     pub fn begin(&mut self) -> Result<()> {
+        if self.screen {
+            return self.screen_begin();
+        }
         if self.c0 {
             ensure!(
                 !self.backend.is_empty()
@@ -268,7 +318,11 @@ impl Phase {
     pub fn end(&mut self) -> Result<()> {
         if let Some((id, start)) = self.session {
             ensure!(
-                self.totals()?.2 == 0,
+                if self.screen {
+                    self.pending_here()? == 0
+                } else {
+                    self.totals()?.2 == 0
+                },
                 "unsettled provider request, check service"
             );
             ensure!(self.db.execute("UPDATE sessions SET ended=max(?,started+?,started+1) WHERE id=? AND ended IS NULL",params![now(),start.elapsed().as_millis() as u64,id])?==1,"invalid session");
@@ -310,6 +364,20 @@ impl Phase {
     /// Neither timeout, token nor attempt charges are released.
     pub fn close_expired(&self) -> Result<usize> {
         let at = now();
+        if self.screen {
+            // Called only with an exclusive recovery handle after this service was checked.
+            let tx = self.db.unchecked_transaction()?;
+            let pending:u64=tx.query_row("SELECT count(*) FROM entries WHERE backend=? AND ended IS NULL AND started+deadline>?",params![self.backend,at],|r|r.get(0))?;
+            ensure!(pending == 0, "unexpired screening grant");
+            let count=tx.execute("UPDATE entries SET ended=started+deadline,status='lost',reply='',metrics=?,overrun=0 WHERE ended IS NULL AND backend=?",
+                params![json!({"error":"lost before settlement","recovered_ms":at,"sha256":hash("")}).to_string(),self.backend])?;
+            tx.execute(
+                "UPDATE sessions SET ended=max(?,started+1) WHERE ended IS NULL AND backend=?",
+                params![at, self.backend],
+            )?;
+            tx.commit()?;
+            return Ok(count);
+        }
         let before = self.totals()?.0;
         let tx = self.db.unchecked_transaction()?;
         let active: i64 = tx.query_row(
@@ -350,6 +418,7 @@ impl Phase {
         let limit = self.stage_limit(stage);
         let (used, excess, _) = self.totals()?;
         Ok(excess == 0
+            && (!self.screen || self.screen_fit(stage, 1, 4096)?)
             && self.count(stage)? < limit
             && used.iter().zip(self.limits()).all(|(n, max)| *n < max)
             && used[3] + self.deadline() <= self.limits()[3]
@@ -371,12 +440,21 @@ impl Phase {
             }
         }
         if self.c0 {
-            status["series"] = json!("II-C.0");
+            status["series"] = json!(if self.screen { "II-C.0-E" } else { "II-C.0" });
             status["wall_ms"] = json!(self.wall_ms()?);
-            status["wall_limit_ms"] = json!(C0_WALL_MS);
+            status["wall_limit_ms"] = json!(if self.screen {
+                screen::WALL
+            } else {
+                C0_WALL_MS
+            });
             status["active"] = json!(self.active()?);
             status["closed"] = json!(self.closed()?);
-            for (stage, limit) in C0_STAGES {
+            for &(stage, _) in if self.screen {
+                screen::STAGES.as_slice()
+            } else {
+                C0_STAGES.as_slice()
+            } {
+                let limit = self.stage_limit(stage);
                 status["stages"][stage] = json!({"used":self.count(stage)?,"cap":limit});
             }
         }
@@ -402,6 +480,13 @@ impl Phase {
         output: u64,
         worker: usize,
     ) -> Result<i64> {
+        let tx = self.screen_tx()?;
+        if self.screen {
+            ensure!(
+                self.screen_fit(source, input, output)?,
+                "screening model or world limit"
+            );
+        }
         let (spent, excess, pending) = self.totals()?;
         ensure!(
             excess == 0 && pending < SLOTS as u64,
@@ -435,11 +520,15 @@ impl Phase {
             let (session, _) = self
                 .session
                 .ok_or_else(|| eyre::eyre!("no active campaign invocation"))?;
-            let active: usize = self.db.query_row(
-                "SELECT count(*) FROM entries WHERE ended IS NULL AND worker=?",
-                [worker],
-                |r| r.get(0),
-            )?;
+            let active: usize = if self.screen {
+                self.pending_here()? as usize
+            } else {
+                self.db.query_row(
+                    "SELECT count(*) FROM entries WHERE ended IS NULL AND worker=?",
+                    [worker],
+                    |r| r.get(0),
+                )?
+            };
             ensure!(
                 worker < self.workers() && active < self.slots() && self.wall_ready()?,
                 "worker, closure or active wall limit"
@@ -449,6 +538,9 @@ impl Phase {
         } else {
             self.db.execute("INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline) VALUES (?,?,?,?,?,?,?,?)",
             params![now(),source,ticket,raw,hash(raw),input,output,DEADLINE])?;
+        }
+        if let Some(tx) = tx {
+            tx.commit()?;
         }
         Ok(self.db.last_insert_rowid())
     }
@@ -460,6 +552,19 @@ impl Phase {
         usage: Option<(u64, u64)>,
         status: &str,
     ) -> Result<()> {
+        if self.screen {
+            let session = self
+                .session
+                .ok_or_else(|| eyre::eyre!("absent screening owner"))?
+                .0;
+            ensure!(
+                self.db
+                    .query_row("SELECT session FROM entries WHERE id=?", [id], |r| r
+                        .get::<_, i64>(0))?
+                    == session,
+                "wrong screening owner"
+            );
+        }
         let (i, o) = usage.unzip();
         ensure!(
             self.db.execute(

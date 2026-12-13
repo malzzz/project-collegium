@@ -68,9 +68,9 @@ def status(base):
     return s
 
 
-def path_for(base, backend, worker=0):
+def path_for(base, backend, worker=0, *, profiles=PROFILES):
     require(
-        backend in PROFILES and 0 <= worker < PROFILES[backend]["workers"],
+        backend in profiles and 0 <= worker < profiles[backend]["workers"],
         "unknown placement",
     )
     return (
@@ -94,9 +94,9 @@ def child_env(base, backend):
 class Inspect(http.client.HTTPConnection):
     """Only non-generating, fixed socket requests. Generations must use the Rust CLI."""
 
-    def __init__(self, base, backend, worker=0):
+    def __init__(self, base, backend, worker=0, *, profiles=PROFILES):
         super().__init__("localhost", timeout=120)
-        path = path_for(base, backend, worker)
+        path = path_for(base, backend, worker, profiles=profiles)
         info = path.lstat()
         require(
             stat.S_ISSOCK(info.st_mode)
@@ -105,7 +105,7 @@ class Inspect(http.client.HTTPConnection):
             "private socket required",
         )
         self.path = str(path)
-        self.m = PROFILES[backend]
+        self.m = profiles[backend]
         self.props = self.get("/props")
         props = self.props
         require(

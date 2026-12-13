@@ -11,7 +11,7 @@ from meter import parse
 from service import common
 
 
-def check_entry(row, dispatch, bucket, model, profile):
+def check_entry(row, dispatch, bucket, model, profile, manifest=MANIFEST):
     wire = dispatch["data"]
     require(
         row["ticket"] == dispatch["cause"]
@@ -24,15 +24,23 @@ def check_entry(row, dispatch, bucket, model, profile):
     for key in ("seed", "top_k", "top_p", "presence_penalty"):
         require(body[key] == llama[key], "sampling drift")
     require(
-        llama["manifest_sha256"] == digest(compact(MANIFEST))
+        llama["manifest_sha256"] == digest(compact(manifest))
         and body["model"] == model["id"]
         and body["chat_template_kwargs"]
-        == dict(
-            enable_thinking=llama["effort"] != "off",
-            reasoning_effort=llama["effort"],
-            preserve_thinking=llama["preserve_thinking"],
+        == (
+            dict(reasoning_effort="high")
+            if llama.get("inkling")
+            else dict(
+                enable_thinking=llama["effort"] != "off",
+                reasoning_effort=llama["effort"],
+                preserve_thinking=llama["preserve_thinking"],
+            )
         )
-        and body["reasoning_budget_tokens"] == llama["thinking_tokens"]
+        and (
+            "reasoning_budget_tokens" not in body
+            if llama.get("inkling")
+            else body["reasoning_budget_tokens"] == llama["thinking_tokens"]
+        )
         and body["temperature"] == model["temperature"]
         and body["max_tokens"] == model["output"]
         and body["stream"]
@@ -114,7 +122,7 @@ def check_previous(messages, expected):
     return messages
 
 
-def check_history(hist, rows, *, seen=None):
+def check_history(hist, rows, *, seen=None, manifest=MANIFEST):
     if seen is None:
         seen = {}
     config = next(e for e in hist if e["kind"] == "state.commit")["data"]["patch"][0][
@@ -162,7 +170,9 @@ def check_history(hist, rows, *, seen=None):
             and row["source"] == study["stage"],
             "allowance policy drift",
         )
-        body = check_entry(row, e, bucket, dict(model, output=maximum), profile)
+        body = check_entry(
+            row, e, bucket, dict(model, output=maximum), profile, manifest
+        )
         for tool in body["tools"]:
             f = tool["function"]
             if f["name"] == "discover":
@@ -175,7 +185,7 @@ def check_history(hist, rows, *, seen=None):
         changed = initial_system.setdefault(actor, system) != system
         if cal.get("stable_system"):
             require(not changed, "restored system prefix changed")
-        text, why = parse(row)
+        text, why = parse(row, profiles=manifest["profiles"])
         calls, malformed = wire_calls(row["reply"])
         record = bucket["context.projected"][0]
         mode = record["history"]

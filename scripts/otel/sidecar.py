@@ -287,7 +287,11 @@ def compare(expected, rows):
                 bad.append(key)
 
         check("name", item.get("name") == s["name"])
-        if fields["langfuse.environment"] in ("collegium-ii-b", "collegium-ii-c0"):
+        if fields["langfuse.environment"] in (
+            "collegium-ii-b",
+            "collegium-ii-c0",
+            "collegium-ii-c0-model-screening",
+        ):
             check(
                 "environment", item.get("environment") == fields["langfuse.environment"]
             )
@@ -471,6 +475,8 @@ def main():
                 client.environment = "collegium-ii-b"
             elif version == 3:
                 client.environment = "collegium-ii-c0"
+            elif version == 4:
+                client.environment = "collegium-ii-c0-model-screening"
     with args.outbox.open("ab") as file, closing(sqlite3.connect(args.outbox)) as db:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         box = Outbox(db, client)

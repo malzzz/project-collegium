@@ -42,11 +42,17 @@ impl Calibration {
     pub fn validate(&self, c: &Config) -> Result<()> {
         let study = c.study.as_ref().unwrap();
         ensure!(
-            matches!(self.backend.as_str(), "mac" | "deep" | "rtx")
+            ((matches!(self.backend.as_str(), "mac" | "deep" | "rtx")
                 && crate::phase::C0_STAGES
                     .iter()
                     .skip(1)
-                    .any(|s| s.0 == study.stage)
+                    .any(|s| s.0 == study.stage))
+                || (crate::phase::screen::validate(c, &study.stage, &self.backend)
+                    && self.social == "C0"
+                    && self.history == History::M0
+                    && self.scaffold == "none"
+                    && !self.clarified
+                    && self.stable_system))
                 && study.schedule == study::Schedule::S1
                 && matches!(study.organization.as_str(), "O0" | "O1")
                 && study.blind_balances
@@ -136,6 +142,9 @@ pub fn project(c: &Calibration, a: &crate::state::Agent, input: &mut Value) {
     };
     input["projection"] = json!({"history":c.history,"clarified":c.clarified,"start":start,
         "past":a.injections.get(start as usize..).expect("validated history cut")});
+    if crate::phase::screen::MODELS.contains(&c.backend.as_str()) {
+        input["projection"]["blind_model"] = json!(true);
+    }
     if c.stable_system {
         input["projection"]["stable_system"] = json!(true);
     }
@@ -190,6 +199,16 @@ pub fn validate_wire(input: &Value, messages: &[Value]) -> Result<usize> {
     let entries = input["entries"].as_array().unwrap();
     if p["stable_system"] == true {
         let system = text(&messages[0]["content"]);
+        if p["blind_model"] == true {
+            ensure!(
+                system.contains("model collegium-subject (provider: collegium)")
+                    && !system.contains(&format!(
+                        "model {} (provider:",
+                        input["model"]["id"].as_str().unwrap()
+                    )),
+                "unblinded subject"
+            );
+        }
         ensure!(
             system.starts_with(input["instruction"].as_str().unwrap()),
             "unexpected initial order"

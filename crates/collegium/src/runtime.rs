@@ -298,10 +298,17 @@ impl Pi {
                     && body["repeat_penalty"] == 1
                     && body["cache_prompt"] == !q.disable_cache
                     && body["reasoning_effort"].is_null()
-                    && body["reasoning_budget_tokens"] == q.thinking_tokens
-                    && opts["reasoning_effort"] == q.effort
-                    && opts["preserve_thinking"] == q.preserve_thinking
-                    && opts["enable_thinking"] == (q.effort != "off")
+                    && if q.inkling {
+                        p.screen
+                            && p.backend == "inkling"
+                            && body.get("reasoning_budget_tokens").is_none()
+                            && *opts == json!({"reasoning_effort":q.effort})
+                    } else {
+                        body["reasoning_budget_tokens"] == q.thinking_tokens
+                            && opts["reasoning_effort"] == q.effort
+                            && opts["preserve_thinking"] == q.preserve_thinking
+                            && opts["enable_thinking"] == (q.effort != "off")
+                    }
                     && body.as_object().unwrap().keys().all(|k| matches!(
                         k.as_str(),
                         "model"

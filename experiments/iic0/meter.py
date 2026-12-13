@@ -22,11 +22,11 @@ STAGES = dict(
 )
 
 
-def parse(row):
+def parse(row, *, profiles=PROFILES):
     body = json.loads(row["body"])
     reply = row["reply"]
     info = json.loads(row["metrics"])
-    m = PROFILES[row["backend"]]
+    m = profiles[row["backend"]]
     require(
         body["model"] == m["alias"]
         and row["digest"] == digest(row["body"])
