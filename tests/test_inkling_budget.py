@@ -81,3 +81,43 @@ class Budget(Harness):
         hist[140]["hash"] = "0" * 64
         with self.assertRaises(ValueError):
             list(projection.project(hist, PLAN))
+
+    def test_buffered_sse_respects_explicit_provider_timer(self):
+        from inkling_replay import replay
+        from panel import definition
+        from history_audit import content
+        from iib_fixture import sse, note
+
+        self.config = definition("inkling")
+        self.create()
+        wire = self.call("preview")[0]["body"]
+        model = self.config["models"]["subject"]
+        model["llama"]["disable_cache"] = True
+        profile = self.config["profiles"]["scholar"]
+        job = dict(
+            entries=[],
+            model=model,
+            prompt=content(json.loads(wire)["messages"][-1]),
+            instruction=profile["instruction"],
+            tools=profile["tools"],
+            injections=[],
+            projection=dict(
+                history="M0",
+                start=0,
+                past=[],
+                clarified=False,
+                stable_system=True,
+                blind_model=True,
+            ),
+        )
+        reply = sse([note()]).decode()
+        early = replay(ROOT, job, wire, reply, 400, 100)
+        late = replay(ROOT, job, wire, reply, 400, 4000)
+        self.assertEqual(early["reply_sha256"], late["reply_sha256"])
+        self.assertEqual(
+            (early["exit"], early["missing_finish"], early["proposed"]), (1, True, 0)
+        )
+        self.assertEqual(
+            (late["exit"], late["exact_call"], late["proposed"]), (0, True, 1)
+        )
+        self.assertEqual(self.call("verify")["summary"]["requests"], 0)

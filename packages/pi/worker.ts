@@ -214,8 +214,16 @@ async function main(job: Grant) {
     if (typeof reply.sse !== "string") throw Error("broker refused inference");
     return new Response(reply.sse, { status: 200, headers: { "Content-Type": "text/event-stream" } });
   };
+  // The broker buffers the entire response before our local fetch resolves.
+  // Keep the SDK timer within the same finite deadline as the Rust owner.
+  const arg = process.argv[2];
+  const timeoutMs = arg === undefined ? undefined
+    : Number(/^--provider-timeout-ms=(\d+)$/.exec(arg)?.[1]);
+  if (timeoutMs !== undefined &&
+      (!Number.isSafeInteger(timeoutMs) || timeoutMs < 10 || timeoutMs > 3_600_000))
+    throw Error("invalid provider timeout");
   const settingsManager = SettingsManager.inMemory({
-    retry: { enabled: false, provider: { maxRetries: 0 } },
+    retry: { enabled: false, provider: { maxRetries: 0, timeoutMs } },
     compaction: { enabled: false },
     cacheWarming: "off",
   });

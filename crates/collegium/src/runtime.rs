@@ -464,11 +464,14 @@ impl Pi {
     async fn invoke(&self, db: &Store, job: &Job<'_>, out: &mut Outcome) -> Result<Value> {
         let t = job.ticket;
         let started = Instant::now();
-        let mut child = self
-            .sandbox()
-            .arg("/app/worker.mjs")
-            .spawn()
-            .wrap_err("spawn isolated Pi")?;
+        let mut cmd = self.sandbox();
+        cmd.arg("/app/worker.mjs");
+        if job.model.llama.is_some() {
+            // Fetch sees no bytes while Rust collects and validates the whole
+            // SSE response. A shorter SDK timer would abort a valid grant.
+            cmd.arg(format!("--provider-timeout-ms={}", job.timeout_ms));
+        }
+        let mut child = cmd.spawn().wrap_err("spawn isolated Pi")?;
         db.raw(&t.actor, "worker.started", &t.id, json!({"pid":child.id()}))?;
         let mut stdin = child.stdin.take().unwrap();
         let mut expected_calls = None;
