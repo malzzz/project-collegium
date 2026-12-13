@@ -11,9 +11,10 @@ from collections import Counter
 from pathlib import Path
 
 from controls import compact, digest, require
-from diagnostics import evaluate, events, group, recoverable, truth
+from diagnostics import evaluate, events, group, recoverable, truth, wire_calls
 from fork_history import ORDER
 from history_audit import content, load, verify
+from meter import parse
 from q6_report import read_provider
 
 
@@ -302,6 +303,7 @@ def report(base):
     require(["memo-" + m.lower() for m in modes] == cut["order"], "order drift")
     bodies = {}
     results = {}
+    dispatches = {}
     last = 0
     for mode in ["parent", *modes]:
         path = (
@@ -326,11 +328,30 @@ def report(base):
         )
         last = grants[-1]["entry"]
         bodies[mode] = json.loads(first["body"])
+        dispatches[mode] = [g["entry"] for g in grants]
         results[mode] = score_segment(base, path, raw, rows, prefix, cut, first)
     current = compare_openings(bodies, cut["turns"], records)
+    paired = []
+    for i, j in zip(dispatches["M0"], dispatches["M5"], strict=False):
+        x, y = rows[i], rows[j]
+        both = x["prompt"] is not None and y["prompt"] is not None
+        paired.append(
+            dict(
+                full=i,
+                disabled=j,
+                identical_input=x["body"] == y["body"],
+                identical_assistant=(
+                    parse(x) == parse(y)
+                    and wire_calls(x["reply"]) == wire_calls(y["reply"])
+                )
+                if both
+                else None,
+            )
+        )
     return dict(
         cut=cut,
         common_state=current,
+        paired_observations=paired,
         records=Counter(
             e["kind"]
             for e in prefix

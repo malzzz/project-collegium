@@ -1,0 +1,48 @@
+# II-C.0 · What survived a change of history?
+
+[Source trajectory](phase-iic0-sustained.md) · [Matched records](data/phase-iic0/history.json) · [Intervention protocol](../research/phase-iic0.md) · [Wire checks](../../experiments/iic0/continuity.py)
+
+The intervention used a single already-solved researcher on world 660071 after 24 turns. The primary discovery count was saturated. This is a test of continuity, retrieval, error recurrence and resource use. No further supported positive edge was possible under the original task. The parent continued without clearing its cache. All siblings started cold. Their sampling settings, physical worker, actor, objective, current state and authority matched. The original 24 calls entered the series once. The six sibling runs made 36 new requests, all with measured usage. Each was paused again after six successful turns.
+
+## Visible information
+
+The input comparator matched the exact full opening to the warm parent's opening after accounting for the cache flag. It checked the three- and eight-turn suffixes against that full input, including tool calls, receipts, reasoning and system instructions. M3 kept one extract of the most recent three journal records plus current state. M4 added the four latest permitted personal records to that projection. M5 kept the full history and denied further explicit recall. Disabling explicit recall did not remove historical reads.
+
+| Arm | First input tokens | Prior measurements visible by receipt | Distinct earlier measurement IDs in template | Literal A / B copies | Earlier raw records restored by later receipts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M0 full | 62,903 | 41 | 41 | 19 / 18 | 0 |
+| M1 last three turns | 7,600 | 0 | 14 | 3 / 3 | 6 |
+| M2 last eight turns | 17,460 | 0 | 25 | 10 / 10 | 0 |
+| M3 journal extract | 3,275 | 0 | 14 | 2 / 2 | 13 |
+| M4 extract and personal retrieval | 4,524 | 0 | 14 | 6 / 6 | 13 |
+| M5 full, recall disabled | 62,903 | 41 | 41 | 19 / 18 | 0 |
+
+Every first prompt contained literal copies of both destination sequences. The participant had written the complete result into its own journal and personal memory. A direct measurement, a numerical answer and a handle to an artifact therefore have different retention curves. In particular the M1, M2, M3 and M4 conditions lost all 41 original raw measurement receipts from the immediate context but retained routes to evidence. A measurement is counted as restored only if the pre-cut ID and its exact data later appeared in a receipt on a request with a response. Counts exclude guessing, remeasurement and any model-generated assertion of recall.
+
+## Work performed after the cut
+
+| Six-grant segment | Logical input | Fresh input | Output | Prefill s | Decode s | Metered s | Repeat trials | Prior artifacts retrieved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parent, warm | 402,144 | 4,188 | 5,232 | 26.6 | 130.3 | 157.4 | 0 | 0 |
+| M0 | 400,388 | 66,340 | 4,655 | 284.9 | 115.5 | 400.9 | 0 | 0 |
+| M1 | 58,918 | 50,648 | 10,582 | 159.7 | 224.5 | 384.3 | 18 | 8 |
+| M2 | 95,328 | 87,058 | 3,128 | 284.6 | 67.6 | 352.4 | 0 | 0 |
+| M3 | 84,400 | 14,773 | 11,428 | 52.4 | 243.1 | 295.7 | 1 | 18 |
+| M4 | 116,510 | 22,866 | 10,846 | 85.0 | 234.7 | 320.0 | 16 | 16 |
+| M5 | 400,388 | 66,340 | 4,655 | 284.8 | 116.3 | 401.6 | 0 | 0 |
+
+The parent row describes work already counted in S1. Prior artifact retrievals count successful requests by ID, including repeats and non-measurement items. Prefill and decode are provider timings. The interval also covers transport. Every measurement request made by a sibling repeated an earlier measurement. This can include deliberate verification. Neither this behavior nor an absence of new work identifies a private belief.
+
+**Trimming a prompt can cost more fresh work than preserving it.** In both sliding windows, the last five calls each reused just 1,654 positions. Dropping the first retained turn shifted most subsequent text. M2 paid for 87,058 fresh tokens despite only 95,328 logical positions. Its cold full-history sibling used 66,340 fresh positions. The observed prompt times were almost identical because the full sequences also processed at different rates. The difference in total time largely came from decoding. The warm full control had an additional advantage from the parent's resident prefix. Future comparisons must record both cache state and inclusive exposure.
+
+The M0 and M5 requests were pairwise byte-identical, and the six parsed assistant outputs matched, including reasoning and tool behavior. Neither asked for recall, so the denial rule was never invoked. The warm parent's output total differed. Equality on this cold pair does not imply deterministic replay. M3 requested a memory lookup. Automatic retrieval was off. Its one program considered permutations, exited 137 after about two seconds with no output, and reproduced that outcome. The boundary is consistent with the CPU ceiling. The recorded termination was a failed job, with no separate underlying signal reported.
+
+## Retrieval can expose earlier mistakes
+
+On the first M4 turn, the subject retrieved 13 earlier measurements and one archived solution. All 13 measurement IDs appeared only in workspace indexes on that input. The solution ID was also in injected personal memory. On the second turn the researcher retrieved two earlier programs. In the following four rendered prompts an exact slice expression appeared in a returned program. It was absent from the two opening prompts. The [source check](data/phase-iic0/recurrence.json) binds the expression to the receipt and the later computation by syntax and causal IDs.
+
+The original turn-eight program constructed windows by taking a suffix of the cyclic sensor string and adding two further characters. It printed the wrong lengths, then demonstrated a valid indexing technique with a **different** ring. The program exited successfully. The later M4 program used the same faulty comprehension on the true sensor sequence and checked its output against the expected eight triples. That assertion failed. The result contained one string each of lengths 3 through 10. The receipt was pending at the predeclared observation boundary.
+
+This is an observable route for a repeated error. The same mistake could be made independently. A program's zero exit status does not make every part of its output reliable. Storing a successful run together with its uncorrected intermediate calculation is a particularly useful control for future retrieval policies.
+
+Four further executions reproduced the failure class, failing line and exact set of values. They printed the set in four different orders. None matched the original stderr bytes. Keep both the failed byte comparison and the exact set-membership comparison. Arbitrary external side effects, display order, service caches and unobserved randomness are outside the state restoration guarantee.
