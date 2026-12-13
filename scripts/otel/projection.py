@@ -88,7 +88,8 @@ def iso(ms):
 SCREEN = "ii-c0-model-screening"
 SCREEN_BACKEND = r"stock|swift|cap|lean|deckard|inkling"
 BUDGET = "inkling-budget"
-CALIBRATIONS = ("ii-c0", SCREEN, BUDGET)
+SWIFT = "swift-inkling"
+CALIBRATIONS = ("ii-c0", SCREEN, BUDGET, SWIFT)
 
 
 def span(
@@ -171,6 +172,17 @@ def generation(
     )
     opts = body.get("chat_template_kwargs") or {}
     params["effort"] = category(opts.get("reasoning_effort")) or "unspecified"
+    if values.get("phase") == SWIFT:
+        effort = identity(opts.get("reasoning_effort"), r"high|max")
+        if not effort or effort != (
+            "max" if values["stage"].startswith("M") else "high"
+        ):
+            raise ValueError("wrong native effort")
+        params["effort"] = effort
+        values["native_effort"] = 0.99 if effort == "max" else 0.9
+        values["weight_sha256"] = identity(
+            manifest["shards"][0]["sha256"], r"[a-f0-9]{64}"
+        )
     if isinstance(opts.get("preserve_thinking"), bool):
         params["preserve_thinking"] = opts["preserve_thinking"]
     extras = {
@@ -195,7 +207,7 @@ def generation(
     values.update(status="failed" if failed else "ok")
     if manifest:
         if meta.get("phase") in CALIBRATIONS:
-            if meta.get("phase") in (SCREEN, BUDGET):
+            if meta.get("phase") in (SCREEN, BUDGET, SWIFT):
                 values["quant"] = identity(
                     manifest.get("quant"), r"(?:UD-)?Q[48]_K_(?:M|XL)|IQ4_NL"
                 )
@@ -438,9 +450,45 @@ def study_meta(study):
     )
 
 
-def project(events, manifest=None, details=False):
+def panel_fields(row, dispatch, charge):
+    """Only bounded, verified grant summaries. No raw server or subject strings."""
+    if row.get("sha256") != dispatch["sha256"] or row.get("usage") != charge.get(
+        "usage"
+    ):
+        raise ValueError("unbound panel evidence")
+    kind = identity(
+        row.get("native_terminal"),
+        r"open_reasoning|open_visible|open_tool|closed_tool|closed_visible|closed_without_answer|parser_or_format_disagreement|ambiguous_markers|unknown",
+    )
+    if not kind:
+        raise ValueError("invalid native classification")
+    fields = {"native_terminal": kind}
+    for key, maximum in (
+        ("thinking_interior", 8192),
+        ("thinking_blocks", 8192),
+        ("thinking_closed", 1),
+        ("complete_blocks", 8192),
+        ("supported_to_date", 16),
+        ("identifiable_to_date", 16),
+        ("measurements", 16),
+        ("denials", 16),
+    ):
+        value = row.get(key)
+        if value is not None:
+            if type(value) is not int or not 0 <= value <= maximum:
+                raise ValueError("invalid scientific or native count")
+            fields[key] = value
+    return fields
+
+
+def project(events, manifest=None, details=False, *, panel=None):
     """One session per family. Prefix events keep their original span IDs on every fork."""
-    diagnostic = manifest and manifest.get("series") == "II-C.0-E.1"
+    swift = manifest and manifest.get("series") == "II-C.0-E.2"
+    if swift and details:
+        raise ValueError("redacted comparison only")
+    diagnostic = (manifest and manifest.get("series") == "II-C.0-E.1") or (
+        swift and any(e["kind"] == "branch.created" for e in events)
+    )
     cut = 0
     if diagnostic:
         parent = manifest["parent"]
@@ -457,7 +505,13 @@ def project(events, manifest=None, details=False):
         ):
             raise ValueError("unverified Inkling branch or content export")
         arm = events[cut + 1]["data"]["study"]["stage"]
-        if arm not in ("B0", "B1", "B0-R", "B1-R"):
+        if swift:
+            if (
+                not identity(arm, r"H[0-3]|M[01]")
+                or events[cut]["data"].get("base_digest") != parent["state"]
+            ):
+                raise ValueError("unregistered historical substitution")
+        elif arm not in ("B0", "B1", "B0-R", "B1-R"):
             raise ValueError("unregistered continuation")
     root = events[0]["hash"]
     if not identity(root, r"[a-f0-9]{64}"):
@@ -474,6 +528,31 @@ def project(events, manifest=None, details=False):
     included = EVENTS
     if initial:
         family.update(study_meta(initial))
+        if swift:
+            study = events[cut + 1]["data"]["study"] if diagnostic else initial
+            stage = identity(study["stage"], r"[KA][0-3]|H[0-3]|M[01]")
+            backend = identity(study["calibration"]["backend"], r"stock[03]|swift[12]")
+            if (
+                not stage
+                or not backend
+                or manifest["openings"][stage]["backend"] != backend
+                or diagnostic != (stage[0] in "HM")
+            ):
+                raise ValueError("wrong panel treatment")
+            family.update(
+                phase=SWIFT,
+                stage=stage,
+                backend=backend,
+                campaign_manifest=digest(compact(manifest), 64),
+            )
+            if diagnostic:
+                family.update(
+                    inherited_alias=identity(
+                        events[cut + 1]["data"]["inherited_model"],
+                        r"collegium-inkling-[0-9a-f]{8}",
+                    ),
+                    inherited_turns=3,
+                )
         included = EVENTS | IIB_EVENTS
         if family["phase"] in CALIBRATIONS:
             included = included | C0_EVENTS
@@ -490,12 +569,12 @@ def project(events, manifest=None, details=False):
                 manifest = manifest["profiles"][family["backend"]]
     if diagnostic:
         family.update(
-            phase=BUDGET,
+            phase=SWIFT if swift else BUDGET,
             stage=arm,
             parent_cut=cut,
-            horizon=4 if arm.endswith("-R") else 7,
+            horizon=4 if arm.endswith("-R") or arm.startswith("M") else 7,
             original_institution=family["institution"],
-            institution=digest(BUDGET + root, 32),
+            institution=digest((SWIFT if swift else BUDGET) + root, 32),
         )
     people = {}
     tickets = defaultdict(list)
@@ -597,6 +676,8 @@ def project(events, manifest=None, details=False):
                 "measured_input": number(d.get("measured_input")),
                 "estimated_input": number(d.get("estimated_input")),
             }
+            if swift:
+                gen.update(panel_fields(panel[str(d["entry"])], d, charge))
             if meta.get("phase") in CALIBRATIONS and reply is None:
                 gen.update(lost_reply=1, timing_basis="through_owner_reconciliation")
             yield generation(

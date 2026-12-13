@@ -292,6 +292,7 @@ def compare(expected, rows):
             "collegium-ii-c0",
             "collegium-ii-c0-model-screening",
             "collegium-inkling-budget",
+            "collegium-swift-inkling",
         ):
             check(
                 "environment", item.get("environment") == fields["langfuse.environment"]
@@ -389,6 +390,8 @@ def sources(args):
     ledger = args.phase
     manifest = None
     diagnostic = False
+    swift = False
+    panel = None
     if ledger:
         with closing(
             sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro", uri=True)
@@ -396,11 +399,11 @@ def sources(args):
             manifest = json.loads(
                 db.execute("SELECT manifest FROM deployment").fetchone()[0]
             )
-            diagnostic = db.execute("PRAGMA user_version").fetchone()[0] == 5
-            if diagnostic:
-                plan = json.loads(
-                    (ROOT / "deploy/mac/screen/inkling-budget.json").read_text()
-                )
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            diagnostic, swift = version == 5, version == 6
+            if diagnostic or swift:
+                name = "swift-inkling" if swift else "inkling-budget"
+                plan = json.loads((ROOT / f"deploy/mac/screen/{name}.json").read_text())
                 if manifest != plan or args.direct or args.measurements:
                     raise ValueError("unapproved continuation telemetry")
                 funded = {
@@ -409,6 +412,14 @@ def sources(args):
                         "SELECT id,source,ticket,digest FROM entries WHERE ended IS NOT NULL"
                     )
                 }
+                if swift:
+                    if not db.execute("SELECT 1 FROM closure").fetchone():
+                        raise ValueError("unsealed comparison")
+                    panel = json.loads(
+                        (ledger.parent / "verification/generations.json").read_text()
+                    )
+                    if set(panel) != set(map(str, funded)):
+                        raise ValueError("incomplete comparison telemetry")
         if args.direct:
             yield from direct(ledger, manifest)
     for file in args.databases:
@@ -438,7 +449,14 @@ def sources(args):
             for e in events
             if e["kind"] == "model.selected" and e["data"].get("llama")
         }
-        if diagnostic:
+        if swift and not any(e["kind"] == "branch.created" for e in events):
+            if pins != {digest(compact(manifest), 64)}:
+                raise ValueError("wrong fresh comparison campaign")
+            cut = 0
+            stage = next(e for e in events if e["kind"] == "state.commit")["data"][
+                "patch"
+            ][0]["value"]["config"]["study"]["stage"]
+        elif diagnostic or swift:
             cut = manifest["parent"]["sequence"]
             if pins != {manifest["parent"]["manifest_sha256"]} or len(events) < cut + 3:
                 raise ValueError("wrong source campaign")
@@ -447,6 +465,9 @@ def sources(args):
             ):
                 raise ValueError("unverified continuation deployment")
             stage = events[cut + 1]["data"]["study"]["stage"]
+        if diagnostic or swift:
+            if swift and stage not in {v[0] for v in funded.values()}:
+                raise ValueError("unfunded comparison arm")
             for e in events[cut:]:
                 if e["kind"] == "provider.dispatch":
                     d = e["data"]
@@ -459,7 +480,7 @@ def sources(args):
             raise ValueError("diagnostic needs its own meter")
         elif pins and (manifest is None or pins != {digest(compact(manifest), 64)}):
             raise ValueError("measured telemetry requires the matching phase manifest")
-        yield from project(events, manifest, args.measurements)
+        yield from project(events, manifest, args.measurements, panel=panel)
 
 
 def main():
@@ -513,6 +534,8 @@ def main():
                 client.environment = "collegium-ii-c0-model-screening"
             elif version == 5:
                 client.environment = "collegium-inkling-budget"
+            elif version == 6:
+                client.environment = "collegium-swift-inkling"
     with args.outbox.open("ab") as file, closing(sqlite3.connect(args.outbox)) as db:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         box = Outbox(db, client)

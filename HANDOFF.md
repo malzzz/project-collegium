@@ -1,5 +1,9 @@
 # Project Collegium handoff
 
+## II-C.0-E.2 · Swift Inkling
+
+[Locked design](docs/research/swift-inkling.md) and [profile](deploy/mac/screen/swift-inkling.json). The sole live run uses archived code 847bdc2, a dedicated private directory at runs/swift-inkling and a v6 phase ledger under series. The first start was 2026-12-13 17:30:30 UTC. Do not initialize another series or reuse an older outbox. The Linux foreground unit is collegium-swift-inkling-e2 and the only Mac paths and PIDs it owns are given by series/loads/comparison/plan.json and the corresponding verified mac0 through mac3 PID and socket markers. The operator rechecks idle slots, ends each pinned server and closes its four private SSH forwards. The offline dry and replay directories never belonged to the scientific campaign. Preserve working evidence and earlier ledgers.
+
 ## Closed II-C.0-E.1 · Inkling allowance diagnostic
 
 [Report](docs/qualification/inkling-budget.md) · [Protocol](docs/research/inkling-budget.md) · [Evidence and offline reconstruction](docs/qualification/data/inkling-budget/README.md) · [Profile](deploy/mac/screen/inkling-budget.json). Local phase-ii-c0-inkling-budget from published dbc28f2. The v5 ledger in runs/inkling-budget/series is sealed after 10 calls. Its dedicated delivery.sqlite covers exactly 303 verified observations in collegium-inkling-budget. No Mac process or forward remains. Never reopen, retry or send historical spans under this authorization. No external push was requested.

@@ -89,3 +89,200 @@ class SwiftPanel(Harness):
         ):
             with self.assertRaises(ValueError):
                 placement(bad, PROFILES["swift1"], 31)
+
+    def test_redacted_swift_substitution(self):
+        from test_telemetry import projection, sidecar
+        from swift_panel import PLAN
+        from copy import deepcopy
+
+        def event(i, k, data):
+            return dict(seq=i, hash=f"{i:064x}", at_ms=i, kind=k, data=data)
+
+        template = PLAN["parent"]
+        hist = [
+            event(i, "note.recorded", dict(text="never_export")) for i in range(1, 142)
+        ]
+        hist[0] = event(1, "experiment.created", dict(config_hash="b" * 64))
+        hist[140]["hash"] = template["head"]
+        study = dict(stage="w660047", calibration=dict(backend="inkling", history="M0"))
+        cfg = dict(study=study, limits=dict(rounds=16, parallelism=1))
+        hist[4] = event(5, "state.commit", dict(patch=[dict(value=dict(config=cfg))]))
+        hist.extend(
+            [
+                event(
+                    142,
+                    "branch.created",
+                    dict(
+                        parent_head=template["head"],
+                        sequence=141,
+                        sample=0,
+                        base_digest=template["state"],
+                        edits=[],
+                    ),
+                ),
+                event(
+                    143,
+                    "treatment.changed",
+                    dict(
+                        study=dict(stage="H1", calibration=dict(backend="swift1")),
+                        inherited_model=PROFILES["stock0"]["alias"],
+                    ),
+                ),
+                event(144, "state.commit", {}),
+            ]
+        )
+        spans = list(projection.project(hist, PLAN))
+        self.assertEqual(len(spans), 3)
+        self.assertNotIn("never_export", json.dumps(spans))
+        for span in spans:
+            f = sidecar.values(span)
+            self.assertEqual(f["langfuse.environment"], "collegium-swift-inkling")
+            self.assertEqual(f["langfuse.observation.metadata.backend"], "swift1")
+            self.assertEqual(
+                f["langfuse.observation.metadata.inherited_alias"],
+                PROFILES["stock0"]["alias"],
+            )
+        with self.assertRaises(ValueError):
+            list(projection.project(hist, PLAN, True))
+        bad = deepcopy(hist)
+        bad[142]["data"]["study"]["calibration"]["backend"] = "stock0"
+        with self.assertRaises(ValueError):
+            list(projection.project(bad, PLAN))
+        hist[140]["hash"] = "a" * 64
+        with self.assertRaises(ValueError):
+            list(projection.project(hist, PLAN))
+
+    def test_reject_unfunded_or_unbounded_labels(self):
+        from test_telemetry import projection
+
+        payload = dict(
+            sha256="f" * 64,
+            usage=[100, 50],
+            native_terminal="closed_tool",
+            thinking_interior=29,
+            private="never_export",
+        )
+        args = [dict(sha256=payload["sha256"]), dict(usage=[100, 50])]
+        self.assertEqual(
+            projection.panel_fields(payload, *args),
+            dict(native_terminal="closed_tool", thinking_interior=29),
+        )
+        for key, value in (
+            ("sha256", "1" * 64),
+            ("usage", [100, 51]),
+            ("native_terminal", "never_export"),
+            ("thinking_interior", 9999),
+            ("thinking_closed", "true"),
+            ("supported_to_date", 17),
+        ):
+            with self.assertRaises(ValueError):
+                projection.panel_fields(dict(payload, **{key: value}), *args)
+
+    def test_curves_are_settlements_and_exhaustion_is_censored(self):
+        from swift_science import landmarks
+
+        points = []
+        for j, (turn, o, accepted, grade) in enumerate(
+            [
+                (1, 3000, 1, 0),
+                (1, 11192, 0, 0),
+                (2, 12500, 1, 8),
+                (3, 14999, 1, 16),
+                (4, 15001, 1, 16),
+            ],
+            1,
+        ):
+            points.append(
+                dict(
+                    entry=j,
+                    turn=turn,
+                    accepted=accepted,
+                    output=o,
+                    thinking=o - 10,
+                    logical=2 * o,
+                    fresh=o,
+                    wall_ms=100 * j,
+                    occupancy_ms=95 * j,
+                    acquired=16,
+                    complete_path=16,
+                    supported=grade,
+                )
+            )
+        records = {(x["axis"], x["target"]): x for x in landmarks("A3", points)}
+        self.assertEqual(records["output", 10000]["entry"], 1)
+        self.assertEqual(records["output", 15000]["entry"], 4)
+        self.assertIsNone(records["output", 20000]["entry"])
+        self.assertEqual(records["turn", 3]["supported"], 16)
+        self.assertIsNone(records["turn", 6]["supported"])
+        points[-1]["output"] = None
+        self.assertFalse(
+            next(p for p in landmarks("A3", points) if p["target"] == 15000)["reached"]
+        )
+
+    def test_supplementary_data_reader_does_not_infer_unlabelled_maps(self):
+        from swift_science import supplemental
+
+        actual = dict(
+            sensor=[0, 0, 0, 1, 0, 1, 1, 1],
+            A=list(range(8)),
+            B=list(reversed(range(8))),
+        )
+        printed = "A " + str(dict(enumerate(range(8)))) + " checked"
+        pos, wrong, counts = supplemental(printed, actual, {})
+        self.assertEqual((len(pos), len(wrong), counts["dictionary"]), (8, 0, 1))
+        self.assertFalse(supplemental(printed[2:], actual, {})[0])
+        row = "A:\nATT -> (0, 0, '000', (0, 0, 0), 0, '0000')"
+        self.assertEqual(supplemental(row, actual, {"ATT": "0000"})[0], {("A", 0)})
+        self.assertFalse(supplemental(row, actual, {"ATT": "0100"})[0])
+        self.assertFalse(
+            supplemental(row.replace("A:", "B:"), actual, {"ATT": "0000"})[0]
+        )
+        self.assertEqual(
+            supplemental(row.replace("), 0,", "), 2,"), actual, {"ATT": "0000"})[1],
+            {("A", 0)},
+        )
+
+    def test_replay_prices_all_still_active_outputs(self):
+        from swift_audit import replay_grants
+
+        prefix = {}
+        sessions = {}
+        for i, stage in enumerate(cohort("A")):
+            spec = ARMS[stage]
+            p = PROFILES[spec["backend"]]
+            raw = dict(
+                **p["server_defaults"],
+                seed=spec["seed"],
+                chat_template_kwargs={"reasoning_effort": "high"},
+            )
+            sessions[i] = dict(started=1, ended=6000, gpu=i, backend=spec["backend"])
+            prefix[25 + i] = dict(
+                started=30 + i,
+                ended=5000 + i,
+                source=stage,
+                ticket="q1",
+                body=json.dumps(raw),
+                digest=spec["sha256"],
+                session=i,
+                worker=0,
+                backend=spec["backend"],
+                measured=1884,
+                maximum=8192,
+                deadline=610000,
+                prompt=1884,
+                completion=50,
+                metrics="{}",
+                overrun=0,
+            )
+        records, charged, counts = replay_grants(prefix, sessions, 0, 6000)
+        self.assertEqual(records[-1]["output_reserved"], 4 * 8192)
+        self.assertEqual(records[-1]["ms_reserved"], 4 * 610000)
+        self.assertEqual(charged["output_charged"], 200)
+        self.assertEqual(len(counts), 4)
+        prefix[25].update(prompt=None, completion=None)
+        self.assertEqual(
+            replay_grants(prefix, sessions, 0, 6000)[1]["output_charged"], 8192 + 150
+        )
+        sessions[2]["gpu"] = 0
+        with self.assertRaises(ValueError):
+            replay_grants(prefix, sessions, 0, 6000)
