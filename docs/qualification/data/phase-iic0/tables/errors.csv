@@ -1,0 +1,5 @@
+run,actor,claim,turn,time_ms,operation,state,negative,refuted,forced_prior
+c2,r0,d00000007,12,591515,B,1,0,1,1
+c2,r0,d00000007,12,591515,B,3,0,1,1
+c2,r0,d00000007,12,591515,B,6,0,1,1
+c2,r3,d00000010,11,600298,B,6,1,1,1

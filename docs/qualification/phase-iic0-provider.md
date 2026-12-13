@@ -87,3 +87,27 @@ Direct active time was 2,621.847 s and cumulative charged request occupancy was 
 ### Completion defaults and explicit requests
 
 The installed Mac source uses the command line's 4,096 predictions as a default. In tools/server/server-schema.cpp lines 46–50 and 494–500, max_tokens is a request alias for n_predict. In server-context.cpp at line 2343, the slot takes the supplied request value when present. The inspected file SHA-256 digests are a142e3ee190802f8afccf020185d8126a2c1c349fed4edd208e2618a9eb00c99 and 5cabbb8bc90a422a4d2ec57529ddcc001a7421dd1403534dd1388857ed12abc5 respectively. The paired E2 treatment requested 8,192 at the wire. That sample finished at 2,540. It did not demonstrate a successful generation longer than 4,096. The grant limit also cannot prevent a lower-level service bug from consuming excess resources before the broker sees a response.
+
+## Final service reconciliation
+
+A preflight and stored render exist for all 639 reservations. The first 54 direct probes above cover the initial provider controls only. The remaining nine direct attempts are the later P and K readouts. The 576 institutional requests all used the pinned Mac replicas. Throughout the campaign, 636 raw reports agreed exactly on rendered input, fresh plus cached counts, completion and total. Three attempts lacked trustworthy usage and retained their full charges.
+
+The aggregate counters exposed a precision issue after sustained use. The Mac server at tools/server/server-task.cpp lines 1582–1599 and 1650–1657 casts counts to doubles and emits them through a default string stream using six significant digits. Large integer totals can display in scientific notation. Subtracting two such snapshots can create small apparent changes in usage. We kept those raw deltas. The [integer audit](data/phase-iic0/precision.json) extracted numeric prompt, decode and combined counts from final slot records using task IDs on the original host. All 627 reported Mac attempts matched those integer counts. The nine short reference attempts separately matched the dedicated RTX counter difference. All 369 checked institution or final Mac counter values matched the six-digit representation, including 110 that rounded. The largest observed rounding difference was 44 cached positions.
+
+The original unknowns occurred before those counters lost integer precision. Their isolated service deltas were as follows.
+
+| Entry | Incident | Fresh | Cached | Generated | Institutional action |
+| --- | --- | ---: | ---: | ---: | --- |
+| 53 | Context refusal | 0 | 0 | 0 | Direct control |
+| 54 | Operator disconnected stream | 19 | 13 | 3 | Direct control |
+| 94 | Foreground owner lost | 1,460 | 22,734 | 1,906 | None committed |
+
+The independent service differences do not supply a model usage report or confirm receipt by a client. The meter retained all 286,395 logical and 4,356 completion tokens of these authorizations, and 2,700 seconds of occupancy. No retrospective discount.
+
+Across 630 Mac attempts, block markers classified 297 natural ends, 304 forced closures, 25 disabled and four unobserved, including the deliberate interruption. Among the institutional attempts there were 289 natural, 284 forced and three unobserved. These are classifications of the captured markers. A forced closure can still lead to a valid action and a completed answer. No separate reasoning token count was supplied.
+
+### Memory and shutdown
+
+The [physical summary](data/phase-iic0/physical.json) includes 2,288 samples with replica processes, spanning 23,119.641 seconds. The largest simultaneous sum of their RSS measurements was 106,103.9 MiB. The highest single process was 30,013.2 MiB. The lowest sampled free device memory was 4,128.9 MiB and the sampled maximum swap use was zero. The four registry rows need not have the same order as the logical device indices. RSS contains potentially shared mappings. Sampling does not rule out shorter peaks.
+
+After sealing, the original executable, source revision, patch, launcher and kernel digests still matched. With all private queues idle the operator stopped the four specific foreground servers by verified PID and closed the SSH forward. The earlier split instance had already exited. The device listing returned 31,768, 31,563, 30,205 and 32,474 MiB free on MTL0–3. No Mac service was installed. The RTX user unit remained active with a healthy private endpoint and disabled at boot. The [Mac guide](../../deploy/mac/README.md) and [RTX guide](../../deploy/qwen4/README.md) preserve the launch procedures.

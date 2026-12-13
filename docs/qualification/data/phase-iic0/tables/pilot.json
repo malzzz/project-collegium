@@ -1,0 +1,52 @@
+{
+  "control_without_budget_cap": "139791b485bea183ecb3481bedc7b8c416ea95daeb1f8640ec1b0b5ca5f89956",
+  "criteria": {
+    "high": {
+      "floor": false,
+      "maximum": 16,
+      "median": 16,
+      "median_completion": 21179,
+      "minimum": 0,
+      "positive_worlds": 2,
+      "saturated": false,
+      "turn6_full": 0
+    },
+    "low": {
+      "floor": true,
+      "maximum": 16,
+      "median": 0,
+      "median_completion": 22536,
+      "minimum": 0,
+      "positive_worlds": 1,
+      "saturated": false,
+      "turn6_full": 0
+    },
+    "xhigh": {
+      "floor": true,
+      "maximum": 16,
+      "median": 0,
+      "median_completion": 19728,
+      "minimum": 0,
+      "positive_worlds": 1,
+      "saturated": false,
+      "turn6_full": 0
+    }
+  },
+  "eligible": [
+    "high"
+  ],
+  "first_entries": [
+    60,
+    74,
+    86,
+    103,
+    115,
+    127,
+    139,
+    145,
+    157
+  ],
+  "opening_without_effort": "6b798c7a71afeeb11b05c855668b719908573823e38bfc7d8a4ca8274ac4306e",
+  "unit": "world by institution",
+  "worlds": 3
+}

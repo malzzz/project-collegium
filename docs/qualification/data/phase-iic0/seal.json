@@ -1,0 +1,64 @@
+{
+  "active": 0,
+  "charged": [
+    639,
+    20156487,
+    869697,
+    31674816
+  ],
+  "closed": true,
+  "dimensions": [
+    "attempts",
+    "input",
+    "output",
+    "request_ms"
+  ],
+  "limits": [
+    1024,
+    48000000,
+    1500000,
+    86400000
+  ],
+  "manifest_sha256": "5e11224d417e8d9cdc2f41b62ff1ff2619526242bfbfc0e8b3e2474cbca11322",
+  "observed": [
+    636,
+    19870092,
+    865341
+  ],
+  "overspent_attempts": 0,
+  "pending": 0,
+  "series": "II-C.0",
+  "stages": {
+    "apparatus": {
+      "cap": 120,
+      "used": 71
+    },
+    "calibration": {
+      "cap": 192,
+      "used": 159
+    },
+    "community": {
+      "cap": 240,
+      "used": 183
+    },
+    "direct": {
+      "cap": 64,
+      "used": 63
+    },
+    "history": {
+      "cap": 100,
+      "used": 36
+    },
+    "reserve": {
+      "cap": 140,
+      "used": 15
+    },
+    "sustained": {
+      "cap": 168,
+      "used": 112
+    }
+  },
+  "unknown": 3,
+  "wall_limit_ms": 43200000,
+  "wall_ms": 24253871
+}

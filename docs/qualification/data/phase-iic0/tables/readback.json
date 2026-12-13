@@ -1,0 +1,26 @@
+{
+  "branches": 48,
+  "delivery_attempts": 15961,
+  "duplicates": 0,
+  "expected": 15961,
+  "failed": 17,
+  "generations": 639,
+  "identities": 33,
+  "local_usage": [
+    19870092,
+    865341
+  ],
+  "mismatch": 0,
+  "mismatch_fields": {},
+  "missing": 0,
+  "observation_digest": "f24f2d2d555d2cc0140e3cae29e22706c385367c389ebba5f0d21212770c8b6f",
+  "observed_usage": [
+    19870092,
+    865341
+  ],
+  "seen": 15961,
+  "sessions": 27,
+  "traces": 1328,
+  "unexpected": 0,
+  "unknown": 3
+}

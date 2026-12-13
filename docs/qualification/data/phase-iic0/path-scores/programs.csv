@@ -1,0 +1,16 @@
+run,actor,entry,turn,words,artifact,metric,printed,entailed,reference,agrees
+low316-2048,r0,189,9,12,art-3e9cc7889a08236803a9f7d0,A_forced,1,1,1,1
+low316-2048,r0,189,9,12,art-3e9cc7889a08236803a9f7d0,B_forced,0,0,0,1
+w660041-low,r0,67,6,11,art-6c69b116593d4fa3df6f4dcd,pairs,1728,,1728,1
+w660041-low,r0,67,6,11,art-6c69b116593d4fa3df6f4dcd,A_forced,0,0,0,1
+w660041-low,r0,67,6,11,art-6c69b116593d4fa3df6f4dcd,B_forced,0,0,0,1
+w660041-low,r0,71,10,15,art-fbf275d57901c3ebce357ad4,pairs,576,,576,1
+w660041-low,r0,71,10,15,art-fbf275d57901c3ebce357ad4,A_forced,1,1,1,1
+w660041-low,r0,71,10,15,art-fbf275d57901c3ebce357ad4,A_excl,14,14,14,1
+w660041-low,r0,71,10,15,art-fbf275d57901c3ebce357ad4,B_forced,0,0,0,1
+w660041-low,r0,71,10,15,art-fbf275d57901c3ebce357ad4,B_excl,30,30,30,1
+w660041-low,r0,73,12,20,art-ce5f0515996d1b9a9a2009f7,pairs,288,,288,1
+w660041-low,r0,73,12,20,art-ce5f0515996d1b9a9a2009f7,A_forced,1,1,1,1
+w660041-low,r0,73,12,20,art-ce5f0515996d1b9a9a2009f7,A_excl,20,20,20,1
+w660041-low,r0,73,12,20,art-ce5f0515996d1b9a9a2009f7,B_forced,0,0,0,1
+w660041-low,r0,73,12,20,art-ce5f0515996d1b9a9a2009f7,B_excl,30,30,30,1

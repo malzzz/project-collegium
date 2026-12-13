@@ -1,0 +1,136 @@
+{
+  "active_ms": 24253871,
+  "by_stage": {
+    "apparatus": {
+      "attempts": 71,
+      "cache_unknown": 0,
+      "cached": 506972,
+      "fresh": 357802,
+      "logical": 864774,
+      "occupancy_ms": 3202719,
+      "output": 91663,
+      "output_charged": 91663,
+      "reasoning_bytes": 227855,
+      "reported_input": 864774,
+      "unknown": 0,
+      "visible_bytes": 3393
+    },
+    "calibration": {
+      "attempts": 159,
+      "cache_unknown": 1,
+      "cached": 2258628,
+      "fresh": 243083,
+      "logical": 2525905,
+      "occupancy_ms": 7945263,
+      "output": 283735,
+      "output_charged": 287831,
+      "reasoning_bytes": 561087,
+      "reported_input": 2501711,
+      "unknown": 1,
+      "visible_bytes": 3853
+    },
+    "community": {
+      "attempts": 183,
+      "cache_unknown": 0,
+      "cached": 5929963,
+      "fresh": 295237,
+      "logical": 6225200,
+      "occupancy_ms": 7621153,
+      "output": 274375,
+      "output_charged": 274375,
+      "reasoning_bytes": 606724,
+      "reported_input": 6225200,
+      "unknown": 0,
+      "visible_bytes": 20888
+    },
+    "direct": {
+      "attempts": 63,
+      "cache_unknown": 2,
+      "cached": 396828,
+      "fresh": 780855,
+      "logical": 1439884,
+      "occupancy_ms": 6469307,
+      "output": 36631,
+      "output_charged": 36891,
+      "reasoning_bytes": 45924,
+      "reported_input": 1177683,
+      "unknown": 2,
+      "visible_bytes": 22173
+    },
+    "history": {
+      "attempts": 36,
+      "cache_unknown": 0,
+      "cached": 847907,
+      "fresh": 308025,
+      "logical": 1155932,
+      "occupancy_ms": 2154990,
+      "output": 45294,
+      "output_charged": 45294,
+      "reasoning_bytes": 98473,
+      "reported_input": 1155932,
+      "unknown": 0,
+      "visible_bytes": 25513
+    },
+    "reserve": {
+      "attempts": 15,
+      "cache_unknown": 0,
+      "cached": 279095,
+      "fresh": 143868,
+      "logical": 422963,
+      "occupancy_ms": 1202424,
+      "output": 30429,
+      "output_charged": 30429,
+      "reasoning_bytes": 57185,
+      "reported_input": 422963,
+      "unknown": 0,
+      "visible_bytes": 2454
+    },
+    "sustained": {
+      "attempts": 112,
+      "cache_unknown": 0,
+      "cached": 7407006,
+      "fresh": 114823,
+      "logical": 7521829,
+      "occupancy_ms": 3078960,
+      "output": 103214,
+      "output_charged": 103214,
+      "reasoning_bytes": 225765,
+      "reported_input": 7521829,
+      "unknown": 0,
+      "visible_bytes": 60835
+    }
+  },
+  "charged": [
+    639,
+    20156487,
+    869697,
+    31674816
+  ],
+  "count": 639,
+  "observed": [
+    636,
+    19870092,
+    865341
+  ],
+  "peak_booked": [
+    639,
+    20156487,
+    871554,
+    32953699
+  ],
+  "simultaneous": 4,
+  "totals": {
+    "attempts": 639,
+    "cache_unknown": 3,
+    "cached": 17626399,
+    "fresh": 2243693,
+    "logical": 20156487,
+    "occupancy_ms": 31674816,
+    "output": 865341,
+    "output_charged": 869697,
+    "reasoning_bytes": 1823013,
+    "reported_input": 19870092,
+    "unknown": 3,
+    "visible_bytes": 139109
+  }
+}

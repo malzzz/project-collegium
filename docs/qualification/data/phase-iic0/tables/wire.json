@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "environment_matched": 179,
+    "outputs_matched": 178,
+    "reproduced": 179
+  },
+  "history": {
+    "accepted": 564,
+    "calls": 1418,
+    "different_system_from_initial": 4,
+    "dispatches": 576,
+    "injections": 63,
+    "malformed": 2,
+    "omitted_turns": 612,
+    "previous_receipts": 1336,
+    "prior_turns": 6858
+  },
+  "observations": 15961,
+  "scripts": 179,
+  "shared_observations": 8742
+}

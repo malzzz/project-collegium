@@ -1,0 +1,4 @@
+run,actor,from_claim,to_claim,operation,state,from_negative,to_negative,turns,ms
+c2,r0,d00000007,d00000013,B,1,0,0,5,282950
+c2,r0,d00000007,d00000013,B,3,0,0,5,282950
+c2,r0,d00000007,d00000013,B,6,0,0,5,282950

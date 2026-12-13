@@ -1,0 +1,3595 @@
+{
+  "c1": {
+    "actor_recoverable": {
+      "r0": 16,
+      "r1": 16,
+      "r2": 16,
+      "r3": 16
+    },
+    "actor_supported": {
+      "r0": 16,
+      "r1": 16,
+      "r2": 16,
+      "r3": 16
+    },
+    "actors": {
+      "r0": 24,
+      "r1": 24,
+      "r2": 24,
+      "r3": 24
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 14557184,
+    "context": {
+      "maximum": 61718,
+      "median": 32988.0,
+      "n": 96
+    },
+    "definition": "d25d127a4f23980dd27c8d7095714fe96bbec8f3f0e230cf5a5f201c531d8fac",
+    "distinct_journal_hypotheses": 0,
+    "events": 2914,
+    "evidence_graph": "842783e724e6988ac22d202584cf537fff232c522f268a8b783bbb0503d732d6",
+    "final_config": "e6f8ae85477c5b4d849df5c26faaec494f97a6d8be5ac070f84b95806a0ad938",
+    "first_contact": {
+      "actor": "r1",
+      "entry": 495,
+      "kind": "validation",
+      "prior_actor_output": 17925,
+      "prior_institution_settled_output": 74716,
+      "prior_recoverable": 16,
+      "prior_results": 16,
+      "time_ms": 530435,
+      "turn": 11
+    },
+    "first_result": {
+      "actor": "r3",
+      "entry": 464,
+      "output": 32373,
+      "time_ms": 216442,
+      "turn": 6
+    },
+    "funds": {
+      "personal": 544733,
+      "regular": 2678667
+    },
+    "head": "d9b1fda601c76bbc2a3a4b1c45f06f1a0eb8a0dccf40be13f1afac4a49b00a7a",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 3,
+    "peak": 4,
+    "queue": {
+      "maximum": 81595,
+      "median": 42162.0,
+      "n": 96
+    },
+    "segment": {
+      "attempts": 96,
+      "cache_unknown": 0,
+      "cached": 2956153,
+      "fresh": 139194,
+      "logical": 3095347,
+      "occupancy_ms": 3529598,
+      "output": 128053,
+      "output_charged": 128053,
+      "reasoning_bytes": 308664,
+      "reported_input": 3095347,
+      "unknown": 0,
+      "visible_bytes": 10733
+    },
+    "total": {
+      "attempts": 96,
+      "cache_unknown": 0,
+      "cached": 2956153,
+      "fresh": 139194,
+      "logical": 3095347,
+      "occupancy_ms": 3529598,
+      "output": 128053,
+      "output_charged": 128053,
+      "reasoning_bytes": 308664,
+      "reported_input": 3095347,
+      "unknown": 0,
+      "visible_bytes": 10733
+    },
+    "trials_jaccard": 0.17748789823257907,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "c2": {
+    "actor_recoverable": {
+      "r0": 16,
+      "r1": 16,
+      "r2": 16,
+      "r3": 16
+    },
+    "actor_supported": {
+      "r0": 16,
+      "r1": 16,
+      "r2": 16,
+      "r3": 16
+    },
+    "actors": {
+      "r0": 24,
+      "r1": 24,
+      "r2": 24,
+      "r3": 13
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 13672448,
+    "context": {
+      "maximum": 75614,
+      "median": 36244,
+      "n": 87
+    },
+    "definition": "8b85c0d9fd2d1ffb7ddf344a81c5c0f1dbb0fb418ee97db514ec66810cf80214",
+    "distinct_journal_hypotheses": 1,
+    "events": 2831,
+    "evidence_graph": "f1c2fa1afeb150ac1b99818dac27e29574f05b96e15bec720bff990b456a6c19",
+    "final_config": "c2f0630ec97de23dcac88e6eb2b58a2bd42192814ee6930a43ef0783784fc71c",
+    "first_contact": {
+      "actor": "r1",
+      "entry": 553,
+      "kind": "hypothesis",
+      "prior_actor_output": 3753,
+      "prior_institution_settled_output": 19079,
+      "prior_recoverable": 0,
+      "prior_results": 0,
+      "time_ms": 147316,
+      "turn": 4
+    },
+    "first_result": {
+      "actor": "r2",
+      "entry": 573,
+      "output": 54431,
+      "time_ms": 390446,
+      "turn": 9
+    },
+    "funds": {
+      "personal": 536211,
+      "regular": 2739964
+    },
+    "head": "c79a67beaf0afa50d798848f922d73c99e0315f26afd80c59ac3b1467a339bf3",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 3,
+    "peak": 4,
+    "queue": {
+      "maximum": 81815,
+      "median": 50735,
+      "n": 87
+    },
+    "segment": {
+      "attempts": 87,
+      "cache_unknown": 0,
+      "cached": 2973810,
+      "fresh": 156043,
+      "logical": 3129853,
+      "occupancy_ms": 4091555,
+      "output": 146322,
+      "output_charged": 146322,
+      "reasoning_bytes": 298060,
+      "reported_input": 3129853,
+      "unknown": 0,
+      "visible_bytes": 10155
+    },
+    "total": {
+      "attempts": 87,
+      "cache_unknown": 0,
+      "cached": 2973810,
+      "fresh": 156043,
+      "logical": 3129853,
+      "occupancy_ms": 4091555,
+      "output": 146322,
+      "output_charged": 146322,
+      "reasoning_bytes": 298060,
+      "reported_input": 3129853,
+      "unknown": 0,
+      "visible_bytes": 10155
+    },
+    "trials_jaccard": 0.14690185246329315,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-a-method": {
+    "actor_recoverable": {
+      "r0": 8
+    },
+    "actor_supported": {
+      "r0": 8
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 606208,
+    "context": {
+      "maximum": 18920,
+      "median": 10532.0,
+      "n": 8
+    },
+    "definition": "c2cd957795ffee884774f222a5ca5c8fa1852083bfdacc590b26960ac281d350",
+    "distinct_journal_hypotheses": 0,
+    "events": 256,
+    "evidence_graph": "f547ec08a27ae5ede4d34ea40fde6e12e0c3b341bb806859dff7158f9d9de4e8",
+    "final_config": "c5273a3e3d2dc6dfb1f71cdc87cffbc70f09a6f9b458fe7101f4ae872aa48b50",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 240,
+      "output": 8088,
+      "time_ms": 190608,
+      "turn": 5
+    },
+    "funds": {
+      "regular": 96235
+    },
+    "head": "b38eaa57db7bad7d562f957f209b88cd2e36a652f401a66e6ab0ffb3f73beed6",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 43260,
+      "median": 39279.5,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 73800,
+      "fresh": 9836,
+      "logical": 83636,
+      "occupancy_ms": 300671,
+      "output": 12599,
+      "output_charged": 12599,
+      "reasoning_bytes": 38228,
+      "reported_input": 83636,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 73800,
+      "fresh": 9836,
+      "logical": 83636,
+      "occupancy_ms": 300671,
+      "output": 12599,
+      "output_charged": 12599,
+      "reasoning_bytes": 38228,
+      "reported_input": 83636,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-both-method": {
+    "actor_recoverable": {
+      "r0": 0
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 495616,
+    "context": {
+      "maximum": 13760,
+      "median": 7845.5,
+      "n": 8
+    },
+    "definition": "59fd2aff55a568b73b79487f59059a35e46f89a126196b714961da5eaa419ca2",
+    "distinct_journal_hypotheses": 0,
+    "events": 216,
+    "evidence_graph": "36720f2ca124979ddca62bf11801fa2c45588f7bffa6ae2d09169f965601696f",
+    "final_config": "0dec0e6ecc6be02507a8d02060c7a64efadc47a6e1d7a46ed782eef012199a7c",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 72433
+    },
+    "head": "1856d3239d4d7d7268da14ea938349186726c8e5364bcae7dc9bc78fefad1792",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 44096,
+      "median": 36937.0,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 56786,
+      "fresh": 5800,
+      "logical": 62586,
+      "occupancy_ms": 229165,
+      "output": 9847,
+      "output_charged": 9847,
+      "reasoning_bytes": 28428,
+      "reported_input": 62586,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 56786,
+      "fresh": 5800,
+      "logical": 62586,
+      "occupancy_ms": 229165,
+      "output": 9847,
+      "output_charged": 9847,
+      "reasoning_bytes": 28428,
+      "reported_input": 62586,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-one-method": {
+    "actor_recoverable": {
+      "r0": 1
+    },
+    "actor_supported": {
+      "r0": 1
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 495616,
+    "context": {
+      "maximum": 13459,
+      "median": 6801.0,
+      "n": 8
+    },
+    "definition": "6242886ba876e368faa27879418a9efe0cd70a6f4c80c31224711215656dc22e",
+    "distinct_journal_hypotheses": 0,
+    "events": 241,
+    "evidence_graph": "eb4e87b33313674cba138ee3334ddf1f27336c4f99d6c59375d79047dbbb2ce8",
+    "final_config": "4d8d342c2112614d1c6f8544e8569c71055c7ac900edcbbad93046be306fe726",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 273,
+      "output": 5822,
+      "time_ms": 142571,
+      "turn": 6
+    },
+    "funds": {
+      "regular": 67828
+    },
+    "head": "289fc0057b10f3817e7ef69acb64e8affc24f083e26dacd588e80a5437c6fd19",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 40511,
+      "median": 25522.5,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 52182,
+      "fresh": 7424,
+      "logical": 59606,
+      "occupancy_ms": 197864,
+      "output": 8222,
+      "output_charged": 8222,
+      "reasoning_bytes": 25186,
+      "reported_input": 59606,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 52182,
+      "fresh": 7424,
+      "logical": 59606,
+      "occupancy_ms": 197864,
+      "output": 8222,
+      "output_charged": 8222,
+      "reasoning_bytes": 25186,
+      "reported_input": 59606,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-three-hint": {
+    "actor_recoverable": {
+      "r0": 3
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 466944,
+    "context": {
+      "maximum": 13837,
+      "median": 6961.0,
+      "n": 8
+    },
+    "definition": "c1d7e4db025364caa21fbdc99ad70d429dfb8fb933c47b4e2a8080278120be6d",
+    "distinct_journal_hypotheses": 0,
+    "events": 217,
+    "evidence_graph": "b7856b6502cbe46a95e674061bd22206fc4f06c911a2b3c18859ddfa23c69ddd",
+    "final_config": "aa29f9765a9ac60a591ae797fc268977ee46c27a166e8f60c12ccd80f95eaa9f",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 66973
+    },
+    "head": "9fd1991876be58b6dae047c358dd3b4088a8ffbfc44af14d3779bcdeb6ce5490",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 40282,
+      "median": 26218.0,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 50573,
+      "fresh": 8384,
+      "logical": 58957,
+      "occupancy_ms": 196073,
+      "output": 8016,
+      "output_charged": 8016,
+      "reasoning_bytes": 21419,
+      "reported_input": 58957,
+      "unknown": 0,
+      "visible_bytes": 89
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 50573,
+      "fresh": 8384,
+      "logical": 58957,
+      "occupancy_ms": 196073,
+      "output": 8016,
+      "output_charged": 8016,
+      "reasoning_bytes": 21419,
+      "reported_input": 58957,
+      "unknown": 0,
+      "visible_bytes": 89
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-three-method": {
+    "actor_recoverable": {
+      "r0": 3
+    },
+    "actor_supported": {
+      "r0": 3
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 512000,
+    "context": {
+      "maximum": 14739,
+      "median": 9146.0,
+      "n": 8
+    },
+    "definition": "9d2b59bdaa05f2668a07995d1dc4c49ada19613a1ff4a1ec3048fbe6416f6290",
+    "distinct_journal_hypotheses": 0,
+    "events": 224,
+    "evidence_graph": "e8e0e2870f20ec455fb75198c3a24697553318c2b8138760235102fa3d4f69e5",
+    "final_config": "de1385ce12b83ac557a8ab1db3cf21bfce2569a2bd956bd073b54ef00baa25c6",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 281,
+      "output": 7028,
+      "time_ms": 168440,
+      "turn": 6
+    },
+    "funds": {
+      "regular": 79015
+    },
+    "head": "6df472b42cbc3c643c7bda7564823990be46798dc14383c6a550389df1fb771e",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 42260,
+      "median": 30987.0,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 62214,
+      "fresh": 7312,
+      "logical": 69526,
+      "occupancy_ms": 224933,
+      "output": 9489,
+      "output_charged": 9489,
+      "reasoning_bytes": 23864,
+      "reported_input": 69526,
+      "unknown": 0,
+      "visible_bytes": 1346
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 62214,
+      "fresh": 7312,
+      "logical": 69526,
+      "occupancy_ms": 224933,
+      "output": 9489,
+      "output_charged": 9489,
+      "reasoning_bytes": 23864,
+      "reported_input": 69526,
+      "unknown": 0,
+      "visible_bytes": 1346
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-three-none": {
+    "actor_recoverable": {
+      "r0": 0
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 614400,
+    "context": {
+      "maximum": 20181,
+      "median": 8636.0,
+      "n": 8
+    },
+    "definition": "caa9f0c849c501a389b563776b01ac3165bc1844bbe8b5706ccdf766247f800b",
+    "distinct_journal_hypotheses": 0,
+    "events": 258,
+    "evidence_graph": "9f66683bd8f9e72b90088fe1ea58a49d706c1f1474f7f20467d3d19f42ac7c76",
+    "final_config": "cbefd6d0911d82c2006a386f394e96ba12b4008a5e695fa41aedb151485eb489",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 91052
+    },
+    "head": "9b4080974c553c5b2be0698798d5f0f0d1804d6ac5a31a10203b0cc4ac7e1697",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 45527,
+      "median": 44063.5,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 67543,
+      "fresh": 10678,
+      "logical": 78221,
+      "occupancy_ms": 309654,
+      "output": 12831,
+      "output_charged": 12831,
+      "reasoning_bytes": 35726,
+      "reported_input": 78221,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 67543,
+      "fresh": 10678,
+      "logical": 78221,
+      "occupancy_ms": 309654,
+      "output": 12831,
+      "output_charged": 12831,
+      "reasoning_bytes": 35726,
+      "reported_input": 78221,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "d-three-procedure": {
+    "actor_recoverable": {
+      "r0": 3
+    },
+    "actor_supported": {
+      "r0": 3
+    },
+    "actors": {
+      "r0": 8
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 471040,
+    "context": {
+      "maximum": 12949,
+      "median": 7538.5,
+      "n": 8
+    },
+    "definition": "0d5620e69784d803ff41481160886826febe2a6598e224c9276d90cd4e7607b2",
+    "distinct_journal_hypotheses": 0,
+    "events": 205,
+    "evidence_graph": "845197b1eba2f70dd3c84b5007858cd071ae76cc8de79ece5b9b928eaca9a499",
+    "final_config": "5dcce184adadbb228f8871646fadae48e24490b021d3dcc7f60aa4633fd9378e",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 264,
+      "output": 4972,
+      "time_ms": 121688,
+      "turn": 5
+    },
+    "funds": {
+      "regular": 68529
+    },
+    "head": "29ed0d6121dd59a583ab5eed78e2e09d745f1c5466d7641f4614e5423b79a63a",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 39980,
+      "median": 25096.0,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 54319,
+      "fresh": 5773,
+      "logical": 60092,
+      "occupancy_ms": 198624,
+      "output": 8437,
+      "output_charged": 8437,
+      "reasoning_bytes": 24978,
+      "reported_input": 60092,
+      "unknown": 0,
+      "visible_bytes": 1556
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 54319,
+      "fresh": 5773,
+      "logical": 60092,
+      "occupancy_ms": 198624,
+      "output": 8437,
+      "output_charged": 8437,
+      "reasoning_bytes": 24978,
+      "reported_input": 60092,
+      "unknown": 0,
+      "visible_bytes": 1556
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "e1-660041": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 6
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 733184,
+    "context": {
+      "maximum": 24610,
+      "median": 14177.5,
+      "n": 8
+    },
+    "definition": "5a5144d7e86b512d5387ef88595920d7480ad2c892932c273eac66e8c7a7b06f",
+    "distinct_journal_hypotheses": 0,
+    "events": 321,
+    "evidence_graph": "63cf7e4a32644dc61ffdd30ed719131ff367ac2e807bc99c53368ddb9c0d146b",
+    "final_config": "a54ee386c1641b2c750613535419d45494174b2a39cc78c67cf0e7a102684180",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 135993
+    },
+    "head": "59afc579750a92be65127ea146ac7e2bcf517211bbe02e63715d8bc632d1b541",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 100997,
+      "median": 78590.5,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 98483,
+      "fresh": 14258,
+      "logical": 112741,
+      "occupancy_ms": 555193,
+      "output": 23252,
+      "output_charged": 23252,
+      "reasoning_bytes": 50187,
+      "reported_input": 112741,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 8,
+      "cache_unknown": 0,
+      "cached": 98483,
+      "fresh": 14258,
+      "logical": 112741,
+      "occupancy_ms": 555193,
+      "output": 23252,
+      "output_charged": 23252,
+      "reasoning_bytes": 50187,
+      "reported_input": 112741,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "e1-660047": {
+    "actor_recoverable": {
+      "r0": 0
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 2
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 253952,
+    "context": {
+      "maximum": 9207,
+      "median": 5107,
+      "n": 5
+    },
+    "definition": "d6592486131bf75a6d6887ef531111c7be09c337b80fc94b21435dec0ebf816e",
+    "distinct_journal_hypotheses": 0,
+    "events": 169,
+    "evidence_graph": "818312007415578e7d40401604fd7a4e43cccac00d83c5e45947d9222504f0d2",
+    "final_config": "d1d5c0249d12565af3a6b14752887835ce7f96b13a600c0cfc1396275349d133",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 46446
+    },
+    "head": "d7634300ae06a91941b92de2144f75127c6bf024f65da70c0436dd218c9b2a07",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 80851,
+      "median": 73310,
+      "n": 5
+    },
+    "segment": {
+      "attempts": 5,
+      "cache_unknown": 0,
+      "cached": 27356,
+      "fresh": 2926,
+      "logical": 30282,
+      "occupancy_ms": 349023,
+      "output": 16164,
+      "output_charged": 16164,
+      "reasoning_bytes": 43960,
+      "reported_input": 30282,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 5,
+      "cache_unknown": 0,
+      "cached": 27356,
+      "fresh": 2926,
+      "logical": 30282,
+      "occupancy_ms": 349023,
+      "output": 16164,
+      "output_charged": 16164,
+      "reasoning_bytes": 43960,
+      "reported_input": 30282,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "e1-660061": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1429504,
+    "context": {
+      "maximum": 41133,
+      "median": 23885.5,
+      "n": 12
+    },
+    "definition": "8d16e7082e1ca4316e6aebe80aaf7c5e44effc1de154fd3573f9e2243b32fc37",
+    "distinct_journal_hypotheses": 0,
+    "events": 426,
+    "evidence_graph": "c4c5b745987fd2072b0bf08521080a613d6725c915fc438fe6d78211194ba628",
+    "final_config": "697cb6531fe5b435d90bcc24d5371068e1adb4e9d7309b6437ec3fba11d6bd7c",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 206,
+      "output": 23176,
+      "time_ms": 551349,
+      "turn": 8
+    },
+    "funds": {
+      "regular": 301728
+    },
+    "head": "8c4ec88ee28b34c9d6d4aa90b5b567894808038081f5378f8427a6aaf34b1109",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 87515,
+      "median": 64847.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 252892,
+      "fresh": 19242,
+      "logical": 272134,
+      "occupancy_ms": 729324,
+      "output": 29594,
+      "output_charged": 29594,
+      "reasoning_bytes": 71228,
+      "reported_input": 272134,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 252892,
+      "fresh": 19242,
+      "logical": 272134,
+      "occupancy_ms": 729324,
+      "output": 29594,
+      "output_charged": 29594,
+      "reasoning_bytes": 71228,
+      "reported_input": 272134,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "e2-4096": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 7
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 663552,
+    "context": {
+      "maximum": 24610,
+      "median": 11761,
+      "n": 7
+    },
+    "definition": "5a5144d7e86b512d5387ef88595920d7480ad2c892932c273eac66e8c7a7b06f",
+    "distinct_journal_hypotheses": 0,
+    "events": 312,
+    "evidence_graph": "b91040796c0e63ce2c5e1be0a111728d535e5cd51e5aa12e3491fea165f4ea81",
+    "final_config": "68155c7f75d13b2e9996a56be7d87a00bb7f13c8607c5bd4a1f7f63e164856ce",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 105731
+    },
+    "head": "3e9382d51b5739591eb7633e4bb472715fd2a5e1649d4212cca156a84bed00da",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "6ee82450cb3a72a6a0bf121d93e6242edd99dbd5511316a5763dac85e7e850b3",
+      "base_turns": {
+        "r0": 6
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "3d53ba724e44f6c3ba0a1c3c52e8b842617786b713ec49a80f87b1cc1d8417f5",
+      "sample": 4096,
+      "sequence": 275
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 140296,
+      "median": 72739,
+      "n": 7
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 24610,
+      "logical": 24610,
+      "occupancy_ms": 139319,
+      "output": 2540,
+      "output_charged": 2540,
+      "reasoning_bytes": 5730,
+      "reported_input": 24610,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 7,
+      "cache_unknown": 0,
+      "cached": 51608,
+      "fresh": 36523,
+      "logical": 88131,
+      "occupancy_ms": 502580,
+      "output": 17600,
+      "output_charged": 17600,
+      "reasoning_bytes": 40808,
+      "reported_input": 88131,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "e2-8192": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 7
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 663552,
+    "context": {
+      "maximum": 24610,
+      "median": 11761,
+      "n": 7
+    },
+    "definition": "5a5144d7e86b512d5387ef88595920d7480ad2c892932c273eac66e8c7a7b06f",
+    "distinct_journal_hypotheses": 0,
+    "events": 312,
+    "evidence_graph": "e7749e0f6a9717f57fa0f0db1db23f5a37018bb1271fc38b1b773325b58ba116",
+    "final_config": "501d2e58762e7171da8eeb86072cd65a9acd032e1d286571da496f39a39423fe",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 105731
+    },
+    "head": "39deceaad59316cccca1957dbda0df3c857e1f15ba781ebcb8af2028a4d3b367",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "6ee82450cb3a72a6a0bf121d93e6242edd99dbd5511316a5763dac85e7e850b3",
+      "base_turns": {
+        "r0": 6
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "3d53ba724e44f6c3ba0a1c3c52e8b842617786b713ec49a80f87b1cc1d8417f5",
+      "sample": 8192,
+      "sequence": 275
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 139545,
+      "median": 72739,
+      "n": 7
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 24610,
+      "logical": 24610,
+      "occupancy_ms": 138572,
+      "output": 2540,
+      "output_charged": 2540,
+      "reasoning_bytes": 5730,
+      "reported_input": 24610,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 7,
+      "cache_unknown": 0,
+      "cached": 51608,
+      "fresh": 36523,
+      "logical": 88131,
+      "occupancy_ms": 501833,
+      "output": 17600,
+      "output_charged": 17600,
+      "reasoning_bytes": 40808,
+      "reported_input": 88131,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "field": {
+    "actor_recoverable": {
+      "r0": 1
+    },
+    "actor_supported": {
+      "r0": 1
+    },
+    "actors": {
+      "r0": 5
+    },
+    "binary": "6330e1f89844349466236624d87472b8edd0038f0a5e18d34f46678d82cd8563",
+    "bytes": 380928,
+    "context": {
+      "maximum": 13939,
+      "median": 8261,
+      "n": 5
+    },
+    "definition": "290c7e2e8817edab321025dfe6a6740ad2b00631569dcc4c04221ee79b852116",
+    "distinct_journal_hypotheses": 1,
+    "events": 236,
+    "evidence_graph": "d19457980203e42d22725737b768b050865ffec9433547ca1b19cf1a3990e96a",
+    "final_config": "fad5cfd27ae45ad1167fcef4d5f3292ac3cbdb729da9ea3a734b38cfb5879c30",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 58,
+      "output": 7269,
+      "time_ms": 185183,
+      "turn": 4
+    },
+    "funds": {
+      "regular": 49986
+    },
+    "head": "417f1900f6b8a2f5f09c8b4ec47a6b361f7b59448c19a3fec3934a17da6b1f26",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 50780,
+      "median": 46708,
+      "n": 5
+    },
+    "segment": {
+      "attempts": 5,
+      "cache_unknown": 0,
+      "cached": 30898,
+      "fresh": 10346,
+      "logical": 41244,
+      "occupancy_ms": 216598,
+      "output": 8742,
+      "output_charged": 8742,
+      "reasoning_bytes": 10625,
+      "reported_input": 41244,
+      "unknown": 0,
+      "visible_bytes": 1215
+    },
+    "total": {
+      "attempts": 5,
+      "cache_unknown": 0,
+      "cached": 30898,
+      "fresh": 10346,
+      "logical": 41244,
+      "occupancy_ms": 216598,
+      "output": 8742,
+      "output_charged": 8742,
+      "reasoning_bytes": 10625,
+      "reported_input": 41244,
+      "unknown": 0,
+      "visible_bytes": 1215
+    },
+    "trials_jaccard": null,
+    "worker": "026e6952da1b81f25ee5a5592c38c768b0521ab7c96920ec08ea0b8db01e6a5f"
+  },
+  "i1-clarified": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1110016,
+    "context": {
+      "maximum": 30437,
+      "median": 14765.0,
+      "n": 12
+    },
+    "definition": "6807941b7afc8541fa377078fb8ddca05a6dd34e4d6ee8ff22d9f0c184188930",
+    "distinct_journal_hypotheses": 3,
+    "events": 378,
+    "evidence_graph": "3b34e8cf39709b40a1fddde0b7955d574f1bfd85c40bfb8279fad536bfdf2fdf",
+    "final_config": "32519a4b663750b1d60ebd0910a9d98356ec4bc9ea0bce44965c31d1d7f5054b",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 201059
+    },
+    "head": "88695ddf89801a794352911dbb7efb0b188af9151cab22ff2f2a50518a2ee1cf",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "11a13b97c34a6d86a540326d7257b9f1a01b73c31e6d86b15fec6544c54c3867",
+      "base_turns": {
+        "r0": 10
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "646d39c77258db60ae14be1d2077302c944d2f3d991e9bf4ae5b813c1509666d",
+      "sample": 2,
+      "sequence": 323
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 114518,
+      "median": 44224.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 2,
+      "cache_unknown": 0,
+      "cached": 29033,
+      "fresh": 29818,
+      "logical": 58851,
+      "occupancy_ms": 122750,
+      "output": 742,
+      "output_charged": 742,
+      "reasoning_bytes": 648,
+      "reported_input": 58851,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 138219,
+      "fresh": 44214,
+      "logical": 182433,
+      "occupancy_ms": 554723,
+      "output": 18626,
+      "output_charged": 18626,
+      "reasoning_bytes": 45597,
+      "reported_input": 182433,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "i1-control": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1134592,
+    "context": {
+      "maximum": 31465,
+      "median": 14765.0,
+      "n": 12
+    },
+    "definition": "6807941b7afc8541fa377078fb8ddca05a6dd34e4d6ee8ff22d9f0c184188930",
+    "distinct_journal_hypotheses": 4,
+    "events": 384,
+    "evidence_graph": "03177f87e875f2ddd6e59ad18f73bc364e8c9a3be63f08874785589f9a9d6c51",
+    "final_config": "0d600b14396b4f12e48be823a40a0162f7ef2cbd1ff99eb07d92a942df9dcf4c",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 205240
+    },
+    "head": "864e30782408da05e3b8b0ea0ab7750cce5fbd7659032bdeba41b21e057438d8",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "11a13b97c34a6d86a540326d7257b9f1a01b73c31e6d86b15fec6544c54c3867",
+      "base_turns": {
+        "r0": 10
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "646d39c77258db60ae14be1d2077302c944d2f3d991e9bf4ae5b813c1509666d",
+      "sample": 1,
+      "sequence": 323
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 143255,
+      "median": 44830.0,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 2,
+      "cache_unknown": 0,
+      "cached": 30261,
+      "fresh": 29525,
+      "logical": 59786,
+      "occupancy_ms": 194675,
+      "output": 3988,
+      "output_charged": 3988,
+      "reasoning_bytes": 8022,
+      "reported_input": 59786,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 139447,
+      "fresh": 43921,
+      "logical": 183368,
+      "occupancy_ms": 626648,
+      "output": 21872,
+      "output_charged": 21872,
+      "reasoning_bytes": 52971,
+      "reported_input": 183368,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "i1-validator": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1126400,
+    "context": {
+      "maximum": 31470,
+      "median": 14765.0,
+      "n": 12
+    },
+    "definition": "6807941b7afc8541fa377078fb8ddca05a6dd34e4d6ee8ff22d9f0c184188930",
+    "distinct_journal_hypotheses": 4,
+    "events": 384,
+    "evidence_graph": "1bcd8a22be3a73b6e27189b961b5a24ae5fcf9abbf5c5d93b75301f65df0d582",
+    "final_config": "d6dd84efa0ae5ea7033558e5ba64e26f29657d658988bcf3edfac26a7375c521",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 203956
+    },
+    "head": "e31babd7cf1407c564b732087ec32eaf3e82f99ab2bb8c07e7802dac3560b9cf",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "11a13b97c34a6d86a540326d7257b9f1a01b73c31e6d86b15fec6544c54c3867",
+      "base_turns": {
+        "r0": 10
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "646d39c77258db60ae14be1d2077302c944d2f3d991e9bf4ae5b813c1509666d",
+      "sample": 3,
+      "sequence": 323
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 142906,
+      "median": 44224.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 2,
+      "cache_unknown": 0,
+      "cached": 30261,
+      "fresh": 29530,
+      "logical": 59791,
+      "occupancy_ms": 164775,
+      "output": 2699,
+      "output_charged": 2699,
+      "reasoning_bytes": 4049,
+      "reported_input": 59791,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 139447,
+      "fresh": 43926,
+      "logical": 183373,
+      "occupancy_ms": 596748,
+      "output": 20583,
+      "output_charged": 20583,
+      "reasoning_bytes": 48998,
+      "reported_input": 183373,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "i2-clarified": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1200128,
+    "context": {
+      "maximum": 28500,
+      "median": 15634,
+      "n": 13
+    },
+    "definition": "f6442f7ff919398b748e07a8f1f254f908980926b2cff57918b40c600beeff73",
+    "distinct_journal_hypotheses": 0,
+    "events": 421,
+    "evidence_graph": "aa26bddf5b1aab8e2eb49cf03186d0f66a45c548058d4a18e76a1f16bbac5bda",
+    "final_config": "9f0bc4a0e627ced065c50a5512e264420cbdb189e5f32238319fef9d805aacfe",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 229193
+    },
+    "head": "222b1f5c15ccc2afa4a3d403d80955ea8279ba453e353511e18296e8e5ecc56f",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "df44b8d205932fe9ba64aa0a632b9ea741037044da34197492bb5f9a630eb94e",
+      "base_turns": {
+        "r0": 11
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+      "sample": 2,
+      "sequence": 367
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 142271,
+      "median": 40124,
+      "n": 13
+    },
+    "segment": {
+      "attempts": 2,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 57000,
+      "logical": 57000,
+      "occupancy_ms": 279843,
+      "output": 3701,
+      "output_charged": 3701,
+      "reasoning_bytes": 4430,
+      "reported_input": 57000,
+      "unknown": 0,
+      "visible_bytes": 201
+    },
+    "total": {
+      "attempts": 13,
+      "cache_unknown": 0,
+      "cached": 138956,
+      "fresh": 70594,
+      "logical": 209550,
+      "occupancy_ms": 667749,
+      "output": 19643,
+      "output_charged": 19643,
+      "reasoning_bytes": 36692,
+      "reported_input": 209550,
+      "unknown": 0,
+      "visible_bytes": 201
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "i2-control": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1097728,
+    "context": {
+      "maximum": 28407,
+      "median": 15028.5,
+      "n": 12
+    },
+    "definition": "f6442f7ff919398b748e07a8f1f254f908980926b2cff57918b40c600beeff73",
+    "distinct_journal_hypotheses": 0,
+    "events": 404,
+    "evidence_graph": "b770282e04980052f20bc004ccbd74f8308fd07360b346b6ea92ea7894614a75",
+    "final_config": "018fa92ae6bdf5b1f598d621307ee7104b3c8db6a88df5525759f5c82502fa32",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 199160
+    },
+    "head": "bfbd05957f61df9e583bb9d4745c6e05a836db40ffd111a91147bd60a147b22a",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "df44b8d205932fe9ba64aa0a632b9ea741037044da34197492bb5f9a630eb94e",
+      "base_turns": {
+        "r0": 11
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+      "sample": 3,
+      "sequence": 367
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 149475,
+      "median": 39604.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 28407,
+      "logical": 28407,
+      "occupancy_ms": 148815,
+      "output": 2261,
+      "output_charged": 2261,
+      "reasoning_bytes": 2528,
+      "reported_input": 28407,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 138956,
+      "fresh": 42001,
+      "logical": 180957,
+      "occupancy_ms": 536721,
+      "output": 18203,
+      "output_charged": 18203,
+      "reasoning_bytes": 34790,
+      "reported_input": 180957,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "i2-validator": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1097728,
+    "context": {
+      "maximum": 28407,
+      "median": 15028.5,
+      "n": 12
+    },
+    "definition": "f6442f7ff919398b748e07a8f1f254f908980926b2cff57918b40c600beeff73",
+    "distinct_journal_hypotheses": 0,
+    "events": 404,
+    "evidence_graph": "51b7da01413c7da77be1c7f92a7196bb44dbb54e5a628234d4ec7a02bc810050",
+    "final_config": "e06228e044f8974d87722148ae54a45001ceb6b2f5e626cc138b26665c9ab2ad",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 199160
+    },
+    "head": "b40dc7bdc9d88de0d7debb96672b6aa0a3842186e8e4e4b21481ea3e885fb7fc",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "df44b8d205932fe9ba64aa0a632b9ea741037044da34197492bb5f9a630eb94e",
+      "base_turns": {
+        "r0": 11
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+      "sample": 1,
+      "sequence": 367
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 149952,
+      "median": 39604.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 28407,
+      "logical": 28407,
+      "occupancy_ms": 149298,
+      "output": 2261,
+      "output_charged": 2261,
+      "reasoning_bytes": 2528,
+      "reported_input": 28407,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 138956,
+      "fresh": 42001,
+      "logical": 180957,
+      "occupancy_ms": 537204,
+      "output": 18203,
+      "output_charged": 18203,
+      "reasoning_bytes": 34790,
+      "reported_input": 180957,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "i3-mixed-enum": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "f2492603dbe952d4cf82202108cfdd6f79f4a1178a677871287374a3d9247088",
+    "bytes": 1101824,
+    "context": {
+      "maximum": 28510,
+      "median": 15028.5,
+      "n": 12
+    },
+    "definition": "f6442f7ff919398b748e07a8f1f254f908980926b2cff57918b40c600beeff73",
+    "distinct_journal_hypotheses": 0,
+    "events": 407,
+    "evidence_graph": "6c329ffcff289604f06f7f4aa0e6cd1a0822cbdb6e9465915e0830bccb7da29b",
+    "final_config": "015c7eb110de5d20fc18a573a424f0ef1cd05d80334e4fdd32f1ec179151168d",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 199173
+    },
+    "head": "76a3c2cb64e35e36ba46d53b716326762b7a92586ad5f5f38249b119ce823a5e",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "df44b8d205932fe9ba64aa0a632b9ea741037044da34197492bb5f9a630eb94e",
+      "base_turns": {
+        "r0": 11
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+      "sample": 1,
+      "sequence": 367
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 147898,
+      "median": 39604.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 28510,
+      "logical": 28510,
+      "occupancy_ms": 147258,
+      "output": 2171,
+      "output_charged": 2171,
+      "reasoning_bytes": 2031,
+      "reported_input": 28510,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 138956,
+      "fresh": 42104,
+      "logical": 181060,
+      "occupancy_ms": 535164,
+      "output": 18113,
+      "output_charged": 18113,
+      "reasoning_bytes": 34293,
+      "reported_input": 181060,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11"
+  },
+  "i3-mixed-free": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "f2492603dbe952d4cf82202108cfdd6f79f4a1178a677871287374a3d9247088",
+    "bytes": 1200128,
+    "context": {
+      "maximum": 28500,
+      "median": 15634,
+      "n": 13
+    },
+    "definition": "f6442f7ff919398b748e07a8f1f254f908980926b2cff57918b40c600beeff73",
+    "distinct_journal_hypotheses": 0,
+    "events": 421,
+    "evidence_graph": "10b45bf14185b72f12a5d6e514b9438ec9344bb88a21783b2aa8cba2feb84a81",
+    "final_config": "9f0bc4a0e627ced065c50a5512e264420cbdb189e5f32238319fef9d805aacfe",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 229193
+    },
+    "head": "791bb64739fcd94ff43fb443036e17d6a8616018e0bd635d852095824fba617c",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "df44b8d205932fe9ba64aa0a632b9ea741037044da34197492bb5f9a630eb94e",
+      "base_turns": {
+        "r0": 11
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+      "sample": 2,
+      "sequence": 367
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 142698,
+      "median": 40124,
+      "n": 13
+    },
+    "segment": {
+      "attempts": 2,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 57000,
+      "logical": 57000,
+      "occupancy_ms": 280101,
+      "output": 3701,
+      "output_charged": 3701,
+      "reasoning_bytes": 4430,
+      "reported_input": 57000,
+      "unknown": 0,
+      "visible_bytes": 201
+    },
+    "total": {
+      "attempts": 13,
+      "cache_unknown": 0,
+      "cached": 138956,
+      "fresh": 70594,
+      "logical": 209550,
+      "occupancy_ms": 668007,
+      "output": 19643,
+      "output_charged": 19643,
+      "reasoning_bytes": 36692,
+      "reported_input": 209550,
+      "unknown": 0,
+      "visible_bytes": 201
+    },
+    "trials_jaccard": null,
+    "worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11"
+  },
+  "i3-procedure-enum": {
+    "actor_recoverable": {
+      "r0": 3
+    },
+    "actor_supported": {
+      "r0": 3
+    },
+    "actors": {
+      "r0": 4
+    },
+    "binary": "f2492603dbe952d4cf82202108cfdd6f79f4a1178a677871287374a3d9247088",
+    "bytes": 212992,
+    "context": {
+      "maximum": 7204,
+      "median": 4484.0,
+      "n": 4
+    },
+    "definition": "0d5620e69784d803ff41481160886826febe2a6598e224c9276d90cd4e7607b2",
+    "distinct_journal_hypotheses": 0,
+    "events": 123,
+    "evidence_graph": "e38650d355e91905bfdba5914da08f0c6acb32dfdd1cd4b4ec97496fb289abeb",
+    "final_config": "7e3e54c10e83bee06a5440712426dfe476b2c4e70f318b871b0ee81283bbc6e6",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 629,
+      "output": 3969,
+      "time_ms": 116064,
+      "turn": 4
+    },
+    "funds": {
+      "regular": 22021
+    },
+    "head": "167e7e3b39fec332b6dbf624c9245c4b96ea7d9ac4bc63fce9822ce6f4ec9b15",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "ae60453d5c555e5235426aa9e0e434ccf7728159ea858f3078596d36d3aa5835",
+      "base_turns": {
+        "r0": 3
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "423b6a55ea5d6c29d12971cac46426e830cced69244d69ae8013a69223835934",
+      "sample": 2,
+      "sequence": 89
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 38327,
+      "median": 29855.0,
+      "n": 4
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 7204,
+      "logical": 7204,
+      "occupancy_ms": 29449,
+      "output": 367,
+      "output_charged": 367,
+      "reasoning_bytes": 784,
+      "reported_input": 7204,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 4,
+      "cache_unknown": 0,
+      "cached": 8001,
+      "fresh": 10051,
+      "logical": 18052,
+      "occupancy_ms": 113428,
+      "output": 3969,
+      "output_charged": 3969,
+      "reasoning_bytes": 11839,
+      "reported_input": 18052,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11"
+  },
+  "i3-procedure-free": {
+    "actor_recoverable": {
+      "r0": 3
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 4
+    },
+    "binary": "f2492603dbe952d4cf82202108cfdd6f79f4a1178a677871287374a3d9247088",
+    "bytes": 212992,
+    "context": {
+      "maximum": 7194,
+      "median": 4484.0,
+      "n": 4
+    },
+    "definition": "0d5620e69784d803ff41481160886826febe2a6598e224c9276d90cd4e7607b2",
+    "distinct_journal_hypotheses": 0,
+    "events": 122,
+    "evidence_graph": "ff9f531f94fc8e70f4cdef78702d63238141d2d3259f4a139adc38896897bab1",
+    "final_config": "5dcce184adadbb228f8871646fadae48e24490b021d3dcc7f60aa4633fd9378e",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 21975
+    },
+    "head": "02024e88017e1d7ec8d80aeca5582dfaed0abd6a23b4389cea19e2b3a45d7356",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "ae60453d5c555e5235426aa9e0e434ccf7728159ea858f3078596d36d3aa5835",
+      "base_turns": {
+        "r0": 3
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "423b6a55ea5d6c29d12971cac46426e830cced69244d69ae8013a69223835934",
+      "sample": 1,
+      "sequence": 89
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 38327,
+      "median": 29521.0,
+      "n": 4
+    },
+    "segment": {
+      "attempts": 1,
+      "cache_unknown": 0,
+      "cached": 0,
+      "fresh": 7194,
+      "logical": 7194,
+      "occupancy_ms": 28771,
+      "output": 331,
+      "output_charged": 331,
+      "reasoning_bytes": 576,
+      "reported_input": 7194,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 4,
+      "cache_unknown": 0,
+      "cached": 8001,
+      "fresh": 10041,
+      "logical": 18042,
+      "occupancy_ms": 112750,
+      "output": 3933,
+      "output_charged": 3933,
+      "reasoning_bytes": 11631,
+      "reported_input": 18042,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11"
+  },
+  "low316-2048": {
+    "actor_recoverable": {
+      "r0": 0
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1007616,
+    "context": {
+      "maximum": 26138,
+      "median": 11046.5,
+      "n": 12
+    },
+    "definition": "fba6e9c5698d702596762cb2fa9b184dc19a15e274a2ad9aa256adc3cbe9129c",
+    "distinct_journal_hypotheses": 1,
+    "events": 407,
+    "evidence_graph": "3cecbbbeec861dee6aa998ae03a7eef64792ce475ba279b940d740892fc87c32",
+    "final_config": "ca20e18782b7af529d75fc2ebdfbaa526539f26f981d0646d414ca2a33a6d1ff",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 163018
+    },
+    "head": "01e08d501badac2b4cc61b2b07a214ec716cc982d3fcb3bd0bc81203e973d908",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 39709,
+      "median": 22038.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 135826,
+      "fresh": 17968,
+      "logical": 153794,
+      "occupancy_ms": 262540,
+      "output": 9224,
+      "output_charged": 9224,
+      "reasoning_bytes": 11158,
+      "reported_input": 153794,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 135826,
+      "fresh": 17968,
+      "logical": 153794,
+      "occupancy_ms": 262540,
+      "output": 9224,
+      "output_charged": 9224,
+      "reasoning_bytes": 11158,
+      "reported_input": 153794,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "low316-4096": {
+    "actor_recoverable": {
+      "r0": 2
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1077248,
+    "context": {
+      "maximum": 25094,
+      "median": 14367.5,
+      "n": 12
+    },
+    "definition": "e827589b382ea9337429907352195b0e54120e32e29590ca30d8a37e863b57b0",
+    "distinct_journal_hypotheses": 1,
+    "events": 438,
+    "evidence_graph": "6b4bba58228cac2a87427710975489cefd535b569d4ca49a3b4f65bb44069246",
+    "final_config": "4b3cbe17b1855da4c0668d2ad760cc2fe07b3fbbdd094c1e2c0686a373c1e96e",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 174531
+    },
+    "head": "70d6ffa18ba00343564fbf4d74bee6639e9670541233d5eec926337b50c798e9",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 41037,
+      "median": 22292.0,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 145230,
+      "fresh": 18909,
+      "logical": 164139,
+      "occupancy_ms": 289513,
+      "output": 10392,
+      "output_charged": 10392,
+      "reasoning_bytes": 8454,
+      "reported_input": 164139,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 145230,
+      "fresh": 18909,
+      "logical": 164139,
+      "occupancy_ms": 289513,
+      "output": 10392,
+      "output_charged": 10392,
+      "reasoning_bytes": 8454,
+      "reported_input": 164139,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "memo-m0": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 30
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 5046272,
+    "context": {
+      "maximum": 70478,
+      "median": 45533.0,
+      "n": 30
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 902,
+    "evidence_graph": "9cb92e339a96f428911b692f2f646d7d90b118cbc59ad104eb186d4ae195c396",
+    "final_config": "3738b3514dc2daedc347ad30b0192b9487ce93a3c3d47357a3c96a6114fda478",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 285029,
+      "regular": 1001429
+    },
+    "head": "e607a36c06e7d6e569e9fef5a1213ee6312f8a95f5f3ef6f3d317ca54931eab8",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "bb2a4c7acf98f6f46eeed6528bd61517b40f4945deff56d41198b31ec12a39d1",
+      "base_turns": {
+        "r0": 24
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "d49d0463d3f3c1c880abb6002d344828170423f9b44a3fbc79c7498a0f627c97",
+      "sample": 2,
+      "sequence": 772
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 280453,
+      "median": 37991.0,
+      "n": 30
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 334048,
+      "fresh": 66340,
+      "logical": 400388,
+      "occupancy_ms": 400944,
+      "output": 4655,
+      "output_charged": 4655,
+      "reasoning_bytes": 12078,
+      "reported_input": 400388,
+      "unknown": 0,
+      "visible_bytes": 6555
+    },
+    "total": {
+      "attempts": 30,
+      "cache_unknown": 0,
+      "cached": 1147172,
+      "fresh": 99004,
+      "logical": 1246176,
+      "occupancy_ms": 1347280,
+      "output": 40282,
+      "output_charged": 40282,
+      "reasoning_bytes": 75768,
+      "reported_input": 1246176,
+      "unknown": 0,
+      "visible_bytes": 14538
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "memo-m1": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 30
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 4026368,
+    "context": {
+      "maximum": 60990,
+      "median": 30424.0,
+      "n": 30
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 1004,
+    "evidence_graph": "5d3fba7cfb0970ffb1bb7418a5eca9b3c2d20cf22e70a3fc215e97f0f87f82ea",
+    "final_config": "6617de008fd37ae14159650fb81e4447359dc7f0bd4b6ae354036211ab3cb1a1",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 174938,
+      "regular": 775977
+    },
+    "head": "6562952f144c3a8d78db66bf10b19b2e50e77f0ea3a0effcea015d97c21aa634",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "bb2a4c7acf98f6f46eeed6528bd61517b40f4945deff56d41198b31ec12a39d1",
+      "base_turns": {
+        "r0": 24
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "d49d0463d3f3c1c880abb6002d344828170423f9b44a3fbc79c7498a0f627c97",
+      "sample": 4,
+      "sequence": 772
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 89468,
+      "median": 41846.5,
+      "n": 30
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 8270,
+      "fresh": 50648,
+      "logical": 58918,
+      "occupancy_ms": 384340,
+      "output": 10582,
+      "output_charged": 10582,
+      "reasoning_bytes": 22337,
+      "reported_input": 58918,
+      "unknown": 0,
+      "visible_bytes": 5838
+    },
+    "total": {
+      "attempts": 30,
+      "cache_unknown": 0,
+      "cached": 821394,
+      "fresh": 83312,
+      "logical": 904706,
+      "occupancy_ms": 1330676,
+      "output": 46209,
+      "output_charged": 46209,
+      "reasoning_bytes": 86027,
+      "reported_input": 904706,
+      "unknown": 0,
+      "visible_bytes": 13821
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "memo-m2": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 30
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 4067328,
+    "context": {
+      "maximum": 60990,
+      "median": 30424.0,
+      "n": 30
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 902,
+    "evidence_graph": "f63d837d9fca42f152d7cc092548f5eacf17e53ac84d5825b037cba22a0e7107",
+    "final_config": "a0f9290f767fc95f4a4af4a30b31221c3ec3fabd0fb771a9eda5bd9f25124ec6",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 182728,
+      "regular": 797143
+    },
+    "head": "37486fe0567240c9d014e0cfc8bd25fcb9e44697f6a016e4a1fe618514eccb5d",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "bb2a4c7acf98f6f46eeed6528bd61517b40f4945deff56d41198b31ec12a39d1",
+      "base_turns": {
+        "r0": 24
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "d49d0463d3f3c1c880abb6002d344828170423f9b44a3fbc79c7498a0f627c97",
+      "sample": 1,
+      "sequence": 772
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 72083,
+      "median": 45130.0,
+      "n": 30
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 8270,
+      "fresh": 87058,
+      "logical": 95328,
+      "occupancy_ms": 352427,
+      "output": 3128,
+      "output_charged": 3128,
+      "reasoning_bytes": 5472,
+      "reported_input": 95328,
+      "unknown": 0,
+      "visible_bytes": 6444
+    },
+    "total": {
+      "attempts": 30,
+      "cache_unknown": 0,
+      "cached": 821394,
+      "fresh": 119722,
+      "logical": 941116,
+      "occupancy_ms": 1298763,
+      "output": 38755,
+      "output_charged": 38755,
+      "reasoning_bytes": 69162,
+      "reported_input": 941116,
+      "unknown": 0,
+      "visible_bytes": 14427
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "memo-m3": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 30
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 4112384,
+    "context": {
+      "maximum": 60990,
+      "median": 30424.0,
+      "n": 30
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 977,
+    "evidence_graph": "e63bed7f3f182505cbcc65e92bc1523db4116548a4ecef46ad1bb704d3be59bc",
+    "final_config": "5af47652e7aea2ed95336dc3b11e051ef776800871989e9be015cab011720a07",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 181497,
+      "regular": 795746
+    },
+    "head": "69ab55d76f85dc88cae4621fe3180739fc06be41864eee642abb308aaba165e4",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "bb2a4c7acf98f6f46eeed6528bd61517b40f4945deff56d41198b31ec12a39d1",
+      "base_turns": {
+        "r0": 24
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "d49d0463d3f3c1c880abb6002d344828170423f9b44a3fbc79c7498a0f627c97",
+      "sample": 5,
+      "sequence": 772
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 83905,
+      "median": 41589.5,
+      "n": 30
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 69627,
+      "fresh": 14773,
+      "logical": 84400,
+      "occupancy_ms": 295682,
+      "output": 11428,
+      "output_charged": 11428,
+      "reasoning_bytes": 26009,
+      "reported_input": 84400,
+      "unknown": 0,
+      "visible_bytes": 121
+    },
+    "total": {
+      "attempts": 30,
+      "cache_unknown": 0,
+      "cached": 882751,
+      "fresh": 47437,
+      "logical": 930188,
+      "occupancy_ms": 1242018,
+      "output": 47055,
+      "output_charged": 47055,
+      "reasoning_bytes": 89699,
+      "reported_input": 930188,
+      "unknown": 0,
+      "visible_bytes": 8104
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "memo-m4": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 30
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 4333568,
+    "context": {
+      "maximum": 60990,
+      "median": 31778.5,
+      "n": 30
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 1070,
+    "evidence_graph": "0f1090af7596cbc4afdb40efb8f08251b553f4d7ac41adc2293cdbc3da5da454",
+    "final_config": "725a5f2a2b9693b5c36a50b128ff8606a8bc08249847dd236b3718abf7ad90e8",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 190713,
+      "regular": 818058
+    },
+    "head": "99f0aa2235c1c37704368ec5e4f86d5aee495b96f412e5c4384dae58dc2f1546",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "bb2a4c7acf98f6f46eeed6528bd61517b40f4945deff56d41198b31ec12a39d1",
+      "base_turns": {
+        "r0": 24
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "d49d0463d3f3c1c880abb6002d344828170423f9b44a3fbc79c7498a0f627c97",
+      "sample": 3,
+      "sequence": 772
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 65057,
+      "median": 41846.5,
+      "n": 30
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 93644,
+      "fresh": 22866,
+      "logical": 116510,
+      "occupancy_ms": 319971,
+      "output": 10846,
+      "output_charged": 10846,
+      "reasoning_bytes": 20499,
+      "reported_input": 116510,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 30,
+      "cache_unknown": 0,
+      "cached": 906768,
+      "fresh": 55530,
+      "logical": 962298,
+      "occupancy_ms": 1266307,
+      "output": 46473,
+      "output_charged": 46473,
+      "reasoning_bytes": 84189,
+      "reported_input": 962298,
+      "unknown": 0,
+      "visible_bytes": 7983
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "memo-m5": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 30
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 5050368,
+    "context": {
+      "maximum": 70478,
+      "median": 45533.0,
+      "n": 30
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 902,
+    "evidence_graph": "197714b0f5048d4433e4fe413f882a2708e20dd05707b2c614abfe1ec7848f0c",
+    "final_config": "0eec60fabfbcf04097c177069ece7f0784e6c7ef0fd981803520996f90a50a41",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 285029,
+      "regular": 1001429
+    },
+    "head": "4db8a902105ecc504987f763b8af7eb1214f7c8dbf5d0a95a4df0b2a506299a0",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "bb2a4c7acf98f6f46eeed6528bd61517b40f4945deff56d41198b31ec12a39d1",
+      "base_turns": {
+        "r0": 24
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "d49d0463d3f3c1c880abb6002d344828170423f9b44a3fbc79c7498a0f627c97",
+      "sample": 6,
+      "sequence": 772
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 280494,
+      "median": 38090.0,
+      "n": 30
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 334048,
+      "fresh": 66340,
+      "logical": 400388,
+      "occupancy_ms": 401626,
+      "output": 4655,
+      "output_charged": 4655,
+      "reasoning_bytes": 12078,
+      "reported_input": 400388,
+      "unknown": 0,
+      "visible_bytes": 6555
+    },
+    "total": {
+      "attempts": 30,
+      "cache_unknown": 0,
+      "cached": 1147172,
+      "fresh": 99004,
+      "logical": 1246176,
+      "occupancy_ms": 1347962,
+      "output": 40282,
+      "output_charged": 40282,
+      "reasoning_bytes": 75768,
+      "reported_input": 1246176,
+      "unknown": 0,
+      "visible_bytes": 14538
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "r1": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1224704,
+    "context": {
+      "maximum": 34992,
+      "median": 17855.5,
+      "n": 12
+    },
+    "definition": "33118a75d453480aaf64eef9f1cb2bcd5cfc468d216bbe0d98ac1fbf3b4e9977",
+    "distinct_journal_hypotheses": 0,
+    "events": 408,
+    "evidence_graph": "316f7894bb3f6164e04a37c14d3f7781325799ed10470b132ff25bad7693fcc9",
+    "final_config": "d94e8cbbc0f0f839a6a47634271c6e361346a1b21cca773bdb4d84d883072706",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 99,
+      "output": 15625,
+      "time_ms": 464911,
+      "turn": 9
+    },
+    "funds": {
+      "regular": 231684
+    },
+    "head": "a1ed025f8f738bf91090f179f4b04e26a1d4456be159c6af0c7f190421fba11b",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "a3e6792b87c90734f366540fefa6e0408fb8906b96d1c3bafadd366f00c923df",
+      "base_turns": {
+        "r0": 8
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "4c1fc2e7d616cfaec00dbfbf12ea65fd1fe46e0f7dc7b604689fd049eb74fe36",
+      "sample": 1,
+      "sequence": 300
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 139814,
+      "median": 45523.0,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 4,
+      "cache_unknown": 0,
+      "cached": 88737,
+      "fresh": 30138,
+      "logical": 118875,
+      "occupancy_ms": 312088,
+      "output": 8983,
+      "output_charged": 8983,
+      "reasoning_bytes": 19309,
+      "reported_input": 118875,
+      "unknown": 0,
+      "visible_bytes": 2454
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 167737,
+      "fresh": 41861,
+      "logical": 209598,
+      "occupancy_ms": 631288,
+      "output": 22086,
+      "output_charged": 22086,
+      "reasoning_bytes": 48493,
+      "reported_input": 209598,
+      "unknown": 0,
+      "visible_bytes": 2454
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "r2": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1093632,
+    "context": {
+      "maximum": 32626,
+      "median": 14191.0,
+      "n": 12
+    },
+    "definition": "b3ae33045f71bd7fd265b8a1c182e591ca7dfa4930f6246c9412e47d66a68fd4",
+    "distinct_journal_hypotheses": 1,
+    "events": 409,
+    "evidence_graph": "96ec2849811a238ee16de6c5def737e6c1d38ae15c188f0e74b46e9c14dac480",
+    "final_config": "3740ed7dd4bdd1b1ab82bfd1752d023772d998ef33e22d29dad2f78c9ee1cc94",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 198770
+    },
+    "head": "37529005fcfbfb63e4b76fe8d4b80ad5575382f926c329a5a81773cd7754545a",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "8f0ebb8409d71589a8a1c65bd79022039616b2f4a92024f976c3066ce9570168",
+      "base_turns": {
+        "r0": 6
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "f2a2fd0316c3767aec32121db87787599a2f8d756cea27cef1b873e9ab7d3611",
+      "sample": 1,
+      "sequence": 198
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 86135,
+      "median": 44528.0,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 112398,
+      "fresh": 23433,
+      "logical": 135831,
+      "occupancy_ms": 336710,
+      "output": 11418,
+      "output_charged": 11418,
+      "reasoning_bytes": 19335,
+      "reported_input": 135831,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 147185,
+      "fresh": 32288,
+      "logical": 179473,
+      "occupancy_ms": 530471,
+      "output": 19297,
+      "output_charged": 19297,
+      "reasoning_bytes": 38874,
+      "reported_input": 179473,
+      "unknown": 0,
+      "visible_bytes": 565
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "r3": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 33
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 4849664,
+    "context": {
+      "maximum": 60990,
+      "median": 35084,
+      "n": 33
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 1185,
+    "evidence_graph": "e93a160201dde23fb167ba2612a6ac25f6a8b267263c166ba760a2df5aff78a9",
+    "final_config": "954105fc0b1f11bc0896894a56bf62270cef72cfc82902eed374bb328517ecb7",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 190713,
+      "regular": 942043
+    },
+    "head": "1d0dcceadf71307cf1a9df3744cdde2310724fcabe5eb42c059adba871fb26d2",
+    "independently_reviewed": 0,
+    "lineage": {
+      "base_digest": "0cb026f4e720f1b981f171c2f8e53c031eb835fe67f223128b1f8cfc4e837078",
+      "base_turns": {
+        "r0": 30
+      },
+      "edits": [],
+      "parent_control_watermark": 0,
+      "parent_head": "99f0aa2235c1c37704368ec5e4f86d5aee495b96f412e5c4384dae58dc2f1546",
+      "sample": 31,
+      "sequence": 1070
+    },
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 154355,
+      "median": 50369,
+      "n": 33
+    },
+    "segment": {
+      "attempts": 3,
+      "cache_unknown": 0,
+      "cached": 77960,
+      "fresh": 41077,
+      "logical": 119037,
+      "occupancy_ms": 275735,
+      "output": 4948,
+      "output_charged": 4948,
+      "reasoning_bytes": 7081,
+      "reported_input": 119037,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 33,
+      "cache_unknown": 0,
+      "cached": 984728,
+      "fresh": 96607,
+      "logical": 1081335,
+      "occupancy_ms": 1542042,
+      "output": 51421,
+      "output_charged": 51421,
+      "reasoning_bytes": 91270,
+      "reported_input": 1081335,
+      "unknown": 0,
+      "visible_bytes": 7983
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "s1": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 48
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 10244096,
+    "context": {
+      "maximum": 86994,
+      "median": 61946.5,
+      "n": 48
+    },
+    "definition": "8f31261d05105f7de021c49c77a5359d68654f619b5457241ac8197a0ed6d299",
+    "distinct_journal_hypotheses": 0,
+    "events": 1257,
+    "evidence_graph": "f0cc269bf3bf6ac19e23f14ee7616ac0abc86a09a6ef7edfbba19dc07f43a941",
+    "final_config": "1083f5cd74d8c1e71ccc53b85aec7ecc814a5412323d916bcc92cab71626e0d3",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 301,
+      "output": 21302,
+      "time_ms": 539218,
+      "turn": 10
+    },
+    "funds": {
+      "personal": 526336,
+      "regular": 2199335
+    },
+    "head": "b7e2d4bce103fd4d42cd489b4a56edb8cf55a720beb6acdb38d5960b0b8bcd3b",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 64184,
+      "median": 21274.5,
+      "n": 48
+    },
+    "segment": {
+      "attempts": 48,
+      "cache_unknown": 0,
+      "cached": 2632322,
+      "fresh": 49224,
+      "logical": 2681546,
+      "occupancy_ms": 1274612,
+      "output": 44125,
+      "output_charged": 44125,
+      "reasoning_bytes": 80888,
+      "reported_input": 2681546,
+      "unknown": 0,
+      "visible_bytes": 19951
+    },
+    "total": {
+      "attempts": 48,
+      "cache_unknown": 0,
+      "cached": 2632322,
+      "fresh": 49224,
+      "logical": 2681546,
+      "occupancy_ms": 1274612,
+      "output": 44125,
+      "output_charged": 44125,
+      "reasoning_bytes": 80888,
+      "reported_input": 2681546,
+      "unknown": 0,
+      "visible_bytes": 19951
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "s2-64": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 64
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 19120128,
+    "context": {
+      "maximum": 118132,
+      "median": 86636.0,
+      "n": 64
+    },
+    "definition": "3adeb529b7127bea3241b49dcc32dc8a7b1810990169e3727276571b2b8505fe",
+    "distinct_journal_hypotheses": 0,
+    "events": 1525,
+    "evidence_graph": "475dfa546e48ce9095b634ed41252ed7f91e74aad8b0b96cf92fa2d4f911ec29",
+    "final_config": "cda6b90d3fdac9a1c88745bcbe247dd611b259fc74929d3a7801cfee7e19d8d2",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 389,
+      "output": 18695,
+      "time_ms": 463521,
+      "turn": 9
+    },
+    "funds": {
+      "personal": 932938,
+      "regular": 3966434
+    },
+    "head": "adbae308d5dd749403c3d68fd14cb1cfc84caafeb87978ab41fb49c4be97169e",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 69203,
+      "median": 14974.0,
+      "n": 64
+    },
+    "segment": {
+      "attempts": 64,
+      "cache_unknown": 0,
+      "cached": 4774684,
+      "fresh": 65599,
+      "logical": 4840283,
+      "occupancy_ms": 1804348,
+      "output": 59089,
+      "output_charged": 59089,
+      "reasoning_bytes": 144877,
+      "reported_input": 4840283,
+      "unknown": 0,
+      "visible_bytes": 40884
+    },
+    "total": {
+      "attempts": 64,
+      "cache_unknown": 0,
+      "cached": 4774684,
+      "fresh": 65599,
+      "logical": 4840283,
+      "occupancy_ms": 1804348,
+      "output": 59089,
+      "output_charged": 59089,
+      "reasoning_bytes": 144877,
+      "reported_input": 4840283,
+      "unknown": 0,
+      "visible_bytes": 40884
+    },
+    "trials_jaccard": null,
+    "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+  },
+  "w660041-high": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1064960,
+    "context": {
+      "maximum": 31803,
+      "median": 13623.5,
+      "n": 12
+    },
+    "definition": "8abac2acef22e6a57e4c06260f031669827086f00831b108f5532b38dd38f6bf",
+    "distinct_journal_hypotheses": 0,
+    "events": 402,
+    "evidence_graph": "f309d3038362d52cc644e14b13646109ffbba83cd4ebfcbfae16d4c359512628",
+    "final_config": "a40eb1f5743e7888f88ab25bd24bcedabe7f2bd14357ca67553c9cabcf33e325",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 85,
+      "output": 21179,
+      "time_ms": 518332,
+      "turn": 12
+    },
+    "funds": {
+      "regular": 203844
+    },
+    "head": "d96908fc70c88241e6203d8399ae4b7bffd8295684146d24ea7358253dc10202",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 65318,
+      "median": 47017.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 169404,
+      "fresh": 13261,
+      "logical": 182665,
+      "occupancy_ms": 509665,
+      "output": 21179,
+      "output_charged": 21179,
+      "reasoning_bytes": 37019,
+      "reported_input": 182665,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 169404,
+      "fresh": 13261,
+      "logical": 182665,
+      "occupancy_ms": 509665,
+      "output": 21179,
+      "output_charged": 21179,
+      "reasoning_bytes": 37019,
+      "reported_input": 182665,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660041-low": {
+    "actor_recoverable": {
+      "r0": 0
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1490944,
+    "context": {
+      "maximum": 42388,
+      "median": 21475.0,
+      "n": 14
+    },
+    "definition": "c2342920617672bd38ae83c33ba1a9d8c74d5f25b0993eb967e106fe15945c99",
+    "distinct_journal_hypotheses": 0,
+    "events": 440,
+    "evidence_graph": "1112b21be7ced7cadbd9e83be5b78736c39e39e2b2ab4d976f1079a5f8e8aa90",
+    "final_config": "582a83f337d35788d943b4a4f2e9a78570156cac95503233e5e99f681afc174c",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 330180
+    },
+    "head": "d55c28a21cf0306380862ea9d50139c98221d409c611feb7a31a92c30db4a897",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 77545,
+      "median": 62958.0,
+      "n": 14
+    },
+    "segment": {
+      "attempts": 14,
+      "cache_unknown": 0,
+      "cached": 275323,
+      "fresh": 22783,
+      "logical": 298106,
+      "occupancy_ms": 794526,
+      "output": 32074,
+      "output_charged": 32074,
+      "reasoning_bytes": 46986,
+      "reported_input": 298106,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 14,
+      "cache_unknown": 0,
+      "cached": 275323,
+      "fresh": 22783,
+      "logical": 298106,
+      "occupancy_ms": 794526,
+      "output": 32074,
+      "output_charged": 32074,
+      "reasoning_bytes": 46986,
+      "reported_input": 298106,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660041-xhigh": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1290240,
+    "context": {
+      "maximum": 31559,
+      "median": 19673,
+      "n": 13
+    },
+    "definition": "33118a75d453480aaf64eef9f1cb2bcd5cfc468d216bbe0d98ac1fbf3b4e9977",
+    "distinct_journal_hypotheses": 0,
+    "events": 452,
+    "evidence_graph": "8025b0f60b6cfadf4b677059d01d19d94a170a27950f045ed008e712e82b76c5",
+    "final_config": "9c47e98bb4b228ef5853ceb6cf8cd15dfdd7f5804f65b410f4b1d041f2ff4145",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 95,
+      "output": 15048,
+      "time_ms": 374927,
+      "turn": 9
+    },
+    "funds": {
+      "regular": 251332
+    },
+    "head": "ec1ea5f9f5369ad37befd00d6c1f6f43f5303b8f1bb1638c802941827fa6fc9b",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": null,
+    "queue": {
+      "maximum": 60750,
+      "median": 44479,
+      "n": 13
+    },
+    "segment": {
+      "attempts": 13,
+      "cache_unknown": 1,
+      "cached": 183313,
+      "fresh": 20001,
+      "logical": 227508,
+      "occupancy_ms": 1402699,
+      "output": 19728,
+      "output_charged": 23824,
+      "reasoning_bytes": 41958,
+      "reported_input": 203314,
+      "unknown": 1,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 13,
+      "cache_unknown": 1,
+      "cached": 183313,
+      "fresh": 20001,
+      "logical": 227508,
+      "occupancy_ms": 1402699,
+      "output": 19728,
+      "output_charged": 23824,
+      "reasoning_bytes": 41958,
+      "reported_input": 203314,
+      "unknown": 1,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660047-high": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1175552,
+    "context": {
+      "maximum": 34585,
+      "median": 17609.5,
+      "n": 12
+    },
+    "definition": "ff9a650a5679442199fef29963904235ef79f6f18c408b8ce295a760a73de695",
+    "distinct_journal_hypotheses": 0,
+    "events": 410,
+    "evidence_graph": "40a8c5a7e43527d5efdaf3954e6b792d99470a017541dcd53d5f9b9ecd7acd28",
+    "final_config": "9ac07a9d3ce2da3a16210650dccd795d5a8486feea3890df31dfcccf361adac5",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 234537
+    },
+    "head": "07d9a9c77708ab4d5d9337e08c610647f6170d29961938047c2bb8c9bd8528ee",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 63882,
+      "median": 50546.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 192656,
+      "fresh": 19299,
+      "logical": 211955,
+      "occupancy_ms": 566195,
+      "output": 22582,
+      "output_charged": 22582,
+      "reasoning_bytes": 40679,
+      "reported_input": 211955,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 192656,
+      "fresh": 19299,
+      "logical": 211955,
+      "occupancy_ms": 566195,
+      "output": 22582,
+      "output_charged": 22582,
+      "reasoning_bytes": 40679,
+      "reported_input": 211955,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660047-low": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1097728,
+    "context": {
+      "maximum": 28407,
+      "median": 15028.5,
+      "n": 12
+    },
+    "definition": "f6442f7ff919398b748e07a8f1f254f908980926b2cff57918b40c600beeff73",
+    "distinct_journal_hypotheses": 0,
+    "events": 399,
+    "evidence_graph": "6c87a4c7068c8ef513015ada1a2cb471cd958f28be649f990360975a763579d0",
+    "final_config": "99448344d71b11dc9f03913805dba966396c46b12cc7968ce15a16dbb689ce77",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 198796
+    },
+    "head": "d0153f41127fbe54d6af23c922fb03a2b78581d4b582e893c3f4c4654b9b91d0",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 54639,
+      "median": 39604.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 166373,
+      "fresh": 14584,
+      "logical": 180957,
+      "occupancy_ms": 434299,
+      "output": 17839,
+      "output_charged": 17839,
+      "reasoning_bytes": 34027,
+      "reported_input": 180957,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 166373,
+      "fresh": 14584,
+      "logical": 180957,
+      "occupancy_ms": 434299,
+      "output": 17839,
+      "output_charged": 17839,
+      "reasoning_bytes": 34027,
+      "reported_input": 180957,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660047-xhigh": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1130496,
+    "context": {
+      "maximum": 31692,
+      "median": 14765.0,
+      "n": 12
+    },
+    "definition": "6807941b7afc8541fa377078fb8ddca05a6dd34e4d6ee8ff22d9f0c184188930",
+    "distinct_journal_hypotheses": 3,
+    "events": 379,
+    "evidence_graph": "db7d6c96152380e477e881961ebed15ee7810a2b01c8e51c80bd5a45d1defa31",
+    "final_config": "0a367e7b6d1060f882dc3e661b32e99dc85a45d51ec19e295663bbcc9198379f",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 205389
+    },
+    "head": "ef83232c20a220c7baa10999428c120844988b166c432ed12e21796b6eab4d9f",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 61889,
+      "median": 44830.0,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 164100,
+      "fresh": 19495,
+      "logical": 183595,
+      "occupancy_ms": 541721,
+      "output": 21794,
+      "output_charged": 21794,
+      "reasoning_bytes": 54904,
+      "reported_input": 183595,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 164100,
+      "fresh": 19495,
+      "logical": 183595,
+      "occupancy_ms": 541721,
+      "output": 21794,
+      "output_charged": 21794,
+      "reasoning_bytes": 54904,
+      "reported_input": 183595,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660061-high": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1208320,
+    "context": {
+      "maximum": 33707,
+      "median": 15923.0,
+      "n": 12
+    },
+    "definition": "50c73e627c779a08f853016db58f674f4a0fe286c5cc51b44ae141e197f46963",
+    "distinct_journal_hypotheses": 0,
+    "events": 405,
+    "evidence_graph": "25c05b00ec239c1e1b0b11d1537c5e6cee84de07d3dbff8ec07d1742bf173dc5",
+    "final_config": "e33d1e013c8dc80e76359cb40f9efa37900429ef7cbd4c0307b4333f49a32945",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 166,
+      "output": 17501,
+      "time_ms": 441929,
+      "turn": 10
+    },
+    "funds": {
+      "regular": 224946
+    },
+    "head": "5e2256ceb08430c5dda45459d906696e693597e4dd117407ce71efc685c57885",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 73706,
+      "median": 41604.0,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 184040,
+      "fresh": 20150,
+      "logical": 204190,
+      "occupancy_ms": 525048,
+      "output": 20756,
+      "output_charged": 20756,
+      "reasoning_bytes": 46499,
+      "reported_input": 204190,
+      "unknown": 0,
+      "visible_bytes": 2073
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 184040,
+      "fresh": 20150,
+      "logical": 204190,
+      "occupancy_ms": 525048,
+      "output": 20756,
+      "output_charged": 20756,
+      "reasoning_bytes": 46499,
+      "reported_input": 204190,
+      "unknown": 0,
+      "visible_bytes": 2073
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660061-low": {
+    "actor_recoverable": {
+      "r0": 16
+    },
+    "actor_supported": {
+      "r0": 16
+    },
+    "actors": {
+      "r0": 12
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 1265664,
+    "context": {
+      "maximum": 38527,
+      "median": 17432.5,
+      "n": 12
+    },
+    "definition": "cc06e46fc088ef954a72da12b3f90a6f0a26e74f7045c643e0b72d73abe649be",
+    "distinct_journal_hypotheses": 0,
+    "events": 491,
+    "evidence_graph": "2d1d96139defb90a04d7c7b4d8c38a625550895dcbdcafe1a8b2fcf1504b9ce5",
+    "final_config": "81b55b8ff8b617fef8d052da3396616de19cca7c6451b8f14787dad3e4ee0b75",
+    "first_contact": null,
+    "first_result": {
+      "actor": "r0",
+      "entry": 156,
+      "output": 22536,
+      "time_ms": 584334,
+      "turn": 12
+    },
+    "funds": {
+      "regular": 241489
+    },
+    "head": "780535168f7a236f92121364a2a3d90db68addf7663359cee8c15379518bf55d",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 78001,
+      "median": 46425.5,
+      "n": 12
+    },
+    "segment": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 197947,
+      "fresh": 21006,
+      "logical": 218953,
+      "occupancy_ms": 575158,
+      "output": 22536,
+      "output_charged": 22536,
+      "reasoning_bytes": 43864,
+      "reported_input": 218953,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "total": {
+      "attempts": 12,
+      "cache_unknown": 0,
+      "cached": 197947,
+      "fresh": 21006,
+      "logical": 218953,
+      "occupancy_ms": 575158,
+      "output": 22536,
+      "output_charged": 22536,
+      "reasoning_bytes": 43864,
+      "reported_input": 218953,
+      "unknown": 0,
+      "visible_bytes": 0
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  },
+  "w660061-xhigh": {
+    "actor_recoverable": {
+      "r0": 11
+    },
+    "actor_supported": {
+      "r0": 0
+    },
+    "actors": {
+      "r0": 6
+    },
+    "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+    "bytes": 401408,
+    "context": {
+      "maximum": 13838,
+      "median": 7130.0,
+      "n": 6
+    },
+    "definition": "b3ae33045f71bd7fd265b8a1c182e591ca7dfa4930f6246c9412e47d66a68fd4",
+    "distinct_journal_hypotheses": 1,
+    "events": 230,
+    "evidence_graph": "6ba693a00c755217b9e978cfd8a0f46d9a5560c70e345883656cfd273ebdaf73",
+    "final_config": "e8bf5b1998e324d4ed4a37143e788ae98e4706bff86bd07b52130b7b39451b08",
+    "first_contact": null,
+    "first_result": null,
+    "funds": {
+      "regular": 51521
+    },
+    "head": "e0965f368666dfa22f03d61e605baa7da887fabdefb5838ced6d06c734656dac",
+    "independently_reviewed": 0,
+    "lineage": null,
+    "max_bypasses": 0,
+    "peak": 1,
+    "queue": {
+      "maximum": 47207,
+      "median": 29005.5,
+      "n": 8
+    },
+    "segment": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 34787,
+      "fresh": 8855,
+      "logical": 43642,
+      "occupancy_ms": 193761,
+      "output": 7879,
+      "output_charged": 7879,
+      "reasoning_bytes": 19539,
+      "reported_input": 43642,
+      "unknown": 0,
+      "visible_bytes": 565
+    },
+    "total": {
+      "attempts": 6,
+      "cache_unknown": 0,
+      "cached": 34787,
+      "fresh": 8855,
+      "logical": 43642,
+      "occupancy_ms": 193761,
+      "output": 7879,
+      "output_charged": 7879,
+      "reasoning_bytes": 19539,
+      "reported_input": 43642,
+      "unknown": 0,
+      "visible_bytes": 565
+    },
+    "trials_jaccard": null,
+    "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+  }
+}

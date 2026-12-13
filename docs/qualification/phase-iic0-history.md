@@ -72,3 +72,18 @@ The [nested continuation](data/phase-iic0/recovery.json) began at the settled en
 The first program switched from a suffix to single-position indexing and printed all eight correct triples. It nevertheless reported two possibilities for one permutation and sixteen for the other under its simplified matching procedure. The independent full-path solver finds only one joint pair compatible with those 16 literal observations. A real repair of the original assertion can coexist with another incomplete analysis.
 
 The next grant requested four previously unmeasured paths. The final program copied 28 valid observation records, ran successfully and reported no surviving B. It also found no mismatches for the actual joint A and B candidate. The [analyst check](../../experiments/iic0/recurrence.py) resolved this apparent inconsistency. The B filter substituted an all-zero A while testing four paths containing both unknown operations. Enumerating all B tables with that placeholder gave zero solutions. Repeating the enumeration using the correct A gave exactly one, the correct B. The last execution had no subsequent receipt exposure. The branch repaired one programming error and left a new one at its endpoint. We cannot infer how it would have reacted to that result.
+
+## K · Did seeing the older faulty source account for recurrence?
+
+**Inconclusive.** In the original warm research grant the model proposed the exact defective expression. Neither of the two cold, unchanged control prompts reproduced it. This was the stopping interpretation specified before these probes. No further attempts were made to elicit a particular response.
+
+The detached test kept all previous outcomes and the identity of the observed artifact. Each omission applied only to the displayed copy of one retrieved source line. The second omission was a location comparison involving the transition function, which itself could matter. It should not be assumed to be an inert placebo. All four preflight and actual input lengths were 31,338. The control render and token IDs matched the original. Cache reuse was disabled at each opening.
+
+| Displayed input | Completion | Parsed proposed actions | Exact expression in proposed code |
+| --- | ---: | --- | --- |
+| Unchanged | 2,239 | One computation | Absent |
+| Faulty expression withheld | 1,722 | Four retrievals | No program |
+| Other source line withheld | 2,196 | One computation | Absent |
+| Repeated unchanged | 2,239 | One computation | Absent |
+
+The [four observations](data/phase-iic0/source.json) used 125,352 logical positions and 8,396 completion tokens. The two unchanged runs returned identical parsed visible and reasoning fields and computation arguments. None of the proposed tools executed. The difference between the two masked copies concerns the immediate choice of action. There is no evidence here that removing the source line prevents the historical error. All four continuations share the same earlier events. Server cache state and delivery timing in the original run were not restored.

@@ -1,0 +1,16 @@
+{
+  "all_render_digest": "47cdeb73d34122c5e88931add7e6e7fee68fc1a39ef217aa597535604964517d",
+  "checks": {
+    "argument": 23436,
+    "assistant": 3521,
+    "function": 17197,
+    "previous_input_prefix": 17074549,
+    "reasoning": 6913,
+    "reasoning_trimmed": 151,
+    "system": 585,
+    "tokens": 20156487,
+    "tool": 17197,
+    "user": 8100
+  },
+  "total": 639
+}

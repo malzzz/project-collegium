@@ -1,0 +1,67 @@
+{
+  "display_checks": {
+    "fields": 369,
+    "rounded": 110
+  },
+  "integer_summaries": {
+    "deep": 13,
+    "mac0": 465,
+    "mac1": 54,
+    "mac2": 52,
+    "mac3": 43
+  },
+  "largest_display_error": {
+    "cached": 44,
+    "fresh": 5,
+    "output": 0
+  },
+  "physical_totals": {
+    "deep": {
+      "cached": 236020,
+      "fresh": 263149,
+      "output": 4459
+    },
+    "mac0": {
+      "cached": 13185716,
+      "fresh": 1561324,
+      "output": 652377
+    },
+    "mac1": {
+      "cached": 1631401,
+      "fresh": 150016,
+      "output": 78121
+    },
+    "mac2": {
+      "cached": 1618047,
+      "fresh": 137373,
+      "output": 74923
+    },
+    "mac3": {
+      "cached": 977898,
+      "fresh": 124705,
+      "output": 52393
+    }
+  },
+  "unreported_service_deltas": {
+    "53": {
+      "cached": 0,
+      "fresh": 0,
+      "output": 0
+    },
+    "54": {
+      "cached": 13,
+      "fresh": 19,
+      "output": 3
+    },
+    "94": {
+      "cached": 22734,
+      "fresh": 1460,
+      "output": 1906
+    }
+  },
+  "verified_observed": {
+    "cached": 17626335,
+    "fresh": 2235088,
+    "output": 860364
+  }
+}

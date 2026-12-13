@@ -1,0 +1,92 @@
+{
+  "original": 357,
+  "plan": {
+    "control": {
+      "line": null,
+      "pad": 0,
+      "body": "896511325b881d84efcea565615ddd950e7f55fff8d4f5825e44ba383fb11035",
+      "tokens": 31338,
+      "token_hash": "57be2371a488a9aebe49eafdd7db5d0294561ac571c820a6387aafbdb56c61d4"
+    },
+    "omit": {
+      "line": 27,
+      "pad": 26,
+      "body": "f085e1b2d537c3e2916d9d89dd13bb4a1448181ce6b15e7d019a973b81344d4e",
+      "tokens": 31338,
+      "token_hash": "9ba981b922731363754a828774ca51d44800dd3ed7ff84f40ba8a92096119279"
+    },
+    "location": {
+      "line": 7,
+      "pad": 20,
+      "body": "42121e124a16ddeada4d3066d5c6ded55995b53b24c26f0db8e9409dbd29b7cb",
+      "tokens": 31338,
+      "token_hash": "0e8a7dfbcb974fddc14c0bf80dae53915ffd7aa52c9fdb2d54bd2e54155139a3"
+    },
+    "repeat": {
+      "line": null,
+      "pad": 0,
+      "body": "896511325b881d84efcea565615ddd950e7f55fff8d4f5825e44ba383fb11035",
+      "tokens": 31338,
+      "token_hash": "57be2371a488a9aebe49eafdd7db5d0294561ac571c820a6387aafbdb56c61d4"
+    }
+  },
+  "outcomes": {
+    "control": {
+      "entry": 636,
+      "prompt": 31338,
+      "output": 2239,
+      "finish": "tool_calls",
+      "complete_calls": 1,
+      "malformed": 0,
+      "proposed_programs": [
+        {
+          "syntax": true,
+          "exact_expression": 0,
+          "full_slice": 0,
+          "single_index": 0
+        }
+      ]
+    },
+    "omit": {
+      "entry": 637,
+      "prompt": 31338,
+      "output": 1722,
+      "finish": "tool_calls",
+      "complete_calls": 4,
+      "malformed": 0,
+      "proposed_programs": []
+    },
+    "location": {
+      "entry": 638,
+      "prompt": 31338,
+      "output": 2196,
+      "finish": "tool_calls",
+      "complete_calls": 1,
+      "malformed": 0,
+      "proposed_programs": [
+        {
+          "syntax": true,
+          "exact_expression": 0,
+          "full_slice": 0,
+          "single_index": 0
+        }
+      ]
+    },
+    "repeat": {
+      "entry": 639,
+      "prompt": 31338,
+      "output": 2239,
+      "finish": "tool_calls",
+      "complete_calls": 1,
+      "malformed": 0,
+      "proposed_programs": [
+        {
+          "syntax": true,
+          "exact_expression": 0,
+          "full_slice": 0,
+          "single_index": 0
+        }
+      ]
+    }
+  }
+}
