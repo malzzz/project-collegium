@@ -22,6 +22,7 @@ from diagnostics import evaluate, events
 from meter import provider_summary, read, validate_limits
 from provenance import linkage
 from reconstruct import check_history, templates
+from service import bands, usage
 
 sys.path.append(str(ROOT / "scripts/otel"))
 import outputs
@@ -433,6 +434,7 @@ def series(base, archive=None, final=False, reproduce=False):
         result["render"] = render
         if archive:
             save(archive / "renders.json", checks)
+    prefixes = {r["entry"]: r["previous_input_prefix"] for r in checks} if final else {}
     perf = []
     for t in sorted(overhead, key=lambda item: item["entry"]):
         row = rows[t["entry"]]
@@ -443,6 +445,12 @@ def series(base, archive=None, final=False, reproduce=False):
                 run=segments[t["entry"]],
                 **t,
                 status=row["status"],
+                session=row["session"],
+                started_ms=row["started"] - sessions[row["session"]]["started"],
+                ended_ms=row["ended"] - sessions[row["session"]]["started"],
+                generated=row["completion"],
+                cache_requested=json.loads(row["body"])["cache_prompt"],
+                previous_input_prefix=prefixes.get(t["entry"]),
                 ttft_us=info.get("ttft_us"),
                 duration_us=info.get("elapsed_us"),
                 prompt_ms=timings.get("prompt_ms"),
@@ -457,6 +465,8 @@ def series(base, archive=None, final=False, reproduce=False):
             )
         )
     out["performance"] = perf
+    out["context_bands"] = bands(perf)
+    out["service"] = usage(out["trajectories"], segments, rows, sessions)
     result["distribution"] = {
         field: quantiles([r[field] for r in perf])
         for field in (

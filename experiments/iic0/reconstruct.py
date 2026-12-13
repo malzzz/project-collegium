@@ -8,6 +8,7 @@ from controls import MANIFEST, compact, digest, require
 from diagnostics import group, wire_calls
 from history_audit import content, load, verify
 from meter import parse
+from service import common
 
 
 def check_entry(row, dispatch, bucket, model, profile):
@@ -272,8 +273,20 @@ def check_history(hist, rows, *, seen=None):
 def templates(base, rows):
     entries = []
     totals = Counter()
+    prior = {}
     for i, r in rows.items():
-        result = verify(r, load(Path(base) / "renders" / (str(i) + ".json.gz")))
+        artifact = load(Path(base) / "renders" / (str(i) + ".json.gz"))
+        result = verify(r, artifact)
+        # A prompt can match part of a previous completion too. This is
+        # deliberately only the measured overlap of consecutive *inputs*.
+        key = r["backend"], r["worker"]
+        if r["backend"] == "mac":
+            result["previous_input_prefix"] = (
+                common(prior[key], artifact["tokens"]) if key in prior else None
+            )
+            prior[key] = artifact["tokens"]
+        else:
+            result["previous_input_prefix"] = None
         entries.append(result)
         totals.update(
             {k: v for k, v in result.items() if k != "entry" and type(v) is int}
