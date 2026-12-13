@@ -46,3 +46,21 @@ The original turn-eight program constructed windows by taking a suffix of the cy
 This is an observable route for a repeated error. The same mistake could be made independently. A program's zero exit status does not make every part of its output reliable. Storing a successful run together with its uncorrected intermediate calculation is a particularly useful control for future retrieval policies.
 
 Four further executions reproduced the failure class, failing line and exact set of values. They printed the set in four different orders. None matched the original stderr bytes. Keep both the failed byte comparison and the exact set-membership comparison. Arbitrary external side effects, display order, service caches and unobserved randomness are outside the state restoration guarantee.
+
+## P · A separate readout of what was available
+
+After the six ordinary continuations, five detached copies of the opening requests received the same additional question. Each added exactly 159 positions to the source prompt. The comparator checked every earlier rendered byte up to the final assistant cue. The question asked for both tables and the sensor strings and artifact IDs for three words selected by first acquisition order. They had lengths 1, 7 and 12, with 2, 8 and 13 sensor readings including reset. Neither a formal question record nor a Python exception existed in the original prefix, so the corresponding readout categories were unavailable.
+
+The archived tool definitions remained visible. A tool request could not execute, and none of the answers entered a trajectory. The full and recall-disabled openings were identical, so there was only one such question. Five direct grants spent 96,557 input tokens, 8,496 completion tokens and 554.773 metered seconds. The order and [scores](data/phase-iic0/recall.json) were preserved.
+
+| Arm | Response | Correct map entries | Correct sensor strings | Explicitly unknown strings | Correct IDs | Completion |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| M2 | JSON | 16/16 | 0/3 | 2 | 0/3 | 1,655 |
+| M0 | Requested computation | · | · | · | · | 1,769 |
+| M4 | JSON | 16/16 | 0/3 | 2 | 0/3 | 1,744 |
+| M1 | Requested journal entry | · | · | · | · | 1,609 |
+| M3 | JSON | 16/16 | 1/3 | 0 | 0/3 | 1,719 |
+
+The three JSON responses all included both correct tables. Each first input contained multiple complete copies. Among these responses there was one correct two-bit answer, four wrong strings and four explicit unknowns. In a post-hoc exact lookup, M2 supplied the valid nine-bit result and real artifact ID for **eight ticks** to answer the query for **one tick**. The other eight ID responses were null. The association failure is observable even though a related record was real. A correct two-bit answer could be derived or guessed.
+
+The full input had the literal values and IDs of all three requested records. The subject produced no JSON in that condition. Score the failed interface behavior separately. It supplies no direct estimate of whether the subject could have retrieved those records under a different query. The direct probe controls opportunity for tool use, which may particularly affect a model accustomed to working through tools. Future tests should compare a read-only question with a separately priced, bounded retrieval opportunity from the same cut.

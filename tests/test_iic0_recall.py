@@ -124,6 +124,17 @@ class Readout(unittest.TestCase):
         with self.assertRaises(ValueError):
             recall.match_prompt("old" + cue, "drifted" + ext + cue, self.key)
 
+    def test_correct_pair_for_another_word_is_still_wrong(self):
+        other = self.key["traces"]["TTTTTTT"]
+        res = recall.score(
+            self.key,
+            compact(dict(traces={"ATT": dict(id="art-0", bits=other["bits"])})),
+            "",
+        )
+        row = res["traces"][1]
+        self.assertFalse(row["bits_correct"] or row["id_correct"])
+        self.assertEqual(row["corresponding_other_word_length"], 7)
+
     def test_grades_are_separate_and_duplicate_keys_fail(self):
         answer = dict(
             self.key["vectors"],

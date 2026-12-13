@@ -51,6 +51,7 @@ def targets(prefix, seed):
     return dict(
         vectors={op: world[op] for op in "AB"},
         traces={words[i]: raw[words[i]] for i in (0, (len(words) - 1) // 2, -1)},
+        archive=raw,
         question=question,
         exception=exception,
     )
@@ -147,8 +148,23 @@ def score(key, text, original):
         v = rows.get(word) if isinstance(rows, dict) else None
         v = v if isinstance(v, dict) else {}
         bits = t["bits"]
+        other = next(
+            (
+                w
+                for w, item in key["archive"].items()
+                if w != word
+                and v.get("id") in item["ids"]
+                and item["bits"] == v.get("bits")
+            ),
+            None,
+        )
         result["traces"].append(
             dict(
+                supplied_length=len(v["bits"])
+                if isinstance(v.get("bits"), str)
+                else None,
+                corresponding_other_word_length=len(other) if other else None,
+                other_is_ticks_only=set(other) == {"T"} if other else None,
                 bits_correct=v.get("bits") == bits,
                 id_correct=v.get("id") in t["ids"],
                 bits_unknown="bits" in v and v["bits"] is None,
@@ -296,6 +312,7 @@ def run(base, action, arm=None):
         verify(r, after)
         text, _ = parse(r)
         calls, malformed = wire_calls(r["reply"])
+        offered = {t["function"]["name"] for t in json.loads(opening["body"])["tools"]}
         before_text = before["prompt"]
         match_prompt(before_text, after["prompt"], key)
         details.append(
@@ -307,6 +324,8 @@ def run(base, action, arm=None):
                 input=r["measured"],
                 output=r["completion"],
                 attempted_tools=len(calls) + malformed,
+                tools=[c["name"] if c["name"] in offered else "unknown" for c in calls],
+                malformed=malformed,
                 finish=json.loads(r["metrics"])["finish"],
                 **score(key, text, before_text),
             )
