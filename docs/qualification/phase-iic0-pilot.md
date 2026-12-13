@@ -69,3 +69,15 @@ The 660061 xhigh stop was a different engineering failure. Pi preserved a reason
 ## Completion cap and thinking budget
 
 The two additional low controls reused 660041 and requested 316 thinking tokens. With caps 4,096 and 2,048 they consumed 10,392 and 9,224 output tokens respectively. Both completed twelve turns with zero length stops and no filing. The larger cap arm obtained evidence for two primary edges (eight under full-path analysis). The tighter arm identified zero (one under full-path analysis). The 1,536 thinking, 4,096 cap primary low run consumed 32,074 output tokens with zero credited filings. Equality of first requests outside the declared parameters does not make the stochastic paths identical. These contrasts do not isolate the cause of later measured differences.
+
+### E1 · Matched high-effort expansion
+
+The engine forced an end sequence on 28 of the 36 primary high-effort requests. We selected high for an adaptive thinking-budget expansion. Under the two high settings, pairs have identical rendered opening token sequences and all serialized parameters other than the thinking allowance agree. The narrow adapter repair would affect only a missing reasoning-only assistant. All three follow-ups have a different worker digest and were run in reverse world order. Each answer remained subject to the same 4,096 completion and 16-action limits.
+
+| World | Original first support | Extra thinking first support | Extra thinking outcome |
+| --- | --- | --- | --- |
+| 660061 | Turn 10, 17,501 output, 442 s | Turn 8, 23,176 output, 551 s | All 16 after a pair of denied filings. Twelve successful turns cost 29,594 output. |
+| 660047 | No filing in 12 turns | None | Three separately generated 17-action batches rejected. Only two accepted turns, 16,164 output across five grants. |
+| 660041 | Turn 12, all 16 | None | One 4,095-token response succeeded. Two length stops at 4,096 ended research at six successful turns, 23,252 output in eight grants. |
+
+The 660061 contrast illustrates the problem with comparing only nominal rounds. The researcher reached a complete measurement set in four turns rather than six and spent more tokens getting there. A whole-world summary of E1 must also include the 51 discarded actions at 660047 and four complete or partial calls at 660041. These probes do not identify a universal optimum. Keep the 1,536 high setting for the main extended trajectories.

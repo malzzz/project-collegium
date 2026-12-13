@@ -238,3 +238,30 @@ class Long(Harness):
             dispatch["data"]["sha256"] = "0" * 64
             with self.assertRaises(ValueError):
                 reconstruct.check_history(first, rows)
+            allowance = self.tmp / "cap.json"
+            allowance.write_text(
+                compact(dict(recovery="retry", roles=dict(researcher=8192)))
+            )
+            enlarged = self.tmp / "expanded.sqlite"
+            cut = next(e["seq"] for e in first if e["hash"] == checkpoint)
+            self.call(
+                "branch",
+                enlarged,
+                "--at",
+                str(cut),
+                "--allowances",
+                allowance,
+                "--stage",
+                "reserve",
+            )
+            self.assertEqual(self.call(*run, "--rounds", "1", db=enlarged)["turns"], 25)
+            h = self.events(db=enlarged)
+            rows, _, _ = meter.read(ledger)
+            _, charges = reconstruct.check_history(h, rows)
+            self.assertEqual(charges[-1]["reserved"], charges[-1]["measured"] + 8192)
+            self.assertEqual(charges[-2]["reserved"], charges[-2]["measured"] + 4096)
+            # A changed configuration must invalidate the independent replay.
+            treatment = next(e for e in h if e["kind"] == "treatment.changed")
+            treatment["data"]["study"]["allowances"]["roles"]["researcher"] = 2048
+            with self.assertRaisesRegex(ValueError, "allowance policy"):
+                reconstruct.check_history(h, rows)

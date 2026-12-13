@@ -208,7 +208,7 @@ def effect_row(summary, config, metrics):
         world=summary["seed"],
         effort=m["llama"]["effort"],
         thinking_budget=m["llama"]["thinking_tokens"],
-        cap=m["output"],
+        cap=config["study"]["allowances"]["roles"].get("researcher", m["output"]),
         history=t["history"],
         clarified=t["clarified"],
         scaffold=t["scaffold"],

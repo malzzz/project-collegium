@@ -127,7 +127,10 @@ def check_history(hist, rows, *, seen=None):
     charges = []
     initial_system = {}
     base_turns = {}
+    study = config["study"]
     for e in hist:
+        if e["kind"] == "treatment.changed":
+            study = e["data"]["study"]
         if e["kind"] == "branch.created":
             base_turns = e["data"]["base_turns"]
         if e["kind"] in ("tool.denied", "tool.executed"):
@@ -148,7 +151,17 @@ def check_history(hist, rows, *, seen=None):
             row["backend"] == cal["backend"] and row["worker"] == cal["workers"][actor],
             "worker migration",
         )
-        body = check_entry(row, e, bucket, config["models"][profile["model"]], profile)
+        policy = study["allowances"]
+        model = config["models"][profile["model"]]
+        maximum = policy["agents"].get(
+            actor, policy["roles"].get(profile["role"], model["output"])
+        )
+        require(
+            maximum == bucket["allowance.selected"][0]["output"]
+            and row["source"] == study["stage"],
+            "allowance policy drift",
+        )
+        body = check_entry(row, e, bucket, dict(model, output=maximum), profile)
         system = body["messages"][0]
         changed = initial_system.setdefault(actor, system) != system
         if cal.get("stable_system"):
