@@ -41,7 +41,7 @@ def clock_tasks(lines, native):
     return list(result.values())
 
 
-def server(base, rows):
+def server(base, rows, *, profiles=PROFILES):
     seen = set()
     tasks = []
     hardware = []
@@ -54,7 +54,7 @@ def server(base, rows):
         for key in plan["keys"]:
             if not (root / (key + ".ready")).exists():
                 continue
-            profile = PROFILES[key]
+            profile = profiles[key]
             ready = json.loads((root / (key + ".ready")).read_text())
             final = json.loads((root / (key + ".final")).read_text())
             with gzip.open(root / (key + ".log.gz"), "rt", errors="replace") as f:

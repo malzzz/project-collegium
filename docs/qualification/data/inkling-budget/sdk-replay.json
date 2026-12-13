@@ -1,0 +1,67 @@
+{
+  "archived-315": {
+    "exact_call": false,
+    "exit": 1,
+    "missing_finish": true,
+    "proposed": 0,
+    "provider_timeout_ms": null,
+    "reply_sha256": "8506f99562bace190c63ed030999a1dafca7110c7cbfbfb4d5a7879242cc88f8",
+    "request_sha256": "8d456512f80fbdc7c8dceed340166ef416c7ce431f1cb76a3bb512a88cf98a47",
+    "requested_ms": 315122,
+    "result": "failure",
+    "wait_ms": 315122,
+    "worker_sha256": "f0b2769688801157363424a7d3280b152e441650b9d718b22d2f302b384677ab"
+  },
+  "instant": {
+    "exact_call": true,
+    "exit": 0,
+    "missing_finish": false,
+    "proposed": 1,
+    "provider_timeout_ms": null,
+    "reply_sha256": "8506f99562bace190c63ed030999a1dafca7110c7cbfbfb4d5a7879242cc88f8",
+    "request_sha256": "8d456512f80fbdc7c8dceed340166ef416c7ce431f1cb76a3bb512a88cf98a47",
+    "requested_ms": 0,
+    "result": "complete",
+    "wait_ms": 0,
+    "worker_sha256": "f0b2769688801157363424a7d3280b152e441650b9d718b22d2f302b384677ab"
+  },
+  "repair-315": {
+    "exact_call": true,
+    "exit": 0,
+    "missing_finish": false,
+    "proposed": 1,
+    "provider_timeout_ms": 600000,
+    "reply_sha256": "8506f99562bace190c63ed030999a1dafca7110c7cbfbfb4d5a7879242cc88f8",
+    "request_sha256": "8d456512f80fbdc7c8dceed340166ef416c7ce431f1cb76a3bb512a88cf98a47",
+    "requested_ms": 315122,
+    "result": "complete",
+    "wait_ms": 315122,
+    "worker_sha256": "724c669e932109f80265785c9a153b4d7ddf92ae1591474ff1ef11335a78aa0d"
+  },
+  "repair-long": {
+    "exact_call": true,
+    "exit": 0,
+    "missing_finish": false,
+    "proposed": 1,
+    "provider_timeout_ms": 3000,
+    "reply_sha256": "8506f99562bace190c63ed030999a1dafca7110c7cbfbfb4d5a7879242cc88f8",
+    "request_sha256": "8d456512f80fbdc7c8dceed340166ef416c7ce431f1cb76a3bb512a88cf98a47",
+    "requested_ms": 500,
+    "result": "complete",
+    "wait_ms": 500,
+    "worker_sha256": "724c669e932109f80265785c9a153b4d7ddf92ae1591474ff1ef11335a78aa0d"
+  },
+  "repair-short": {
+    "exact_call": false,
+    "exit": 1,
+    "missing_finish": true,
+    "proposed": 0,
+    "provider_timeout_ms": 100,
+    "reply_sha256": "8506f99562bace190c63ed030999a1dafca7110c7cbfbfb4d5a7879242cc88f8",
+    "request_sha256": "8d456512f80fbdc7c8dceed340166ef416c7ce431f1cb76a3bb512a88cf98a47",
+    "requested_ms": 500,
+    "result": "failure",
+    "wait_ms": 500,
+    "worker_sha256": "724c669e932109f80265785c9a153b4d7ddf92ae1591474ff1ef11335a78aa0d"
+  }
+}

@@ -1,5 +1,11 @@
 # Project Collegium handoff
 
+## Closed II-C.0-E.1 · Inkling allowance diagnostic
+
+[Report](docs/qualification/inkling-budget.md) · [Protocol](docs/research/inkling-budget.md) · [Evidence and offline reconstruction](docs/qualification/data/inkling-budget/README.md) · [Profile](deploy/mac/screen/inkling-budget.json). Local phase-ii-c0-inkling-budget from published dbc28f2. The v5 ledger in runs/inkling-budget/series is sealed after 10 calls. Its dedicated delivery.sqlite covers exactly 303 verified observations in collegium-inkling-budget. No Mac process or forward remains. Never reopen, retry or send historical spans under this authorization. No external push was requested.
+
+The predeclared cut is the original IQ4_NL 660047 state at 141. Entries 4–6 are history. New entries 25–34 used the private archive at 90e26c2 with the registered profile substituted in that archive. Preserve the executable at runs/inkling-budget/collegium, work/, series/, the five detached timing receipts in runs/inkling-budget, and the separate repair/ build. The two primary arms both filed all 16. At seed 1721 the exact common 4,096-token prefix ended inside thinking. The longer reply closed that block and supplied a complete computation call, but Pi discarded it. The later 41c1a4e fix passed detached response replay. It has no trained follow-up. Do not salvage the discarded action. Run `python3 experiments/screen/verify_inkling_budget.py` for compact offline checks.
+
 ## Closed Inkling IQ4_NL sampler comparison
 
 [Results](docs/qualification/inkling-recommended.md) · [Paired observations](docs/qualification/data/inkling-recommended/comparison.json) · [Profile](deploy/mac/screen/inkling-recommended.json). The recommended top-p 1, top-k 0 series is sealed under runs/inkling-native/work/runs/screen. It has 27 requests, 713 reconciled observations and its own delivery journal. No GPU worker or tunnel from the study remains. Do not extend or restart the campaign. The 24-request IQ4_NL screen below is still the control. Both files use the same model alias. Use the manifest digest and grant IDs within each series to distinguish them.

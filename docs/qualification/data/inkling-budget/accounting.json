@@ -1,0 +1,189 @@
+{
+  "closure_ms": 1797180186743,
+  "deployment": [
+    {
+      "compute_mib": 2750.72,
+      "end_ms": 1797180186739,
+      "gpu": 3,
+      "kv_mib": 2282.25,
+      "load": "budget",
+      "mapped_mib": 469.31,
+      "max_rss_mib": 10148.2,
+      "max_swap_mib": 0.0,
+      "min_cohort_free_mib": 11091.2,
+      "model": "inkling",
+      "ready_ms": 6019,
+      "started_ms": 1797178910491,
+      "weights_mib": 16330.58
+    }
+  ],
+  "identity": {
+    "at": 1797178902131,
+    "digests": [
+      "1579b02545274244eb159d204218d8dfab37baf0",
+      "6b849140157f208d04cda966c6cb997192874c402186efe0a2fbf1f2a38376a0",
+      "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+    ]
+  },
+  "optional_gate": {
+    "allow": true,
+    "at": 1797179643471,
+    "meter": {
+      "active": 0,
+      "charged": [
+        8,
+        122519,
+        12987,
+        712995
+      ],
+      "closed": false,
+      "dimensions": [
+        "attempts",
+        "input",
+        "output",
+        "request_ms"
+      ],
+      "limits": [
+        14,
+        2000000,
+        80000,
+        4500000
+      ],
+      "manifest_sha256": "b84f7bff98ba4772c1df1977b975b1fe13012a183085b06b97acefddcff5d363",
+      "observed": [
+        8,
+        122519,
+        12987
+      ],
+      "overspent_attempts": 0,
+      "pending": 0,
+      "series": "II-C.0-E.1",
+      "stages": {
+        "B0": {
+          "cap": 5,
+          "used": 4
+        },
+        "B0-R": {
+          "cap": 1,
+          "used": 0
+        },
+        "B1": {
+          "cap": 5,
+          "used": 4
+        },
+        "B1-R": {
+          "cap": 1,
+          "used": 0
+        }
+      },
+      "unknown": 0,
+      "wall_limit_ms": 4500000,
+      "wall_ms": 733011
+    },
+    "primary": {
+      "B0": "limit",
+      "B1": "limit"
+    }
+  },
+  "origin_ms": 1797178910459,
+  "peak_active": 1,
+  "runtime": {
+    "binary": "befbf90ec641d0078a321e4e7386268044a30159fab3002e3c988867b2f765d1",
+    "manifest": "b84f7bff98ba4772c1df1977b975b1fe13012a183085b06b97acefddcff5d363",
+    "original": "63f962d149d2677b8b5224a590929f0df99232c4e8bdc4c600e574e3c0013cba",
+    "worker": "f0b2769688801157363424a7d3280b152e441650b9d718b22d2f302b384677ab"
+  },
+  "seal": {
+    "active": 0,
+    "charged": [
+      10,
+      143883,
+      23234,
+      1252998
+    ],
+    "closed": true,
+    "dimensions": [
+      "attempts",
+      "input",
+      "output",
+      "request_ms"
+    ],
+    "limits": [
+      14,
+      2000000,
+      80000,
+      4500000
+    ],
+    "manifest_sha256": "b84f7bff98ba4772c1df1977b975b1fe13012a183085b06b97acefddcff5d363",
+    "observed": [
+      10,
+      143883,
+      23234
+    ],
+    "overspent_attempts": 0,
+    "pending": 0,
+    "series": "II-C.0-E.1",
+    "stages": {
+      "B0": {
+        "cap": 5,
+        "used": 4
+      },
+      "B0-R": {
+        "cap": 1,
+        "used": 1
+      },
+      "B1": {
+        "cap": 5,
+        "used": 4
+      },
+      "B1-R": {
+        "cap": 1,
+        "used": 1
+      }
+    },
+    "unknown": 0,
+    "wall_limit_ms": 4500000,
+    "wall_ms": 1276284
+  },
+  "speculative_drafts": 0.0,
+  "total": {
+    "attempts": 10,
+    "cache_unknown": 0,
+    "cached": 93945,
+    "fresh": 49938,
+    "logical": 143883,
+    "occupancy_ms": 1252998,
+    "output": 23234,
+    "output_charged": 23234,
+    "reasoning_bytes": 35859,
+    "reported_input": 143883,
+    "unknown": 0,
+    "visible_bytes": 1190
+  },
+  "trace": {
+    "branches": 4,
+    "delivery_attempts": 303,
+    "duplicates": 0,
+    "expected": 303,
+    "failed": 2,
+    "generations": 10,
+    "identities": 1,
+    "local_usage": [
+      143883,
+      23234
+    ],
+    "mismatch": 0,
+    "mismatch_fields": {},
+    "missing": 0,
+    "observation_digest": "af327a6445867932b9ec8caf762f2ad53592f0c0f63cd2014e5c2e65c7717ec6",
+    "observed_usage": [
+      143883,
+      23234
+    ],
+    "seen": 303,
+    "sessions": 1,
+    "traces": 34,
+    "unexpected": 0,
+    "unknown": 0
+  }
+}

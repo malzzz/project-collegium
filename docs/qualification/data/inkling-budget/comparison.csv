@@ -1,0 +1,13 @@
+cohort,model,new_successes,endpoint,supported,identifiable,all_paths_identifiable,cited_paths,first_supported_output,complete_supported_output,reported_output,charged_output,historical_output
+screen,cap,16,limit,16,16,16,16,10198,10198,12713,12713,0
+screen,deckard,16,limit,0,16,16,0,,,30537,30537,0
+screen,inkling,0,series_limit,,,,,,,,4096,0
+screen,lean,2,failed,0,0,1,0,,,7327,7327,0
+screen,stock,16,limit,7,7,16,16,32511,,34885,34885,0
+screen,swift,16,limit,16,16,16,16,12370,12370,15664,15664,0
+IQ4_NL follow-up,inkling,3,failed,0,16,16,0,,,13179,13179,0
+recommended sampler,inkling,3,failed,0,12,12,0,,,22821,22821,0
+dependent primary,B0,4,limit,16,16,16,16,10743,10743,11628,6641,4987
+dependent primary,B1,4,limit,16,16,16,16,11333,11333,11333,6346,4987
+dependent repeat,B1-R,0,series_limit,0,16,16,0,,,11138,6151,4987
+dependent repeat,B0-R,0,series_limit,0,16,16,0,,,9083,4096,4987

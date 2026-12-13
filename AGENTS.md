@@ -31,3 +31,7 @@ Run `python3 experiments/screen/verify.py` and `scripts/verify-iic0.sh` for comp
 The [Inkling IQ4_NL follow-up](docs/qualification/inkling-iq4.md) is closed separately after 24 requests. Preserve both versions, the individual journals and the original timeout evidence. Check it with `python3 experiments/screen/verify.py --inkling-iq4`. No permission to rerun or publish follows from the recorded operator procedure.
 
 The separate [recommended Inkling sampler run](docs/qualification/inkling-recommended.md) closed after 27 calls. Use `python3 experiments/screen/inkling_pair.py --check` for offline verification. Preserve its distinct manifest and journal, the earlier matched pair and all cutoff outcomes. Zero top-k is enabled only for explicit Inkling configurations. No further inference or trace delivery is authorized by the completed pair.
+
+## II-C.0-E.1
+
+The [Inkling allowance diagnostic](docs/qualification/inkling-budget.md) is closed at ten calls. Preserve the archived worker, v5 ledger and separate delivery journal. The later timer change was qualified offline. No new inference, live export, execution of rejected code or publication follows from this record. Use `python3 experiments/screen/verify_inkling_budget.py` for compact checks. [Protected reconstruction](docs/qualification/data/inkling-budget/README.md) replays committed synthetic computations and verifies the evidence without contacting a provider.

@@ -7,6 +7,8 @@
 
 [Study design](../research/model-screening.md) · [Evidence and reproduction](data/model-screening/README.md) · [Model inventory](../../deploy/mac/screen/README.md) · [Paired comparisons](data/model-screening/paired.csv)
 
+The [later Inkling allowance diagnostic](inkling-budget.md) compares dependent continuations from a separate IQ4_NL rerun. The original matched panel and the two timeouts below retain their original scores.
+
 ## Results by world
 
 The wheel hides two eight-state permutations behind a one-bit sensor. A subject can run reset experiments, compute, keep private records and file individual transitions with citations. Each device has 16 positive transitions. Evidence is the number identifiable from **all** acquired measurements under the original test. Filed is the number actually supported by a valid filing under that test. Broader proof counts positive entries justified by complete paths in the **cited** subset. First gives reported completion tokens through the first supported result, including failed attempts. Spent includes later work. A dash indicates an unreached or unobserved quantity.

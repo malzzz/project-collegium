@@ -2,6 +2,10 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Inkling completion allowance
+
+[II-C.0-E.1](docs/qualification/inkling-budget.md) compares cold continuations of one verified investigator. Both primary arms filed all 16 transitions. A second seed exposed a length stop during reasoning and an independent Pi timeout on the longer reply. The campaign is sealed. Run `python3 experiments/screen/verify_inkling_budget.py` for the [compact evidence](docs/qualification/data/inkling-budget/README.md).
+
 ## Inkling IQ4_NL sampler comparison
 
 The [recommended sampler](docs/qualification/inkling-recommended.md) reached the same supported scores as the earlier IQ4_NL pair on the two selected devices. Research output rose from 28,555 to 52,426 tokens. Use `python3 experiments/screen/inkling_pair.py --check` to compare the sealed releases offline.
