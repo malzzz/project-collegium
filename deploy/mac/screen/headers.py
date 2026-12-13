@@ -6,9 +6,26 @@ import os
 import sys
 import json
 import collections
+import re
 
 
-def inspect(path):
+def layout(entries, size):
+    """Aggregate on-disk spans, including alignment, without reading weights."""
+    groups = collections.Counter()
+    entries = sorted(entries)
+    for i, (start, name, shape, kind) in enumerate(entries):
+        end = entries[i + 1][0] if i + 1 < len(entries) else size
+        if not 0 <= start < end <= size:
+            raise ValueError("invalid tensor span")
+        family = re.sub(r"^blk\.\d+\.", "blk.*.", name)
+        groups[family, shape, kind, end - start] += 1
+    return [
+        dict(family=f, shape=d, kind=k, bytes_per_tensor=n, count=count)
+        for (f, d, k, n), count in sorted(groups.items())
+    ]
+
+
+def inspect(path, *, spans=False):
     f = open(path, "rb")
 
     def u(fmt):
@@ -52,13 +69,26 @@ def inspect(path):
         k = string()
         data[k] = val(u("I"))
     ts = collections.Counter()
+    entries = []
     for _ in range(nt):
-        string()
-        nd = u("I")
-        f.seek(nd * 8, 1)
-        ts[u("I")] += 1
-        u("Q")
+        name = string()
+        dims = tuple(u("Q") for _ in range(u("I")))
+        kind = u("I")
+        ts[kind] += 1
+        entries.append((u("Q"), name, dims, kind))
+    alignment = data.get("general.alignment", 32)
+    start = (f.tell() + alignment - 1) // alignment * alignment
     f.close()
+    if spans:
+        print(
+            json.dumps(
+                dict(
+                    file=os.path.basename(path),
+                    tensors=layout(entries, os.stat(path).st_size - start),
+                )
+            )
+        )
+        return
     print(
         json.dumps(
             dict(
@@ -76,5 +106,6 @@ def inspect(path):
 
 
 if __name__ == "__main__":
-    for path in sys.argv[1:]:
-        inspect(path)
+    spans = sys.argv[1:2] == ["--layout"]
+    for path in sys.argv[2 if spans else 1 :]:
+        inspect(path, spans=spans)

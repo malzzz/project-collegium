@@ -6,18 +6,22 @@ import argparse
 import csv
 import json
 
-from panel import ROOT, PIN, PROFILES, WORLDS
-from controls import digest, require
+from panel import ROOT, DEPLOY, MANIFEST, WORLDS
+from controls import compact, digest, require
 
 
-def verify(root):
+def verify(root, *, manifest=MANIFEST):
+    profiles = manifest["profiles"]
+
     def get(name):
         with (root / (name + ".csv")).open() as f:
             return list(csv.DictReader(f))
 
     a = json.loads((root / "accounting.json").read_text())
     require(
-        a["closed"] and 0 < a["elapsed_ms"] <= 10800000 and a["runtime"]["pin"] == PIN,
+        a["closed"]
+        and 0 < a["elapsed_ms"] <= 10800000
+        and a["runtime"]["pin"] == digest(compact(manifest)),
         "campaign status",
     )
     for name, sha in a["tables"].items():
@@ -48,7 +52,7 @@ def verify(root):
         key = t["model"]
         require(
             int(t["entry"]) == i
-            and int(t["device"]) == PROFILES[key]["gpu_index"]
+            and int(t["device"]) == profiles[key]["gpu_index"]
             and int(t["truncated"]) == 0,
             "dispatch order or placement",
         )
@@ -118,7 +122,13 @@ def verify(root):
     points = defaultdict(list)
     for r in get("curves"):
         points[r["run"]].append(r)
-    proofs = Counter(p["run"] for p in get("proofs") if int(p["new"]))
+    # The release writer omits empty tables. The equality checks below
+    # still require one proof per distinct supported transition.
+    proofs = (
+        Counter(p["run"] for p in get("proofs") if int(p["new"]))
+        if "proofs.csv" in a["tables"]
+        else Counter()
+    )
     results = get("worlds")
     require(set(points) == set(runs) == {r["run"] for r in results}, "missing run")
     for w in results:
@@ -211,6 +221,18 @@ if __name__ == "__main__":
         "root",
         type=Path,
         nargs="?",
-        default=ROOT / "docs/qualification/data/model-screening",
     )
-    print(json.dumps(verify(parser.parse_args().root)))
+    parser.add_argument(
+        "--inkling-iq4",
+        action="store_true",
+        help="Verify the separate IQ4_NL follow-up.",
+    )
+    args = parser.parse_args()
+    manifest = (
+        json.loads((DEPLOY / "inkling-iq4.json").read_text())
+        if args.inkling_iq4
+        else MANIFEST
+    )
+    study = "inkling-iq4" if args.inkling_iq4 else "model-screening"
+    root = args.root or ROOT / "docs/qualification/data" / study
+    print(json.dumps(verify(root, manifest=manifest)))

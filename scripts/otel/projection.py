@@ -196,7 +196,7 @@ def generation(
         if meta.get("phase") in CALIBRATIONS:
             if meta.get("phase") == SCREEN:
                 values["quant"] = identity(
-                    manifest.get("quant"), r"(?:UD-)?Q[48]_K_(?:M|XL)"
+                    manifest.get("quant"), r"(?:UD-)?Q[48]_K_(?:M|XL)|IQ4_NL"
                 )
                 values["gpu_index"] = number(manifest.get("gpu_index"))
                 values["architecture"] = identity(
