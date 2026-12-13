@@ -28,6 +28,7 @@ sys.path.append(str(ROOT / "scripts/otel"))
 import outputs
 import projection
 import social
+import submission
 import tool_audit
 from analysis import reconstruct
 from verify_series import hash_chain
@@ -268,6 +269,7 @@ def series(base, archive=None, final=False, reproduce=False):
         analysis = evaluate(path, rows)
         summary = analysis["summary"]
         out["executions"].extend(outputs.records(name, raw, state))
+        out["submissions"].extend(submission.diagnose(name, raw, state, rows, analysis))
         for label, data in social.analyze(name, raw, state, analysis).items():
             out[label].extend(data)
         for label, data in linkage(name, raw, state, analysis).items():

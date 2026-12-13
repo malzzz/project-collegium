@@ -12,12 +12,21 @@ from test_iic0_provider import C0
 sys.path.insert(0, str(ROOT / "experiments/iic0"))
 sys.path.insert(0, str(ROOT / "experiments/iib"))
 import diagnostics
+import submission
 from controls import compact
 from q6_report import read_provider
 from treatments import INDIVIDUAL, WORLDS, config, prespecified
 
 
 class Protocol(unittest.TestCase):
+    def test_no_repair_of_an_ambiguous_operation_or_false_target(self):
+        bad = dict(operation="A record", targets=[-1] * 7 + [0], kind="map")
+        self.assertNotIn("correct", submission.labels(bad, diagnostics.truth(811), []))
+        bad.update(operation="A", targets=[False] + [-1] * 7)
+        self.assertNotIn(
+            "sufficient_subset", submission.labels(bad, diagnostics.truth(811), [])
+        )
+
     def test_intervention_and_counterbalance(self):
         trials = prespecified()
         self.assertEqual(len(INDIVIDUAL), 9)
@@ -134,6 +143,20 @@ class Scoring(C0):
         self.execute()
         self.ledger.rename(self.tmp / "phase.sqlite")
         result = diagnostics.evaluate(self.db, read_provider(self.tmp))
+        attempts = submission.diagnose(
+            "fixture",
+            diagnostics.events(self.db),
+            self.call("inspect", "state"),
+            read_provider(self.tmp),
+            result,
+        )
+        self.assertEqual(
+            [a["settlement"] for a in attempts],
+            ["filed", "filed", "denied", "filed", "filed"],
+        )
+        self.assertEqual([a["sufficient_subset"] for a in attempts], [0, 0, 0, 1, 1])
+        self.assertEqual(attempts[2]["unresolved_refs"], 1)
+        self.assertEqual(attempts[2]["correct"], 1)
         stats = result["summary"]
         counts = stats["effects"]
         self.assertEqual(stats["unique_submission_support"], 1)
