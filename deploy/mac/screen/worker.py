@@ -56,7 +56,11 @@ def main(key):
        --cache-ram 0 --ctx-checkpoints 8 --split-mode layer --fit off --flash-attn on
        --cache-type-k q8_0 --cache-type-v q8_0 --batch-size 2048 --ubatch-size 128
        --n-gpu-layers all --threads 4 --threads-batch 4 --n-predict 4096
-       --temp 1 --min-p 0 --presence-penalty 0 --repeat-penalty 1 --log-verbosity 4""".split()
+       --temp 1 --min-p 0 --presence-penalty 0 --repeat-penalty 1""".split()
+    verbosity = p.get("log_verbosity", 4)
+    if verbosity not in (4, 5):
+        raise ValueError("unsupported diagnostic level")
+    args.extend(["--log-verbosity", str(verbosity)])
     with open(prefix + ".log", "xb") as log:
         os.dup2(log.fileno(), 1)
         os.dup2(log.fileno(), 2)

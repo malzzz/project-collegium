@@ -87,7 +87,8 @@ def iso(ms):
 
 SCREEN = "ii-c0-model-screening"
 SCREEN_BACKEND = r"stock|swift|cap|lean|deckard|inkling"
-CALIBRATIONS = ("ii-c0", SCREEN)
+BUDGET = "inkling-budget"
+CALIBRATIONS = ("ii-c0", SCREEN, BUDGET)
 
 
 def span(
@@ -194,7 +195,7 @@ def generation(
     values.update(status="failed" if failed else "ok")
     if manifest:
         if meta.get("phase") in CALIBRATIONS:
-            if meta.get("phase") == SCREEN:
+            if meta.get("phase") in (SCREEN, BUDGET):
                 values["quant"] = identity(
                     manifest.get("quant"), r"(?:UD-)?Q[48]_K_(?:M|XL)|IQ4_NL"
                 )
@@ -439,6 +440,25 @@ def study_meta(study):
 
 def project(events, manifest=None, details=False):
     """One session per family. Prefix events keep their original span IDs on every fork."""
+    diagnostic = manifest and manifest.get("series") == "II-C.0-E.1"
+    cut = 0
+    if diagnostic:
+        parent = manifest["parent"]
+        cut = parent["sequence"]
+        if (
+            details
+            or cut != 141
+            or len(events) < cut + 3
+            or events[cut - 1]["hash"] != parent["head"]
+            or events[cut]["kind"] != "branch.created"
+            or events[cut]["data"]["parent_head"] != parent["head"]
+            or events[cut + 1]["kind"] != "treatment.changed"
+            or sum(e["kind"] == "branch.created" for e in events) != 1
+        ):
+            raise ValueError("unverified Inkling branch or content export")
+        arm = events[cut + 1]["data"]["study"]["stage"]
+        if arm not in ("B0", "B1", "B0-R", "B1-R"):
+            raise ValueError("unregistered continuation")
     root = events[0]["hash"]
     if not identity(root, r"[a-f0-9]{64}"):
         raise ValueError("unverified run identifier")
@@ -468,6 +488,15 @@ def project(events, manifest=None, details=False):
             )
             if manifest:
                 manifest = manifest["profiles"][family["backend"]]
+    if diagnostic:
+        family.update(
+            phase=BUDGET,
+            stage=arm,
+            parent_cut=cut,
+            horizon=4 if arm.endswith("-R") else 7,
+            original_institution=family["institution"],
+            institution=digest(BUDGET + root, 32),
+        )
     people = {}
     tickets = defaultdict(list)
     boundaries = []
@@ -482,7 +511,10 @@ def project(events, manifest=None, details=False):
                 if d["member"].get("group")
                 else None,
             )
-        if initial and k == "treatment.changed":
+        # Read the original identities, never queue a parent event for export.
+        if diagnostic and e["seq"] <= cut:
+            continue
+        if initial and not diagnostic and k == "treatment.changed":
             family.update(study_meta(d["study"]))
         if k == "branch.created":
             family = {

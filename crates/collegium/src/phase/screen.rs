@@ -31,7 +31,9 @@ pub fn validate(c: &crate::config::Config, stage: &str, backend: &str) -> bool {
                 .as_ref()
                 .is_some_and(|q| q.inkling == (backend == "inkling"))
         })
-        && if stage == "check" {
+        && if inkling::arm(stage).is_some() {
+            backend == "inkling" && c.population[0].id == "r0" && inkling::validate(c, stage)
+        } else if stage == "check" {
             l.rounds <= 2 && l.requests <= 2 && c.evaluation == "bilinear-101-v1"
         } else {
             STAGES[2..].iter().any(|&(s, _)| s == stage)
@@ -80,6 +82,13 @@ pub(super) fn setup(db: &Connection) -> Result<()> {
 
 impl Phase {
     pub fn init_screen(path: &Path, manifest: Value) -> Result<Value> {
+        if manifest["series"] == inkling::SERIES {
+            ensure!(
+                manifest == *inkling::PLAN,
+                "unexpected Inkling diagnostic profile"
+            );
+            return Self::create(path, manifest, 5);
+        }
         ensure!(
             manifest["series"] == "II-C.0-E",
             "expected screening series"
@@ -161,6 +170,9 @@ impl Phase {
         )?)
     }
     pub(super) fn screen_fit(&self, source: &str, input: u64, output: u64) -> Result<bool> {
+        if self.budget {
+            return self.budget_fit(source, input, output);
+        }
         let Some(&(_, attempts)) = STAGES.iter().find(|(s, _)| *s == source) else {
             return Ok(false);
         };

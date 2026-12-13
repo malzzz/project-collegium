@@ -122,7 +122,7 @@ def check_previous(messages, expected):
     return messages
 
 
-def check_history(hist, rows, *, seen=None, manifest=MANIFEST):
+def check_history(hist, rows, *, seen=None, manifest=MANIFEST, continuation=None):
     if seen is None:
         seen = {}
     config = next(e for e in hist if e["kind"] == "state.commit")["data"]["patch"][0][
@@ -140,6 +140,17 @@ def check_history(hist, rows, *, seen=None, manifest=MANIFEST):
     for e in hist:
         if e["kind"] == "treatment.changed":
             study = e["data"]["study"]
+            if continuation is not None:
+                # New-series suffix only. The old profile has already priced
+                # every copied grant under its own manifest and deadline.
+                config, manifest = continuation
+                require(
+                    study == config["study"]
+                    and digest(compact(config)) == e["data"]["projection_sha256"]
+                    and digest(compact(manifest)) == e["data"]["manifest_sha256"],
+                    "unbound continuation config",
+                )
+                continuation = None
         if e["kind"] == "branch.created":
             base_turns = e["data"]["base_turns"]
         if e["kind"] in ("tool.denied", "tool.executed"):

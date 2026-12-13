@@ -42,7 +42,7 @@ struct Cli {
 enum Action {
     /// Check the installed Pi versions, sandbox and worker protocol without inference.
     Doctor,
-    /// Render the first wave locally without dispatch. Private, like a full export.
+    /// Render a fresh opening or registered continuation without dispatch. Private, like a full export.
     Preview,
     /// Create a separate qualification ledger once, outside experiment branches.
     PhaseInit {
@@ -302,6 +302,12 @@ async fn main() -> Result<()> {
                 let p = phase::Phase::open(
                     &phase.ok_or_else(|| eyre::eyre!("measured profile requires --phase"))?,
                 )?;
+                if p.budget {
+                    ensure!(
+                        phase::inkling::matched(&w.lineage),
+                        "unmatched diagnostic lineage"
+                    );
+                }
                 pi.bind_phase(p, &w.config).await?;
             } else {
                 ensure!(phase.is_none(), "phase ledger requires a measured profile");

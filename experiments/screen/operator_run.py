@@ -183,6 +183,25 @@ def cohort(base, n, additional, match=None):
     label = ("held" if additional else "primary") + str(n)
     if match:
         label = "paired-" + match
+
+    def task(k):
+        if match:
+            second = preflight(base, k)
+            first = json.loads((base / "controls" / (k + "-preview.json")).read_text())
+            require(
+                second["opening"]["token_sha256"] == first["opening"]["token_sha256"],
+                "renderer changed on reload",
+            )
+            save(base / "loads" / label / (k + ".preflight"), second)
+            run(base, k, world, solo=True)
+        else:
+            subject(base, k, additional)
+
+    launch(base, label, keys, s, task)
+
+
+def launch(base, label, keys, s, task, *, ledger=data, current=status):
+    """Shared private load, supervised socket and verified release. No scheduling policy."""
     folder = base / "loads" / label
     folder.mkdir()
     remote = f"/Users/malzzz/collegium-c0-screen-{label}-{ms()}"
@@ -236,17 +255,7 @@ def cohort(base, n, additional, match=None):
         else:
             raise RuntimeError(f"no matching healthy model: {k}")
         print("ready", k, ms() - start, flush=True)
-        if match:
-            second = preflight(base, k)
-            first = json.loads((base / "controls" / (k + "-preview.json")).read_text())
-            require(
-                second["opening"]["token_sha256"] == first["opening"]["token_sha256"],
-                "renderer changed on reload",
-            )
-            save(folder / (k + ".preflight"), second)
-            run(base, k, world, solo=True)
-        else:
-            subject(base, k, additional)
+        task(k)
         return True
 
     with (folder / "transport.log").open("wb") as stderr:
@@ -309,7 +318,7 @@ def cohort(base, n, additional, match=None):
                                 )
                         except (OSError, ValueError):
                             # A load failure can lack a usable HTTP endpoint.
-                            if any(not r["ended"] for r in data(base, k).values()):
+                            if any(not r["ended"] for r in ledger(base, k).values()):
                                 raise
                         stop(remote, prefix, k)
                     server.wait(timeout=30)
@@ -333,7 +342,7 @@ def cohort(base, n, additional, match=None):
                 folder / "end.json", dict(at=ms(), results=results, inspection=failures)
             )
             require(not failures, f"cleanup needs inspection {failures}")
-    print("released", label, results, compact(status(base)), flush=True)
+    print("released", label, results, compact(current(base)), flush=True)
 
 
 def main():

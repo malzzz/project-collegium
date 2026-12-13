@@ -291,6 +291,7 @@ def compare(expected, rows):
             "collegium-ii-b",
             "collegium-ii-c0",
             "collegium-ii-c0-model-screening",
+            "collegium-inkling-budget",
         ):
             check(
                 "environment", item.get("environment") == fields["langfuse.environment"]
@@ -387,6 +388,7 @@ def compare(expected, rows):
 def sources(args):
     ledger = args.phase
     manifest = None
+    diagnostic = False
     if ledger:
         with closing(
             sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro", uri=True)
@@ -394,6 +396,19 @@ def sources(args):
             manifest = json.loads(
                 db.execute("SELECT manifest FROM deployment").fetchone()[0]
             )
+            diagnostic = db.execute("PRAGMA user_version").fetchone()[0] == 5
+            if diagnostic:
+                plan = json.loads(
+                    (ROOT / "deploy/mac/screen/inkling-budget.json").read_text()
+                )
+                if manifest != plan or args.direct or args.measurements:
+                    raise ValueError("unapproved continuation telemetry")
+                funded = {
+                    k: (arm, q, sha)
+                    for k, arm, q, sha in db.execute(
+                        "SELECT id,source,ticket,digest FROM entries WHERE ended IS NOT NULL"
+                    )
+                }
         if args.direct:
             yield from direct(ledger, manifest)
     for file in args.databases:
@@ -423,7 +438,26 @@ def sources(args):
             for e in events
             if e["kind"] == "model.selected" and e["data"].get("llama")
         }
-        if pins and (manifest is None or pins != {digest(compact(manifest), 64)}):
+        if diagnostic:
+            cut = manifest["parent"]["sequence"]
+            if pins != {manifest["parent"]["manifest_sha256"]} or len(events) < cut + 3:
+                raise ValueError("wrong source campaign")
+            if events[cut + 1]["data"].get("manifest_sha256") != digest(
+                compact(manifest), 64
+            ):
+                raise ValueError("unverified continuation deployment")
+            stage = events[cut + 1]["data"]["study"]["stage"]
+            for e in events[cut:]:
+                if e["kind"] == "provider.dispatch":
+                    d = e["data"]
+                    if funded.get(d["entry"]) != (stage, e["cause"], d["sha256"]):
+                        raise ValueError("unmatched diagnostic grant")
+        elif any(
+            e["kind"] == "treatment.changed" and "manifest_sha256" in e["data"]
+            for e in events
+        ):
+            raise ValueError("diagnostic needs its own meter")
+        elif pins and (manifest is None or pins != {digest(compact(manifest), 64)}):
             raise ValueError("measured telemetry requires the matching phase manifest")
         yield from project(events, manifest, args.measurements)
 
@@ -477,6 +511,8 @@ def main():
                 client.environment = "collegium-ii-c0"
             elif version == 4:
                 client.environment = "collegium-ii-c0-model-screening"
+            elif version == 5:
+                client.environment = "collegium-inkling-budget"
     with args.outbox.open("ab") as file, closing(sqlite3.connect(args.outbox)) as db:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         box = Outbox(db, client)

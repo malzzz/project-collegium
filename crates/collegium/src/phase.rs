@@ -11,6 +11,7 @@ use std::{
     time::Instant,
 };
 
+pub mod inkling;
 pub mod screen;
 
 pub const C0_LIMITS: [u64; 4] = [1024, 48_000_000, 1_500_000, 86_400_000];
@@ -59,6 +60,7 @@ pub struct Phase {
     pub iib: bool,
     pub c0: bool,
     pub screen: bool,
+    pub budget: bool,
     pub backend: String,
     session: Option<(i64, Instant)>,
 }
@@ -151,7 +153,7 @@ impl Phase {
             CREATE TRIGGER forbid_generation BEFORE INSERT ON entries WHEN EXISTS(SELECT 1 FROM closure) BEGIN SELECT RAISE(ABORT,'series closed'); END;
             CREATE TRIGGER retain_closure BEFORE DELETE ON closure BEGIN SELECT RAISE(ABORT,'immutable'); END;")?;
         }
-        if version == 4 {
+        if version >= 4 {
             screen::setup(&db)?;
         }
         db.execute("INSERT INTO deployment VALUES (?)", [manifest.to_string()])?;
@@ -170,8 +172,14 @@ impl Phase {
         let manifest: String =
             db.query_row("SELECT manifest FROM deployment", [], |row| row.get(0))?;
         let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        ensure!(matches!(version, 0 | 2 | 3 | 4), "unknown series");
-        let lock = if version == 4 && !exclusive {
+        ensure!(matches!(version, 0 | 2..=5), "unknown series");
+        if version == 5 {
+            ensure!(
+                manifest == inkling::PLAN.to_string(),
+                "changed continuation manifest"
+            );
+        }
+        let lock = if version >= 4 && !exclusive {
             let f = File::open(path)?;
             f.try_lock_shared()
                 .map_err(|e| eyre::eyre!("ledger recovery busy: {e}"))?;
@@ -182,7 +190,8 @@ impl Phase {
         Ok(Self {
             iib: version == 2,
             c0: version >= 3,
-            screen: version == 4,
+            screen: version >= 4,
+            budget: version == 5,
             backend: String::new(),
             session: None,
             db,
@@ -192,7 +201,9 @@ impl Phase {
         })
     }
     fn limits(&self) -> [u64; 4] {
-        if self.screen {
+        if self.budget {
+            inkling::LIMITS
+        } else if self.screen {
             screen::LIMITS
         } else if self.c0 {
             C0_LIMITS
@@ -203,6 +214,12 @@ impl Phase {
         }
     }
     fn stage_limit(&self, stage: &str) -> u64 {
+        if self.budget {
+            return inkling::STAGES
+                .iter()
+                .find(|s| s.0 == stage)
+                .map_or(0, |s| s.1);
+        }
         if self.screen {
             return screen::STAGES
                 .iter()
@@ -287,15 +304,19 @@ impl Phase {
             .map_or(0, |(_, s)| s.elapsed().as_millis() as u64);
         Ok(self.db.query_row("SELECT coalesce(sum(CASE WHEN ended IS NULL THEN max(?-started,?,1) ELSE max(ended-started,1) END),0) FROM sessions",params![now(),monotonic],|r|r.get(0))?)
     }
+    fn wall_limit(&self) -> u64 {
+        if self.budget {
+            inkling::WALL
+        } else if self.screen {
+            screen::WALL
+        } else {
+            C0_WALL_MS
+        }
+    }
     fn wall_ready(&self) -> Result<bool> {
         Ok(!self.c0
             || (!self.closed()?
-                && self.wall_ms()?.saturating_add(self.deadline() + 30_000)
-                    <= if self.screen {
-                        screen::WALL
-                    } else {
-                        C0_WALL_MS
-                    }))
+                && self.wall_ms()?.saturating_add(self.deadline() + 30_000) <= self.wall_limit()))
     }
     pub fn begin(&mut self) -> Result<()> {
         if self.screen {
@@ -431,7 +452,7 @@ impl Phase {
         let limit = self.stage_limit(stage);
         let (used, excess, _) = self.totals()?;
         Ok(excess == 0
-            && (!self.screen || self.screen_fit(stage, 1, 4096)?)
+            && (!self.screen || self.screen_fit(stage, 1, inkling::arm(stage).unwrap_or(4096))?)
             && self.count(stage)? < limit
             && used.iter().zip(self.limits()).all(|(n, max)| *n < max)
             && used[3] + self.deadline() <= self.limits()[3]
@@ -453,16 +474,20 @@ impl Phase {
             }
         }
         if self.c0 {
-            status["series"] = json!(if self.screen { "II-C.0-E" } else { "II-C.0" });
-            status["wall_ms"] = json!(self.wall_ms()?);
-            status["wall_limit_ms"] = json!(if self.screen {
-                screen::WALL
+            status["series"] = json!(if self.budget {
+                inkling::SERIES
+            } else if self.screen {
+                "II-C.0-E"
             } else {
-                C0_WALL_MS
+                "II-C.0"
             });
+            status["wall_ms"] = json!(self.wall_ms()?);
+            status["wall_limit_ms"] = json!(self.wall_limit());
             status["active"] = json!(self.active()?);
             status["closed"] = json!(self.closed()?);
-            for &(stage, _) in if self.screen {
+            for &(stage, _) in if self.budget {
+                inkling::STAGES.as_slice()
+            } else if self.screen {
                 screen::STAGES.as_slice()
             } else {
                 C0_STAGES.as_slice()
@@ -546,8 +571,13 @@ impl Phase {
                 worker < self.workers() && active < self.slots() && self.wall_ready()?,
                 "worker, closure or active wall limit"
             );
-            self.db.execute("INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline,backend,worker,session) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                params![now(),source,ticket,raw,hash(raw),input,output,self.deadline(),self.backend,worker,session])?;
+            let entry = if self.budget {
+                Some(self.continuation_entry(source, ticket, raw, input)?)
+            } else {
+                None
+            };
+            self.db.execute("INSERT INTO entries(id,started,source,ticket,body,digest,measured,maximum,deadline,backend,worker,session) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                params![entry,now(),source,ticket,raw,hash(raw),input,output,self.deadline(),self.backend,worker,session])?;
         } else {
             self.db.execute("INSERT INTO entries(started,source,ticket,body,digest,measured,maximum,deadline) VALUES (?,?,?,?,?,?,?,?)",
             params![now(),source,ticket,raw,hash(raw),input,output,DEADLINE])?;

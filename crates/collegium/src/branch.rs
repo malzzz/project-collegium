@@ -138,6 +138,19 @@ pub fn fork(
         || clarified
         || operation_enum
     {
+        if let Some(ref key) = stage
+            && crate::phase::inkling::arm(key).is_some()
+        {
+            ensure!(
+                allowances.is_none()
+                    && !typed_evidence
+                    && history_policy.is_none()
+                    && !clarified
+                    && !operation_enum,
+                "cannot combine diagnostic treatments"
+            );
+            crate::phase::inkling::apply(&mut w, &lineage, key)?;
+        }
         let study = w
             .config
             .study
@@ -184,7 +197,21 @@ pub fn fork(
             study.allowances = policy;
         }
         w.config.validate()?;
-        log.system("treatment.changed",json!({"study":w.config.study,"config_hash":crate::store::hash(serde_json::to_vec(&w.config)?)}));
+        let mut treatment = json!({"study":w.config.study,"config_hash":crate::store::hash(serde_json::to_vec(&w.config)?)});
+        if w.config
+            .study
+            .as_ref()
+            .is_some_and(|s| crate::phase::inkling::arm(&s.stage).is_some())
+        {
+            // Preserve the original struct hash and also bind the sorted JSON view
+            // replayed by the independent auditor across the ledger boundary.
+            treatment["projection_sha256"] = json!(crate::store::hash(
+                serde_json::to_value(&w.config)?.to_string()
+            ));
+            treatment["manifest_sha256"] =
+                json!(w.config.model("r0").llama.as_ref().unwrap().manifest_sha256);
+        }
+        log.system("treatment.changed", treatment);
     }
     for edit in &edits {
         change(&mut w, &history, edit, &mut log)?;

@@ -189,8 +189,15 @@ pub(crate) fn job<'a>(w: &'a World, t: &'a Ticket, halt: &'a std::cell::Cell<boo
 }
 pub async fn preview(mut w: World, pi: &crate::runtime::Pi) -> Result<serde_json::Value> {
     ensure!(
-        w.status == "created" && w.requests == 0 && w.pending.is_empty(),
-        "preview requires a fresh run"
+        w.pending.is_empty()
+            && ((w.status == "created" && w.requests == 0)
+                || (w.requests == 3
+                    && crate::phase::inkling::matched(&w.lineage)
+                    && w.config
+                        .study
+                        .as_ref()
+                        .is_some_and(|s| crate::phase::inkling::arm(&s.stage).is_some()))),
+        "preview requires a fresh run or registered continuation"
     );
     reserve(&mut w, &mut Log::default());
     let mut result = Vec::new();
