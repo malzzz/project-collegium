@@ -71,4 +71,4 @@ fi
 if [[ -f "$D/source.json" || -f "$R/private/source-plan.json" ]]; then
     compare_collegium_record source source_probe verify
 fi
-echo "Private history, independent scores, execution outputs and stored readback matched."
+echo "Reconstructed reports and stored readback match. See reproduction.csv for byte-level differences."

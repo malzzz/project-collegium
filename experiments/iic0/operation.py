@@ -168,6 +168,34 @@ def run(base, prepare, scratch=None):
                 "opening did not match the archived control",
             )
             proof["scientific"] = prereq["scientific"]
+
+            def submissions(entries):
+                return [
+                    c["args"]
+                    for i in entries
+                    for c in wire_calls(rows[i]["reply"])[0]
+                    if c["name"] == "discover"
+                ]
+
+            control = data[f"i3-{case}-free"]["entries"]
+            if case == "procedure":
+                (free,) = submissions(control)
+                (typed,) = submissions(data["i3-procedure-enum"]["entries"])
+                proof["only_operation_argument_changed"] = (
+                    free.pop("operation") != typed.pop("operation") and free == typed
+                )
+            else:
+                prior = [
+                    e["data"]["entry"]
+                    for e in source[n:]
+                    if e["kind"] == "provider.dispatch"
+                ]
+                proof["same_as_I2_clarified_requests"] = [
+                    rows[i]["body"] for i in control
+                ] == [rows[i]["body"] for i in prior]
+                proof["same_as_I2_discover_arguments"] = submissions(
+                    control
+                ) == submissions(prior)
         results.append(proof)
     return results
 

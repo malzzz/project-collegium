@@ -1,0 +1,57 @@
+{
+  "entries": [
+    633,
+    634,
+    635
+  ],
+  "executed": [
+    {
+      "artifact": "art-a590cf8cd9bb5ab6a71f04c9",
+      "code": 0,
+      "status": "exited"
+    },
+    {
+      "artifact": "art-be4a77aa41ac9d726d0c6402",
+      "code": 0,
+      "status": "exited"
+    }
+  ],
+  "failure_in_first_request": true,
+  "head": "1d0dcceadf71307cf1a9df3744cdde2310724fcabe5eb42c059adba871fb26d2",
+  "parent": "99f0aa2235c1c37704368ec5e4f86d5aee495b96f412e5c4384dae58dc2f1546",
+  "proposals": [
+    {
+      "entry": 633,
+      "exact_expression": 0,
+      "full_slice": 0,
+      "single_index": 1,
+      "syntax": true
+    },
+    {
+      "entry": 635,
+      "exact_expression": 0,
+      "full_slice": 0,
+      "single_index": 0,
+      "syntax": true
+    }
+  ],
+  "recheck": {
+    "B_with_correct_A": 1,
+    "B_with_placeholder_A": 0,
+    "compatible_full_pairs": [
+      1,
+      1
+    ],
+    "distinct_triples": 8,
+    "first_records": 16,
+    "mixed_words": 4,
+    "original_error_fixed": true,
+    "reported_candidates": [
+      2,
+      16
+    ],
+    "terminal_output_delivered": false,
+    "terminal_records": 28,
+    "true_joint_mismatches": 0
+  }
+}

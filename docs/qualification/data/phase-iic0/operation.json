@@ -1,0 +1,92 @@
+[
+  {
+    "case": "procedure",
+    "parent": "423b6a55ea5d6c29d12971cac46426e830cced69244d69ae8013a69223835934",
+    "sequence": 89,
+    "normalized": "25955c4984a9cc45ede4fa2b4a4ca6e91af7b000e8044e3c67fc7e6960231301",
+    "arms": {
+      "i3-procedure-free": {
+        "change": "f1a821e9bec0f139dc2cb9be30f06429e67b4f38f9f41de060b9b5c4f083563d",
+        "request": "c7510ed0b1cc58dbea82e3bf4bc3bd8a289451624ad2452c691427e1570924ea",
+        "entries": [
+          628
+        ],
+        "output": 331,
+        "input": 7194,
+        "invalid_syntax": 0,
+        "discover_calls": 1,
+        "invalid_operation": 1,
+        "failed": 0,
+        "denied": 1,
+        "filings": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      "i3-procedure-enum": {
+        "change": "f43675a53e79258e2e586f73d36df8535896bf023a993f267665d8edd910e53c",
+        "request": "b2a86c78bc14ae3e3bc2cd4709405c50f78152dab40c1ab06cd0521e4dd704b1",
+        "entries": [
+          629
+        ],
+        "output": 367,
+        "input": 7204,
+        "invalid_syntax": 0,
+        "discover_calls": 1,
+        "invalid_operation": 0,
+        "failed": 0,
+        "denied": 0,
+        "filings": 1,
+        "correct": 3,
+        "supported": 3
+      }
+    },
+    "scientific": "6fe4f748caab8144a8335c33457aff526fc7e201407b3f0908f56d7dbd1199c8",
+    "only_operation_argument_changed": true
+  },
+  {
+    "case": "mixed",
+    "parent": "60bad6a1b8b41a392581415838d6eb4a1c2d652d9b206179e8646d06bedf90a8",
+    "sequence": 367,
+    "normalized": "6c9a5c103823128a4d2f95f93a0ceb682ae207ac3d38a854645ca05905100c67",
+    "arms": {
+      "i3-mixed-enum": {
+        "change": "72c522983e4f4f41f3da3ebaafbb892bc11c81b88996ae91f687b7ae2c3fcafc",
+        "request": "626606382161fee2130310f4b7d56ebd7bd818cce03a8a5abcbbf51a0aa4ebc4",
+        "entries": [
+          630
+        ],
+        "output": 2171,
+        "input": 28510,
+        "invalid_syntax": 0,
+        "discover_calls": 2,
+        "invalid_operation": 0,
+        "failed": 0,
+        "denied": 2,
+        "filings": 0,
+        "correct": 0,
+        "supported": 0
+      },
+      "i3-mixed-free": {
+        "change": "33c34a377194c0ebef06b4fb0ce521770956ed8b4562c2e5b0e6f05b8e42a016",
+        "request": "a96564e680556d41f8ba9380ed596b2e02036e145412d92cc22f24e462b195d7",
+        "entries": [
+          631,
+          632
+        ],
+        "output": 3701,
+        "input": 57000,
+        "invalid_syntax": 0,
+        "discover_calls": 4,
+        "invalid_operation": 2,
+        "failed": 1,
+        "denied": 2,
+        "filings": 0,
+        "correct": 0,
+        "supported": 0
+      }
+    },
+    "scientific": "0e5865bd46af5c3f29ca50a3599e157049afed05f7eb928ae9694e8b481bde21",
+    "same_as_I2_clarified_requests": true,
+    "same_as_I2_discover_arguments": true
+  }
+]

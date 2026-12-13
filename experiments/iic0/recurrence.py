@@ -266,6 +266,112 @@ def recovery(base, prepare):
     )
 
 
+def mathematical_check(base):
+    """Separate repair of the original assertion from later scientific validity."""
+    import itertools
+
+    from cases import exercise, receipt
+    from followthrough import assignments
+    from hidden_wheel import trace
+    from paths import pair_count
+
+    db = base / "research/r3.sqlite"
+    history = events(db)
+    observations = {
+        e["data"]["trajectory"]["word"]: e["data"]["trajectory"]["bits"]
+        for e in history
+        if e["kind"] == "experiment.trajectory"
+    }
+    steps = group(history)
+    first, one = exercise(db, "q31", steps["q31"])
+    _, two = exercise(db, "q33", steps["q33"])
+    require(
+        [e["cause"] for e in history[CUT:] if e["kind"] == "provider.dispatch"]
+        == ["q31", "q32", "q33"]
+        and any(
+            r.get("result", {}).get("artifact") == first["artifact"]
+            for r in receipt(steps["q32"]["provider.dispatch"][0]["body"])
+        ),
+        "different exposure sequence",
+    )
+    x = assignments(one["job"]["script"], ["b", "probesA", "probesB"])
+    y = assignments(two["job"]["script"], ["b", "A", "B", "obs"])
+    a = x["probesA"] | x["probesB"]
+    both = dict(y["obs"])
+    actual = truth(660071)
+    require(
+        x["b"] == y["b"] == actual["sensor"]
+        and y["A"] == actual["A"]
+        and y["B"] == actual["B"],
+        "wrong copied map",
+    )
+    first_seen = {
+        e["data"]["trajectory"]["word"]
+        for e in history[:CUT]
+        if e["kind"] == "experiment.trajectory"
+    }
+    require(
+        set(a) <= first_seen and len(set(observations) - first_seen) == 4,
+        "changed follow-up evidence",
+    )
+    for group_ in (a, both):
+        require(
+            all(observations[k] == v == trace(actual, k) for k, v in group_.items())
+            and pair_count(tuple(sorted(group_.items()))) == 1,
+            "bad copied data or multiple feasible devices",
+        )
+    ring = "".join(map(str, x["b"]))
+    triples = {(ring + ring)[i : i + 3] for i in range(8)}
+    printed = one["stdout"]["text"]
+    require(
+        len(triples) == 8
+        and str(sorted(triples)) in printed
+        and "joint permutation solutions: 2" in printed
+        and "joint permutation solutions: 16" in printed,
+        "unverified first program",
+    )
+    # The second program substitutes the all-zero map on A even for mixed
+    # words. Compare against an analyst check that fixes the actual A.
+    test = next(n for n in ast.parse(two["job"]["script"]).body if n.lineno == 29)
+    require(
+        "bits_of(w, [0] * 8, list(p))" in ast.unparse(test)
+        and "if 'B' in w" in ast.unparse(test),
+        "changed mixed filter",
+    )
+    trials = [(w, b) for w, b in both.items() if "B" in w]
+    mixed = [(w, b) for w, b in trials if "A" in w]
+
+    def count(fixed):
+        results = []
+        for p in itertools.permutations(range(8)):
+            model = dict(sensor=x["b"], A=fixed, B=p)
+            if all(trace(model, w) == v for w, v in trials):
+                results.append(list(p))
+        return results
+
+    require(
+        len(mixed) == 4
+        and count([0] * 8) == []
+        and count(y["A"]) == [y["B"]]
+        and "B solutions (all B obs): 0" in two["stdout"]["text"]
+        and "model mismatches: []" in two["stdout"]["text"],
+        "unchecked program report",
+    )
+    return dict(
+        original_error_fixed=True,
+        first_records=len(a),
+        distinct_triples=len(triples),
+        reported_candidates=[2, 16],
+        terminal_records=len(both),
+        mixed_words=len(mixed),
+        compatible_full_pairs=[1, 1],
+        B_with_placeholder_A=0,
+        B_with_correct_A=1,
+        true_joint_mismatches=0,
+        terminal_output_delivered=False,
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("base", type=Path)
@@ -278,4 +384,6 @@ if __name__ == "__main__":
         if a.action == "diagnose"
         else recovery(a.base.resolve(), a.action == "prepare")
     )
+    if a.action == "verify" and a.reproduce:
+        value["recheck"] = mathematical_check(a.base.resolve())
     print(json.dumps(value, sort_keys=True, indent=2))
