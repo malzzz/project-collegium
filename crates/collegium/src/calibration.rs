@@ -34,6 +34,8 @@ pub struct Calibration {
     #[serde(default)]
     pub clarified: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub operation_enum: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub stable_system: bool,
 }
 impl Calibration {
@@ -60,7 +62,8 @@ impl Calibration {
                     self.scaffold.as_str(),
                     "none" | "method" | "hint" | "procedure"
                 )
-                && (!self.clarified || study.typed_evidence),
+                && (!self.clarified || study.typed_evidence)
+                && (!self.operation_enum || self.clarified),
             "invalid calibration treatment"
         );
         ensure!(
@@ -136,6 +139,9 @@ pub fn project(c: &Calibration, a: &crate::state::Agent, input: &mut Value) {
     if c.stable_system {
         input["projection"]["stable_system"] = json!(true);
     }
+    if c.operation_enum {
+        input["projection"]["operation_enum"] = json!(true);
+    }
 }
 
 fn text(v: &Value) -> String {
@@ -147,6 +153,26 @@ fn text(v: &Value) -> String {
         .flatten()
         .filter_map(|x| x["text"].as_str())
         .collect()
+}
+
+/// This manipulation changes the operation field on the wire only. The
+/// authoritative set of operations and the certificate stay in wheel::apply.
+pub fn check_interface(input: &Value, body: &Value) -> Result<()> {
+    let options = input["projection"]["operation_enum"] == true;
+    let mut present = false;
+    for tool in body["tools"].as_array().into_iter().flatten() {
+        let f = &tool["function"];
+        if f["name"] == "discover" {
+            let values = f["parameters"]["properties"]["operation"].get("enum");
+            ensure!(
+                !present && values == options.then(|| json!(["A", "B"])).as_ref(),
+                "discover interface changed"
+            );
+            present = true;
+        }
+    }
+    ensure!(!options || present, "missing operation field treatment");
+    Ok(())
 }
 
 /// Independent transport check against the frozen Pi entries. The local

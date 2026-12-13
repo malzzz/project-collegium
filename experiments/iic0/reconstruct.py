@@ -163,6 +163,14 @@ def check_history(hist, rows, *, seen=None):
             "allowance policy drift",
         )
         body = check_entry(row, e, bucket, dict(model, output=maximum), profile)
+        for tool in body["tools"]:
+            f = tool["function"]
+            if f["name"] == "discover":
+                operation = f["parameters"]["properties"]["operation"]
+                expected = (
+                    ["A", "B"] if study["calibration"].get("operation_enum") else None
+                )
+                require(operation.get("enum") == expected, "operation treatment drift")
         system = body["messages"][0]
         changed = initial_system.setdefault(actor, system) != system
         if cal.get("stable_system"):

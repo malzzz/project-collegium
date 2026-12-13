@@ -131,6 +131,7 @@ pub(super) fn verify(events: &[Event]) -> Result<()> {
                     .as_array()
                     .ok_or_else(|| eyre!("missing messages"))?;
                 if let Some(input) = rendering.remove(q) {
+                    crate::calibration::check_interface(&input, &raw)?;
                     let checked = crate::calibration::validate_wire(&input, messages)?;
                     let projection = projections
                         .get(q)

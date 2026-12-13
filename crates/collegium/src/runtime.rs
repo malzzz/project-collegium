@@ -273,6 +273,7 @@ impl Pi {
             "injection drift"
         );
         if let Some(c) = job.input.get("projection") {
+            crate::calibration::check_interface(&job.input, &body)?;
             let validated = crate::calibration::validate_wire(&job.input, messages)?;
             db.raw(&t.actor,"context.projected",&t.id,json!({"history":c["history"],"from_turn":c["start"],"retained":c["past"].as_array().unwrap().len(),"worker":job.worker,
             "validated":validated,"sha256":hash(raw)}))?;

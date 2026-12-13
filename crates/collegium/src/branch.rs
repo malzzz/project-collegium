@@ -88,6 +88,7 @@ pub struct Treatment {
     pub typed_evidence: bool,
     pub history: Option<crate::calibration::History>,
     pub clarified: bool,
+    pub operation_enum: bool,
 }
 pub fn fork(
     db: &Store,
@@ -103,6 +104,7 @@ pub fn fork(
         typed_evidence,
         history: history_policy,
         clarified,
+        operation_enum,
     } = treatment;
     let history = db.events(at)?;
     let head = history.last().ok_or_else(|| eyre!("empty history"))?;
@@ -134,6 +136,7 @@ pub fn fork(
         || typed_evidence
         || history_policy.is_some()
         || clarified
+        || operation_enum
     {
         let study = w
             .config
@@ -146,7 +149,7 @@ pub fn fork(
         if typed_evidence {
             study.typed_evidence = true;
         }
-        if clarified || history_policy.is_some() {
+        if clarified || operation_enum || history_policy.is_some() {
             use crate::calibration::History;
             let c = study
                 .calibration
@@ -155,6 +158,9 @@ pub fn fork(
             if clarified {
                 c.clarified = true;
                 study.typed_evidence = true;
+            }
+            if operation_enum {
+                c.operation_enum = true;
             }
             if let Some(mode) = history_policy {
                 ensure!(

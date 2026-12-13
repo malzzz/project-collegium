@@ -97,3 +97,58 @@ class Interventions(C0):
                 )
             else:
                 self.assertEqual(item, tools[0][i])
+
+    def test_operation_enum_isolated_and_bad_batch_still_atomic(self):
+        self.setup_c0(turns=1)
+        self.config.update(evaluation="wheel-8-v1", seed=811)
+        self.config["study"].update(
+            stage="apparatus",
+            organization="O0",
+            blind_balances=True,
+            calibration=dict(
+                backend="mac",
+                workers={"x": 0},
+                social="C0",
+                scaffold="none",
+                stable_system=True,
+            ),
+        )
+        self.config["communication"]["channel"] = "isolated"
+        self.config["profiles"]["lab"]["tools"] = ["trajectory", "discover"]
+        self.create()
+        self.call("branch", self.tmp / "bad.sqlite", "--operation-enum", fails=True)
+
+        def answer(*_):
+            return sse(
+                [
+                    ("trajectory", dict(word="TTTTTTT")),
+                    (
+                        "discover",
+                        dict(
+                            operation="A sources 0 through 2",
+                            kind="map",
+                            targets=[-1] * 7 + [0],
+                            evidence=["unknown"],
+                        ),
+                    ),
+                ]
+            )
+
+        self.reply = answer
+        for n, extra in enumerate([[], ["--operation-enum"]]):
+            db = self.tmp / f"arm-{n}.sqlite"
+            self.call("branch", db, "--clarified", *extra)
+            self.execute(db=db)
+            self.assertEqual(len(self.events("experiment.trajectory", db=db)), 1 - n)
+            self.assertEqual(len(self.events("attempt.failed", db=db)), n)
+            self.assertEqual(len(self.events("discovery.proposed", db=db)), 0)
+        self.assertEqual(len(self.raw), 2)
+        control, typed = [b for _, b in self.raw]
+        fn = next(
+            t["function"] for t in typed["tools"] if t["function"]["name"] == "discover"
+        )
+        self.assertEqual(
+            fn["parameters"]["properties"]["operation"].pop("enum"), ["A", "B"]
+        )
+        self.assertEqual(control, typed)
+        self.assertEqual(self.status()["observed"], [2, 146, 42])

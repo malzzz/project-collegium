@@ -23,7 +23,7 @@ interface Grant {
   prompt: string;
   injections: string[];
   compact?: { summary: string; tokens: number };
-  projection?: { history: string; start: number; past: string[][]; clarified: boolean; stable_system?: boolean };
+  projection?: { history: string; start: number; past: string[][]; clarified: boolean; stable_system?: boolean; operation_enum?: boolean };
 }
 const lines = createInterface({ input: process.stdin, terminal: false })[Symbol.asyncIterator]();
 async function receive() {
@@ -294,7 +294,7 @@ async function main(job: Grant) {
     if (job.projection?.clarified && name === "discover") {
       description = "File a complete or partial finding. Journal entries stay private. For A or B, kind map asserts targets and exclude rules them out. Provide 8 entries in source order 0..7 with -1 for unknown. In evidence give only trajectory artifact IDs from receipts, including calibration and support. Optional methods accepts a successful computation ID only if its artifacts parameter named at least one trajectory and every input ID appears in evidence. Omit methods for scripts using copied values. A receipt confirms filing only.";
       parameters = obj({
-        operation: id, kind: id,
+        operation: job.projection.operation_enum ? { ...id, enum: ["A", "B"] } : id, kind: id,
         targets: arr(int({minimum:-1,maximum:7}),{minItems:8,maxItems:8}),
         evidence: arr(id,{minItems:1,maxItems:24}),
         methods: opt(arr(id,{maxItems:4})),

@@ -21,7 +21,7 @@ function check({tools,calls}) {
     if (result.ok) return isDeepStrictEqual(result.value,args) ? "valid" : "coercion";
     const reasons = result.errors.map(err => {
       if (err.keyword === "maxLength" && err.path === "/script") return "script_length";
-      return ["required","type","minLength","maxLength","maxItems","minItems","minimum","maximum","additionalProperties"]
+      return ["required","type","enum","minLength","maxLength","maxItems","minItems","minimum","maximum","additionalProperties"]
         .includes(err.keyword) ? err.keyword : "invalid";
     });
     return Array.from(new Set(reasons)).sort().join("+");

@@ -406,7 +406,9 @@ def study_meta(study):
             history=identity(cal.get("history"), r"M[0-5]"),
             scaffold=identity(cal.get("scaffold"), r"none|method|hint|procedure"),
             social=identity(cal.get("social"), r"C[0-2]"),
-            interface="clarified" if cal.get("clarified") is True else "original",
+            interface="operation_enum"
+            if cal.get("operation_enum") is True
+            else ("clarified" if cal.get("clarified") is True else "original"),
         )
     return dict(
         phase="ii-b",

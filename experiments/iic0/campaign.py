@@ -212,6 +212,7 @@ def effect_row(summary, config, metrics):
         cap=config["study"]["allowances"]["roles"].get("researcher", m["output"]),
         history=t["history"],
         clarified=t["clarified"],
+        operation_enum=t.get("operation_enum", False),
         scaffold=t["scaffold"],
         social=t["social"],
         workers=config["limits"]["parallelism"],

@@ -142,6 +142,9 @@ enum Action {
         /// Clarified discover schema. This does not change the evidence predicate.
         #[arg(long)]
         clarified: bool,
+        /// In the clarified interface, list the existing A and B choices in the operation field.
+        #[arg(long)]
+        operation_enum: bool,
     },
     /// Verify the chain, replay projections and reconcile charges and exposures.
     Verify {
@@ -395,6 +398,7 @@ async fn main() -> Result<()> {
             typed_evidence,
             history,
             clarified,
+            operation_enum,
             sample,
         } => {
             let edits = edit
@@ -416,6 +420,7 @@ async fn main() -> Result<()> {
                     typed_evidence,
                     history,
                     clarified,
+                    operation_enum,
                 },
             )?
         }

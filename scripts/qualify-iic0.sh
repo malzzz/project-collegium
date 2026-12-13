@@ -19,7 +19,7 @@ import json
 import sys
 from pathlib import Path
 from controls import ROOT, cli, digest, PROFILES, require, save
-from treatments import config
+import difficulty, expansion, extended
 out=Path(sys.argv[1])
 prior=out/'earlier'
 summary=json.loads((prior/'baseline/regression.json').read_text())
@@ -29,15 +29,17 @@ require((summary["organizations"],summary["stress"])==(13,14),"missing dynamics 
 require(PROFILES["mac"]["launcher_sha256"]==digest((ROOT/"deploy/mac/serve.sh").read_bytes()),"changed server launcher")
 require(PROFILES["rtx"]["shards"]==PROFILES["deep"]["shards"]==PROFILES["mac"]["shards"],"changed weights")
 definitions=json.loads((out/'treatments.json').read_text())
-for mode in ("C1","C2"):
-    definitions[mode]=config(mode,660097,"high",stage="community",turns=24,social=mode)
+definitions.update(expansion.definitions())
+definitions.update(difficulty.definitions())
+for mode in ("c1","c2","s1","s2-32","s2-64"):
+    definitions[mode]=extended.build(mode)
 for name,c in definitions.items():
     file=out/(name+'.json')
     db=out/(name+'.sqlite')
     save(file,c)
     cli(db,'create',file)
     cli(db,'verify')
-    if name in ("field","w660041-low","C1","C2"):
+    if name in ("field","w660041-low","c1","c2","s1","s2-32","s2-64","d-three-procedure"):
         requests=cli(db,'preview')
         require(len(requests)==len(c["population"]),"missing preview")
         for first in requests:
