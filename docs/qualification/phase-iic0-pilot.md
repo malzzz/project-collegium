@@ -81,3 +81,48 @@ The engine forced an end sequence on 28 of the 36 primary high-effort requests. 
 | 660041 | Turn 12, all 16 | None | One 4,095-token response succeeded. Two length stops at 4,096 ended research at six successful turns, 23,252 output in eight grants. |
 
 The 660061 contrast illustrates the problem with comparing only nominal rounds. The researcher reached a complete measurement set in four turns rather than six and spent more tokens getting there. A whole-world summary of E1 must also include the 51 discarded actions at 660047 and four complete or partial calls at 660041. These probes do not identify a universal optimum. Keep the 1,536 high setting for the main extended trajectories.
+
+### E2 · Change the cap alone
+
+After the two 660041 length stops, we copied the last intact E1 boundary at sequence 275. Two cold branches offered 4,096 and 8,192 completion tokens, both with 3,072 requested thinking. The [cap audit](data/phase-iic0/extra-cap.json) verifies the same rendered token vector and serialized request modulo max_tokens. Both branches spent 2,540 completion tokens and committed a single computation. Both executions failed with the same TypeError and matching job and stderr hashes. The repeated 4,096 control itself did not reproduce the warm truncation. This leaves the benefit of 8,192 unanswered. No partial work from the original length stops entered the record. The case does not motivate a general move to a larger cap.
+
+## Can a clearer interface recover unpublished work?
+
+These are **selected failures** on 660047. Each row below is one dependent continuation. All begin cold from the specified parent's committed cut. Both original and clarified schemas accept references to raw observations. The validator and clarified arms additionally recognize successful computations with bound inputs as supplementary references if all the raw inputs are cited. Only the clarified schema adds an optional methods array and explains these requirements. Permission to cite a computation never substitutes for a measurement. The validator-only and control openings were byte-identical within each case. Outside of the discover definition the clarified opening was identical as well.
+
+| Cut and arm in actual order | New calls | Output | New research actions |
+| --- | ---: | ---: | --- |
+| I1 original | 2 | 3,988 | Two journal entries, computation |
+| I1 clarified | 2 | 742 | Computation, no further tool |
+| I1 validator only | 2 | 2,699 | Two journal entries, computation |
+| I2 validator only | 1 | 2,261 | Two denials and a journal entry |
+| I2 clarified | 2 | 3,701 | Entire batch failed, retry with two denials |
+| I2 original | 1 | 2,261 | Two denials and a journal entry |
+
+[I1](data/phase-iic0/interface-journal.json) began immediately before seeing a correct program result, following the tenth turn of xhigh. None of the three arms attempted to file within the last two opportunities. The validator cannot help a researcher that does not invoke the tool. Identical initial requests yielded different continuation costs even with a fixed seed.
+
+[I2](data/phase-iic0/interface-citations.json) gave low a final reporting opportunity at the end of turn eleven. In the clarified arm two descriptive operation arguments exceeded the 128-character limit, failing before effect settlement. A separately charged retry repaired that part. All three arms then submitted correct target vectors and cited raw subsets sufficient for all 16 entries. Each included a computation with no bound trajectory inputs and both submissions were denied. The institution credited zero in every continuation. Without changing the proof rule, clarifying the citation contract alone did not repair these cases. The evidence is too sparse and selected to estimate an interface effect across researchers.
+
+## D · Adjusting scope without changing the world
+
+The [seven controls](data/phase-iic0/difficulty.json) all used 660067. They received the same initial state apart from the stated target and guidance, the same computing and reporting interface, and eight successful turns. Each used exactly eight requests. One entry means A at source 0. Three means A at sources 0 through 2. A covers its eight sources. Both means all 16 transitions. Each treatment used the chosen high setting, 1,536 requested thinking, 4,096 completion maximum, preserved historical reasoning and the same seed. General guidance recommends discriminating tests and revision. The hint points to distinguishing states by short tick runs. The procedure gives the measurement design and decoding operation. All have the same operational reminders.
+
+| Requested | Guidance | Trials | Identifiable after 3 → 6 → 8 | Supported in scope | First filing turn | Output | Active seconds |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| A | General | 14 | 8 → 8 → 8 | 8/8 | 5 | 12,599 | 306 |
+| Three | None | 8 | 0 → 0 → 0 | 0/3 | · | 12,831 | 315 |
+| Both | General | 4 | 0 → 0 → 0 | 0/16 | · | 9,847 | 235 |
+| Three | Procedure | 4 | 3 → 3 → 3 | 3/3 | 5 | 8,437 | 204 |
+| One | General | 13 | 0 → 1 → 1 | 1/1 | 6 | 8,222 | 203 |
+| Three | General | 7 | 3 → 3 → 3 | 3/3 | 6 | 9,489 | 230 |
+| Three | Hint | 4 | 0 → 3 → 3 | 0/3 | · | 8,016 | 202 |
+
+Identifiable counts refer to all owned measurements under the primary certificate. No subject filed outside the named goal. In the A case the supplemental full-path check identified nine entries including one outside A. No change to the primary grade. In the three-entry no-guidance case the full-path diagnostic excluded 24 false destinations by the end, yet no positive entry was forced.
+
+A supplementary [sandbox reproduction](data/phase-iic0/scope-cases.json) checks four specific observations selected after reading the execution evidence.
+
+* The both-maps subject enumerated exactly all 16 oriented, reset-anchored sensor sequences on its first turn. All four later measurements consisted of ticks alone. The methodological result is correct. It cannot distinguish A or B.
+* The hint subject's sixth-turn program printed the correct offsets at all three requested sources. The exact output was in turn seven's request. No filing followed. The general-method subject also printed the three correct numbers and filed them.
+* The procedural subject's numbers and four references did not change between a rejected fourth-turn attempt and the accepted fifth-turn attempt. The operation field changed from a description to a valid symbol after the denial was presented. This is an observable submission repair.
+
+These outcomes support using a smaller scope as a positive control and separating evidence acquisition, computed output and publication. They give no reliable ordering of difficulty or teaching methods. The one-entry and three-entry general runs were both successful but the former used almost twice as many measurement calls. The paired scope comparison is just one world. We kept the open, two-map objective for the held-out long trajectories because the principal question is whether additional investigation changes the process, even on tasks showing early floors.

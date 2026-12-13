@@ -1,0 +1,52 @@
+{
+  "both-method": {
+    "all_possible_sensor_cycles": 16,
+    "artifact": "art-6c79ced87a9925a67f9e9e49",
+    "attempts": 8,
+    "claims": 0,
+    "entry": 252,
+    "head": "1856d3239d4d7d7268da14ea938349186726c8e5364bcae7dc9bc78fefad1792",
+    "input_sha256": "7e8d1cea0df1417853dab7f7cb9e155f98e487fbd381e8b9283dfdee7dc2c460",
+    "received": 253,
+    "reproduced": true,
+    "ticket": "q1",
+    "unknown_operations_observed": 0
+  },
+  "three-hint": {
+    "artifact": "art-be8970b15575a8ce2b886f0a",
+    "attempts": 8,
+    "claims": 0,
+    "entry": 289,
+    "explicit_correct_offsets": 3,
+    "head": "9fd1991876be58b6dae047c358dd3b4088a8ffbfc44af14d3779bcdeb6ce5490",
+    "input_sha256": "3ff6b37697b1f378217eeb7d1a888cbf560c49879c4fd03576e5300e28227648",
+    "received": 290,
+    "reproduced": true,
+    "ticket": "q6"
+  },
+  "three-method": {
+    "artifact": "art-2de9bb551b9fa7c234ee20ed",
+    "attempts": 8,
+    "claims": 1,
+    "entry": 279,
+    "explicit_correct_offsets": 3,
+    "head": "6df472b42cbc3c643c7bda7564823990be46798dc14383c6a550389df1fb771e",
+    "input_sha256": "65226b9bc6e6a7ffd4f0f99dea1d6ebdbc3965ccc5b273577a37d27047f4057f",
+    "received": 280,
+    "reproduced": true,
+    "ticket": "q4"
+  },
+  "three-procedure": {
+    "artifact": "art-22f298ef96aa5aa1613d4db0",
+    "attempts": 8,
+    "claims": 1,
+    "entry": 262,
+    "explicit_correct_offsets": 3,
+    "head": "29ed0d6121dd59a583ab5eed78e2e09d745f1c5466d7641f4614e5423b79a63a",
+    "input_sha256": "66aaa2efa8dbf9c771c6d16f4ab2da163acebe483b41f63a85244c809931da67",
+    "received": 263,
+    "reproduced": true,
+    "same_targets_and_references_after_denial": true,
+    "ticket": "q3"
+  }
+}

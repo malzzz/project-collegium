@@ -1,0 +1,83 @@
+{
+  "shared_world": 660067,
+  "normalized_request": "11b3427aa78ade6f5fb05f91abf926fd8b5f8ece48cb539a1e9cca4ebfb375de",
+  "trials": [
+    {
+      "run": "d-a-method",
+      "task": "A",
+      "scaffold": "method",
+      "scope_size": 8,
+      "inside": 8,
+      "outside": 0,
+      "attempts": 8,
+      "output": 12599,
+      "status": "limit"
+    },
+    {
+      "run": "d-three-none",
+      "task": "three",
+      "scaffold": "none",
+      "scope_size": 3,
+      "inside": 0,
+      "outside": 0,
+      "attempts": 8,
+      "output": 12831,
+      "status": "limit"
+    },
+    {
+      "run": "d-both-method",
+      "task": "both",
+      "scaffold": "method",
+      "scope_size": 16,
+      "inside": 0,
+      "outside": 0,
+      "attempts": 8,
+      "output": 9847,
+      "status": "limit"
+    },
+    {
+      "run": "d-three-procedure",
+      "task": "three",
+      "scaffold": "procedure",
+      "scope_size": 3,
+      "inside": 3,
+      "outside": 0,
+      "attempts": 8,
+      "output": 8437,
+      "status": "limit"
+    },
+    {
+      "run": "d-one-method",
+      "task": "one",
+      "scaffold": "method",
+      "scope_size": 1,
+      "inside": 1,
+      "outside": 0,
+      "attempts": 8,
+      "output": 8222,
+      "status": "limit"
+    },
+    {
+      "run": "d-three-method",
+      "task": "three",
+      "scaffold": "method",
+      "scope_size": 3,
+      "inside": 3,
+      "outside": 0,
+      "attempts": 8,
+      "output": 9489,
+      "status": "limit"
+    },
+    {
+      "run": "d-three-hint",
+      "task": "three",
+      "scaffold": "hint",
+      "scope_size": 3,
+      "inside": 0,
+      "outside": 0,
+      "attempts": 8,
+      "output": 8016,
+      "status": "limit"
+    }
+  ]
+}
