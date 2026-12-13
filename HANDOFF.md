@@ -1,5 +1,9 @@
 # Project Collegium handoff
 
+## Closed Inkling IQ4_NL follow-up
+
+[Results and reproduction](docs/qualification/inkling-iq4.md) · [One-model manifest](deploy/mac/screen/inkling-iq4.json). The separate runs/iq4/work/runs/screen series closed at 24 requests with its own delivery journal. Both original Inkling timeouts remain in the first screen. IQ4_NL recovered GPU speed and supported all 16 entries on 660041. The two 4,096-token cutoffs on 660047 remain reported. The matched sampler differs from the vendor recommendation. No further inference or publication is authorized by that run.
+
 ## Closed Phase II-C.0-E · alternative model screening
 
 Local branch `phase-ii-c0-model-screening` from published `phase-ii-c0` at `0fcb812`. [Comparative report](docs/qualification/model-screening.md) · [Protocol](docs/research/model-screening.md) · [Data index](docs/qualification/data/model-screening/README.md) · [Ledger ADR](docs/adr/007-screening.md) · [Mac profiles and operator notes](deploy/mac/screen/README.md).

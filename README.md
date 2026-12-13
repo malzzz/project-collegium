@@ -2,6 +2,10 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Inkling IQ4_NL follow-up
+
+The [separate Mac Pro rerun](docs/qualification/inkling-iq4.md) found 40 NVFP4 expert tensors in the earlier file. The IQ4_NL version reached 26.4 decode tokens/s on the receipt checks and filed all 16 transitions on 660041. The other world stopped at the completion limit. This follow-up used the original screen’s sampler. Run `python3 experiments/screen/verify.py --inkling-iq4` to verify its separate compact results.
+
 ## Phase II-C.0-E · Local model screening
 
 **All six supplied checkpoints passed a real Pi tool and receipt check.** On the two matched wheel devices, Swift filed every transition with 30,876 reported completion tokens. Stock spent 68,639. The original grading rule supported 23 of stock's 32 correct targets. An independent full-path check established all 32 from their citations. One LeanQwen trajectory stopped on invalid batches and both Inkling investigations hit the wall deadline. The study identifies follow-up cases on two selected devices.

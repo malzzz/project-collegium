@@ -1,0 +1,150 @@
+{
+  "models": [
+    {
+      "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "tensors": [
+        {
+          "family": "blk.*.ffn_down_exps.weight",
+          "shape": [
+            1152,
+            2304,
+            128
+          ],
+          "kind": 40,
+          "bytes_per_tensor": 191102976,
+          "count": 20
+        },
+        {
+          "family": "blk.*.ffn_gate_up_exps.weight",
+          "shape": [
+            2304,
+            2304,
+            128
+          ],
+          "kind": 40,
+          "bytes_per_tensor": 382205952,
+          "count": 20
+        },
+        {
+          "family": "token_embd.weight",
+          "shape": [
+            2304,
+            201024
+          ],
+          "kind": 30,
+          "bytes_per_tensor": 926318592,
+          "count": 1
+        }
+      ],
+      "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68",
+      "metal_mib": 9978.25,
+      "mapped_mib": 11818.41,
+      "expert_total_mib": 10935.0,
+      "embedding_mib": 883.40625,
+      "extra_546_75_mib_buffers": 20,
+      "splits_pp_tg": [
+        90,
+        90
+      ],
+      "control_prefill_tps": 14.520360410688749,
+      "control_decode_tps": 6.763730992403585
+    },
+    {
+      "file": "Inkling-2-Mini-IQ4_NL.gguf",
+      "tensors": [
+        {
+          "family": "blk.*.ffn_down_exps.weight",
+          "shape": [
+            1152,
+            2304,
+            128
+          ],
+          "kind": 20,
+          "bytes_per_tensor": 191102976,
+          "count": 20
+        },
+        {
+          "family": "blk.*.ffn_gate_up_exps.weight",
+          "shape": [
+            2304,
+            2304,
+            128
+          ],
+          "kind": 20,
+          "bytes_per_tensor": 382205952,
+          "count": 20
+        },
+        {
+          "family": "token_embd.weight",
+          "shape": [
+            2304,
+            201024
+          ],
+          "kind": 8,
+          "bytes_per_tensor": 492106752,
+          "count": 1
+        }
+      ],
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "metal_mib": 16330.58,
+      "mapped_mib": 469.31,
+      "expert_total_mib": 10935.0,
+      "embedding_mib": 469.3095703125,
+      "extra_546_75_mib_buffers": 0,
+      "splits_pp_tg": [
+        2,
+        2
+      ],
+      "control_prefill_tps": 173.0510154182931,
+      "control_decode_tps": 26.436051423807196
+    }
+  ],
+  "initial_requests": [
+    {
+      "stage": "direct",
+      "old_entry": 1,
+      "new_entry": 1,
+      "identical_render_and_ids": true,
+      "input": 29
+    },
+    {
+      "stage": "check",
+      "old_entry": 4,
+      "new_entry": 2,
+      "identical_render_and_ids": true,
+      "input": 625
+    },
+    {
+      "stage": "w660047",
+      "old_entry": 20,
+      "new_entry": 4,
+      "identical_render_and_ids": true,
+      "input": 1884
+    },
+    {
+      "stage": "w660041",
+      "old_entry": 172,
+      "new_entry": 9,
+      "identical_render_and_ids": true,
+      "input": 1884
+    }
+  ],
+  "metal_source": "ggml/src/ggml-metal/ggml-metal-device.m",
+  "metal_source_sha256": "8a1735df91f92c92262a72e932fcba600ce68cd2b93e114979cca3cb6405fc11",
+  "expert_dispatch_guard_line": 3348,
+  "simd_width": 64,
+  "sampling": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "seed": 1719
+  },
+  "smoke": {
+    "metal_mib": 16330.58,
+    "mapped_mib": 469.31,
+    "prefill_tps": 173.0510154182931,
+    "decode_tps": 26.436051423807196,
+    "passed": true
+  }
+}

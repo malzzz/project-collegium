@@ -1,0 +1,2 @@
+model,profile,attempts,cutoff,receipt,passed,charged_output,charged_ms,research_reports,forced,median_prefill_tps,median_decode_tps
+inkling,collegium-inkling-dd18b159,3,1,1,1,290,16593,21,,152.497,22.371

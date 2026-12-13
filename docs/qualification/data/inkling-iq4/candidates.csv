@@ -1,0 +1,4 @@
+run,entry,artifact,correct,incorrect,correct_pair,literal_A,literal_B
+inkling-w660041,10,art-12242b7c207bfba56c31cd2a,0,0,0,0,0
+inkling-w660041,12,art-61e8755361460eadc8be5e84,0,0,0,1,1
+inkling-w660047,5,art-40c2ab5f6ab10257fd084cd7,0,0,0,0,0
