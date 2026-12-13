@@ -38,9 +38,22 @@ pub const STAGES: [(&str, u64); 7] = [
 ];
 const LIMITS: [u64; 4] = [128, 2_000_000, 64_000, 10_800_000];
 
+// Dropping the file alone can leave a lock alive through a duplicate file
+// descriptor. Release it explicitly after the owning SQLite connection closes.
+struct LedgerLock(File);
+
+impl Drop for LedgerLock {
+    fn drop(&mut self) {
+        if let Err(e) = self.0.unlock() {
+            eprintln!("could not explicitly release campaign lock: {e}");
+        }
+    }
+}
+
 pub struct Phase {
+    // Field drop order matters here. Phase::drop finishes the session first.
     db: Connection,
-    _lock: File,
+    _lock: LedgerLock,
     pub manifest: Value,
     pub fingerprint: String,
     pub iib: bool,
@@ -173,7 +186,7 @@ impl Phase {
             backend: String::new(),
             session: None,
             db,
-            _lock: lock,
+            _lock: LedgerLock(lock),
             fingerprint: hash(&manifest),
             manifest: serde_json::from_str(&manifest)?,
         })
@@ -720,6 +733,23 @@ mod calibration {
         assert!(p.reserve("calibration", "x", "{}", 1, 1).is_err());
         Ok(())
     }
+    #[test]
+    fn closed_owner_does_not_depend_on_a_duplicated_handle() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("cap");
+        let p = series(dir.path())?;
+        // Model the short fork-to-exec interval of an unrelated process in a
+        // parallel test. The duplicate is never an owner of the institution.
+        let duplicate = p._lock.0.try_clone()?;
+        assert!(Phase::open(&path).is_err());
+        drop(p);
+        let replacement = Phase::open(&path)?;
+        drop(duplicate);
+        assert!(Phase::open(&path).is_err());
+        drop(replacement);
+        Ok(())
+    }
+
     #[test]
     fn time_and_loss_are_conservative() -> Result<()> {
         let dir = tempfile::tempdir()?;

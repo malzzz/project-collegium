@@ -107,7 +107,7 @@ def plot(folder, private=None):
                 ax.text(
                     1,
                     8,
-                    "No settled turn" if w else "No trajectory",
+                    "Deadline before first successful turn" if w else "No trajectory",
                     color=MUTED,
                     va="center",
                     size=11,
@@ -189,7 +189,12 @@ def plot(folder, private=None):
                 continue
             total = int(w["active_ms"]) / 60000
             ok = int(w["science_observed"]) > 0
-            ax.barh(y, total, color=PALE if ok else "#e8b79f", height=0.33)
+            ax.barh(
+                y,
+                total,
+                color=PALE if w["stop"] == "horizon" else "#e8b79f",
+                height=0.33,
+            )
             for k, marker, c in (("sufficient", "o", TEAL), ("complete", "D", NAVY)):
                 if w[k + "_wall_ms"]:
                     ax.scatter(
@@ -207,6 +212,11 @@ def plot(folder, private=None):
                 y,
                 (
                     f"{int(w['reported_output']):,} tokens"
+                    + (
+                        f" · stopped after {w['turns']} turns"
+                        if w["stop"] != "horizon"
+                        else ""
+                    )
                     if ok
                     else "Deadline · usage unavailable"
                 ),

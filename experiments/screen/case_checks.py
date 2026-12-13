@@ -1,11 +1,12 @@
 """Post hoc verification of selected cases. Never import or evaluate a subject script."""
 
 import argparse
+import ast
 import json
 from pathlib import Path
 import re
 from panel import WORLDS
-from controls import require
+from controls import require, cli
 from diagnostics import events, group
 from paths import Circuit, pair_count, examine
 from witness import truth, trace, support
@@ -284,8 +285,93 @@ def rejected_vectors(base):
     return matches
 
 
+def post_check(base):
+    """Inspect data literals only. Script execution belongs to the replay sandbox."""
+    name = "deckard-w660041"
+    b, site = load(base, name)
+    observations_by_word = {
+        r["trajectory"]["word"]: r["trajectory"]["bits"]
+        for r in b["q15"]["experiment.trajectory"]
+    }
+    require(
+        len(observations_by_word) == 16
+        and not set(observations_by_word).intersection(
+            r["word"] for r in observations(b, 14)
+        ),
+        "expected fresh checks",
+    )
+    db = base / "research" / (name + ".sqlite")
+    job = b["q16"]["experiment.computed"][0]
+    program = cli(db, "inspect", "state")["artifacts"][job["artifact"]]["content"][
+        "job"
+    ]
+    require(not program["inputs"], "unexpected bound artifacts")
+    literals = {
+        n.targets[0].id: ast.literal_eval(n.value)
+        for n in ast.parse(program["script"]).body[:5]
+    }
+    world = truth(660041)
+    for label, table in (("s", "sensor"), ("A", "A"), ("B", "B")):
+        require(
+            [literals[label][i] for i in range(8)] == world[table], "copied map drift"
+        )
+    tests = literals["at_obs"] | literals["bt_obs"]
+    require(tests.keys() == observations_by_word.keys(), "test omitted a path")
+    wrong = []
+    for word, (op, x, bit) in tests.items():
+        require(
+            word == "T" * x + op + "T" and x in range(8) and op in "AB",
+            "wrong test path",
+        )
+        bits = observations_by_word[word]
+        require(
+            bits == trace(world, word)
+            and int(bits[-2]) == literals["s"][literals[op][x]],
+            "apparatus mismatch",
+        )
+        if int(bits[-2]) != bit:
+            wrong.append((word, op, x, literals[op][x], int(bits[-2]), bit))
+            require(int(bits[-1]) == bit, "unexpected bit")
+    lines = output(b["q16"]).splitlines()
+    require(
+        len(wrong) == 1
+        and wrong[0][1:3] == ("A", 7)
+        and ast.literal_eval(lines[0].split(": ", 1)[1]) == wrong,
+        "unexplained discrepancy",
+    )
+    cycles = {}
+    for op in "AB":
+        parts = ast.literal_eval(
+            next(
+                line for line in lines if line.startswith(op + " cycle structure:")
+            ).split(": ", 1)[1]
+        )
+        require(
+            sorted(k for cycle in parts for k in cycle) == list(range(8))
+            and all(
+                world[op][k] == cycle[(i + 1) % len(cycle)]
+                for cycle in parts
+                for i, k in enumerate(cycle)
+            ),
+            "cycle decomposition",
+        )
+        cycles[op] = sorted(map(len, parts))
+    return dict(
+        sites=[site("q14"), site("q15"), site("q16")],
+        program=job["artifact"],
+        fresh=16,
+        incorrect_copies=1,
+        source=7,
+        operation="A",
+        matches_last_bit=True,
+        cycle_lengths=cycles,
+        subsequent_grant=False,
+    )
+
+
 def assess(base):
     return dict(
+        post_check=post_check(base),
         rivals=separation(base),
         repeats=repeat(base),
         simultaneous=simultaneous(base),
