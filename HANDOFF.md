@@ -1,8 +1,12 @@
 # Project Collegium handoff
 
-## Current state
+## II-C.0-E model screening
 
-Phase II-C.0 is complete locally on `phase-ii-c0` from published II-B `271cd8d`. This phase has not been pushed. Start with [the final report](docs/qualification/phase-iic0.md), [evidence index](docs/qualification/data/phase-iic0/README.md), [protocol](docs/research/phase-iic0.md), [operator guide](docs/research/phase-iic0-runbook.md) and [history contract](docs/architecture/calibration.md).
+New work on `phase-ii-c0-model-screening` starts at published II-C.0 `0fcb812`. See the [predeclared plan](docs/research/model-screening.md). Use only the new protected `runs/screen` tree. Never restart the clock, reset quotas or reuse a prior phase or telemetry ledger. Six pre-existing GGUF sets were inventoried. No service started at design lock.
+
+## Closed Phase II-C.0
+
+Phase II-C.0 is complete locally on `phase-ii-c0` from published II-B `271cd8d`. This phase was subsequently pushed to its private branch. Start with [the final report](docs/qualification/phase-iic0.md), [evidence index](docs/qualification/data/phase-iic0/README.md), [protocol](docs/research/phase-iic0.md), [operator guide](docs/research/phase-iic0-runbook.md) and [history contract](docs/architecture/calibration.md).
 
 **All trained-model series are closed.** II-C.0 was sealed at 639 generation reservations, zero pending and zero overshoot. The 636 usable reports matched preflight. The dedicated Langfuse project returned 15,961 unique observations with exact reported usage. Preserve the ledger, delivery receipts, private evidence and original hashes. Do not rerun a trained suffix, create a replacement ledger, resend prior observations or start services under the completed campaign.
 
