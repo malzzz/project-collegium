@@ -4,9 +4,14 @@ Collegium runs bounded experiments about how artificial research institutions pr
 
 ## Phase II-C.0 · Scientific calibration
 
-Use the [longitudinal design](docs/research/phase-iic0.md), [diagnostic scoring guide](docs/research/phase-iic0-scoring.md), [operator runbook](docs/research/phase-iic0-runbook.md) and [measured history contract](docs/architecture/calibration.md). The [stock Mac deployment](deploy/mac/README.md) uses the same two weight shards as the RTX reference. Read the capacity and performance evidence by placement. The single split instance and four independent instances are different serving configurations.
+**The stock Qwen4 campaign is closed at 639 attempts.** Each of two held-out researchers solved the wheel, then continued to 48 or 64 turns. The long trajectories exposed real prediction and self-correction as well as extended repetition. In a leaderless community one actor tested a peer's entire candidate while 576 possible devices were still consistent with its own measurements. These are descriptive results from a small number of worlds.
 
-Run `scripts/qualify-iic0.sh runs/new-c0-check` from a clean checkout for fixture acceptance. The command includes the original controls and the offline analyst tests. It does not contact trained inference or a tracing project. Respect the separation between this path, the dedicated live ledger and offline analysis. The [three exploratory cases](docs/qualification/data/phase-iic0/cases.json) distinguish repaired filing errors, candidate counts never submitted as discoveries and a corrected pre-filing simulation.
+* [Read the engineering and scientific report](docs/qualification/phase-iic0.md) or [open the interactive trajectory reader locally](docs/qualification/data/phase-iic0/trajectories.html).
+* Follow the [comparison across reasoning settings](docs/qualification/phase-iic0-pilot.md), [sustained investigations](docs/qualification/phase-iic0-sustained.md), [matched history treatments](docs/qualification/phase-iic0-history.md) and [voluntary communities](docs/qualification/phase-iic0-community.md).
+* Inspect [the provider findings](docs/qualification/phase-iic0-provider.md), [stock Mac deployment](deploy/mac/README.md), [pricing and history contract](docs/architecture/calibration.md) and [protocol](docs/research/phase-iic0.md).
+* [Use the analysis tables](docs/qualification/data/phase-iic0/README.md), [scoring rules](docs/research/phase-iic0-scoring.md) and [private verification guide](docs/research/phase-iic0-runbook.md).
+
+Run `scripts/verify-iic0.sh` for a quick local arithmetic and reader check with Python. Run `scripts/qualify-iic0.sh runs/new-c0-check` in a fresh checkout for complete fixture acceptance, including the earlier phases. Neither requires the trained model, a live telemetry project or campaign databases. Additional private verification uses the sealed evidence and executes only the recorded sandbox programs. The temporary Mac processes have exited. No campaign quota remains open.
 
 ## Phase II-B · Institutional dynamics
 
@@ -32,7 +37,7 @@ The Phase I quick start below still runs locally on Linux with a deterministic f
 
 ## Run the eleven-agent institution
 
-Use Ubuntu 24.04 x86-64 with working Bubblewrap user, mount and network namespaces, Node 22.19+ on PATH, npm, a C build toolchain, Rust 1.95 and Python 3.10+. Use a private checkout with a local filesystem. Project data and full exports can contain private notes.
+Use Ubuntu 24.04 x86-64 with working Bubblewrap user, mount and network namespaces, Node 22.19+ on PATH, npm, a C build toolchain, Rust 1.95 or 1.100.1 and Python 3.10+. Use a private checkout with a local filesystem. Project data and full exports can contain private notes.
 
 ```sh
 umask 077

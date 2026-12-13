@@ -1,0 +1,102 @@
+{
+  "series": "II-C.0",
+  "published_parent": "271cd8d4babcaa74f936866b1d7275956ad072f9",
+  "protocol_first_commit": "ea63086caeb93f254ea6391c7ccae90114bb21aa",
+  "manifest": "5e11224d417e8d9cdc2f41b62ff1ff2619526242bfbfc0e8b3e2474cbca11322",
+  "cargo_lock": "ad0b51551667158cd60576f10e09ae21bc9d72df25bf7ea43545a1987753bba9",
+  "npm_lock": "19f40b5c57aca26e81d53281b367b4b780d12dbaec3fb9d5dee50adc18be27c4",
+  "pi": "1.10.0",
+  "live_rustc": "1.95.0 (59807616e)",
+  "node": "22.23.2",
+  "runtime_segments": [
+    {
+      "from_entry": 1,
+      "through_entry": 22,
+      "program_commit": "e6f3755d6e3fa3bcf3d5dcfd1915ed4b9413ed36",
+      "binary": "fbe56d72b5db3d9948d2267c4bbee5920932fd03a65caec671bcc7f01d22ca20"
+    },
+    {
+      "from_entry": 23,
+      "through_entry": 54,
+      "program_commit": "00c8ca17bfa2ef8319edb0034ad23cc11abf8c7c",
+      "binary": "6330e1f89844349466236624d87472b8edd0038f0a5e18d34f46678d82cd8563"
+    },
+    {
+      "from_entry": 55,
+      "through_entry": 59,
+      "program_commit": "00c8ca17bfa2ef8319edb0034ad23cc11abf8c7c",
+      "binary": "6330e1f89844349466236624d87472b8edd0038f0a5e18d34f46678d82cd8563",
+      "adapter_commit": "00c8ca17bfa2ef8319edb0034ad23cc11abf8c7c",
+      "worker": "026e6952da1b81f25ee5a5592c38c768b0521ab7c96920ec08ea0b8db01e6a5f"
+    },
+    {
+      "from_entry": 60,
+      "through_entry": 192,
+      "program_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+      "adapter_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "worker": "8ed80cf08326084d855462fc72cd4b47efd9e4bb7229a64910d032e3052be5be"
+    },
+    {
+      "from_entry": 193,
+      "through_entry": 375,
+      "program_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+      "adapter_commit": "7de43fffe44744d23c6e84cfd7797e271863fccf",
+      "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+    },
+    {
+      "from_entry": 376,
+      "through_entry": 380,
+      "program_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638"
+    },
+    {
+      "from_entry": 381,
+      "through_entry": 627,
+      "program_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+      "adapter_commit": "7de43fffe44744d23c6e84cfd7797e271863fccf",
+      "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+    },
+    {
+      "from_entry": 628,
+      "through_entry": 632,
+      "program_commit": "4dffece3033aa8279992a5e47f662bc5aaec7a45",
+      "binary": "f2492603dbe952d4cf82202108cfdd6f79f4a1178a677871287374a3d9247088",
+      "adapter_commit": "4dffece3033aa8279992a5e47f662bc5aaec7a45",
+      "worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11"
+    },
+    {
+      "from_entry": 633,
+      "through_entry": 635,
+      "program_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638",
+      "adapter_commit": "7de43fffe44744d23c6e84cfd7797e271863fccf",
+      "worker": "acb49fd82a6c4a7e3d092f7276f9eb4e0750617e043026b36f8540e38e5a5894"
+    },
+    {
+      "from_entry": 636,
+      "through_entry": 639,
+      "program_commit": "ef410da3638c12f912939a66cbf48eea553f8245",
+      "binary": "bd83aa6fcfe8ef8cfa5fce41afbb49f9e225eb1bb5eb6361d7707e1dae8e9638"
+    }
+  ],
+  "verification": {
+    "fixture_archive": "d5129fd5ac31fdd1347f138fd0675543285ee89a",
+    "numeric_release_archive": "b3c48205d384a2d2d305668f77a6e777ef2eed08",
+    "rustc": "1.100.1 (20ddd0171)",
+    "cargo": "1.100.1",
+    "python_analyst": "3.13.12",
+    "npm": "10.9.8",
+    "clean_binary": "0231330c9dfc9eaec589a20f1e2489554bdcaeae9cb0b7214313349cbf132a40",
+    "local_binary": "584df9f2f6d11632ec81db26d30bebcda1ce299d71c8a9488637ff6c1dc00721",
+    "clean_worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11",
+    "clean_reader_combinations": 235,
+    "tested_reader_widths": [
+      414,
+      1440
+    ],
+    "matplotlib": "3.11.0"
+  }
+}

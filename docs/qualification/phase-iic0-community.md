@@ -95,7 +95,7 @@ On its fourteenth opportunity r3 attempted an archive text of 2,541 characters a
 | Distinct supported exclusions | 0 | 21 |
 | Executed programs / failures | 26 / 4 | 37 / 4 |
 | Publications / addressed deliveries | 9 / 15 | 10 / 18 |
-| Distinct messages reaching a recipient | 13 | 13 |
+| Distinct message-recipient exposures | 13 | 13 |
 | Typed false statements / later corrections | 0 / 0 | 4 / 3 |
 
 Earlier communication and later coverage occurred together in C2. It also had a shorter wall interval, fewer successful turns, more output, greater overlap of requests, one failed participant and more exclusions. No one of these observations establishes an effect of encouragement. One institution per treatment cannot separate treatment, schedule and particular model responses. Repeated exchanges and references to specific problems were possible without management. We did not observe new formal roles, persistent coalitions or a basis to infer informal leadership.

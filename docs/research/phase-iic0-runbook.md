@@ -1,6 +1,6 @@
 # Scientific calibration · operator and analyst guide
 
-The [protocol](phase-iic0.md), [scoring rules](phase-iic0-scoring.md), [context and pricing contract](../architecture/calibration.md) and [Mac operator guide](../../deploy/mac/README.md) define the experiment. The II-A and II-B ledgers are closed. Use the corresponding private evidence directories only when authorized. Never substitute a ledger on recovery. This guide separates reproducible fixture acceptance, local analysis and live operations.
+The [protocol](phase-iic0.md), [scoring rules](phase-iic0-scoring.md), [context and pricing contract](../architecture/calibration.md) and [Mac operator guide](../../deploy/mac/README.md) define the experiment. The II-A, II-B and II-C.0 ledgers are closed. Keep all three sealed. Live operations below describe the historical procedure and require fresh authorization for any future study. Use the corresponding private evidence directories only when authorized. Never substitute a ledger on recovery. This guide separates reproducible fixture acceptance, local analysis and live operations.
 
 ## Offline verification
 

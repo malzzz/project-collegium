@@ -1,0 +1,104 @@
+{
+  "discovery": 6,
+  "matched": 5,
+  "matched-9191": 5,
+  "branch": 3,
+  "concurrency": 10,
+  "load": 1,
+  "scale": {
+    "trial": 0,
+    "slots": 16,
+    "peak": 16,
+    "turns": 512,
+    "duration_s": 23.54,
+    "turns_s": 21.75,
+    "p50_ms": 639.0,
+    "p95_ms": 777,
+    "verify_ms": 116.78,
+    "events": 5533,
+    "size": 6316032,
+    "inputs": "4b674b2c56c22d5335136b35578c9c2fbdc40e351b9a55ea6519fad9dc7ba44a"
+  },
+  "probes": 3,
+  "wheel": 4,
+  "phase_i_turns_excluding_branch": 2036,
+  "rust": 22,
+  "integration": 140,
+  "integration_s": 270.92,
+  "provenance": {
+    "arch": "x86_64",
+    "binary": "0231330c9dfc9eaec589a20f1e2489554bdcaeae9cb0b7214313349cbf132a40",
+    "cargo": "ad0b51551667158cd60576f10e09ae21bc9d72df25bf7ea43545a1987753bba9",
+    "npm": "19f40b5c57aca26e81d53281b367b4b780d12dbaec3fb9d5dee50adc18be27c4",
+    "os": "linux",
+    "pi": {
+      "pi-ai": "1.10.0",
+      "pi-coding-agent": "1.10.0",
+      "pi-schema": "1.10.0"
+    },
+    "sqlite": "3.50.2",
+    "version": "0.1.0",
+    "worker": "96afa12741bd8b88180522700a462a832f327b8e972f31753fd981c681565a11"
+  },
+  "organizations": 13,
+  "stress": 14,
+  "validated_definitions": 27,
+  "analyst_tests": 5,
+  "fixture_commit": "d5129fd5ac31fdd1347f138fd0675543285ee89a",
+  "comparison_commit": "b3c48205d384a2d2d305668f77a6e777ef2eed08",
+  "comparison": {
+    "observations": 15961,
+    "matched_cases": [
+      "physical.json",
+      "precision.json",
+      "cases.json",
+      "restored-reasoning.json",
+      "interface-journal.json",
+      "interface-citations.json",
+      "extra-thinking.json",
+      "extra-cap.json",
+      "difficulty.json",
+      "scope-cases.json",
+      "s1-checks.json",
+      "s2-checks.json",
+      "c1-case.json",
+      "c2-case.json",
+      "operating.json",
+      "history.json",
+      "recall.json",
+      "operation.json",
+      "recurrence.json",
+      "recovery.json",
+      "source.json"
+    ],
+    "reconstructions": {
+      "checks": {
+        "environment_matched": 179,
+        "outputs_matched": 178,
+        "reproduced": 179
+      },
+      "files": 31,
+      "history": {
+        "accepted": 564,
+        "calls": 1418,
+        "different_system_from_initial": 4,
+        "dispatches": 576,
+        "injections": 63,
+        "malformed": 2,
+        "omitted_turns": 612,
+        "previous_receipts": 1336,
+        "prior_turns": 6858
+      },
+      "inputs": [
+        636,
+        19870092,
+        865341
+      ],
+      "observations": 15961,
+      "runs": 47,
+      "scripts": 179,
+      "shared_observations": 8742,
+      "unique_calls": 639
+    }
+  }
+}

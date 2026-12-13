@@ -80,7 +80,7 @@ The engine forced an end sequence on 28 of the 36 primary high-effort requests. 
 | 660047 | No filing in 12 turns | None | Three separately generated 17-action batches rejected. Only two accepted turns, 16,164 output across five grants. |
 | 660041 | Turn 12, all 16 | None | One 4,095-token response succeeded. Two length stops at 4,096 ended research at six successful turns, 23,252 output in eight grants. |
 
-The 660061 contrast illustrates the problem with comparing only nominal rounds. The researcher reached a complete measurement set in four turns rather than six and spent more tokens getting there. A whole-world summary of E1 must also include the 51 discarded actions at 660047 and four complete or partial calls at 660041. These probes do not identify a universal optimum. Keep the 1,536 high setting for the main extended trajectories.
+The 660061 contrast illustrates the problem with comparing only nominal rounds. The researcher reached a complete measurement set in four turns versus six, at a higher cost in tokens. A whole-world summary of E1 must also include the 51 discarded actions at 660047 and four complete or partial calls at 660041. These probes do not identify a universal optimum. Keep the 1,536 high setting for the main extended trajectories.
 
 ### E2 · Change the cap alone
 

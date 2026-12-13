@@ -1,8 +1,36 @@
-# Handoff
+# Project Collegium handoff
 
 ## Current state
 
-Phase II-C.0 is in progress locally from published II-B at `271cd8d`. See [the new protocol](docs/research/phase-iic0.md). Separate Mac Pro stock inference and RTX controls are authorized for this campaign only. Use fresh runs/phase-iic0 ledgers.
+Phase II-C.0 is complete locally on `phase-ii-c0` from published II-B `271cd8d`. This phase has not been pushed. Start with [the final report](docs/qualification/phase-iic0.md), [evidence index](docs/qualification/data/phase-iic0/README.md), [protocol](docs/research/phase-iic0.md), [operator guide](docs/research/phase-iic0-runbook.md) and [history contract](docs/architecture/calibration.md).
+
+**All trained-model series are closed.** II-C.0 was sealed at 639 generation reservations, zero pending and zero overshoot. The 636 usable reports matched preflight. The dedicated Langfuse project returned 15,961 unique observations with exact reported usage. Preserve the ledger, delivery receipts, private evidence and original hashes. Do not rerun a trained suffix, create a replacement ledger, resend prior observations or start services under the completed campaign.
+
+### Inspect or verify
+
+From the root, open [the reader](docs/qualification/data/phase-iic0/trajectories.html) locally or run `scripts/verify-iic0.sh` with no arguments. For a clean fixture gate on Linux with the [scientific dependencies](docs/architecture/computation.md), choose an unused directory.
+
+```sh
+umask 077
+scripts/qualify-iic0.sh runs/new-fixtures
+# With the private evidence on this workstation only
+export PYTHONPATH="$PWD/runs/new-fixtures/analyst"
+scripts/verify-iic0.sh "$PWD/runs/phase-iic0"
+```
+
+The latter check reruns synthetic scripts and verifies the original delivery journal offline. It requires the original data and working isolation. Do not copy the private tree into a research workspace. On this workstation the new campaign is entirely under runs/phase-iic0. The phase.sqlite file is the cross-host meter. delivery.sqlite is its separate outbox. Under research there are 47 institutional histories including branches, and verification/strict.json holds the final API receipt. Private server counters, effective renders and operator logs live beside them. Receipt 94 has unknown usage and remains fully charged. One replay prints a Python set in unstable order. The byte-level mismatch remains in the compact report. Its semantic failure was independently reproduced.
+
+### Deployment at handoff
+
+There is no active Collegium server or SSH forward on the Mac. The temporary split worker and four replica processes were stopped after idle checks and released GPU memory. Use `ssh malzzz@macpro` for authorized inspection. The patched installation is in /Users/malzzz/macpro-llama/v1.1.1-tosh and the stock shard pair is in /Users/malzzz/models. The installed serve.sh selects a different model by default. For any separately approved deployment follow [the stock launcher and shutdown procedure](deploy/mac/README.md) with fresh private paths. Retain the historical logs in ~/collegium-c0-deep and ~/collegium-c0-mac. The RTX user unit remained healthy and active, with its original startup and service instructions below.
+
+### Research handoff
+
+* [Individual calibration](docs/qualification/phase-iic0-pilot.md) retained the technically censored sixth-turn result and the separate R2 continuation. Do not pool those endpoints.
+* [Sustained work](docs/qualification/phase-iic0-sustained.md) reached 48 and 64 opportunities, including novel forward tests and a 31-response stretch with the same reasoning field. Both devices were already covered by ten turns.
+* [History comparisons](docs/qualification/phase-iic0-history.md) start from S1 sequence 772. M4's later R3 is a further dependent branch. P and K are detached metered observations. They cannot add results to a researcher's state.
+* [Community cases](docs/qualification/phase-iic0-community.md) distinguish voluntary contact, explicit encouragement, unsupported true filings and later corrections. No formal coalition or cross-author evidence citation emerged. C2 includes one terminated participant.
+* The [runtime registry](docs/qualification/data/phase-iic0/provenance.json) distinguishes the original 1.95.0 executables, the adapter repair, the isolated I3 schema and the later clean verification build. The principal release checks used the source at d5129fd and the compact evidence at b3c4820. The working tree can rebuild to a different binary digest because the manifest directory is embedded.
 
 ## Closed Phase II-B baseline
 
@@ -58,19 +86,3 @@ python3 experiments/iib/verify_series.py runs/phase-iib --check docs/qualificati
 ```
 
 The evidence verifier reruns the recorded Q8 computation in the sandbox. No model or tracing endpoint is used. The new [causal contract](docs/adr/005-causal-scheduling.md) and [scheduler guide](docs/architecture/asynchronous.md) supplement the original [runtime](docs/adr/001-runtime.md), [ownership](docs/adr/002-ownership.md), [recovery](docs/architecture/recovery.md), [measured admission](docs/architecture/provider.md) and [tracing](docs/architecture/tracing.md) contracts. Keep [Phase I](docs/qualification/phase-i.md) and [Phase II-A](docs/qualification/phase-iia.md) reproducible.
-
-## II-C.0 investigation in progress
-
-The new campaign lives under runs/phase-iic0 only. The old series are sealed. See [the calibration contract](docs/architecture/calibration.md) and [the scoring rules](docs/research/phase-iic0-scoring.md). SSH for the Mac is malzzz@macpro. The installed engine directory is /Users/malzzz/macpro-llama/v1.1.1-tosh. Use the separate [stock launcher](deploy/mac/serve.sh) and [manifest](deploy/mac/manifest.json). The layer-split process in ~/collegium-c0-deep has been stopped. The four replicas in ~/collegium-c0-mac run under dedicated SSH sessions during qualification. Keep the SSH operator and both ends of the private socket outside Pi and scientific workers. Preserve the earlier RTX user unit.
-
-
-Direct controls used 54 attempts including one intentionally interrupted stream and one context refusal. All 52 reports matched admission. The field trajectory, entries 55–59, demonstrated a repaired citation. Subsequent wheel trials use the stable_system version at ef410da. Keep the generator in experiments/iic0/treatments.py separate from experiments/design.py. See the [operator guide](docs/research/phase-iic0-runbook.md). The full-path assay is an optional analyst diagnostic and never replaces the original grades.
-
-At the first world, the two higher efforts filed all 16 transitions. Low filed none but its printed candidate counts were independently correct. This does not establish a ranking. See the [case checks](docs/qualification/data/phase-iic0/cases.json). During first-world xhigh execution one operator loss interrupted grant 94. The full charge remained and that pending slot was released only after the deadline and idle checks. The verified recovery and R1 sensitivity branch both filed 16 edges with a common history through sequence 300. The telemetry deduplication check counted only 102 unique generations through R1. Use the [operator guide](docs/research/phase-iic0-runbook.md), including its transient systemd launcher, for any authorized continuation.
-
-The primary pilot and both low-316 controls are complete. Retain [the provider measurements](docs/qualification/phase-iic0-provider.md) and [the pilot comparison](docs/qualification/phase-iic0-pilot.md). Entry 193 onwards uses the adapter with explicit handling for reasoning-only stops at 7de43ff. No ledger adjustment accompanied that change. For the original technical stop on 660061 xhigh keep the missing turn-twelve endpoint distinct from R2. E1, E2, I1 and I2 are supplementary. D is complete. S1, S2, matched history and social controls use the exact definitions in [extended.py](experiments/iic0/extended.py). Preserve the operational worker build, blind scoring and live-readback journal. See [the design](docs/research/phase-iic0.md) for prospective gates.
-
-Through D, 291 attempts and 7,133 acknowledged observations reconcile. The original sustained subject was verified at turn 24 and forked into the six prospective memory treatments before resuming. The pre-treatment state, event head and branch order are in runs/phase-iic0/research/memo.cuts. Only a member with the real base and all prior meters may continue that history. Do not start another copy. The main subjects still use the 7de43ff adapter. The optional I3 build at 4dffece has a different executable and worker and passed the earlier acceptance. Its enum should only be active for the two declared arms.
-
-
-The two held-out subjects have reached 48 and 64 turns. See [the sustained findings](docs/qualification/phase-iic0-sustained.md), [the matched cut and readouts](docs/qualification/phase-iic0-history.md) and [the first community](docs/qualification/phase-iic0-community.md). At entry 540 live readback matched 13,173 observations. During the ongoing C2 community keep the four original single-slot services and same delivery journal. All subsequent generation is conditional on the gates in the protocol. Use the dedicated 4dffece build only for I3. R3 and K use the main worker again and leave the six-turn M4 observation unchanged. The script for late engineering acceptance is scripts/qualify-iic0.sh. The numeric and private checks for the completed evidence are in scripts/verify-iic0.sh.
