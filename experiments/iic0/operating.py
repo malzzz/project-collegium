@@ -9,8 +9,50 @@ from controls import compact, digest, require
 from diagnostics import evaluate, events, group
 from extended import build
 from history_audit import load, verify
+from meter import parse
 from q6_report import read_provider
 from treatments import ENCOURAGE
+
+
+def repeated_fields(steps, rows):
+    """Longest identical nonempty reasoning field on consecutive no-tool replies.
+
+    Compare decoded fields locally. Do not export the text or any hashes of it.
+    A failed request or a tool turn breaks the sequence.
+    """
+    previous = None
+    span = []
+    best = []
+    for s in steps:
+        if not s["success"] or not s["effects"].get("no_tool_turn"):
+            previous = None
+            span = []
+            continue
+        row = rows[s["entry"]]
+        text, why = parse(row)
+        if not why or why != previous:
+            span = []
+        previous = why
+        if not why:
+            continue
+        span.append((s, text, row))
+        if len(span) > len(best):
+            best = span.copy()
+    if len(best) < 2:
+        return None
+    return dict(
+        attempts=len(best),
+        start_turn=best[0][0]["turn"],
+        end_turn=best[-1][0]["turn"],
+        distinct_serialized_inputs=len({row["digest"] for _, _, row in best}),
+        distinct_replies=len({row["reply"] for _, _, row in best}),
+        distinct_visible_fields=len({text for _, text, _ in best}),
+        repeated_field_bytes=json.loads(best[0][2]["metrics"])["reasoning_bytes"],
+        logical=sum(s["cost"]["logical"] for s, _, _ in best),
+        fresh=sum(s["cost"]["fresh"] for s, _, _ in best),
+        output=sum(s["cost"]["output"] for s, _, _ in best),
+        metered_ms=sum(s["cost"]["occupancy_ms"] for s, _, _ in best),
+    )
 
 
 def summarize(steps, buckets):
@@ -130,6 +172,7 @@ def report(base):
             actor = person["id"]
             steps = by_actor[actor]
             info = summarize(steps, ledger)
+            info["repeated_reasoning_field"] = repeated_fields(steps, rows)
             require(
                 all(
                     s["worker"] == declared["study"]["calibration"]["workers"][actor]

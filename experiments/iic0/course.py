@@ -4,7 +4,7 @@ import argparse
 import csv
 from pathlib import Path
 
-from matplotlib.ticker import FuncFormatter, MaxNLocator
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 from plot import COLORS, INK, MUTED, data, plt, save
 
 TEAL = COLORS[1]
@@ -66,7 +66,7 @@ def study(folder):
             ax.grid(axis="y", color="#d9e2e1")
             ax.set_xlim(0.3, len(ticks) + 0.7)
             ax.tick_params(labelsize=9, pad=5)
-            ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=8))
+            ax.xaxis.set_major_locator(MultipleLocator(8))
         title = (
             "S"
             + str(i + 1)
@@ -145,16 +145,12 @@ def study(folder):
             ):
                 ax.set_ylabel(words, labelpad=10, weight="bold", fontsize=10, color=INK)
     fig.text(0.046, 0.047, "Output bars", weight="bold", fontsize=10)
-    s = 0.15
-    for j, (text, color) in enumerate(
-        [
-            ("Tools requested", BLUE),
-            ("No tool call", "#576b73"),
-            ("Failed attempt", RUST),
-        ]
-    ):
+    entries = [("Tools requested", BLUE), ("No tool call", "#576b73")]
+    if any(not int(r["accepted"]) for s in trials for r in curves[s["run"]]):
+        entries.append(("Failed attempt", RUST))
+    for j, (text, color) in enumerate(entries):
         fig.text(
-            s + (0.14) * j,
+            0.15 + 0.14 * j,
             0.047,
             text,
             color=color,

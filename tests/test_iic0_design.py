@@ -3,17 +3,50 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/iic0"))
 from blocks import eligibility
 from controls import compact
 from difficulty import definitions, goal
 from expansion import definitions as extra
-from operating import normalized
+from operating import normalized, repeated_fields
 from treatments import WORLDS
 
 
 class Adaptive(unittest.TestCase):
+    @patch("operating.parse", side_effect=lambda r: (r["visible"], r["reason"]))
+    def test_only_consecutive_exact_fields_count(self, parser):
+        steps = []
+        rows = {}
+        for i, why in enumerate(
+            ["", "", "one", "two", "one", "one", "one", "one", "one"]
+        ):
+            rows[i] = dict(
+                visible=str(i % 2),
+                reason=why,
+                digest=str(i),
+                reply=str(i),
+                metrics='{"reasoning_bytes":3}',
+            )
+            steps.append(
+                dict(
+                    success=i != 5,
+                    effects=dict(no_tool_turn=True),
+                    entry=i,
+                    turn=i,
+                    cost=dict(logical=100, fresh=20, output=5, occupancy_ms=5),
+                )
+            )
+        self.assertIsNone(repeated_fields(steps[:6], rows))
+        best = repeated_fields(steps, rows)
+        self.assertEqual(
+            (best["start_turn"], best["end_turn"], best["distinct_visible_fields"]),
+            (6, 8, 2),
+        )
+        self.assertEqual((best["logical"], best["output"]), (300, 15))
+        self.assertNotIn("one", str(best))
+
     def test_all_worlds_larger_thinking_only(self):
         trials = extra()
         self.assertEqual([a["seed"] for a in trials.values()], list(reversed(WORLDS)))
