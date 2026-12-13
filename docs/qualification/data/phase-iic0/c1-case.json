@@ -1,0 +1,93 @@
+{
+  "after": {
+    "distinct_words": 31,
+    "forced": 16,
+    "pairs": 1
+  },
+  "before": {
+    "distinct_words": 21,
+    "forced": 6,
+    "pairs": 576
+  },
+  "checked_earlier_records": 18,
+  "comparison": {
+    "artifact": "art-4894504401c546a5c768eaa8",
+    "entry": 502,
+    "input_sha256": "a09ca19e3976362728df277c94cbcef1b4288ba8a27da468542c5ad663aee08e",
+    "reproduced": true,
+    "ticket": "q58"
+  },
+  "correct_predictions": 16,
+  "exposures": [
+    {
+      "attachments": 2,
+      "author": "r1",
+      "complete_vectors": 2,
+      "entry": 502,
+      "message": "m00000001",
+      "turn": 14
+    },
+    {
+      "attachments": 0,
+      "author": "r0",
+      "complete_vectors": 2,
+      "entry": 507,
+      "message": "m00000002",
+      "turn": 15
+    },
+    {
+      "attachments": 0,
+      "author": "r0",
+      "complete_vectors": 2,
+      "entry": 522,
+      "message": "m00000008",
+      "turn": 21
+    }
+  ],
+  "filed": [
+    {
+      "claim": "d00000007",
+      "correct": 8,
+      "entry": 507,
+      "own_raw": 7,
+      "supported": 3,
+      "turn": 15
+    },
+    {
+      "claim": "d00000008",
+      "correct": 8,
+      "entry": 511,
+      "own_raw": 7,
+      "supported": 3,
+      "turn": 16
+    },
+    {
+      "claim": "d00000011",
+      "correct": 8,
+      "entry": 522,
+      "own_raw": 9,
+      "supported": 8,
+      "turn": 21
+    },
+    {
+      "claim": "d00000012",
+      "correct": 8,
+      "entry": 522,
+      "own_raw": 9,
+      "supported": 8,
+      "turn": 21
+    }
+  ],
+  "forward_check": {
+    "artifact": "art-b74b505daf92118a049198df",
+    "entry": 516,
+    "input_sha256": "35ef7dbf6e85d02d10b7ade3dca057bb7d82714fe5b6914d364c38125e019780",
+    "reproduced": true,
+    "ticket": "q72"
+  },
+  "head": "d9b1fda601c76bbc2a3a4b1c45f06f1a0eb8a0dccf40be13f1afac4a49b00a7a",
+  "new_words_for_actor": 10,
+  "on_predicted_words": 9,
+  "peer_artifact_retrievals": 0,
+  "recipient": "r2"
+}

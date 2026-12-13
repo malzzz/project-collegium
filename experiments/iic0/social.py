@@ -270,3 +270,88 @@ def intentions(name, hist, w, analysis, ledger):
         paid[actor] += step["cost"]["output"]
         previous[actor] = step
     return result
+
+
+def visibility(name, hist, w, analysis):
+    """Count exact mail packets repeatedly shown through the full history."""
+    from continuity import literal_vectors
+    from diagnostics import group, truth
+
+    if len(w["agents"]) <= 1:
+        return []
+    world = truth(w["config"]["seed"])
+    by = group(hist)
+    at, _, _ = clock(hist)
+    routes = {}
+    packets = {}
+    for e in hist:
+        k, d, a = e["kind"], e["data"], e["actor"]
+        if k == "message.routed":
+            mid = e["cause"]
+            msg = w["messages"][mid]
+            v = literal_vectors(msg["text"], world)
+            routes[mid, a] = dict(
+                run=name,
+                message=mid,
+                sender=msg["sender"],
+                recipient=a,
+                kind=msg["kind"],
+                routed_ms=at[e["seq"]],
+                delivered_ms=None,
+                first_entry=None,
+                first_turn=None,
+                prior_support=None,
+                prior_identifiable=None,
+                exposures=0,
+                packets=0,
+                requests=0,
+                responses_after_selection=0,
+                references=len(msg["refs"]),
+                has_A=int(bool(v["A"])),
+                has_B=int(bool(v["B"])),
+            )
+        elif k == "message.delivered":
+            routes[e["cause"], a]["delivered_ms"] = at[e["seq"]]
+        elif k == "message.exposed":
+            packets[a, d["rendered"]] = d["id"]
+            routes[d["id"], a]["exposures"] += 1
+    previous = {}
+    for r in analysis["curve"]:
+        if not r["dispatched"]:
+            continue
+        actor, q = r["actor"], r["q"]
+        bucket = by[q]
+        if not r["cost"]["unknown"]:
+            m = json.loads(bucket["provider.dispatch"][0]["body"])["messages"]
+            counted = Counter(
+                packets[(actor, t["content"])]
+                for t in m
+                if t["role"] == "user"
+                and isinstance(t["content"], str)
+                and (actor, t["content"]) in packets
+            )
+            for mid, n in counted.items():
+                item = routes[mid, actor]
+                item["packets"] += n
+                item["requests"] += 1
+                if not item["first_entry"]:
+                    item.update(
+                        first_entry=r["entry"],
+                        first_turn=bucket["inference.view"][0]["turn"] + 1,
+                        prior_support=previous.get(actor, {}).get("actor_supported", 0),
+                        prior_identifiable=previous.get(actor, {}).get(
+                            "actor_recoverable", 0
+                        ),
+                    )
+            for d in bucket["message.exposed"]:
+                require(counted[d["id"]] > 0, "selected message missing from request")
+            for response in bucket["agent.response"]:
+                for mid in response["exposures"]:
+                    routes[mid, actor]["responses_after_selection"] += 1
+        previous[actor] = r
+    for item in routes.values():
+        require(
+            item["packets"] >= item["exposures"] >= item["responses_after_selection"],
+            "mail appearance mismatch",
+        )
+    return list(routes.values())

@@ -150,4 +150,13 @@ class Community(C0):
         self.assertEqual(sum(x.get("exposed", 0) for x in graph["pairs"]), 3)
         self.assertEqual(sum(x.get("peer_citation", 0) for x in graph["pairs"]), 3)
         self.assertEqual(len(graph["peer_use"]), 6)
+        routes = social.visibility("four", hist, w, outcome)
+        self.assertEqual(len(routes), 3)
+        for r in routes:
+            self.assertEqual(
+                (r["first_turn"], r["exposures"], r["responses_after_selection"]),
+                (3, 1, 1),
+            )
+            self.assertEqual((r["packets"], r["requests"]), (2, 2))
+        self.assertNotIn("See the", str(routes))
         self.assertNotIn("See the", str(graph))

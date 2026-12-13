@@ -274,6 +274,7 @@ def series(base, archive=None, final=False, reproduce=False):
         out["executions"].extend(programs)
         out["forecasts"].extend(outputs.forecasts(name, raw, state, programs))
         out["submissions"].extend(submission.diagnose(name, raw, state, rows, analysis))
+        out["mail_visibility"].extend(social.visibility(name, raw, state, analysis))
         out["outreach"].extend(social.intentions(name, raw, state, analysis, rows))
         for label, data in social.analyze(name, raw, state, analysis).items():
             out[label].extend(data)
