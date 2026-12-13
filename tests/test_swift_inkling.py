@@ -231,6 +231,10 @@ class SwiftPanel(Harness):
         pos, wrong, counts = supplemental(printed, actual, {})
         self.assertEqual((len(pos), len(wrong), counts["dictionary"]), (8, 0, 1))
         self.assertFalse(supplemental(printed[2:], actual, {})[0])
+        vector = "A is perm: True [0, 1, 2, 3, 4, 5, 7, 6]"
+        good, bad, _ = supplemental(vector, actual, {})
+        self.assertEqual((len(good), len(bad)), (6, 2))
+        self.assertFalse(supplemental(vector[1:], actual, {})[0])
         row = "A:\nATT -> (0, 0, '000', (0, 0, 0), 0, '0000')"
         self.assertEqual(supplemental(row, actual, {"ATT": "0000"})[0], {("A", 0)})
         self.assertFalse(supplemental(row, actual, {"ATT": "0100"})[0])
@@ -317,3 +321,31 @@ class SwiftPanel(Harness):
         self.assertEqual(bad, {("A", 1)})
         self.assertFalse(good)
         self.assertEqual(check["equal_warnings"], 0)
+
+    def test_candidate_round_trip_is_not_a_measurement(self):
+        from swift_science import opening_method
+
+        actual = dict(A=list(range(8)), B=list(reversed(range(8))))
+        source = "A=[0,1,2,3,4,5,6,7]\nprint(all(triple_to_state[triple(A[x])] == A[x] for x in range(8)))"
+        row = "A x=0 triple=(0, 0, 0) -> state 0 (candidate 0)"
+        answer = opening_method(source, row, actual, {})
+        self.assertEqual(
+            answer,
+            dict(
+                correct_literal_tables=1,
+                matching_printed_probe_rows=0,
+                roundtrip_expressions=1,
+            ),
+        )
+        self.assertEqual(
+            opening_method(source, row, actual, {"ATT": "0000"})[
+                "matching_printed_probe_rows"
+            ],
+            1,
+        )
+        self.assertEqual(
+            opening_method(source, row, actual, {"ATT": "0010"})[
+                "matching_printed_probe_rows"
+            ],
+            0,
+        )

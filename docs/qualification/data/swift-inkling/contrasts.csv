@@ -1,0 +1,5 @@
+suite,stock,swift,device,seed,delta_sufficient_output,delta_sufficient_thinking,delta_supported,delta_full_output,delta_full_thinking,delta_gap_output,delta_full_occupancy_ms,delta_committed_to_full,delta_after_output,delta_output,delta_thinking,delta_repeated,delta_failed
+fresh,A0,A1,2694666390,1719,-558,-351,0,-3791,-2959,-3233,-179222,-2,-16404,-20195,-15412,-3,0
+fresh,A3,A2,4246166371,1721,-2036,-1257,0,2639,4007,4675,93008,-11,595,3234,5785,-4,0
+history,H0,H1,660047,1719,0,0,0,-2465,-1506,-2465,-126705,-6,584,-1881,-1291,0,0
+history,H2,H3,660047,1721,0,0,0,1165,1300,1165,48314,0,-581,584,815,0,0

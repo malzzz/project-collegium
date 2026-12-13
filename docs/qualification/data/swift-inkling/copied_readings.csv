@@ -1,0 +1,9 @@
+stage,entry,artifact,matching_bitstrings,sensor_copy,measurement_literals,exact_copies,converts_bits,string_lookup_error
+H0,100,art-e02a2a37fcddf23b5217d894,16,1,16,16,0,1
+H0,101,art-eb6d15ecaee7a8c087c7a789,16,1,16,16,1,0
+H1,97,art-f1d8f063524c1b6f6009c8df,16,1,0,0,0,0
+H2,98,art-15c7bee2fabdef9467367b3b,16,1,16,16,0,0
+H3,99,art-62e084835dcae8a5e3b719b5,16,1,0,0,0,1
+H3,107,art-cfa2cd6f41103e32be01dfb7,16,1,0,0,0,0
+M0,112,art-a0f3d053f67ce67e97475906,16,1,0,0,0,0
+M1,113,art-0b083c1d540b69666f64e38e,0,1,0,0,0,0

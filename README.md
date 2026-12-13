@@ -2,6 +2,10 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Stock and Swift Inkling
+
+The [matched comparison](docs/qualification/swift-inkling.md) uses two new wheel devices and a separate checkpoint substitution at a verified historical boundary. Both checkpoints filed every transition on both fresh devices. Swift used fewer turns, with opposite token-cost differences across devices. Most of the full-horizon saving occurred after filing. Run `python3 experiments/screen/verify_swift_inkling.py` for the [offline checks](docs/qualification/data/swift-inkling/README.md).
+
 ## Inkling completion allowance
 
 [II-C.0-E.1](docs/qualification/inkling-budget.md) compares cold continuations of one verified investigator. Both primary arms filed all 16 transitions. A second seed exposed a length stop during reasoning and an independent Pi timeout on the longer reply. The campaign is sealed. Run `python3 experiments/screen/verify_inkling_budget.py` for the [compact evidence](docs/qualification/data/inkling-budget/README.md).

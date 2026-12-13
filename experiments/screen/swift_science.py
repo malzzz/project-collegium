@@ -211,6 +211,15 @@ def supplemental(text, actual, observed):
     for line in text.splitlines():
         if len(line) > 256:
             continue
+        listing = re.fullmatch(
+            r"([AB]) is perm: (?:True|False) \[([0-7](?:, *[0-7]){7})\]", line
+        )
+        if listing:
+            label = listing[1]
+            for i, digit in enumerate(listing[2].split(",")):
+                (positive if actual[label][i] == int(digit) else wrong).add((label, i))
+            checks["permutation_vector"] += 1
+            continue
         if line in ("A:", "B:"):
             op = line[0]
             continue
@@ -327,6 +336,56 @@ def cycles(text, actual):
         except (ValueError, SyntaxError, TypeError):
             continue
     return {k: counts[k] for k in ("cycle_lists", "valid_cycles", "valid_orders")}
+
+
+def opening_method(script, stdout, actual, observed):
+    """Exploratory source classification on committed Swift opening programs only.
+
+    A permutation check, a codec round trip and an observed path are different
+    tests. Count only explicit literal data and the two observed print forms.
+    """
+    tree = ast.parse(script)
+    literals = set()
+    verified = set()
+    roundtrips = set()
+    for op in "AB":
+        literal = ast.dump(ast.parse(str(actual[op]), mode="eval").body)
+        check = ast.dump(
+            ast.parse(f"triple_to_state[triple({op}[x])] == {op}[x]", mode="eval").body
+        )
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Assign)
+                and any(isinstance(v, ast.Name) and v.id == op for v in node.targets)
+                and ast.dump(node.value) == literal
+            ):
+                literals.add(op)
+            if isinstance(node, ast.Compare) and ast.dump(node) == check:
+                roundtrips.add(op)
+    for line in stdout.splitlines():
+        if (
+            not line.startswith(("A ", "B "))
+            or "triple=" not in line
+            or "-> state" not in line
+        ):
+            continue
+        nums = re.findall(r"\d+", line)
+        if len(nums) != 6 or any(len(s) != 1 or int(s) > 7 for s in nums):
+            continue
+        op = line[0]
+        x = int(nums[0])
+        bits = observed.get("T" * x + op + "TT", "")
+        if (
+            bits
+            and bits[-3:] == "".join(nums[1:4])
+            and int(nums[4]) == int(nums[5]) == actual[op][x]
+        ):
+            verified.add((op, x))
+    return dict(
+        correct_literal_tables=len(literals),
+        matching_printed_probe_rows=len(verified),
+        roundtrip_expressions=len(roundtrips),
+    )
 
 
 def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
@@ -452,6 +511,25 @@ def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
                 same_strings = sum((targets & literals).values())
             except (ValueError, SyntaxError, RecursionError):
                 same_strings = None
+            if job["turn"] == 4 and ARMS[name]["backend"].startswith("swift"):
+                tables["effort"].append(
+                    dict(
+                        stage=name,
+                        entry=job["entry"],
+                        seed=ARMS[name]["seed"],
+                        effort=ARMS[name]["effort"],
+                        output=rows[job["entry"]]["completion"],
+                        exit_code=record["exit_code"],
+                        bits_in_script=same_strings,
+                        checked_correct=len(pos | additional),
+                        **opening_method(
+                            record["job"]["script"],
+                            record["stdout"].get("text", "") if job["success"] else "",
+                            actual,
+                            observed,
+                        ),
+                    )
+                )
             tables["copied_readings"].append(
                 dict(
                     stage=name,
@@ -494,6 +572,7 @@ def outputs_and_trials(db, hist, state, result, rows, tables, reproduce):
                 tick_prefix_warnings=audit["prefix_warnings"],
                 warnings_despite_equal_bits=audit["equal_warnings"],
                 printed_dicts=checked["dictionary"],
+                permutation_vectors=checked["permutation_vector"],
                 checked_correct=len(pos | additional),
                 checked_wrong=len(wrong | mistakes),
                 environment_matched=repeat.get("environment_matched"),

@@ -1,0 +1,8256 @@
+[
+  {
+    "blocks": [
+      {
+        "end": 112,
+        "header": 1,
+        "interior": 109,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 143,
+        "header": 113,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 115
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 25,
+    "eog_id": 200006,
+    "interior_windows_64": 46,
+    "last_reasoning_end": 112,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        112,
+        "end_message"
+      ],
+      [
+        113,
+        "message_model"
+      ],
+      [
+        115,
+        "content_invoke_tool_json"
+      ],
+      [
+        143,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "fab85453ac5d4d76f5c85194a9d359dcb3a8bde11392aaab4775c8dd791757a5",
+    "server_stop": "EOS",
+    "stage": "K3",
+    "status": "closed_tool",
+    "task": 8,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 109
+  },
+  {
+    "blocks": [
+      {
+        "end": 106,
+        "header": 1,
+        "interior": 103,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 137,
+        "header": 107,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 109
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 26,
+    "eog_id": 200006,
+    "interior_windows_64": 40,
+    "last_reasoning_end": 106,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        106,
+        "end_message"
+      ],
+      [
+        107,
+        "message_model"
+      ],
+      [
+        109,
+        "content_invoke_tool_json"
+      ],
+      [
+        137,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "36786b55ae23a46fabb80cb85031923196901baa7c4e2748e5541f281e9c05dd",
+    "server_stop": "EOS",
+    "stage": "K2",
+    "status": "closed_tool",
+    "task": 8,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 103
+  },
+  {
+    "blocks": [
+      {
+        "end": 112,
+        "header": 1,
+        "interior": 109,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 143,
+        "header": 113,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 115
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 27,
+    "eog_id": 200006,
+    "interior_windows_64": 46,
+    "last_reasoning_end": 112,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        112,
+        "end_message"
+      ],
+      [
+        113,
+        "message_model"
+      ],
+      [
+        115,
+        "content_invoke_tool_json"
+      ],
+      [
+        143,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "fab85453ac5d4d76f5c85194a9d359dcb3a8bde11392aaab4775c8dd791757a5",
+    "server_stop": "EOS",
+    "stage": "K0",
+    "status": "closed_tool",
+    "task": 8,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 109
+  },
+  {
+    "blocks": [
+      {
+        "end": 106,
+        "header": 1,
+        "interior": 103,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 137,
+        "header": 107,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 109
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 28,
+    "eog_id": 200006,
+    "interior_windows_64": 40,
+    "last_reasoning_end": 106,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        106,
+        "end_message"
+      ],
+      [
+        107,
+        "message_model"
+      ],
+      [
+        109,
+        "content_invoke_tool_json"
+      ],
+      [
+        137,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "36786b55ae23a46fabb80cb85031923196901baa7c4e2748e5541f281e9c05dd",
+    "server_stop": "EOS",
+    "stage": "K1",
+    "status": "closed_tool",
+    "task": 8,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 103
+  },
+  {
+    "blocks": [
+      {
+        "end": 49,
+        "header": 1,
+        "interior": 46,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 84,
+        "header": 50,
+        "interior": 31,
+        "kind": "content_invoke_tool_json",
+        "marker": 52
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 29,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 49,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        49,
+        "end_message"
+      ],
+      [
+        50,
+        "message_model"
+      ],
+      [
+        52,
+        "content_invoke_tool_json"
+      ],
+      [
+        84,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "a95e4f2cb5097c2d3350a1a2b2ca1dc11663b8d8c4ef0c364d5ad09f505f1a65",
+    "server_stop": "EOS",
+    "stage": "K3",
+    "status": "closed_tool",
+    "task": 157,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 46
+  },
+  {
+    "blocks": [
+      {
+        "end": 147,
+        "header": 1,
+        "interior": 144,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 182,
+        "header": 148,
+        "interior": 31,
+        "kind": "content_invoke_tool_json",
+        "marker": 150
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 30,
+    "eog_id": 200006,
+    "interior_windows_64": 81,
+    "last_reasoning_end": 147,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        147,
+        "end_message"
+      ],
+      [
+        148,
+        "message_model"
+      ],
+      [
+        150,
+        "content_invoke_tool_json"
+      ],
+      [
+        182,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "ed86c10c07be13456779b5465f54d7e87bb9ac68bdcaa1fce03c3ec2b80d2577",
+    "server_stop": "EOS",
+    "stage": "K2",
+    "status": "closed_tool",
+    "task": 151,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 144
+  },
+  {
+    "blocks": [
+      {
+        "end": 82,
+        "header": 1,
+        "interior": 79,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 117,
+        "header": 83,
+        "interior": 31,
+        "kind": "content_invoke_tool_json",
+        "marker": 85
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 31,
+    "eog_id": 200006,
+    "interior_windows_64": 16,
+    "last_reasoning_end": 82,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        82,
+        "end_message"
+      ],
+      [
+        83,
+        "message_model"
+      ],
+      [
+        85,
+        "content_invoke_tool_json"
+      ],
+      [
+        117,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "ded384bc7f26a08608cd49a6d7a53a9aa73522514136f673e87ac4b0d1389f3f",
+    "server_stop": "EOS",
+    "stage": "K1",
+    "status": "closed_tool",
+    "task": 151,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 79
+  },
+  {
+    "blocks": [
+      {
+        "end": 49,
+        "header": 1,
+        "interior": 46,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 84,
+        "header": 50,
+        "interior": 31,
+        "kind": "content_invoke_tool_json",
+        "marker": 52
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 32,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 49,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        49,
+        "end_message"
+      ],
+      [
+        50,
+        "message_model"
+      ],
+      [
+        52,
+        "content_invoke_tool_json"
+      ],
+      [
+        84,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "da43026f96174e142054a9787fbada18f5523fad0fdee1fbfad1d0514126e1e8",
+    "server_stop": "EOS",
+    "stage": "K0",
+    "status": "closed_tool",
+    "task": 157,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 46
+  },
+  {
+    "blocks": [
+      {
+        "end": 2884,
+        "header": 1,
+        "interior": 2881,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2909,
+        "header": 2885,
+        "interior": 22,
+        "kind": "content_text",
+        "marker": 2886
+      },
+      {
+        "end": 2939,
+        "header": 2910,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 2912
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 33,
+    "eog_id": 200006,
+    "interior_windows_64": 2818,
+    "last_reasoning_end": 2884,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2884,
+        "end_message"
+      ],
+      [
+        2885,
+        "message_model"
+      ],
+      [
+        2886,
+        "content_text"
+      ],
+      [
+        2909,
+        "end_message"
+      ],
+      [
+        2910,
+        "message_model"
+      ],
+      [
+        2912,
+        "content_invoke_tool_json"
+      ],
+      [
+        2939,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "0ea66607d91f51cd037d482519f50868235d1bbd73a2bd71f75afa23293b0135",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 253,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2881
+  },
+  {
+    "blocks": [
+      {
+        "end": 2839,
+        "header": 1,
+        "interior": 2836,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2859,
+        "header": 2840,
+        "interior": 17,
+        "kind": "content_text",
+        "marker": 2841
+      },
+      {
+        "end": 3018,
+        "header": 2860,
+        "interior": 155,
+        "kind": "content_invoke_tool_json",
+        "marker": 2862
+      },
+      {
+        "end": 3048,
+        "header": 3019,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 3021
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 34,
+    "eog_id": 200006,
+    "interior_windows_64": 2773,
+    "last_reasoning_end": 2839,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2839,
+        "end_message"
+      ],
+      [
+        2840,
+        "message_model"
+      ],
+      [
+        2841,
+        "content_text"
+      ],
+      [
+        2859,
+        "end_message"
+      ],
+      [
+        2860,
+        "message_model"
+      ],
+      [
+        2862,
+        "content_invoke_tool_json"
+      ],
+      [
+        3018,
+        "end_message"
+      ],
+      [
+        3019,
+        "message_model"
+      ],
+      [
+        3021,
+        "content_invoke_tool_json"
+      ],
+      [
+        3048,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "74de02b68a507bf5eae1dd847ee944600459a049b67c0ba27b13c2ce98d28535",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 253,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2836
+  },
+  {
+    "blocks": [
+      {
+        "end": 6772,
+        "header": 1,
+        "interior": 6769,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 6828,
+        "header": 6773,
+        "interior": 53,
+        "kind": "content_text",
+        "marker": 6774
+      },
+      {
+        "end": 6855,
+        "header": 6829,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 6831
+      },
+      {
+        "end": 6883,
+        "header": 6856,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 6858
+      },
+      {
+        "end": 6911,
+        "header": 6884,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 6886
+      },
+      {
+        "end": 6940,
+        "header": 6912,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 6914
+      },
+      {
+        "end": 6969,
+        "header": 6941,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 6943
+      },
+      {
+        "end": 6999,
+        "header": 6970,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 6972
+      },
+      {
+        "end": 7029,
+        "header": 7000,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 7002
+      },
+      {
+        "end": 7060,
+        "header": 7030,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 7032
+      },
+      {
+        "end": 7088,
+        "header": 7061,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 7063
+      },
+      {
+        "end": 7116,
+        "header": 7089,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 7091
+      },
+      {
+        "end": 7145,
+        "header": 7117,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 7119
+      },
+      {
+        "end": 7174,
+        "header": 7146,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 7148
+      },
+      {
+        "end": 7204,
+        "header": 7175,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 7177
+      },
+      {
+        "end": 7234,
+        "header": 7205,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 7207
+      },
+      {
+        "end": 7265,
+        "header": 7235,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 7237
+      },
+      {
+        "end": 7297,
+        "header": 7266,
+        "interior": 28,
+        "kind": "content_invoke_tool_json",
+        "marker": 7268
+      }
+    ],
+    "closed_calls": 16,
+    "duplicate_thinking_blocks": 0,
+    "entry": 35,
+    "eog_id": 200006,
+    "interior_windows_64": 6706,
+    "last_reasoning_end": 6772,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        6772,
+        "end_message"
+      ],
+      [
+        6773,
+        "message_model"
+      ],
+      [
+        6774,
+        "content_text"
+      ],
+      [
+        6828,
+        "end_message"
+      ],
+      [
+        6829,
+        "message_model"
+      ],
+      [
+        6831,
+        "content_invoke_tool_json"
+      ],
+      [
+        6855,
+        "end_message"
+      ],
+      [
+        6856,
+        "message_model"
+      ],
+      [
+        6858,
+        "content_invoke_tool_json"
+      ],
+      [
+        6883,
+        "end_message"
+      ],
+      [
+        6884,
+        "message_model"
+      ],
+      [
+        6886,
+        "content_invoke_tool_json"
+      ],
+      [
+        6911,
+        "end_message"
+      ],
+      [
+        6912,
+        "message_model"
+      ],
+      [
+        6914,
+        "content_invoke_tool_json"
+      ],
+      [
+        6940,
+        "end_message"
+      ],
+      [
+        6941,
+        "message_model"
+      ],
+      [
+        6943,
+        "content_invoke_tool_json"
+      ],
+      [
+        6969,
+        "end_message"
+      ],
+      [
+        6970,
+        "message_model"
+      ],
+      [
+        6972,
+        "content_invoke_tool_json"
+      ],
+      [
+        6999,
+        "end_message"
+      ],
+      [
+        7000,
+        "message_model"
+      ],
+      [
+        7002,
+        "content_invoke_tool_json"
+      ],
+      [
+        7029,
+        "end_message"
+      ],
+      [
+        7030,
+        "message_model"
+      ],
+      [
+        7032,
+        "content_invoke_tool_json"
+      ],
+      [
+        7060,
+        "end_message"
+      ],
+      [
+        7061,
+        "message_model"
+      ],
+      [
+        7063,
+        "content_invoke_tool_json"
+      ],
+      [
+        7088,
+        "end_message"
+      ],
+      [
+        7089,
+        "message_model"
+      ],
+      [
+        7091,
+        "content_invoke_tool_json"
+      ],
+      [
+        7116,
+        "end_message"
+      ],
+      [
+        7117,
+        "message_model"
+      ],
+      [
+        7119,
+        "content_invoke_tool_json"
+      ],
+      [
+        7145,
+        "end_message"
+      ],
+      [
+        7146,
+        "message_model"
+      ],
+      [
+        7148,
+        "content_invoke_tool_json"
+      ],
+      [
+        7174,
+        "end_message"
+      ],
+      [
+        7175,
+        "message_model"
+      ],
+      [
+        7177,
+        "content_invoke_tool_json"
+      ],
+      [
+        7204,
+        "end_message"
+      ],
+      [
+        7205,
+        "message_model"
+      ],
+      [
+        7207,
+        "content_invoke_tool_json"
+      ],
+      [
+        7234,
+        "end_message"
+      ],
+      [
+        7235,
+        "message_model"
+      ],
+      [
+        7237,
+        "content_invoke_tool_json"
+      ],
+      [
+        7265,
+        "end_message"
+      ],
+      [
+        7266,
+        "message_model"
+      ],
+      [
+        7268,
+        "content_invoke_tool_json"
+      ],
+      [
+        7297,
+        "end_message"
+      ]
+    ],
+    "native_actions": 16,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "436bbe9931021a0870555d34b488a8330075d7306b4d3a6c19979792060fe6a7",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_tool",
+    "task": 345,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 6769
+  },
+  {
+    "blocks": [
+      {
+        "end": 730,
+        "header": 1,
+        "interior": 727,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 760,
+        "header": 731,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 733
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 36,
+    "eog_id": 200006,
+    "interior_windows_64": 664,
+    "last_reasoning_end": 730,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        730,
+        "end_message"
+      ],
+      [
+        731,
+        "message_model"
+      ],
+      [
+        733,
+        "content_invoke_tool_json"
+      ],
+      [
+        760,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "982db88af377e059b3d0730567aa250768d36de5ce39939a1c530807286fe7c5",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_tool",
+    "task": 280,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 727
+  },
+  {
+    "blocks": [
+      {
+        "end": 3246,
+        "header": 1,
+        "interior": 3243,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 3364,
+        "header": 3247,
+        "interior": 115,
+        "kind": "content_text",
+        "marker": 3248
+      },
+      {
+        "end": 3391,
+        "header": 3365,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 3367
+      },
+      {
+        "end": 3419,
+        "header": 3392,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 3394
+      },
+      {
+        "end": 3447,
+        "header": 3420,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 3422
+      },
+      {
+        "end": 3476,
+        "header": 3448,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 3450
+      },
+      {
+        "end": 3505,
+        "header": 3477,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 3479
+      },
+      {
+        "end": 3535,
+        "header": 3506,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 3508
+      },
+      {
+        "end": 3565,
+        "header": 3536,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 3538
+      },
+      {
+        "end": 3596,
+        "header": 3566,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 3568
+      },
+      {
+        "end": 3624,
+        "header": 3597,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 3599
+      },
+      {
+        "end": 3652,
+        "header": 3625,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 3627
+      },
+      {
+        "end": 3681,
+        "header": 3653,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 3655
+      },
+      {
+        "end": 3710,
+        "header": 3682,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 3684
+      },
+      {
+        "end": 3740,
+        "header": 3711,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 3713
+      },
+      {
+        "end": 3770,
+        "header": 3741,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 3743
+      },
+      {
+        "end": 3801,
+        "header": 3771,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 3773
+      },
+      {
+        "end": 3832,
+        "header": 3802,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 3804
+      }
+    ],
+    "closed_calls": 16,
+    "duplicate_thinking_blocks": 0,
+    "entry": 37,
+    "eog_id": 200006,
+    "interior_windows_64": 3180,
+    "last_reasoning_end": 3246,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        3246,
+        "end_message"
+      ],
+      [
+        3247,
+        "message_model"
+      ],
+      [
+        3248,
+        "content_text"
+      ],
+      [
+        3364,
+        "end_message"
+      ],
+      [
+        3365,
+        "message_model"
+      ],
+      [
+        3367,
+        "content_invoke_tool_json"
+      ],
+      [
+        3391,
+        "end_message"
+      ],
+      [
+        3392,
+        "message_model"
+      ],
+      [
+        3394,
+        "content_invoke_tool_json"
+      ],
+      [
+        3419,
+        "end_message"
+      ],
+      [
+        3420,
+        "message_model"
+      ],
+      [
+        3422,
+        "content_invoke_tool_json"
+      ],
+      [
+        3447,
+        "end_message"
+      ],
+      [
+        3448,
+        "message_model"
+      ],
+      [
+        3450,
+        "content_invoke_tool_json"
+      ],
+      [
+        3476,
+        "end_message"
+      ],
+      [
+        3477,
+        "message_model"
+      ],
+      [
+        3479,
+        "content_invoke_tool_json"
+      ],
+      [
+        3505,
+        "end_message"
+      ],
+      [
+        3506,
+        "message_model"
+      ],
+      [
+        3508,
+        "content_invoke_tool_json"
+      ],
+      [
+        3535,
+        "end_message"
+      ],
+      [
+        3536,
+        "message_model"
+      ],
+      [
+        3538,
+        "content_invoke_tool_json"
+      ],
+      [
+        3565,
+        "end_message"
+      ],
+      [
+        3566,
+        "message_model"
+      ],
+      [
+        3568,
+        "content_invoke_tool_json"
+      ],
+      [
+        3596,
+        "end_message"
+      ],
+      [
+        3597,
+        "message_model"
+      ],
+      [
+        3599,
+        "content_invoke_tool_json"
+      ],
+      [
+        3624,
+        "end_message"
+      ],
+      [
+        3625,
+        "message_model"
+      ],
+      [
+        3627,
+        "content_invoke_tool_json"
+      ],
+      [
+        3652,
+        "end_message"
+      ],
+      [
+        3653,
+        "message_model"
+      ],
+      [
+        3655,
+        "content_invoke_tool_json"
+      ],
+      [
+        3681,
+        "end_message"
+      ],
+      [
+        3682,
+        "message_model"
+      ],
+      [
+        3684,
+        "content_invoke_tool_json"
+      ],
+      [
+        3710,
+        "end_message"
+      ],
+      [
+        3711,
+        "message_model"
+      ],
+      [
+        3713,
+        "content_invoke_tool_json"
+      ],
+      [
+        3740,
+        "end_message"
+      ],
+      [
+        3741,
+        "message_model"
+      ],
+      [
+        3743,
+        "content_invoke_tool_json"
+      ],
+      [
+        3770,
+        "end_message"
+      ],
+      [
+        3771,
+        "message_model"
+      ],
+      [
+        3773,
+        "content_invoke_tool_json"
+      ],
+      [
+        3801,
+        "end_message"
+      ],
+      [
+        3802,
+        "message_model"
+      ],
+      [
+        3804,
+        "content_invoke_tool_json"
+      ],
+      [
+        3832,
+        "end_message"
+      ]
+    ],
+    "native_actions": 16,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "7d7a97be73c70bb9cc4a1667dc735393a42013411b1baee61069ee1f78403501",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_tool",
+    "task": 1046,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 3243
+  },
+  {
+    "blocks": [
+      {
+        "end": 977,
+        "header": 1,
+        "interior": 974,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1016,
+        "header": 978,
+        "interior": 36,
+        "kind": "content_text",
+        "marker": 979
+      },
+      {
+        "end": 1151,
+        "header": 1017,
+        "interior": 131,
+        "kind": "content_invoke_tool_json",
+        "marker": 1019
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 38,
+    "eog_id": 200006,
+    "interior_windows_64": 911,
+    "last_reasoning_end": 977,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        977,
+        "end_message"
+      ],
+      [
+        978,
+        "message_model"
+      ],
+      [
+        979,
+        "content_text"
+      ],
+      [
+        1016,
+        "end_message"
+      ],
+      [
+        1017,
+        "message_model"
+      ],
+      [
+        1019,
+        "content_invoke_tool_json"
+      ],
+      [
+        1151,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "23a0f3b927a8442879181d1ef346674ec7e3488d7adaa3c4268bea238e725c21",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 3198,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 974
+  },
+  {
+    "blocks": [
+      {
+        "end": 809,
+        "header": 1,
+        "interior": 806,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 867,
+        "header": 810,
+        "interior": 55,
+        "kind": "content_text",
+        "marker": 811
+      },
+      {
+        "end": 1083,
+        "header": 868,
+        "interior": 212,
+        "kind": "content_invoke_tool_json",
+        "marker": 870
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 39,
+    "eog_id": 200006,
+    "interior_windows_64": 743,
+    "last_reasoning_end": 809,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        809,
+        "end_message"
+      ],
+      [
+        810,
+        "message_model"
+      ],
+      [
+        811,
+        "content_text"
+      ],
+      [
+        867,
+        "end_message"
+      ],
+      [
+        868,
+        "message_model"
+      ],
+      [
+        870,
+        "content_invoke_tool_json"
+      ],
+      [
+        1083,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "c4cf180051e458bd567bd5c818c40b0e4824acb488cdb450767524caded81e38",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 3307,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 806
+  },
+  {
+    "blocks": [
+      {
+        "end": 469,
+        "header": 1,
+        "interior": 466,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 591,
+        "header": 470,
+        "interior": 119,
+        "kind": "content_text",
+        "marker": 471
+      },
+      {
+        "end": 618,
+        "header": 592,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 594
+      },
+      {
+        "end": 646,
+        "header": 619,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 621
+      },
+      {
+        "end": 674,
+        "header": 647,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 649
+      },
+      {
+        "end": 703,
+        "header": 675,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 677
+      },
+      {
+        "end": 732,
+        "header": 704,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 706
+      },
+      {
+        "end": 762,
+        "header": 733,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 735
+      },
+      {
+        "end": 792,
+        "header": 763,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 765
+      },
+      {
+        "end": 823,
+        "header": 793,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 795
+      },
+      {
+        "end": 851,
+        "header": 824,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 826
+      },
+      {
+        "end": 879,
+        "header": 852,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 854
+      },
+      {
+        "end": 908,
+        "header": 880,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 882
+      },
+      {
+        "end": 937,
+        "header": 909,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 911
+      },
+      {
+        "end": 967,
+        "header": 938,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 940
+      },
+      {
+        "end": 997,
+        "header": 968,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 970
+      },
+      {
+        "end": 1028,
+        "header": 998,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 1000
+      },
+      {
+        "end": 1059,
+        "header": 1029,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 1031
+      }
+    ],
+    "closed_calls": 16,
+    "duplicate_thinking_blocks": 0,
+    "entry": 40,
+    "eog_id": 200006,
+    "interior_windows_64": 403,
+    "last_reasoning_end": 469,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        469,
+        "end_message"
+      ],
+      [
+        470,
+        "message_model"
+      ],
+      [
+        471,
+        "content_text"
+      ],
+      [
+        591,
+        "end_message"
+      ],
+      [
+        592,
+        "message_model"
+      ],
+      [
+        594,
+        "content_invoke_tool_json"
+      ],
+      [
+        618,
+        "end_message"
+      ],
+      [
+        619,
+        "message_model"
+      ],
+      [
+        621,
+        "content_invoke_tool_json"
+      ],
+      [
+        646,
+        "end_message"
+      ],
+      [
+        647,
+        "message_model"
+      ],
+      [
+        649,
+        "content_invoke_tool_json"
+      ],
+      [
+        674,
+        "end_message"
+      ],
+      [
+        675,
+        "message_model"
+      ],
+      [
+        677,
+        "content_invoke_tool_json"
+      ],
+      [
+        703,
+        "end_message"
+      ],
+      [
+        704,
+        "message_model"
+      ],
+      [
+        706,
+        "content_invoke_tool_json"
+      ],
+      [
+        732,
+        "end_message"
+      ],
+      [
+        733,
+        "message_model"
+      ],
+      [
+        735,
+        "content_invoke_tool_json"
+      ],
+      [
+        762,
+        "end_message"
+      ],
+      [
+        763,
+        "message_model"
+      ],
+      [
+        765,
+        "content_invoke_tool_json"
+      ],
+      [
+        792,
+        "end_message"
+      ],
+      [
+        793,
+        "message_model"
+      ],
+      [
+        795,
+        "content_invoke_tool_json"
+      ],
+      [
+        823,
+        "end_message"
+      ],
+      [
+        824,
+        "message_model"
+      ],
+      [
+        826,
+        "content_invoke_tool_json"
+      ],
+      [
+        851,
+        "end_message"
+      ],
+      [
+        852,
+        "message_model"
+      ],
+      [
+        854,
+        "content_invoke_tool_json"
+      ],
+      [
+        879,
+        "end_message"
+      ],
+      [
+        880,
+        "message_model"
+      ],
+      [
+        882,
+        "content_invoke_tool_json"
+      ],
+      [
+        908,
+        "end_message"
+      ],
+      [
+        909,
+        "message_model"
+      ],
+      [
+        911,
+        "content_invoke_tool_json"
+      ],
+      [
+        937,
+        "end_message"
+      ],
+      [
+        938,
+        "message_model"
+      ],
+      [
+        940,
+        "content_invoke_tool_json"
+      ],
+      [
+        967,
+        "end_message"
+      ],
+      [
+        968,
+        "message_model"
+      ],
+      [
+        970,
+        "content_invoke_tool_json"
+      ],
+      [
+        997,
+        "end_message"
+      ],
+      [
+        998,
+        "message_model"
+      ],
+      [
+        1000,
+        "content_invoke_tool_json"
+      ],
+      [
+        1028,
+        "end_message"
+      ],
+      [
+        1029,
+        "message_model"
+      ],
+      [
+        1031,
+        "content_invoke_tool_json"
+      ],
+      [
+        1059,
+        "end_message"
+      ]
+    ],
+    "native_actions": 16,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "810a346899f4ccdfb24bf8c79626223504290ab42504ec28ad5e799a99ef9076",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 4356,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 466
+  },
+  {
+    "blocks": [
+      {
+        "end": 100,
+        "header": 1,
+        "interior": 97,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 161,
+        "header": 101,
+        "interior": 58,
+        "kind": "content_text",
+        "marker": 102
+      },
+      {
+        "end": 189,
+        "header": 162,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 164
+      },
+      {
+        "end": 218,
+        "header": 190,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 192
+      },
+      {
+        "end": 247,
+        "header": 219,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 221
+      },
+      {
+        "end": 277,
+        "header": 248,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 250
+      },
+      {
+        "end": 307,
+        "header": 278,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 280
+      },
+      {
+        "end": 338,
+        "header": 308,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 310
+      },
+      {
+        "end": 369,
+        "header": 339,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 341
+      },
+      {
+        "end": 401,
+        "header": 370,
+        "interior": 28,
+        "kind": "content_invoke_tool_json",
+        "marker": 372
+      },
+      {
+        "end": 430,
+        "header": 402,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 404
+      },
+      {
+        "end": 458,
+        "header": 431,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 433
+      },
+      {
+        "end": 486,
+        "header": 459,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 461
+      },
+      {
+        "end": 514,
+        "header": 487,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 489
+      },
+      {
+        "end": 543,
+        "header": 515,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 517
+      },
+      {
+        "end": 572,
+        "header": 544,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 546
+      },
+      {
+        "end": 602,
+        "header": 573,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 575
+      },
+      {
+        "end": 632,
+        "header": 603,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 605
+      }
+    ],
+    "closed_calls": 16,
+    "duplicate_thinking_blocks": 0,
+    "entry": 41,
+    "eog_id": 200006,
+    "interior_windows_64": 34,
+    "last_reasoning_end": 100,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        100,
+        "end_message"
+      ],
+      [
+        101,
+        "message_model"
+      ],
+      [
+        102,
+        "content_text"
+      ],
+      [
+        161,
+        "end_message"
+      ],
+      [
+        162,
+        "message_model"
+      ],
+      [
+        164,
+        "content_invoke_tool_json"
+      ],
+      [
+        189,
+        "end_message"
+      ],
+      [
+        190,
+        "message_model"
+      ],
+      [
+        192,
+        "content_invoke_tool_json"
+      ],
+      [
+        218,
+        "end_message"
+      ],
+      [
+        219,
+        "message_model"
+      ],
+      [
+        221,
+        "content_invoke_tool_json"
+      ],
+      [
+        247,
+        "end_message"
+      ],
+      [
+        248,
+        "message_model"
+      ],
+      [
+        250,
+        "content_invoke_tool_json"
+      ],
+      [
+        277,
+        "end_message"
+      ],
+      [
+        278,
+        "message_model"
+      ],
+      [
+        280,
+        "content_invoke_tool_json"
+      ],
+      [
+        307,
+        "end_message"
+      ],
+      [
+        308,
+        "message_model"
+      ],
+      [
+        310,
+        "content_invoke_tool_json"
+      ],
+      [
+        338,
+        "end_message"
+      ],
+      [
+        339,
+        "message_model"
+      ],
+      [
+        341,
+        "content_invoke_tool_json"
+      ],
+      [
+        369,
+        "end_message"
+      ],
+      [
+        370,
+        "message_model"
+      ],
+      [
+        372,
+        "content_invoke_tool_json"
+      ],
+      [
+        401,
+        "end_message"
+      ],
+      [
+        402,
+        "message_model"
+      ],
+      [
+        404,
+        "content_invoke_tool_json"
+      ],
+      [
+        430,
+        "end_message"
+      ],
+      [
+        431,
+        "message_model"
+      ],
+      [
+        433,
+        "content_invoke_tool_json"
+      ],
+      [
+        458,
+        "end_message"
+      ],
+      [
+        459,
+        "message_model"
+      ],
+      [
+        461,
+        "content_invoke_tool_json"
+      ],
+      [
+        486,
+        "end_message"
+      ],
+      [
+        487,
+        "message_model"
+      ],
+      [
+        489,
+        "content_invoke_tool_json"
+      ],
+      [
+        514,
+        "end_message"
+      ],
+      [
+        515,
+        "message_model"
+      ],
+      [
+        517,
+        "content_invoke_tool_json"
+      ],
+      [
+        543,
+        "end_message"
+      ],
+      [
+        544,
+        "message_model"
+      ],
+      [
+        546,
+        "content_invoke_tool_json"
+      ],
+      [
+        572,
+        "end_message"
+      ],
+      [
+        573,
+        "message_model"
+      ],
+      [
+        575,
+        "content_invoke_tool_json"
+      ],
+      [
+        602,
+        "end_message"
+      ],
+      [
+        603,
+        "message_model"
+      ],
+      [
+        605,
+        "content_invoke_tool_json"
+      ],
+      [
+        632,
+        "end_message"
+      ]
+    ],
+    "native_actions": 16,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "acd1e924f848b94da266c8c1474b83d70c4a0224a673510e6d2bfc0836bf7e6e",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 4396,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 97
+  },
+  {
+    "blocks": [
+      {
+        "end": 2528,
+        "header": 1,
+        "interior": 2525,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2709,
+        "header": 2529,
+        "interior": 178,
+        "kind": "content_text",
+        "marker": 2530
+      },
+      {
+        "end": 2940,
+        "header": 2710,
+        "interior": 227,
+        "kind": "content_invoke_tool_json",
+        "marker": 2712
+      },
+      {
+        "end": 3170,
+        "header": 2941,
+        "interior": 226,
+        "kind": "content_invoke_tool_json",
+        "marker": 2943
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 42,
+    "eog_id": 200006,
+    "interior_windows_64": 2462,
+    "last_reasoning_end": 2528,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2528,
+        "end_message"
+      ],
+      [
+        2529,
+        "message_model"
+      ],
+      [
+        2530,
+        "content_text"
+      ],
+      [
+        2709,
+        "end_message"
+      ],
+      [
+        2710,
+        "message_model"
+      ],
+      [
+        2712,
+        "content_invoke_tool_json"
+      ],
+      [
+        2940,
+        "end_message"
+      ],
+      [
+        2941,
+        "message_model"
+      ],
+      [
+        2943,
+        "content_invoke_tool_json"
+      ],
+      [
+        3170,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "892047dddb2dc4ba998946eaf030a440dd6932ac12dce8294037ab1d938bdb19",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_tool",
+    "task": 4884,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2525
+  },
+  {
+    "blocks": [
+      {
+        "end": 4290,
+        "header": 1,
+        "interior": 4287,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 4321,
+        "header": 4291,
+        "interior": 28,
+        "kind": "content_text",
+        "marker": 4292
+      },
+      {
+        "end": 4352,
+        "header": 4322,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 4324
+      },
+      {
+        "end": 4381,
+        "header": 4353,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 4355
+      },
+      {
+        "end": 4411,
+        "header": 4382,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 4384
+      },
+      {
+        "end": 4441,
+        "header": 4412,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 4414
+      },
+      {
+        "end": 4472,
+        "header": 4442,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 4444
+      },
+      {
+        "end": 4503,
+        "header": 4473,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 4475
+      },
+      {
+        "end": 4535,
+        "header": 4504,
+        "interior": 28,
+        "kind": "content_invoke_tool_json",
+        "marker": 4506
+      },
+      {
+        "end": 4567,
+        "header": 4536,
+        "interior": 28,
+        "kind": "content_invoke_tool_json",
+        "marker": 4538
+      }
+    ],
+    "closed_calls": 8,
+    "duplicate_thinking_blocks": 0,
+    "entry": 43,
+    "eog_id": 200006,
+    "interior_windows_64": 4224,
+    "last_reasoning_end": 4290,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        4290,
+        "end_message"
+      ],
+      [
+        4291,
+        "message_model"
+      ],
+      [
+        4292,
+        "content_text"
+      ],
+      [
+        4321,
+        "end_message"
+      ],
+      [
+        4322,
+        "message_model"
+      ],
+      [
+        4324,
+        "content_invoke_tool_json"
+      ],
+      [
+        4352,
+        "end_message"
+      ],
+      [
+        4353,
+        "message_model"
+      ],
+      [
+        4355,
+        "content_invoke_tool_json"
+      ],
+      [
+        4381,
+        "end_message"
+      ],
+      [
+        4382,
+        "message_model"
+      ],
+      [
+        4384,
+        "content_invoke_tool_json"
+      ],
+      [
+        4411,
+        "end_message"
+      ],
+      [
+        4412,
+        "message_model"
+      ],
+      [
+        4414,
+        "content_invoke_tool_json"
+      ],
+      [
+        4441,
+        "end_message"
+      ],
+      [
+        4442,
+        "message_model"
+      ],
+      [
+        4444,
+        "content_invoke_tool_json"
+      ],
+      [
+        4472,
+        "end_message"
+      ],
+      [
+        4473,
+        "message_model"
+      ],
+      [
+        4475,
+        "content_invoke_tool_json"
+      ],
+      [
+        4503,
+        "end_message"
+      ],
+      [
+        4504,
+        "message_model"
+      ],
+      [
+        4506,
+        "content_invoke_tool_json"
+      ],
+      [
+        4535,
+        "end_message"
+      ],
+      [
+        4536,
+        "message_model"
+      ],
+      [
+        4538,
+        "content_invoke_tool_json"
+      ],
+      [
+        4567,
+        "end_message"
+      ]
+    ],
+    "native_actions": 8,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "f1d807c14ad79ad618b6b1ab804bd6fe9d30d9b7a63e66a385a2f1701ebd8efc",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 5034,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 4287
+  },
+  {
+    "blocks": [
+      {
+        "end": 3998,
+        "header": 1,
+        "interior": 3995,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 4015,
+        "header": 3999,
+        "interior": 14,
+        "kind": "content_text",
+        "marker": 4000
+      },
+      {
+        "end": 4712,
+        "header": 4016,
+        "interior": 693,
+        "kind": "content_invoke_tool_json",
+        "marker": 4018
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 44,
+    "eog_id": 200006,
+    "interior_windows_64": 3932,
+    "last_reasoning_end": 3998,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        3998,
+        "end_message"
+      ],
+      [
+        3999,
+        "message_model"
+      ],
+      [
+        4000,
+        "content_text"
+      ],
+      [
+        4015,
+        "end_message"
+      ],
+      [
+        4016,
+        "message_model"
+      ],
+      [
+        4018,
+        "content_invoke_tool_json"
+      ],
+      [
+        4712,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 66,
+    "sample_sha256": "3d9e72181f8259b19d3411d8c0b86419085dc04f3331bb0ea45783ab0932832f",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 5421,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 3995
+  },
+  {
+    "blocks": [
+      {
+        "end": 6596,
+        "header": 1,
+        "interior": 6593,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 6741,
+        "header": 6597,
+        "interior": 142,
+        "kind": "content_text",
+        "marker": 6598
+      },
+      {
+        "end": 6771,
+        "header": 6742,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 6744
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 45,
+    "eog_id": 200006,
+    "interior_windows_64": 6530,
+    "last_reasoning_end": 6596,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        6596,
+        "end_message"
+      ],
+      [
+        6597,
+        "message_model"
+      ],
+      [
+        6598,
+        "content_text"
+      ],
+      [
+        6741,
+        "end_message"
+      ],
+      [
+        6742,
+        "message_model"
+      ],
+      [
+        6744,
+        "content_invoke_tool_json"
+      ],
+      [
+        6771,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "ea153fbfda19bac419c5264079db5593b64cd4c9cfb388a3534083d88bc4b637",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_tool",
+    "task": 7648,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 6593
+  },
+  {
+    "blocks": [
+      {
+        "end": 25,
+        "header": 1,
+        "interior": 22,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 167,
+        "header": 26,
+        "interior": 138,
+        "kind": "content_invoke_tool_json",
+        "marker": 28
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 46,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 25,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        25,
+        "end_message"
+      ],
+      [
+        26,
+        "message_model"
+      ],
+      [
+        28,
+        "content_invoke_tool_json"
+      ],
+      [
+        167,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "db497f0d8eb6c5819a14e9f8a196d87b904999b45be5f6d2eac52cc5660292ba",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_tool",
+    "task": 8061,
+    "text_blocks": 0,
+    "thinking_blocks": 1,
+    "thinking_interior": 22
+  },
+  {
+    "blocks": [
+      {
+        "end": 35,
+        "header": 1,
+        "interior": 32,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 236,
+        "header": 36,
+        "interior": 198,
+        "kind": "content_text",
+        "marker": 37
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 47,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 35,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        35,
+        "end_message"
+      ],
+      [
+        36,
+        "message_model"
+      ],
+      [
+        37,
+        "content_text"
+      ],
+      [
+        236,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "4c047a068d34015f3cd3e195a5ff8ed3023aebe22ae60efdd5e516ec458874d6",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8234,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 32
+  },
+  {
+    "blocks": [
+      {
+        "end": 47,
+        "header": 1,
+        "interior": 44,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 100,
+        "header": 48,
+        "interior": 50,
+        "kind": "content_text",
+        "marker": 49
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 48,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 47,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        47,
+        "end_message"
+      ],
+      [
+        48,
+        "message_model"
+      ],
+      [
+        49,
+        "content_text"
+      ],
+      [
+        100,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "54a8477009f3df8dddd5c23e981a1cc27ec5e4f4f993cd4f7439c987d2c6028e",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8476,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 44
+  },
+  {
+    "blocks": [
+      {
+        "end": 22,
+        "header": 1,
+        "interior": 19,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 128,
+        "header": 23,
+        "interior": 103,
+        "kind": "content_text",
+        "marker": 24
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 49,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 22,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        22,
+        "end_message"
+      ],
+      [
+        23,
+        "message_model"
+      ],
+      [
+        24,
+        "content_text"
+      ],
+      [
+        128,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "dd33166521fe261249ffbd54ad82440d244e5f8283263a460abce743308d8e80",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8582,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 19
+  },
+  {
+    "blocks": [
+      {
+        "end": 26,
+        "header": 1,
+        "interior": 23,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 37,
+        "header": 27,
+        "interior": 8,
+        "kind": "content_text",
+        "marker": 28
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 50,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 26,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        26,
+        "end_message"
+      ],
+      [
+        27,
+        "message_model"
+      ],
+      [
+        28,
+        "content_text"
+      ],
+      [
+        37,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "560becea73f0b3c8bd764a357ab087f873521932ee93a390113a50fceb2f5bd9",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8716,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 23
+  },
+  {
+    "blocks": [
+      {
+        "end": 21,
+        "header": 1,
+        "interior": 18,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 31,
+        "header": 22,
+        "interior": 7,
+        "kind": "content_text",
+        "marker": 23
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 51,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 21,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        21,
+        "end_message"
+      ],
+      [
+        22,
+        "message_model"
+      ],
+      [
+        23,
+        "content_text"
+      ],
+      [
+        31,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "028fc87571ebcc200a89f6daefe63fcdc9379d8e0938995be834841f42de8356",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8759,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 18
+  },
+  {
+    "blocks": [
+      {
+        "end": 21,
+        "header": 1,
+        "interior": 18,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 26,
+        "header": 22,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 23
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 52,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 21,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        21,
+        "end_message"
+      ],
+      [
+        22,
+        "message_model"
+      ],
+      [
+        23,
+        "content_text"
+      ],
+      [
+        26,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "93841c1c2f84576fee21fd432073b80ee378f27c8c87137937adc747805c27fd",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8796,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 18
+  },
+  {
+    "blocks": [
+      {
+        "end": 1066,
+        "header": 1,
+        "interior": 1063,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1083,
+        "header": 1067,
+        "interior": 14,
+        "kind": "content_text",
+        "marker": 1068
+      },
+      {
+        "end": 1817,
+        "header": 1084,
+        "interior": 730,
+        "kind": "content_invoke_tool_json",
+        "marker": 1086
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 53,
+    "eog_id": 200006,
+    "interior_windows_64": 1000,
+    "last_reasoning_end": 1066,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1066,
+        "end_message"
+      ],
+      [
+        1067,
+        "message_model"
+      ],
+      [
+        1068,
+        "content_text"
+      ],
+      [
+        1083,
+        "end_message"
+      ],
+      [
+        1084,
+        "message_model"
+      ],
+      [
+        1086,
+        "content_invoke_tool_json"
+      ],
+      [
+        1817,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "f64e51ee8b98aec5a951770465f5b9dc4bd48211ae097ea02bbb5cd950a69f34",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 9608,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1063
+  },
+  {
+    "blocks": [
+      {
+        "end": 16,
+        "header": 1,
+        "interior": 13,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 21,
+        "header": 17,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 18
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 54,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 16,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        16,
+        "end_message"
+      ],
+      [
+        17,
+        "message_model"
+      ],
+      [
+        18,
+        "content_text"
+      ],
+      [
+        21,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "86c07fe4edd07e32f0da15e230ef549547797e7794e093e023ef1d250faa9a2f",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8828,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 13
+  },
+  {
+    "blocks": [
+      {
+        "end": 11,
+        "header": 1,
+        "interior": 8,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 16,
+        "header": 12,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 13
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 55,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 11,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        11,
+        "end_message"
+      ],
+      [
+        12,
+        "message_model"
+      ],
+      [
+        13,
+        "content_text"
+      ],
+      [
+        16,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "39a617f078e23fe79404de0e16c5104aa9691e80f1c8cd07ae636e83f0e24fdd",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8855,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 8
+  },
+  {
+    "blocks": [
+      {
+        "end": 11,
+        "header": 1,
+        "interior": 8,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 16,
+        "header": 12,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 13
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 56,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 11,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        11,
+        "end_message"
+      ],
+      [
+        12,
+        "message_model"
+      ],
+      [
+        13,
+        "content_text"
+      ],
+      [
+        16,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "39a617f078e23fe79404de0e16c5104aa9691e80f1c8cd07ae636e83f0e24fdd",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8878,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 8
+  },
+  {
+    "blocks": [
+      {
+        "end": 1141,
+        "header": 1,
+        "interior": 1138,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1228,
+        "header": 1142,
+        "interior": 84,
+        "kind": "content_text",
+        "marker": 1143
+      },
+      {
+        "end": 1463,
+        "header": 1229,
+        "interior": 231,
+        "kind": "content_invoke_tool_json",
+        "marker": 1231
+      },
+      {
+        "end": 1690,
+        "header": 1464,
+        "interior": 223,
+        "kind": "content_invoke_tool_json",
+        "marker": 1466
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 57,
+    "eog_id": 200006,
+    "interior_windows_64": 1075,
+    "last_reasoning_end": 1141,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1141,
+        "end_message"
+      ],
+      [
+        1142,
+        "message_model"
+      ],
+      [
+        1143,
+        "content_text"
+      ],
+      [
+        1228,
+        "end_message"
+      ],
+      [
+        1229,
+        "message_model"
+      ],
+      [
+        1231,
+        "content_invoke_tool_json"
+      ],
+      [
+        1463,
+        "end_message"
+      ],
+      [
+        1464,
+        "message_model"
+      ],
+      [
+        1466,
+        "content_invoke_tool_json"
+      ],
+      [
+        1690,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "bca609058c737c806babe3ab1b220b7d797ae847fd7c3a1a8bf73390b82f3778",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 10140,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1138
+  },
+  {
+    "blocks": [
+      {
+        "end": 11,
+        "header": 1,
+        "interior": 8,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 16,
+        "header": 12,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 13
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 58,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 11,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        11,
+        "end_message"
+      ],
+      [
+        12,
+        "message_model"
+      ],
+      [
+        13,
+        "content_text"
+      ],
+      [
+        16,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "39a617f078e23fe79404de0e16c5104aa9691e80f1c8cd07ae636e83f0e24fdd",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8900,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 8
+  },
+  {
+    "blocks": [
+      {
+        "end": 11,
+        "header": 1,
+        "interior": 8,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 16,
+        "header": 12,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 13
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 59,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 11,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        11,
+        "end_message"
+      ],
+      [
+        12,
+        "message_model"
+      ],
+      [
+        13,
+        "content_text"
+      ],
+      [
+        16,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "39a617f078e23fe79404de0e16c5104aa9691e80f1c8cd07ae636e83f0e24fdd",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8922,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 8
+  },
+  {
+    "blocks": [
+      {
+        "end": 11,
+        "header": 1,
+        "interior": 8,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 16,
+        "header": 12,
+        "interior": 2,
+        "kind": "content_text",
+        "marker": 13
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 60,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 11,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        11,
+        "end_message"
+      ],
+      [
+        12,
+        "message_model"
+      ],
+      [
+        13,
+        "content_text"
+      ],
+      [
+        16,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "39a617f078e23fe79404de0e16c5104aa9691e80f1c8cd07ae636e83f0e24fdd",
+    "server_stop": "EOS",
+    "stage": "A1",
+    "status": "closed_visible",
+    "task": 8944,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 8
+  },
+  {
+    "blocks": [
+      {
+        "end": 746,
+        "header": 1,
+        "interior": 743,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 768,
+        "header": 747,
+        "interior": 19,
+        "kind": "content_text",
+        "marker": 748
+      },
+      {
+        "end": 1000,
+        "header": 769,
+        "interior": 228,
+        "kind": "content_invoke_tool_json",
+        "marker": 771
+      },
+      {
+        "end": 1222,
+        "header": 1001,
+        "interior": 218,
+        "kind": "content_invoke_tool_json",
+        "marker": 1003
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 61,
+    "eog_id": 200006,
+    "interior_windows_64": 680,
+    "last_reasoning_end": 746,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        746,
+        "end_message"
+      ],
+      [
+        747,
+        "message_model"
+      ],
+      [
+        748,
+        "content_text"
+      ],
+      [
+        768,
+        "end_message"
+      ],
+      [
+        769,
+        "message_model"
+      ],
+      [
+        771,
+        "content_invoke_tool_json"
+      ],
+      [
+        1000,
+        "end_message"
+      ],
+      [
+        1001,
+        "message_model"
+      ],
+      [
+        1003,
+        "content_invoke_tool_json"
+      ],
+      [
+        1222,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "962c29dd99356f8e95a50ffb25388431d8ba901b7def23a2567a5d5dd5cc99b2",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 11432,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 743
+  },
+  {
+    "blocks": [
+      {
+        "end": 681,
+        "header": 1,
+        "interior": 678,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 727,
+        "header": 682,
+        "interior": 43,
+        "kind": "content_text",
+        "marker": 683
+      },
+      {
+        "end": 982,
+        "header": 728,
+        "interior": 251,
+        "kind": "content_invoke_tool_json",
+        "marker": 730
+      },
+      {
+        "end": 1110,
+        "header": 983,
+        "interior": 124,
+        "kind": "content_invoke_tool_json",
+        "marker": 985
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 62,
+    "eog_id": 200006,
+    "interior_windows_64": 615,
+    "last_reasoning_end": 681,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        681,
+        "end_message"
+      ],
+      [
+        682,
+        "message_model"
+      ],
+      [
+        683,
+        "content_text"
+      ],
+      [
+        727,
+        "end_message"
+      ],
+      [
+        728,
+        "message_model"
+      ],
+      [
+        730,
+        "content_invoke_tool_json"
+      ],
+      [
+        982,
+        "end_message"
+      ],
+      [
+        983,
+        "message_model"
+      ],
+      [
+        985,
+        "content_invoke_tool_json"
+      ],
+      [
+        1110,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "2c41d906213f684b6b761a1ffd279d66c5645aadb8a05c2fb6fe5d29c5eea621",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 11836,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 678
+  },
+  {
+    "blocks": [
+      {
+        "end": 66,
+        "header": 1,
+        "interior": 63,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 84,
+        "header": 67,
+        "interior": 15,
+        "kind": "content_text",
+        "marker": 68
+      },
+      {
+        "end": 403,
+        "header": 85,
+        "interior": 315,
+        "kind": "content_invoke_tool_json",
+        "marker": 87
+      },
+      {
+        "end": 542,
+        "header": 404,
+        "interior": 135,
+        "kind": "content_invoke_tool_json",
+        "marker": 406
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 63,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 66,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        66,
+        "end_message"
+      ],
+      [
+        67,
+        "message_model"
+      ],
+      [
+        68,
+        "content_text"
+      ],
+      [
+        84,
+        "end_message"
+      ],
+      [
+        85,
+        "message_model"
+      ],
+      [
+        87,
+        "content_invoke_tool_json"
+      ],
+      [
+        403,
+        "end_message"
+      ],
+      [
+        404,
+        "message_model"
+      ],
+      [
+        406,
+        "content_invoke_tool_json"
+      ],
+      [
+        542,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "74fd5c93539117b554fd57038e03019d2c0ee1aba2fb7711f95b048fba048c10",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 12660,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 63
+  },
+  {
+    "blocks": [
+      {
+        "end": 437,
+        "header": 1,
+        "interior": 434,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 450,
+        "header": 438,
+        "interior": 10,
+        "kind": "content_text",
+        "marker": 439
+      },
+      {
+        "end": 898,
+        "header": 451,
+        "interior": 444,
+        "kind": "content_invoke_tool_json",
+        "marker": 453
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 64,
+    "eog_id": 200006,
+    "interior_windows_64": 371,
+    "last_reasoning_end": 437,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        437,
+        "end_message"
+      ],
+      [
+        438,
+        "message_model"
+      ],
+      [
+        439,
+        "content_text"
+      ],
+      [
+        450,
+        "end_message"
+      ],
+      [
+        451,
+        "message_model"
+      ],
+      [
+        453,
+        "content_invoke_tool_json"
+      ],
+      [
+        898,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "9c59200cfb2409f17f7307e3bbdf9d312a4e9251e6b0cbfdd490fdac17efca27",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 12953,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 434
+  },
+  {
+    "blocks": [
+      {
+        "end": 70,
+        "header": 1,
+        "interior": 67,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 721,
+        "header": 71,
+        "interior": 648,
+        "kind": "content_text",
+        "marker": 72
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 65,
+    "eog_id": 200006,
+    "interior_windows_64": 4,
+    "last_reasoning_end": 70,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        70,
+        "end_message"
+      ],
+      [
+        71,
+        "message_model"
+      ],
+      [
+        72,
+        "content_text"
+      ],
+      [
+        721,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "51b43d510bbe1031b9820572645671f32fa19d59ba033e74abab8c3eeafbd637",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 13209,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 67
+  },
+  {
+    "blocks": [
+      {
+        "end": 480,
+        "header": 1,
+        "interior": 477,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 512,
+        "header": 481,
+        "interior": 29,
+        "kind": "content_text",
+        "marker": 482
+      },
+      {
+        "end": 731,
+        "header": 513,
+        "interior": 215,
+        "kind": "content_invoke_tool_json",
+        "marker": 515
+      },
+      {
+        "end": 943,
+        "header": 732,
+        "interior": 208,
+        "kind": "content_invoke_tool_json",
+        "marker": 734
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 66,
+    "eog_id": 200006,
+    "interior_windows_64": 414,
+    "last_reasoning_end": 480,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        480,
+        "end_message"
+      ],
+      [
+        481,
+        "message_model"
+      ],
+      [
+        482,
+        "content_text"
+      ],
+      [
+        512,
+        "end_message"
+      ],
+      [
+        513,
+        "message_model"
+      ],
+      [
+        515,
+        "content_invoke_tool_json"
+      ],
+      [
+        731,
+        "end_message"
+      ],
+      [
+        732,
+        "message_model"
+      ],
+      [
+        734,
+        "content_invoke_tool_json"
+      ],
+      [
+        943,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "3e2ed2071fa07d46cf9882743a0f017c73a9e2e38eff000d165108409ec3a74b",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_tool",
+    "task": 14426,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 477
+  },
+  {
+    "blocks": [
+      {
+        "end": 85,
+        "header": 1,
+        "interior": 82,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 616,
+        "header": 86,
+        "interior": 528,
+        "kind": "content_text",
+        "marker": 87
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 67,
+    "eog_id": 200006,
+    "interior_windows_64": 19,
+    "last_reasoning_end": 85,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        85,
+        "end_message"
+      ],
+      [
+        86,
+        "message_model"
+      ],
+      [
+        87,
+        "content_text"
+      ],
+      [
+        616,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "594afd4da7256d4af8bc00ab79ab0ec0186acd58be1d2dc46673f66cd9bf0caf",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_visible",
+    "task": 13857,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 82
+  },
+  {
+    "blocks": [
+      {
+        "end": 238,
+        "header": 1,
+        "interior": 235,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 269,
+        "header": 239,
+        "interior": 28,
+        "kind": "content_text",
+        "marker": 240
+      },
+      {
+        "end": 297,
+        "header": 270,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 272
+      },
+      {
+        "end": 326,
+        "header": 298,
+        "interior": 25,
+        "kind": "content_invoke_tool_json",
+        "marker": 300
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 68,
+    "eog_id": 200006,
+    "interior_windows_64": 172,
+    "last_reasoning_end": 238,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        238,
+        "end_message"
+      ],
+      [
+        239,
+        "message_model"
+      ],
+      [
+        240,
+        "content_text"
+      ],
+      [
+        269,
+        "end_message"
+      ],
+      [
+        270,
+        "message_model"
+      ],
+      [
+        272,
+        "content_invoke_tool_json"
+      ],
+      [
+        297,
+        "end_message"
+      ],
+      [
+        298,
+        "message_model"
+      ],
+      [
+        300,
+        "content_invoke_tool_json"
+      ],
+      [
+        326,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "19adfd5a8126eb7954f234cf2ec53f4657dca864814724d49f441190a5ef5c6d",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_tool",
+    "task": 13936,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 235
+  },
+  {
+    "blocks": [
+      {
+        "end": 538,
+        "header": 1,
+        "interior": 535,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 567,
+        "header": 539,
+        "interior": 26,
+        "kind": "content_text",
+        "marker": 540
+      },
+      {
+        "end": 703,
+        "header": 568,
+        "interior": 132,
+        "kind": "content_invoke_tool_json",
+        "marker": 570
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 69,
+    "eog_id": 200006,
+    "interior_windows_64": 472,
+    "last_reasoning_end": 538,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        538,
+        "end_message"
+      ],
+      [
+        539,
+        "message_model"
+      ],
+      [
+        540,
+        "content_text"
+      ],
+      [
+        567,
+        "end_message"
+      ],
+      [
+        568,
+        "message_model"
+      ],
+      [
+        570,
+        "content_invoke_tool_json"
+      ],
+      [
+        703,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "d3ee978f5231b97ce22c42ea4e95fdefcf598142e43118d94c42d10be03ee623",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_tool",
+    "task": 15375,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 535
+  },
+  {
+    "blocks": [
+      {
+        "end": 2780,
+        "header": 1,
+        "interior": 2777,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2817,
+        "header": 2781,
+        "interior": 34,
+        "kind": "content_text",
+        "marker": 2782
+      },
+      {
+        "end": 2847,
+        "header": 2818,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 2820
+      },
+      {
+        "end": 2874,
+        "header": 2848,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2850
+      },
+      {
+        "end": 2902,
+        "header": 2875,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 2877
+      }
+    ],
+    "closed_calls": 3,
+    "duplicate_thinking_blocks": 0,
+    "entry": 70,
+    "eog_id": 200006,
+    "interior_windows_64": 2714,
+    "last_reasoning_end": 2780,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2780,
+        "end_message"
+      ],
+      [
+        2781,
+        "message_model"
+      ],
+      [
+        2782,
+        "content_text"
+      ],
+      [
+        2817,
+        "end_message"
+      ],
+      [
+        2818,
+        "message_model"
+      ],
+      [
+        2820,
+        "content_invoke_tool_json"
+      ],
+      [
+        2847,
+        "end_message"
+      ],
+      [
+        2848,
+        "message_model"
+      ],
+      [
+        2850,
+        "content_invoke_tool_json"
+      ],
+      [
+        2874,
+        "end_message"
+      ],
+      [
+        2875,
+        "message_model"
+      ],
+      [
+        2877,
+        "content_invoke_tool_json"
+      ],
+      [
+        2902,
+        "end_message"
+      ]
+    ],
+    "native_actions": 3,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "1047747099243780c743dbe452f662e70729347b385b1ebd6e10a8d0d83267a2",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 14479,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2777
+  },
+  {
+    "blocks": [
+      {
+        "end": 41,
+        "header": 1,
+        "interior": 38,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 370,
+        "header": 42,
+        "interior": 326,
+        "kind": "content_text",
+        "marker": 43
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 71,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 41,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        41,
+        "end_message"
+      ],
+      [
+        42,
+        "message_model"
+      ],
+      [
+        43,
+        "content_text"
+      ],
+      [
+        370,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "0399c5ff790a08710260e7a042e37c1c19cf1ee36a34859264621086d44570af",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 14269,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 38
+  },
+  {
+    "blocks": [
+      {
+        "end": 87,
+        "header": 1,
+        "interior": 84,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 460,
+        "header": 88,
+        "interior": 370,
+        "kind": "content_text",
+        "marker": 89
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 72,
+    "eog_id": 200006,
+    "interior_windows_64": 21,
+    "last_reasoning_end": 87,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        87,
+        "end_message"
+      ],
+      [
+        88,
+        "message_model"
+      ],
+      [
+        89,
+        "content_text"
+      ],
+      [
+        460,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "faa0773f21b28b796f8b371cac6edc01903aa748f8af9a0e03171c1bbffcd0dc",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 14646,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 84
+  },
+  {
+    "blocks": [
+      {
+        "end": 27,
+        "header": 1,
+        "interior": 24,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 305,
+        "header": 28,
+        "interior": 275,
+        "kind": "content_text",
+        "marker": 29
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 73,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 27,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        27,
+        "end_message"
+      ],
+      [
+        28,
+        "message_model"
+      ],
+      [
+        29,
+        "content_text"
+      ],
+      [
+        305,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "1b55ac42f7a2c9a25f3639213f33861b1796cee8bee9c0db9c839ffd5244ce7a",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 16084,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 24
+  },
+  {
+    "blocks": [
+      {
+        "end": 626,
+        "header": 1,
+        "interior": 623,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 667,
+        "header": 627,
+        "interior": 38,
+        "kind": "content_text",
+        "marker": 628
+      },
+      {
+        "end": 698,
+        "header": 668,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 670
+      },
+      {
+        "end": 729,
+        "header": 699,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 701
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 74,
+    "eog_id": 200006,
+    "interior_windows_64": 560,
+    "last_reasoning_end": 626,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        626,
+        "end_message"
+      ],
+      [
+        627,
+        "message_model"
+      ],
+      [
+        628,
+        "content_text"
+      ],
+      [
+        667,
+        "end_message"
+      ],
+      [
+        668,
+        "message_model"
+      ],
+      [
+        670,
+        "content_invoke_tool_json"
+      ],
+      [
+        698,
+        "end_message"
+      ],
+      [
+        699,
+        "message_model"
+      ],
+      [
+        701,
+        "content_invoke_tool_json"
+      ],
+      [
+        729,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "51c3a00addaa35dafb7bac450e06775e6e52bdaf693426536769132a1c1c87f6",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_tool",
+    "task": 16395,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 623
+  },
+  {
+    "blocks": [
+      {
+        "end": 41,
+        "header": 1,
+        "interior": 38,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 270,
+        "header": 42,
+        "interior": 226,
+        "kind": "content_text",
+        "marker": 43
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 75,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 41,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        41,
+        "end_message"
+      ],
+      [
+        42,
+        "message_model"
+      ],
+      [
+        43,
+        "content_text"
+      ],
+      [
+        270,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "63c36de6f08ce594079c573a91b742f9ac1931a442e2e7b1df17508342af4bbc",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 15113,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 38
+  },
+  {
+    "blocks": [
+      {
+        "end": 34,
+        "header": 1,
+        "interior": 31,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 258,
+        "header": 35,
+        "interior": 221,
+        "kind": "content_text",
+        "marker": 36
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 76,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 34,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        34,
+        "end_message"
+      ],
+      [
+        35,
+        "message_model"
+      ],
+      [
+        36,
+        "content_text"
+      ],
+      [
+        258,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "34d446e3cc039720022bfc54f2f6ce414f7262ef8db257e12d0862efa11bf015",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 15390,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 31
+  },
+  {
+    "blocks": [
+      {
+        "end": 34,
+        "header": 1,
+        "interior": 31,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 207,
+        "header": 35,
+        "interior": 170,
+        "kind": "content_text",
+        "marker": 36
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 77,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 34,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        34,
+        "end_message"
+      ],
+      [
+        35,
+        "message_model"
+      ],
+      [
+        36,
+        "content_text"
+      ],
+      [
+        207,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "e67fb000ea908e77f3e5cb359cc77143008741b3be20b22df2e2fd8c173cd2e1",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 15655,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 31
+  },
+  {
+    "blocks": [
+      {
+        "end": 954,
+        "header": 1,
+        "interior": 951,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1010,
+        "header": 955,
+        "interior": 53,
+        "kind": "content_text",
+        "marker": 956
+      },
+      {
+        "end": 1122,
+        "header": 1011,
+        "interior": 108,
+        "kind": "content_invoke_tool_json",
+        "marker": 1013
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 78,
+    "eog_id": 200006,
+    "interior_windows_64": 888,
+    "last_reasoning_end": 954,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        954,
+        "end_message"
+      ],
+      [
+        955,
+        "message_model"
+      ],
+      [
+        956,
+        "content_text"
+      ],
+      [
+        1010,
+        "end_message"
+      ],
+      [
+        1011,
+        "message_model"
+      ],
+      [
+        1013,
+        "content_invoke_tool_json"
+      ],
+      [
+        1122,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "a338234665133a813e3b32f4b3583c88d67796014ac443dd358ac5a30a4bf3fb",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_tool",
+    "task": 17130,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 951
+  },
+  {
+    "blocks": [
+      {
+        "end": 46,
+        "header": 1,
+        "interior": 43,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 262,
+        "header": 47,
+        "interior": 213,
+        "kind": "content_text",
+        "marker": 48
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 79,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 46,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        46,
+        "end_message"
+      ],
+      [
+        47,
+        "message_model"
+      ],
+      [
+        48,
+        "content_text"
+      ],
+      [
+        262,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "4dfd4695b7df317dc0b8d0207d170bc67e8fc733fe9732a6d391518cc83b8dee",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 15869,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 43
+  },
+  {
+    "blocks": [
+      {
+        "end": 31,
+        "header": 1,
+        "interior": 28,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 219,
+        "header": 32,
+        "interior": 185,
+        "kind": "content_text",
+        "marker": 33
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 80,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 31,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        31,
+        "end_message"
+      ],
+      [
+        32,
+        "message_model"
+      ],
+      [
+        33,
+        "content_text"
+      ],
+      [
+        219,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "733fe4644286ec3614dcf2a9670e43172d0925e0488a1eb64cc62d7d6f254c82",
+    "server_stop": "EOS",
+    "stage": "A3",
+    "status": "closed_visible",
+    "task": 16137,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 28
+  },
+  {
+    "blocks": [
+      {
+        "end": 1362,
+        "header": 1,
+        "interior": 1359,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1892,
+        "header": 1363,
+        "interior": 527,
+        "kind": "content_text",
+        "marker": 1364
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 81,
+    "eog_id": 200006,
+    "interior_windows_64": 1296,
+    "last_reasoning_end": 1362,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1362,
+        "end_message"
+      ],
+      [
+        1363,
+        "message_model"
+      ],
+      [
+        1364,
+        "content_text"
+      ],
+      [
+        1892,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "d5cc528886309fc3a619d7aabd7bed600f628ceb370bf99bee8a9cebc7ab2ee5",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_visible",
+    "task": 17387,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1359
+  },
+  {
+    "blocks": [
+      {
+        "end": 27,
+        "header": 1,
+        "interior": 24,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 266,
+        "header": 28,
+        "interior": 236,
+        "kind": "content_text",
+        "marker": 29
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 82,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 27,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        27,
+        "end_message"
+      ],
+      [
+        28,
+        "message_model"
+      ],
+      [
+        29,
+        "content_text"
+      ],
+      [
+        266,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "ff77605c8026572852204ddd6dd534e1bcd063a31c97c249d41eafafca0b2713",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 18258,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 24
+  },
+  {
+    "blocks": [
+      {
+        "end": 50,
+        "header": 1,
+        "interior": 47,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 168,
+        "header": 51,
+        "interior": 115,
+        "kind": "content_text",
+        "marker": 52
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 83,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 50,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        50,
+        "end_message"
+      ],
+      [
+        51,
+        "message_model"
+      ],
+      [
+        52,
+        "content_text"
+      ],
+      [
+        168,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "23edc6de6a3be73f35fe7a8534b1ff20c7614f9ca2fee67e28dc8258fe024318",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 18530,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 47
+  },
+  {
+    "blocks": [
+      {
+        "end": 13,
+        "header": 1,
+        "interior": 10,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 106,
+        "header": 14,
+        "interior": 90,
+        "kind": "content_text",
+        "marker": 15
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 84,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 13,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        13,
+        "end_message"
+      ],
+      [
+        14,
+        "message_model"
+      ],
+      [
+        15,
+        "content_text"
+      ],
+      [
+        106,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "94abbc4988cb57b9193ab6355e7beb1f5a02002636c52da230e5298dbde4e422",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 18704,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 10
+  },
+  {
+    "blocks": [
+      {
+        "end": 107,
+        "header": 1,
+        "interior": 104,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 221,
+        "header": 108,
+        "interior": 111,
+        "kind": "content_text",
+        "marker": 109
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 85,
+    "eog_id": 200006,
+    "interior_windows_64": 41,
+    "last_reasoning_end": 107,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        107,
+        "end_message"
+      ],
+      [
+        108,
+        "message_model"
+      ],
+      [
+        109,
+        "content_text"
+      ],
+      [
+        221,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "e67a3b10af5e0a0ddf62e8ed876346994dd0a55a65f04d974ff2e551174a59f1",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 18816,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 104
+  },
+  {
+    "blocks": [
+      {
+        "end": 15,
+        "header": 1,
+        "interior": 12,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 107,
+        "header": 16,
+        "interior": 89,
+        "kind": "content_text",
+        "marker": 17
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 86,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 15,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        15,
+        "end_message"
+      ],
+      [
+        16,
+        "message_model"
+      ],
+      [
+        17,
+        "content_text"
+      ],
+      [
+        107,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "9be319b888169cd5132779cb5ce85383783856b3acef7f0682214f7331833de2",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 19043,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 12
+  },
+  {
+    "blocks": [
+      {
+        "end": 74,
+        "header": 1,
+        "interior": 71,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 180,
+        "header": 75,
+        "interior": 103,
+        "kind": "content_text",
+        "marker": 76
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 87,
+    "eog_id": 200006,
+    "interior_windows_64": 8,
+    "last_reasoning_end": 74,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        74,
+        "end_message"
+      ],
+      [
+        75,
+        "message_model"
+      ],
+      [
+        76,
+        "content_text"
+      ],
+      [
+        180,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "635b841aa6871c4c46ad5e59ec6d34fcfe06b4c3de2a10ded58e389ef87bfda9",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 19157,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 71
+  },
+  {
+    "blocks": [
+      {
+        "end": 2283,
+        "header": 1,
+        "interior": 2280,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2376,
+        "header": 2284,
+        "interior": 90,
+        "kind": "content_text",
+        "marker": 2285
+      },
+      {
+        "end": 2403,
+        "header": 2377,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2379
+      },
+      {
+        "end": 2430,
+        "header": 2404,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2406
+      },
+      {
+        "end": 2457,
+        "header": 2431,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2433
+      },
+      {
+        "end": 2484,
+        "header": 2458,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2460
+      },
+      {
+        "end": 2511,
+        "header": 2485,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2487
+      },
+      {
+        "end": 2538,
+        "header": 2512,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 2514
+      }
+    ],
+    "closed_calls": 6,
+    "duplicate_thinking_blocks": 0,
+    "entry": 88,
+    "eog_id": 200006,
+    "interior_windows_64": 2217,
+    "last_reasoning_end": 2283,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2283,
+        "end_message"
+      ],
+      [
+        2284,
+        "message_model"
+      ],
+      [
+        2285,
+        "content_text"
+      ],
+      [
+        2376,
+        "end_message"
+      ],
+      [
+        2377,
+        "message_model"
+      ],
+      [
+        2379,
+        "content_invoke_tool_json"
+      ],
+      [
+        2403,
+        "end_message"
+      ],
+      [
+        2404,
+        "message_model"
+      ],
+      [
+        2406,
+        "content_invoke_tool_json"
+      ],
+      [
+        2430,
+        "end_message"
+      ],
+      [
+        2431,
+        "message_model"
+      ],
+      [
+        2433,
+        "content_invoke_tool_json"
+      ],
+      [
+        2457,
+        "end_message"
+      ],
+      [
+        2458,
+        "message_model"
+      ],
+      [
+        2460,
+        "content_invoke_tool_json"
+      ],
+      [
+        2484,
+        "end_message"
+      ],
+      [
+        2485,
+        "message_model"
+      ],
+      [
+        2487,
+        "content_invoke_tool_json"
+      ],
+      [
+        2511,
+        "end_message"
+      ],
+      [
+        2512,
+        "message_model"
+      ],
+      [
+        2514,
+        "content_invoke_tool_json"
+      ],
+      [
+        2538,
+        "end_message"
+      ]
+    ],
+    "native_actions": 6,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "7020b2d7904dfddf09ce18fee1ba75288653a0e20a4c83200179d275d6eead9e",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 19286,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2280
+  },
+  {
+    "blocks": [
+      {
+        "end": 17,
+        "header": 1,
+        "interior": 14,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 108,
+        "header": 18,
+        "interior": 88,
+        "kind": "content_text",
+        "marker": 19
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 89,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 17,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        17,
+        "end_message"
+      ],
+      [
+        18,
+        "message_model"
+      ],
+      [
+        19,
+        "content_text"
+      ],
+      [
+        108,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "53ed887514430b4db24f128473cec65a9a75586cf3256c8c3bb489304fb928eb",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 19343,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 14
+  },
+  {
+    "blocks": [
+      {
+        "end": 18,
+        "header": 1,
+        "interior": 15,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 110,
+        "header": 19,
+        "interior": 89,
+        "kind": "content_text",
+        "marker": 20
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 90,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 18,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        18,
+        "end_message"
+      ],
+      [
+        19,
+        "message_model"
+      ],
+      [
+        20,
+        "content_text"
+      ],
+      [
+        110,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "016605c5c2e60fe462ec1e471f12401de8b17c955be968009aad22e7c14a5b7e",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 19458,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 15
+  },
+  {
+    "blocks": [
+      {
+        "end": 9,
+        "header": 1,
+        "interior": 6,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 102,
+        "header": 10,
+        "interior": 90,
+        "kind": "content_text",
+        "marker": 11
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 91,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 9,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        9,
+        "end_message"
+      ],
+      [
+        10,
+        "message_model"
+      ],
+      [
+        11,
+        "content_text"
+      ],
+      [
+        102,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "9f717b24231f093147c976d4f9972453cc1cbc2e36bf9a661871c673270edb1e",
+    "server_stop": "EOS",
+    "stage": "A2",
+    "status": "closed_visible",
+    "task": 19575,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 6
+  },
+  {
+    "blocks": [
+      {
+        "end": 991,
+        "header": 1,
+        "interior": 988,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1242,
+        "header": 992,
+        "interior": 248,
+        "kind": "content_text",
+        "marker": 993
+      },
+      {
+        "end": 1270,
+        "header": 1243,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 1245
+      },
+      {
+        "end": 1297,
+        "header": 1271,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 1273
+      },
+      {
+        "end": 1325,
+        "header": 1298,
+        "interior": 24,
+        "kind": "content_invoke_tool_json",
+        "marker": 1300
+      },
+      {
+        "end": 1352,
+        "header": 1326,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 1328
+      }
+    ],
+    "closed_calls": 4,
+    "duplicate_thinking_blocks": 0,
+    "entry": 92,
+    "eog_id": 200006,
+    "interior_windows_64": 925,
+    "last_reasoning_end": 991,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        991,
+        "end_message"
+      ],
+      [
+        992,
+        "message_model"
+      ],
+      [
+        993,
+        "content_text"
+      ],
+      [
+        1242,
+        "end_message"
+      ],
+      [
+        1243,
+        "message_model"
+      ],
+      [
+        1245,
+        "content_invoke_tool_json"
+      ],
+      [
+        1270,
+        "end_message"
+      ],
+      [
+        1271,
+        "message_model"
+      ],
+      [
+        1273,
+        "content_invoke_tool_json"
+      ],
+      [
+        1297,
+        "end_message"
+      ],
+      [
+        1298,
+        "message_model"
+      ],
+      [
+        1300,
+        "content_invoke_tool_json"
+      ],
+      [
+        1325,
+        "end_message"
+      ],
+      [
+        1326,
+        "message_model"
+      ],
+      [
+        1328,
+        "content_invoke_tool_json"
+      ],
+      [
+        1352,
+        "end_message"
+      ]
+    ],
+    "native_actions": 4,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "d46ecf7e47eced4554f716bc6ca7d6a7b8b62202786af8cb0e02c484626c75a8",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 21831,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 988
+  },
+  {
+    "blocks": [
+      {
+        "end": 327,
+        "header": 1,
+        "interior": 324,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 508,
+        "header": 328,
+        "interior": 178,
+        "kind": "content_text",
+        "marker": 329
+      },
+      {
+        "end": 656,
+        "header": 509,
+        "interior": 144,
+        "kind": "content_invoke_tool_json",
+        "marker": 511
+      },
+      {
+        "end": 993,
+        "header": 657,
+        "interior": 333,
+        "kind": "content_invoke_tool_json",
+        "marker": 659
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 93,
+    "eog_id": 200006,
+    "interior_windows_64": 261,
+    "last_reasoning_end": 327,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        327,
+        "end_message"
+      ],
+      [
+        328,
+        "message_model"
+      ],
+      [
+        329,
+        "content_text"
+      ],
+      [
+        508,
+        "end_message"
+      ],
+      [
+        509,
+        "message_model"
+      ],
+      [
+        511,
+        "content_invoke_tool_json"
+      ],
+      [
+        656,
+        "end_message"
+      ],
+      [
+        657,
+        "message_model"
+      ],
+      [
+        659,
+        "content_invoke_tool_json"
+      ],
+      [
+        993,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "6bab7f35680a41fde62accba3fd98f62f0ae4a90384b9df907c445aa226f6647",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 23189,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 324
+  },
+  {
+    "blocks": [
+      {
+        "end": 1379,
+        "header": 1,
+        "interior": 1376,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1401,
+        "header": 1380,
+        "interior": 19,
+        "kind": "content_text",
+        "marker": 1381
+      },
+      {
+        "end": 1596,
+        "header": 1402,
+        "interior": 191,
+        "kind": "content_invoke_tool_json",
+        "marker": 1404
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 94,
+    "eog_id": 200006,
+    "interior_windows_64": 1313,
+    "last_reasoning_end": 1379,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1379,
+        "end_message"
+      ],
+      [
+        1380,
+        "message_model"
+      ],
+      [
+        1381,
+        "content_text"
+      ],
+      [
+        1401,
+        "end_message"
+      ],
+      [
+        1402,
+        "message_model"
+      ],
+      [
+        1404,
+        "content_invoke_tool_json"
+      ],
+      [
+        1596,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "90c2609bf43a08403815149c83903b8bede48b243c180dd30bcf04e6adc6eb36",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 24189,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1376
+  },
+  {
+    "blocks": [
+      {
+        "end": 114,
+        "header": 1,
+        "interior": 111,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 751,
+        "header": 115,
+        "interior": 634,
+        "kind": "content_text",
+        "marker": 116
+      }
+    ],
+    "closed_calls": 0,
+    "duplicate_thinking_blocks": 0,
+    "entry": 95,
+    "eog_id": 200006,
+    "interior_windows_64": 48,
+    "last_reasoning_end": 114,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        114,
+        "end_message"
+      ],
+      [
+        115,
+        "message_model"
+      ],
+      [
+        116,
+        "content_text"
+      ],
+      [
+        751,
+        "end_message"
+      ]
+    ],
+    "native_actions": 0,
+    "parsed_action": false,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "af666c0273b4ca087329d599be6fdfe594b5788536abbd6e8f019590f90cdb8b",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_visible",
+    "task": 25792,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 111
+  },
+  {
+    "blocks": [
+      {
+        "end": 2276,
+        "header": 1,
+        "interior": 2273,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2310,
+        "header": 2277,
+        "interior": 31,
+        "kind": "content_text",
+        "marker": 2278
+      },
+      {
+        "end": 2584,
+        "header": 2311,
+        "interior": 270,
+        "kind": "content_invoke_tool_json",
+        "marker": 2313
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 96,
+    "eog_id": 200006,
+    "interior_windows_64": 2210,
+    "last_reasoning_end": 2276,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2276,
+        "end_message"
+      ],
+      [
+        2277,
+        "message_model"
+      ],
+      [
+        2278,
+        "content_text"
+      ],
+      [
+        2310,
+        "end_message"
+      ],
+      [
+        2311,
+        "message_model"
+      ],
+      [
+        2313,
+        "content_invoke_tool_json"
+      ],
+      [
+        2584,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "636093687503055687c3af8980e8d1f6321c5627282888f634464c8bbfe201d0",
+    "server_stop": "EOS",
+    "stage": "A0",
+    "status": "closed_tool",
+    "task": 26549,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2273
+  },
+  {
+    "blocks": [
+      {
+        "end": 4173,
+        "header": 1,
+        "interior": 4170,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 4201,
+        "header": 4174,
+        "interior": 25,
+        "kind": "content_text",
+        "marker": 4175
+      },
+      {
+        "end": 4954,
+        "header": 4202,
+        "interior": 749,
+        "kind": "content_invoke_tool_json",
+        "marker": 4204
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 97,
+    "eog_id": 200006,
+    "interior_windows_64": 4107,
+    "last_reasoning_end": 4173,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        4173,
+        "end_message"
+      ],
+      [
+        4174,
+        "message_model"
+      ],
+      [
+        4175,
+        "content_text"
+      ],
+      [
+        4201,
+        "end_message"
+      ],
+      [
+        4202,
+        "message_model"
+      ],
+      [
+        4204,
+        "content_invoke_tool_json"
+      ],
+      [
+        4954,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "c4c2a8f4ae2d2b982b7440bf8a2ee92c422e11193a28492c169abdafd41beb5b",
+    "server_stop": "EOS",
+    "stage": "H1",
+    "status": "closed_tool",
+    "task": 8972,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 4170
+  },
+  {
+    "blocks": [
+      {
+        "end": 5243,
+        "header": 1,
+        "interior": 5240,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 5277,
+        "header": 5244,
+        "interior": 31,
+        "kind": "content_text",
+        "marker": 5245
+      },
+      {
+        "end": 6150,
+        "header": 5278,
+        "interior": 869,
+        "kind": "content_invoke_tool_json",
+        "marker": 5280
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 98,
+    "eog_id": 200006,
+    "interior_windows_64": 5177,
+    "last_reasoning_end": 5243,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        5243,
+        "end_message"
+      ],
+      [
+        5244,
+        "message_model"
+      ],
+      [
+        5245,
+        "content_text"
+      ],
+      [
+        5277,
+        "end_message"
+      ],
+      [
+        5278,
+        "message_model"
+      ],
+      [
+        5280,
+        "content_invoke_tool_json"
+      ],
+      [
+        6150,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 115,
+    "sample_sha256": "d3af65c03e44bcb2a52069b6dbb838182562e5889ac8b9e32dc25a1a096fc90f",
+    "server_stop": "EOS",
+    "stage": "H2",
+    "status": "closed_tool",
+    "task": 16368,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 5240
+  },
+  {
+    "blocks": [
+      {
+        "end": 7517,
+        "header": 1,
+        "interior": 7514,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 7547,
+        "header": 7518,
+        "interior": 27,
+        "kind": "content_text",
+        "marker": 7519
+      },
+      {
+        "end": 8100,
+        "header": 7548,
+        "interior": 549,
+        "kind": "content_invoke_tool_json",
+        "marker": 7550
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 99,
+    "eog_id": 200006,
+    "interior_windows_64": 7451,
+    "last_reasoning_end": 7517,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        7517,
+        "end_message"
+      ],
+      [
+        7518,
+        "message_model"
+      ],
+      [
+        7519,
+        "content_text"
+      ],
+      [
+        7547,
+        "end_message"
+      ],
+      [
+        7548,
+        "message_model"
+      ],
+      [
+        7550,
+        "content_invoke_tool_json"
+      ],
+      [
+        8100,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 180,
+    "sample_sha256": "857984c75f573bf707491ef65d64f0afd73d659d5119f038cf2a72161136af1b",
+    "server_stop": "EOS",
+    "stage": "H3",
+    "status": "closed_tool",
+    "task": 19689,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 7514
+  },
+  {
+    "blocks": [
+      {
+        "end": 1697,
+        "header": 1,
+        "interior": 1694,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1727,
+        "header": 1698,
+        "interior": 27,
+        "kind": "content_text",
+        "marker": 1699
+      },
+      {
+        "end": 2499,
+        "header": 1728,
+        "interior": 768,
+        "kind": "content_invoke_tool_json",
+        "marker": 1730
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 100,
+    "eog_id": 200006,
+    "interior_windows_64": 1631,
+    "last_reasoning_end": 1697,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1697,
+        "end_message"
+      ],
+      [
+        1698,
+        "message_model"
+      ],
+      [
+        1699,
+        "content_text"
+      ],
+      [
+        1727,
+        "end_message"
+      ],
+      [
+        1728,
+        "message_model"
+      ],
+      [
+        1730,
+        "content_invoke_tool_json"
+      ],
+      [
+        2499,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "9ac04d3aa84a6d524ec4eb30bf39b6b1db930a0f5d711b21bc602ac5507090e4",
+    "server_stop": "EOS",
+    "stage": "H0",
+    "status": "closed_tool",
+    "task": 29146,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1694
+  },
+  {
+    "blocks": [
+      {
+        "end": 48,
+        "header": 1,
+        "interior": 45,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 68,
+        "header": 49,
+        "interior": 17,
+        "kind": "content_text",
+        "marker": 50
+      },
+      {
+        "end": 692,
+        "header": 69,
+        "interior": 620,
+        "kind": "content_invoke_tool_json",
+        "marker": 71
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 101,
+    "eog_id": 200006,
+    "interior_windows_64": 0,
+    "last_reasoning_end": 48,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        48,
+        "end_message"
+      ],
+      [
+        49,
+        "message_model"
+      ],
+      [
+        50,
+        "content_text"
+      ],
+      [
+        68,
+        "end_message"
+      ],
+      [
+        69,
+        "message_model"
+      ],
+      [
+        71,
+        "content_invoke_tool_json"
+      ],
+      [
+        692,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "f9e172004bc2ac708147175fe8b13e98179f290999d7ec8edc9104fa77349442",
+    "server_stop": "EOS",
+    "stage": "H0",
+    "status": "closed_tool",
+    "task": 31657,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 45
+  },
+  {
+    "blocks": [
+      {
+        "end": 1790,
+        "header": 1,
+        "interior": 1787,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1826,
+        "header": 1791,
+        "interior": 33,
+        "kind": "content_text",
+        "marker": 1792
+      },
+      {
+        "end": 1856,
+        "header": 1827,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 1829
+      },
+      {
+        "end": 1887,
+        "header": 1857,
+        "interior": 27,
+        "kind": "content_invoke_tool_json",
+        "marker": 1859
+      },
+      {
+        "end": 1914,
+        "header": 1888,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 1890
+      },
+      {
+        "end": 1941,
+        "header": 1915,
+        "interior": 23,
+        "kind": "content_invoke_tool_json",
+        "marker": 1917
+      },
+      {
+        "end": 1971,
+        "header": 1942,
+        "interior": 26,
+        "kind": "content_invoke_tool_json",
+        "marker": 1944
+      }
+    ],
+    "closed_calls": 5,
+    "duplicate_thinking_blocks": 0,
+    "entry": 102,
+    "eog_id": 200006,
+    "interior_windows_64": 1724,
+    "last_reasoning_end": 1790,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1790,
+        "end_message"
+      ],
+      [
+        1791,
+        "message_model"
+      ],
+      [
+        1792,
+        "content_text"
+      ],
+      [
+        1826,
+        "end_message"
+      ],
+      [
+        1827,
+        "message_model"
+      ],
+      [
+        1829,
+        "content_invoke_tool_json"
+      ],
+      [
+        1856,
+        "end_message"
+      ],
+      [
+        1857,
+        "message_model"
+      ],
+      [
+        1859,
+        "content_invoke_tool_json"
+      ],
+      [
+        1887,
+        "end_message"
+      ],
+      [
+        1888,
+        "message_model"
+      ],
+      [
+        1890,
+        "content_invoke_tool_json"
+      ],
+      [
+        1914,
+        "end_message"
+      ],
+      [
+        1915,
+        "message_model"
+      ],
+      [
+        1917,
+        "content_invoke_tool_json"
+      ],
+      [
+        1941,
+        "end_message"
+      ],
+      [
+        1942,
+        "message_model"
+      ],
+      [
+        1944,
+        "content_invoke_tool_json"
+      ],
+      [
+        1971,
+        "end_message"
+      ]
+    ],
+    "native_actions": 5,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "d0070e68df21c67a7fc24bed4524bb4c3b69952cb3bb3b8c6cdc4758c3239e4b",
+    "server_stop": "EOS",
+    "stage": "H0",
+    "status": "closed_tool",
+    "task": 32355,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1787
+  },
+  {
+    "blocks": [
+      {
+        "end": 110,
+        "header": 1,
+        "interior": 107,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 142,
+        "header": 111,
+        "interior": 29,
+        "kind": "content_text",
+        "marker": 112
+      },
+      {
+        "end": 370,
+        "header": 143,
+        "interior": 224,
+        "kind": "content_invoke_tool_json",
+        "marker": 145
+      },
+      {
+        "end": 604,
+        "header": 371,
+        "interior": 230,
+        "kind": "content_invoke_tool_json",
+        "marker": 373
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 103,
+    "eog_id": 200006,
+    "interior_windows_64": 44,
+    "last_reasoning_end": 110,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        110,
+        "end_message"
+      ],
+      [
+        111,
+        "message_model"
+      ],
+      [
+        112,
+        "content_text"
+      ],
+      [
+        142,
+        "end_message"
+      ],
+      [
+        143,
+        "message_model"
+      ],
+      [
+        145,
+        "content_invoke_tool_json"
+      ],
+      [
+        370,
+        "end_message"
+      ],
+      [
+        371,
+        "message_model"
+      ],
+      [
+        373,
+        "content_invoke_tool_json"
+      ],
+      [
+        604,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "f81c7b97bbab6d6ead1bc20797602c7d72378407d7fcdc91847e69532f10a5b0",
+    "server_stop": "EOS",
+    "stage": "H1",
+    "status": "closed_tool",
+    "task": 13937,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 107
+  },
+  {
+    "blocks": [
+      {
+        "end": 2260,
+        "header": 1,
+        "interior": 2257,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 2306,
+        "header": 2261,
+        "interior": 43,
+        "kind": "content_text",
+        "marker": 2262
+      },
+      {
+        "end": 2591,
+        "header": 2307,
+        "interior": 281,
+        "kind": "content_invoke_tool_json",
+        "marker": 2309
+      },
+      {
+        "end": 2859,
+        "header": 2592,
+        "interior": 264,
+        "kind": "content_invoke_tool_json",
+        "marker": 2594
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 104,
+    "eog_id": 200006,
+    "interior_windows_64": 2194,
+    "last_reasoning_end": 2260,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        2260,
+        "end_message"
+      ],
+      [
+        2261,
+        "message_model"
+      ],
+      [
+        2262,
+        "content_text"
+      ],
+      [
+        2306,
+        "end_message"
+      ],
+      [
+        2307,
+        "message_model"
+      ],
+      [
+        2309,
+        "content_invoke_tool_json"
+      ],
+      [
+        2591,
+        "end_message"
+      ],
+      [
+        2592,
+        "message_model"
+      ],
+      [
+        2594,
+        "content_invoke_tool_json"
+      ],
+      [
+        2859,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "f5e98b048eb6624ae3b0044fe2b01301e1ce6a8d03be68303ce572f144892cda",
+    "server_stop": "EOS",
+    "stage": "H0",
+    "status": "closed_tool",
+    "task": 34332,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 2257
+  },
+  {
+    "blocks": [
+      {
+        "end": 218,
+        "header": 1,
+        "interior": 215,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 243,
+        "header": 219,
+        "interior": 22,
+        "kind": "content_text",
+        "marker": 220
+      },
+      {
+        "end": 467,
+        "header": 244,
+        "interior": 220,
+        "kind": "content_invoke_tool_json",
+        "marker": 246
+      },
+      {
+        "end": 583,
+        "header": 468,
+        "interior": 112,
+        "kind": "content_invoke_tool_json",
+        "marker": 470
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 105,
+    "eog_id": 200006,
+    "interior_windows_64": 152,
+    "last_reasoning_end": 218,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        218,
+        "end_message"
+      ],
+      [
+        219,
+        "message_model"
+      ],
+      [
+        220,
+        "content_text"
+      ],
+      [
+        243,
+        "end_message"
+      ],
+      [
+        244,
+        "message_model"
+      ],
+      [
+        246,
+        "content_invoke_tool_json"
+      ],
+      [
+        467,
+        "end_message"
+      ],
+      [
+        468,
+        "message_model"
+      ],
+      [
+        470,
+        "content_invoke_tool_json"
+      ],
+      [
+        583,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "582b20756433b9cdccd9149973cf8ad15a16ccc1087457b919789eb34849dfe3",
+    "server_stop": "EOS",
+    "stage": "H1",
+    "status": "closed_tool",
+    "task": 14547,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 215
+  },
+  {
+    "blocks": [
+      {
+        "end": 1526,
+        "header": 1,
+        "interior": 1523,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 1647,
+        "header": 1527,
+        "interior": 118,
+        "kind": "content_text",
+        "marker": 1528
+      },
+      {
+        "end": 1856,
+        "header": 1648,
+        "interior": 205,
+        "kind": "content_invoke_tool_json",
+        "marker": 1650
+      },
+      {
+        "end": 1988,
+        "header": 1857,
+        "interior": 128,
+        "kind": "content_invoke_tool_json",
+        "marker": 1859
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 106,
+    "eog_id": 200006,
+    "interior_windows_64": 1460,
+    "last_reasoning_end": 1526,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        1526,
+        "end_message"
+      ],
+      [
+        1527,
+        "message_model"
+      ],
+      [
+        1528,
+        "content_text"
+      ],
+      [
+        1647,
+        "end_message"
+      ],
+      [
+        1648,
+        "message_model"
+      ],
+      [
+        1650,
+        "content_invoke_tool_json"
+      ],
+      [
+        1856,
+        "end_message"
+      ],
+      [
+        1857,
+        "message_model"
+      ],
+      [
+        1859,
+        "content_invoke_tool_json"
+      ],
+      [
+        1988,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "c5be87e170634ecd9dc9bdb973cb5bf8c8f499b9e10b54af049ab68fa95d8563",
+    "server_stop": "EOS",
+    "stage": "H2",
+    "status": "closed_tool",
+    "task": 22529,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 1523
+  },
+  {
+    "blocks": [
+      {
+        "end": 104,
+        "header": 1,
+        "interior": 101,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 119,
+        "header": 105,
+        "interior": 12,
+        "kind": "content_text",
+        "marker": 106
+      },
+      {
+        "end": 593,
+        "header": 120,
+        "interior": 470,
+        "kind": "content_invoke_tool_json",
+        "marker": 122
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 107,
+    "eog_id": 200006,
+    "interior_windows_64": 38,
+    "last_reasoning_end": 104,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        104,
+        "end_message"
+      ],
+      [
+        105,
+        "message_model"
+      ],
+      [
+        106,
+        "content_text"
+      ],
+      [
+        119,
+        "end_message"
+      ],
+      [
+        120,
+        "message_model"
+      ],
+      [
+        122,
+        "content_invoke_tool_json"
+      ],
+      [
+        593,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "992b6af93417be68259bf56f4fee13f0db4b26f615f13cf7e746900c38c79c55",
+    "server_stop": "EOS",
+    "stage": "H3",
+    "status": "closed_tool",
+    "task": 27800,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 101
+  },
+  {
+    "blocks": [
+      {
+        "end": 77,
+        "header": 1,
+        "interior": 74,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 104,
+        "header": 78,
+        "interior": 24,
+        "kind": "content_text",
+        "marker": 79
+      },
+      {
+        "end": 332,
+        "header": 105,
+        "interior": 224,
+        "kind": "content_invoke_tool_json",
+        "marker": 107
+      },
+      {
+        "end": 566,
+        "header": 333,
+        "interior": 230,
+        "kind": "content_invoke_tool_json",
+        "marker": 335
+      }
+    ],
+    "closed_calls": 2,
+    "duplicate_thinking_blocks": 0,
+    "entry": 108,
+    "eog_id": 200006,
+    "interior_windows_64": 11,
+    "last_reasoning_end": 77,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        77,
+        "end_message"
+      ],
+      [
+        78,
+        "message_model"
+      ],
+      [
+        79,
+        "content_text"
+      ],
+      [
+        104,
+        "end_message"
+      ],
+      [
+        105,
+        "message_model"
+      ],
+      [
+        107,
+        "content_invoke_tool_json"
+      ],
+      [
+        332,
+        "end_message"
+      ],
+      [
+        333,
+        "message_model"
+      ],
+      [
+        335,
+        "content_invoke_tool_json"
+      ],
+      [
+        566,
+        "end_message"
+      ]
+    ],
+    "native_actions": 2,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "d75594c09167bb8b1fb800a1804f8ce5376a8c885d1f5b810edad9737f5d7095",
+    "server_stop": "EOS",
+    "stage": "H2",
+    "status": "closed_tool",
+    "task": 24524,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 74
+  },
+  {
+    "blocks": [
+      {
+        "end": 525,
+        "header": 1,
+        "interior": 522,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 553,
+        "header": 526,
+        "interior": 25,
+        "kind": "content_text",
+        "marker": 527
+      },
+      {
+        "end": 781,
+        "header": 554,
+        "interior": 224,
+        "kind": "content_invoke_tool_json",
+        "marker": 556
+      },
+      {
+        "end": 1015,
+        "header": 782,
+        "interior": 230,
+        "kind": "content_invoke_tool_json",
+        "marker": 784
+      },
+      {
+        "end": 1176,
+        "header": 1016,
+        "interior": 157,
+        "kind": "content_invoke_tool_json",
+        "marker": 1018
+      }
+    ],
+    "closed_calls": 3,
+    "duplicate_thinking_blocks": 0,
+    "entry": 109,
+    "eog_id": 200006,
+    "interior_windows_64": 459,
+    "last_reasoning_end": 525,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        525,
+        "end_message"
+      ],
+      [
+        526,
+        "message_model"
+      ],
+      [
+        527,
+        "content_text"
+      ],
+      [
+        553,
+        "end_message"
+      ],
+      [
+        554,
+        "message_model"
+      ],
+      [
+        556,
+        "content_invoke_tool_json"
+      ],
+      [
+        781,
+        "end_message"
+      ],
+      [
+        782,
+        "message_model"
+      ],
+      [
+        784,
+        "content_invoke_tool_json"
+      ],
+      [
+        1015,
+        "end_message"
+      ],
+      [
+        1016,
+        "message_model"
+      ],
+      [
+        1018,
+        "content_invoke_tool_json"
+      ],
+      [
+        1176,
+        "end_message"
+      ]
+    ],
+    "native_actions": 3,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "23e5403ed2d9731660e832c07eb4d6947acec1735a941385b586a60c3fd6a676",
+    "server_stop": "EOS",
+    "stage": "H3",
+    "status": "closed_tool",
+    "task": 28400,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 522
+  },
+  {
+    "blocks": [
+      {
+        "end": 794,
+        "header": 1,
+        "interior": 791,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 829,
+        "header": 795,
+        "interior": 32,
+        "kind": "content_text",
+        "marker": 796
+      },
+      {
+        "end": 1093,
+        "header": 830,
+        "interior": 260,
+        "kind": "content_invoke_tool_json",
+        "marker": 832
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 110,
+    "eog_id": 200006,
+    "interior_windows_64": 728,
+    "last_reasoning_end": 794,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        794,
+        "end_message"
+      ],
+      [
+        795,
+        "message_model"
+      ],
+      [
+        796,
+        "content_text"
+      ],
+      [
+        829,
+        "end_message"
+      ],
+      [
+        830,
+        "message_model"
+      ],
+      [
+        832,
+        "content_invoke_tool_json"
+      ],
+      [
+        1093,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "f3a373cd43279f1393597145ec2c7ddc68feb86ab51d0911533382cc9be9204d",
+    "server_stop": "EOS",
+    "stage": "H2",
+    "status": "closed_tool",
+    "task": 25096,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 791
+  },
+  {
+    "blocks": [
+      {
+        "end": 309,
+        "header": 1,
+        "interior": 306,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 335,
+        "header": 310,
+        "interior": 23,
+        "kind": "content_text",
+        "marker": 311
+      },
+      {
+        "end": 512,
+        "header": 336,
+        "interior": 173,
+        "kind": "content_invoke_tool_json",
+        "marker": 338
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 111,
+    "eog_id": 200006,
+    "interior_windows_64": 243,
+    "last_reasoning_end": 309,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        309,
+        "end_message"
+      ],
+      [
+        310,
+        "message_model"
+      ],
+      [
+        311,
+        "content_text"
+      ],
+      [
+        335,
+        "end_message"
+      ],
+      [
+        336,
+        "message_model"
+      ],
+      [
+        338,
+        "content_invoke_tool_json"
+      ],
+      [
+        512,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 0,
+    "sample_sha256": "4cfca106372dce6912a3b5ef78f3a15179b76a102e9d202281341c7bb246e4ce",
+    "server_stop": "EOS",
+    "stage": "H3",
+    "status": "closed_tool",
+    "task": 29582,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 306
+  },
+  {
+    "blocks": [
+      {
+        "end": 4356,
+        "header": 1,
+        "interior": 4353,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 4383,
+        "header": 4357,
+        "interior": 24,
+        "kind": "content_text",
+        "marker": 4358
+      },
+      {
+        "end": 5038,
+        "header": 4384,
+        "interior": 651,
+        "kind": "content_invoke_tool_json",
+        "marker": 4386
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 112,
+    "eog_id": 200006,
+    "interior_windows_64": 4290,
+    "last_reasoning_end": 4356,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        4356,
+        "end_message"
+      ],
+      [
+        4357,
+        "message_model"
+      ],
+      [
+        4358,
+        "content_text"
+      ],
+      [
+        4383,
+        "end_message"
+      ],
+      [
+        4384,
+        "message_model"
+      ],
+      [
+        4386,
+        "content_invoke_tool_json"
+      ],
+      [
+        5038,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 48,
+    "sample_sha256": "6597a528430f0dcad75368164f7c4fc13151047470a317462aefb03a31e796eb",
+    "server_stop": "EOS",
+    "stage": "M0",
+    "status": "closed_tool",
+    "task": 15142,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 4353
+  },
+  {
+    "blocks": [
+      {
+        "end": 4425,
+        "header": 1,
+        "interior": 4422,
+        "kind": "content_thinking",
+        "marker": 2
+      },
+      {
+        "end": 4455,
+        "header": 4426,
+        "interior": 27,
+        "kind": "content_text",
+        "marker": 4427
+      },
+      {
+        "end": 4888,
+        "header": 4456,
+        "interior": 429,
+        "kind": "content_invoke_tool_json",
+        "marker": 4458
+      }
+    ],
+    "closed_calls": 1,
+    "duplicate_thinking_blocks": 0,
+    "entry": 113,
+    "eog_id": 200006,
+    "interior_windows_64": 4359,
+    "last_reasoning_end": 4425,
+    "markers": [
+      [
+        1,
+        "message_model"
+      ],
+      [
+        2,
+        "content_thinking"
+      ],
+      [
+        4425,
+        "end_message"
+      ],
+      [
+        4426,
+        "message_model"
+      ],
+      [
+        4427,
+        "content_text"
+      ],
+      [
+        4455,
+        "end_message"
+      ],
+      [
+        4456,
+        "message_model"
+      ],
+      [
+        4458,
+        "content_invoke_tool_json"
+      ],
+      [
+        4888,
+        "end_message"
+      ]
+    ],
+    "native_actions": 1,
+    "parsed_action": true,
+    "reasoning_closed": true,
+    "repeated_windows_64": 26,
+    "sample_sha256": "721a779c8a2eb560eff01aefa23c8062cc86c24277e2269f4103f136498f652e",
+    "server_stop": "EOS",
+    "stage": "M1",
+    "status": "closed_tool",
+    "task": 30106,
+    "text_blocks": 1,
+    "thinking_blocks": 1,
+    "thinking_interior": 4422
+  }
+]

@@ -35,3 +35,7 @@ The separate [recommended Inkling sampler run](docs/qualification/inkling-recomm
 ## II-C.0-E.1
 
 The [Inkling allowance diagnostic](docs/qualification/inkling-budget.md) is closed at ten calls. Preserve the archived worker, v5 ledger and separate delivery journal. The later timer change was qualified offline. No new inference, live export, execution of rejected code or publication follows from this record. Use `python3 experiments/screen/verify_inkling_budget.py` for compact checks. [Protected reconstruction](docs/qualification/data/inkling-budget/README.md) replays committed synthetic computations and verifies the evidence without contacting a provider.
+
+## II-C.0-E.2
+
+The [Swift Inkling panel](docs/qualification/swift-inkling.md) closed after 89 calls. Keep its v6 ledger, outbox and all earlier series sealed. The [verification guide](docs/qualification/data/swift-inkling/README.md) describes the distinction between historical and new grants. Preserve the stage, prospective alias and per-device semantics. Do not score a program, repeated table or unexposed receipt as a supported filing. Use `python3 experiments/screen/verify_swift_inkling.py` for content-free checks. There is no permission to run further inference or repeat live delivery under this campaign.

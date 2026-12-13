@@ -240,6 +240,46 @@ def check(folder=DATA):
         prev.append(i)
         totals = [a + c for a, c in zip(totals, [1, x, y, duration], strict=True)]
     require(totals == end["charged"] and totals[:3] == end["observed"], "bill")
+    require(
+        set(grouped) == set(plan["openings"])
+        and all(r["receipt"] == "1" for r in table("checks"))
+        and sum(int(p["committed"]) for p in records.values())
+        == len(table("tool_schema"))
+        and all(
+            r["check"] == "valid" and r["discarded"] == "0"
+            for r in table("tool_schema")
+        ),
+        "receipt or tool cross-check",
+    )
+    require(
+        sum(int(p["new_input"]) for p in records.values()) == audit["total"]["fresh"]
+        and audit["total"]["fresh"] + audit["total"]["cached"] == totals[1]
+        and audit["peak"] == max(int(p["active"]) for p in booking.values())
+        and all(p["sampled_slot"] == "1" for p in calls.values()),
+        "cache and active slots",
+    )
+    jobs = {int(j["entry"]): j for j in table("computations")}
+    require(
+        len(jobs) == sum(r["tool"] == "compute" for r in table("tool_schema"))
+        and all(
+            r["outputs_matched"] == r["environment_matched"] == "1"
+            for r in jobs.values()
+        ),
+        "job replay",
+    )
+    for item in table("effort"):
+        s = item["stage"]
+        opening = grouped[s][0]
+        j = jobs[int(item["entry"])]
+        require(
+            opening["entry"] == item["entry"]
+            and opening["generated"] == item["output"]
+            and item["effort"] == plan["openings"][s]["effort"]
+            and int(item["seed"]) == plan["openings"][s]["seed"]
+            and item["checked_correct"] == j["checked_correct"]
+            and item["exit_code"] == j["exit_code"],
+            "effort comparison",
+        )
     for pair in table("matched"):
         if int(pair["attempt"]) == 1:
             require(
@@ -316,6 +356,29 @@ def check(folder=DATA):
                 )
             if name == "maximum":
                 require(len(points) == 1, "diagnostic horizon")
+    for row in table("cohorts"):
+        cases = [t for t in table(row["suite"]) if t["model"] == row["model"]]
+        require(
+            len(cases) == int(row["arms"])
+            and all(
+                sum(int(t[k]) for t in cases) == int(row[k])
+                for k in (
+                    "turns",
+                    "supported",
+                    "output",
+                    "logical",
+                    "thinking",
+                    "occupancy_ms",
+                    "after_output",
+                    "full_output",
+                    "full_thinking",
+                )
+            )
+            and int(row["full_output"]) + int(row["after_output"]) == int(row["output"])
+            and int(row["full_thinking"]) + int(row["other_positions_to_full"])
+            == int(row["full_output"]),
+            "cohort costs",
+        )
     trace = audit["trace"]
     require(
         trace["expected"] == trace["seen"] == trace["delivery_attempts"]

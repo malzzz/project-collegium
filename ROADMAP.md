@@ -12,13 +12,16 @@ Phase II-C.0 qualified hash-matched stock Qwen4 on the Mac, measured admission, 
 
 Phase II-C.0-E screened six installed models with fresh stock subjects and a separate sealed ledger. The [matched screen](docs/qualification/model-screening.md) distinguishes tool reliability, original support, stronger full-path implications and activity after solving. The two devices cannot support a general model ranking.
 
-[II-C.0-E.1](docs/qualification/inkling-budget.md) recovered an exact IQ4_NL history and isolated inclusive-cap behavior at two seeds. Both primary arms succeeded. The second seed exposed a separate SDK timeout. The timing repair has offline verification only.
+[II-C.0-E.1](docs/qualification/inkling-budget.md) recovered an exact IQ4_NL history and isolated inclusive-cap behavior at two seeds. Both primary arms succeeded. The second seed exposed a separate SDK timeout. The timing repair had only offline verification at the close of E.1.
+
+[II-C.0-E.2](docs/qualification/swift-inkling.md) compared stock and Swift Inkling IQ4_NL at matched native high effort. Each completed both fresh devices and both historical continuations. Several natural responses longer than 300 seconds traversed the repaired Pi worker. Preserve computation failures separately from model-interface failures. Compare output through filing separately from the extra time available for verification.
 
 ## Follow-up controls under separate authorization
 
-* Replicate Swift and stock across new devices with independent seeds and counterbalanced placement. Specify common grant limits, checkpoint-native deviations and evidence rules before sampling.
+* Separate the Inkling device, sampling seed and physical host effects with a crossed, counterbalanced holdout. Compare stock and Swift at high and max on identical prefixes before further sustained pilots. Hold hardware and quantization recipes as closely matched as practical. Measure recovery and independent tests after filing.
+* Replicate Swift-Qwen4 and stock Qwen4 across new devices with independent seeds and counterbalanced placement. Specify common grant limits, checkpoint-native deviations and evidence rules before sampling.
 * Test invalid-batch feedback for LeanQwen and claim typing for Deckard in matched conditions. Preserve the original interface arm. Include the observed measurement-to-filing delays for ThinkingCap and stock when selecting cuts.
-* The [IQ4_NL follow-up](docs/qualification/inkling-iq4.md) resolved the original Inkling timeout on this Mac. The [matched sampler comparison](docs/qualification/inkling-recommended.md) kept the output cap fixed. Scores did not improve and output increased. A new study could cross cold and warm starts with prespecified seeds on independently generated devices. Test a long reply through the repaired worker first. Hold tool IDs and workspace presentation stable in a separately labeled control.
+* The [IQ4_NL follow-up](docs/qualification/inkling-iq4.md) resolved the original Inkling timeout on this Mac. The [matched sampler comparison](docs/qualification/inkling-recommended.md) kept the output cap fixed. Scores did not improve and output increased. A new study could cross cold and warm starts with prespecified seeds on independently generated devices. Long live replies passed in E.2. Hold tool IDs and workspace presentation stable in a separately labeled control.
 
 ## II-C.1 · Memory controls under separate authorization
 

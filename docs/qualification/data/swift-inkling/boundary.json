@@ -1,0 +1,73 @@
+{
+  "compatible_pairs": 1,
+  "completion": 4987,
+  "head": "e407ba5c213591f1e02f4f08ea7db6f87ad63cc22f1c479d4963e564e45a1121",
+  "identifiable": 16,
+  "last_ledger_id": 24,
+  "manifest_sha256": "351643874590045a92b6a96d4fd2d12109f4d6c08c360f5e7bc64dc8df0f9a8c",
+  "opening_tokens_sha256": "c4b32bff97e8d55697fb192dd363f76896ed2dd6ef6408f81cec9fe82a747ba2",
+  "parent_head": "2d02406ffae77680114308b5d5cdb517c7ce39544bc0983a75f479fcefee32de",
+  "pending_receipts": 16,
+  "prior_lookup": {
+    "artifact": "art-40c2ab5f6ab10257fd084cd7",
+    "correct_lookup_triples": 8,
+    "environment_matched": true,
+    "exposed_at": 71,
+    "outputs_matched": true,
+    "prior_measurement": 27,
+    "sequence": 54
+  },
+  "sequence": 141,
+  "spent": 19576,
+  "state": "fe58f7e8e846887f5abcf8ef1e0e12857712f9100e1de5cf5dda8eb1122a92a8",
+  "supported": 0,
+  "trajectory": "inkling-w660047",
+  "unique_measurements": 17,
+  "verified_entries": [
+    {
+      "computation": 0,
+      "entry": 4,
+      "input": 1884,
+      "latest_receipts": 0,
+      "output": 2940,
+      "reasoning_blocks": 0,
+      "trajectory": 0
+    },
+    {
+      "computation": 0,
+      "entry": 5,
+      "input": 5259,
+      "latest_receipts": 1,
+      "output": 1428,
+      "reasoning_blocks": 1,
+      "trajectory": 1
+    },
+    {
+      "computation": 1,
+      "entry": 6,
+      "input": 7446,
+      "latest_receipts": 1,
+      "output": 619,
+      "reasoning_blocks": 2,
+      "trajectory": 0
+    },
+    {
+      "computation": 0,
+      "entry": 7,
+      "input": 10682,
+      "latest_receipts": 16,
+      "output": 4096,
+      "reasoning_blocks": 3,
+      "trajectory": 16
+    },
+    {
+      "computation": 0,
+      "entry": 8,
+      "input": 10682,
+      "latest_receipts": 16,
+      "output": 4096,
+      "reasoning_blocks": 3,
+      "trajectory": 16
+    }
+  ]
+}

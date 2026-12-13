@@ -1,0 +1,5 @@
+suite,model,arms,complete,supported,turns,calls,output,thinking,logical,fresh,cached,occupancy_ms,failed,length,denied,programs_correct,repeated,new_words,after_output,after_no_tools,full_output,full_thinking,full_occupancy_ms,committed_to_full,gap_output,other_positions_to_full
+fresh,stock,2,2,32,32,32,44819,32626,745660,36544,709116,2310078,0,0,0,2,7,50,20888,11,23931,19286,1103772,51,9445,4645
+fresh,swift,2,2,32,32,32,27858,22999,681095,32459,648636,1411480,0,0,0,0,0,36,5079,22,22779,20334,1017558,38,10887,2445
+history,stock,2,2,32,8,8,17826,13411,138268,30115,108153,954918,0,0,0,2,0,5,1094,0,16732,12620,896324,14,16732,4112
+history,swift,2,2,32,7,7,16529,12935,121631,26759,94872,884273,0,0,0,2,0,0,1097,0,15432,12414,817933,8,15432,3018

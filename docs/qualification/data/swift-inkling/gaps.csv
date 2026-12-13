@@ -1,0 +1,6 @@
+run,actor,start,end,length,through_entry,completion,following_new_trial,following_new_actor_result
+A0,r0,6,10,5,88,7423,6,0
+A0,r0,13,16,4,,5928,,
+A1,r0,4,16,13,,839,,
+A2,r0,7,16,10,,2500,,
+A3,r0,7,16,10,,3645,,

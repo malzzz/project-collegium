@@ -1,0 +1,5 @@
+stage,entry,seed,effort,output,exit_code,bits_in_script,checked_correct,correct_literal_tables,matching_printed_probe_rows,roundtrip_expressions
+H1,97,1719,high,4955,0,16,16,0,0,0
+H3,99,1721,high,8101,1,16,0,0,0,0
+M0,112,1719,max,5039,0,16,16,2,16,0
+M1,113,1721,max,4889,0,0,16,2,0,2
