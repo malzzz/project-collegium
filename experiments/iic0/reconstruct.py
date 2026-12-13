@@ -28,7 +28,7 @@ def check_entry(row, dispatch, bucket, model, profile, manifest=MANIFEST):
         and body["model"] == model["id"]
         and body["chat_template_kwargs"]
         == (
-            dict(reasoning_effort="high")
+            dict(reasoning_effort=llama["effort"])
             if llama.get("inkling")
             else dict(
                 enable_thinking=llama["effort"] != "off",
@@ -144,6 +144,7 @@ def check_history(hist, rows, *, seen=None, manifest=MANIFEST, continuation=None
                 # New-series suffix only. The old profile has already priced
                 # every copied grant under its own manifest and deadline.
                 config, manifest = continuation
+                cal = config["study"]["calibration"]
                 require(
                     study == config["study"]
                     and digest(compact(config)) == e["data"]["projection_sha256"]

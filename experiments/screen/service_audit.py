@@ -98,7 +98,10 @@ def server(base, rows, *, profiles=PROFILES):
                 for r in rows.values()
                 if r["backend"] == key and plan["at"] <= r["started"] <= end
             ]
-            records = clock_tasks(lines, key == "inkling")
+            records = clock_tasks(
+                lines,
+                profile.get("architecture") == "inkling2_loop" or key == "inkling",
+            )
             counts = slot_counts.extract(lines)
             cumulative = Counter()
             require(

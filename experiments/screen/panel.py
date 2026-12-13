@@ -22,11 +22,20 @@ def order(key):
     return WORLDS[:2] if PROFILES[key]["first_world"] == WORLDS[0] else WORLDS[1::-1]
 
 
-def definition(key, world=None, *, repair=False):
+def definition(key, world=None, *, repair=False, registered=None):
     """Isolate the two-grant check from the common unscaffolded scientific task."""
-    p = PROFILES[key]
     check = world is None
-    require(check or (world in WORLDS and not repair), "unknown trial")
+    if registered is not None:
+        p = registered["profiles"][key]
+        require(
+            registered["series"] == "II-C.0-E.2"
+            and not repair
+            and (check or world == p["first_world"]),
+            "unknown panel trial",
+        )
+    else:
+        p = PROFILES[key]
+        require(check or (world in WORLDS and not repair), "unknown trial")
     seed = 811 if check else world
     stage = "check" if check else f"w{world}"
     name = f"{key}-{stage}" + ("-repair" if repair else "")
@@ -42,7 +51,7 @@ def definition(key, world=None, *, repair=False):
     profile["model"] = "subject"
     m.update(id=p["alias"], input=p["slot_tokens"] - 4096, loopback_port=p["port"])
     m["llama"]["manifest_sha256"] = PIN
-    if key == "inkling":
+    if key == "inkling" or registered is not None:
         m["llama"].update(
             inkling=True,
             thinking_tokens=0,

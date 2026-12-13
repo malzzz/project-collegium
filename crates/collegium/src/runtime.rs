@@ -300,7 +300,7 @@ impl Pi {
                     && body["reasoning_effort"].is_null()
                     && if q.inkling {
                         p.screen
-                            && p.backend == "inkling"
+                            && (p.backend == "inkling" || p.swift)
                             && body.get("reasoning_budget_tokens").is_none()
                             && *opts == json!({"reasoning_effort":q.effort})
                     } else {

@@ -302,7 +302,13 @@ async fn main() -> Result<()> {
                 let p = phase::Phase::open(
                     &phase.ok_or_else(|| eyre::eyre!("measured profile requires --phase"))?,
                 )?;
-                if p.budget {
+                if p.budget
+                    || (p.swift
+                        && w.config
+                            .study
+                            .as_ref()
+                            .is_some_and(|s| phase::swift::inherited(&s.stage)))
+                {
                     ensure!(
                         phase::inkling::matched(&w.lineage),
                         "unmatched diagnostic lineage"

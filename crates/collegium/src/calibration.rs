@@ -142,7 +142,9 @@ pub fn project(c: &Calibration, a: &crate::state::Agent, input: &mut Value) {
     };
     input["projection"] = json!({"history":c.history,"clarified":c.clarified,"start":start,
         "past":a.injections.get(start as usize..).expect("validated history cut")});
-    if crate::phase::screen::MODELS.contains(&c.backend.as_str()) {
+    if crate::phase::screen::MODELS.contains(&c.backend.as_str())
+        || crate::phase::swift::profile(&c.backend)
+    {
         input["projection"]["blind_model"] = json!(true);
     }
     if c.stable_system {

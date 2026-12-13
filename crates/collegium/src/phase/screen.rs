@@ -19,6 +19,9 @@ const MODEL_OUTPUT: u64 = 135_000;
 const WORLD_OUTPUT: u64 = 40_000;
 
 pub fn validate(c: &crate::config::Config, stage: &str, backend: &str) -> bool {
+    if swift::profile(backend) {
+        return swift::validate(c, stage, backend);
+    }
     let l = &c.limits;
     let q = c.population.first().map(|a| c.model(&a.id));
     MODELS.contains(&backend)
@@ -82,6 +85,13 @@ pub(super) fn setup(db: &Connection) -> Result<()> {
 
 impl Phase {
     pub fn init_screen(path: &Path, manifest: Value) -> Result<Value> {
+        if manifest["series"] == swift::SERIES {
+            ensure!(
+                manifest == *swift::PLAN,
+                "unregistered Swift Inkling profile"
+            );
+            return Self::create(path, manifest, 6);
+        }
         if manifest["series"] == inkling::SERIES {
             ensure!(
                 manifest == *inkling::PLAN,
@@ -170,6 +180,9 @@ impl Phase {
         )?)
     }
     pub(super) fn screen_fit(&self, source: &str, input: u64, output: u64) -> Result<bool> {
+        if self.swift {
+            return self.swift_fit(source, input, output);
+        }
         if self.budget {
             return self.budget_fit(source, input, output);
         }

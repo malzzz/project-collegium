@@ -13,6 +13,7 @@ use std::{
 
 pub mod inkling;
 pub mod screen;
+pub mod swift;
 
 pub const C0_LIMITS: [u64; 4] = [1024, 48_000_000, 1_500_000, 86_400_000];
 pub const C0_WALL_MS: u64 = 43_200_000;
@@ -61,6 +62,7 @@ pub struct Phase {
     pub c0: bool,
     pub screen: bool,
     pub budget: bool,
+    pub swift: bool,
     pub backend: String,
     session: Option<(i64, Instant)>,
 }
@@ -172,7 +174,10 @@ impl Phase {
         let manifest: String =
             db.query_row("SELECT manifest FROM deployment", [], |row| row.get(0))?;
         let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        ensure!(matches!(version, 0 | 2..=5), "unknown series");
+        ensure!(matches!(version, 0 | 2..=6), "unknown series");
+        if version == 6 {
+            ensure!(manifest == swift::PLAN.to_string(), "unknown Swift panel");
+        }
         if version == 5 {
             ensure!(
                 manifest == inkling::PLAN.to_string(),
@@ -192,6 +197,7 @@ impl Phase {
             c0: version >= 3,
             screen: version >= 4,
             budget: version == 5,
+            swift: version == 6,
             backend: String::new(),
             session: None,
             db,
@@ -201,7 +207,9 @@ impl Phase {
         })
     }
     fn limits(&self) -> [u64; 4] {
-        if self.budget {
+        if self.swift {
+            swift::LIMITS
+        } else if self.budget {
             inkling::LIMITS
         } else if self.screen {
             screen::LIMITS
@@ -214,6 +222,9 @@ impl Phase {
         }
     }
     fn stage_limit(&self, stage: &str) -> u64 {
+        if self.swift {
+            return swift::stage_limit(stage);
+        }
         if self.budget {
             return inkling::STAGES
                 .iter()
@@ -305,7 +316,9 @@ impl Phase {
         Ok(self.db.query_row("SELECT coalesce(sum(CASE WHEN ended IS NULL THEN max(?-started,?,1) ELSE max(ended-started,1) END),0) FROM sessions",params![now(),monotonic],|r|r.get(0))?)
     }
     fn wall_limit(&self) -> u64 {
-        if self.budget {
+        if self.swift {
+            swift::WALL
+        } else if self.budget {
             inkling::WALL
         } else if self.screen {
             screen::WALL
@@ -316,7 +329,10 @@ impl Phase {
     fn wall_ready(&self) -> Result<bool> {
         Ok(!self.c0
             || (!self.closed()?
-                && self.wall_ms()?.saturating_add(self.deadline() + 30_000) <= self.wall_limit()))
+                && self
+                    .wall_ms()?
+                    .saturating_add(self.deadline() + if self.swift { 120_000 } else { 30_000 })
+                    <= self.wall_limit()))
     }
     pub fn begin(&mut self) -> Result<()> {
         if self.screen {
@@ -450,9 +466,14 @@ impl Phase {
             return Ok(true);
         }
         let limit = self.stage_limit(stage);
+        let cap = if self.swift {
+            swift::CAP
+        } else {
+            inkling::arm(stage).unwrap_or(4096)
+        };
         let (used, excess, _) = self.totals()?;
         Ok(excess == 0
-            && (!self.screen || self.screen_fit(stage, 1, inkling::arm(stage).unwrap_or(4096))?)
+            && (!self.screen || self.screen_fit(stage, 1, cap)?)
             && self.count(stage)? < limit
             && used.iter().zip(self.limits()).all(|(n, max)| *n < max)
             && used[3] + self.deadline() <= self.limits()[3]
@@ -474,7 +495,9 @@ impl Phase {
             }
         }
         if self.c0 {
-            status["series"] = json!(if self.budget {
+            status["series"] = json!(if self.swift {
+                swift::SERIES
+            } else if self.budget {
                 inkling::SERIES
             } else if self.screen {
                 "II-C.0-E"
@@ -485,6 +508,13 @@ impl Phase {
             status["wall_limit_ms"] = json!(self.wall_limit());
             status["active"] = json!(self.active()?);
             status["closed"] = json!(self.closed()?);
+            if self.swift {
+                for stage in swift::PLAN["openings"].as_object().unwrap().keys() {
+                    status["stages"][stage] =
+                        json!({"used":self.count(stage)?,"cap":self.stage_limit(stage)});
+                }
+                return Ok(status);
+            }
             for &(stage, _) in if self.budget {
                 inkling::STAGES.as_slice()
             } else if self.screen {
@@ -571,7 +601,9 @@ impl Phase {
                 worker < self.workers() && active < self.slots() && self.wall_ready()?,
                 "worker, closure or active wall limit"
             );
-            let entry = if self.budget {
+            let entry = if self.swift {
+                Some(self.swift_entry(source, ticket, raw)?)
+            } else if self.budget {
                 Some(self.continuation_entry(source, ticket, raw, input)?)
             } else {
                 None

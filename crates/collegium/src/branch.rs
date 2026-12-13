@@ -139,7 +139,7 @@ pub fn fork(
         || operation_enum
     {
         if let Some(ref key) = stage
-            && crate::phase::inkling::arm(key).is_some()
+            && (crate::phase::inkling::arm(key).is_some() || crate::phase::swift::inherited(key))
         {
             ensure!(
                 allowances.is_none()
@@ -149,7 +149,11 @@ pub fn fork(
                     && !operation_enum,
                 "cannot combine diagnostic treatments"
             );
-            crate::phase::inkling::apply(&mut w, &lineage, key)?;
+            if crate::phase::swift::inherited(key) {
+                crate::phase::swift::apply(&mut w, &lineage, key)?;
+            } else {
+                crate::phase::inkling::apply(&mut w, &lineage, key)?;
+            }
         }
         let study = w
             .config
@@ -198,11 +202,10 @@ pub fn fork(
         }
         w.config.validate()?;
         let mut treatment = json!({"study":w.config.study,"config_hash":crate::store::hash(serde_json::to_vec(&w.config)?)});
-        if w.config
-            .study
-            .as_ref()
-            .is_some_and(|s| crate::phase::inkling::arm(&s.stage).is_some())
-        {
+        if w.config.study.as_ref().is_some_and(|s| {
+            crate::phase::inkling::arm(&s.stage).is_some()
+                || crate::phase::swift::inherited(&s.stage)
+        }) {
             // Preserve the original struct hash and also bind the sorted JSON view
             // replayed by the independent auditor across the ledger boundary.
             treatment["projection_sha256"] = json!(crate::store::hash(
@@ -210,6 +213,10 @@ pub fn fork(
             ));
             treatment["manifest_sha256"] =
                 json!(w.config.model("r0").llama.as_ref().unwrap().manifest_sha256);
+        }
+        if crate::phase::swift::inherited(&w.config.study.as_ref().unwrap().stage) {
+            treatment["inherited_model"] = before["config"]["models"]["subject"]["id"].clone();
+            treatment["prospective_model"] = json!(w.config.model("r0").id);
         }
         log.system("treatment.changed", treatment);
     }

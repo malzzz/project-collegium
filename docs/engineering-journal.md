@@ -587,3 +587,9 @@ The ten calls used 143,883 logical input, 23,234 completion and 1,252.998 occupa
 ### II-C.0-E.2 · 2026-12-13 · Before inference
 
 Started from published 1e4ac0b. Both exact IQ4_NL files were already installed. Swift matched the public LFS digest at 9200a6d. No NVFP4 appeared in either header, but the quantization mixtures differ. Their only embedded template difference is an exception for audio. Metal peer groups map 0/1 to slot 3 and 2/3 to slot 1. Locked the [two independent devices and inherited-history design](research/swift-inkling.md) and body hashes before loading. Retain the repaired worker and original native sampler. The old warm failures and timed-out uncommitted script stay outside this campaign.
+
+### II-C.0-E.2 · Preflight
+
+Added a pinned v6 plan on the screening transaction and clock. IDs start after the closed 24-entry IQ4 parent. Every fresh or inherited stage is tied to its worker, cap, seed, exact first serialized request and suffix purse. Only the new history treatments switch the prospective alias, backend and native effort. A dedicated max setting is restricted to the two registered Swift diagnostics. Historical grants keep their original manifest.
+
+The offline 315.122 s experiment used a local copy of the prior reply in two disconnected Pi processes. The original reported a missing finish and staged zero calls. The repaired worker parsed the exact call. Neither could settle or execute the proposed program. The real historical prefix passed the independent history and uniqueness checks. All 14 offline Pi previews matched their pinned digests. A private Unix-socket fixture exercise with synthetic replies traversed all 90 planned no-failure requests, including four simultaneous residents, real Pi, both checkpoint labels and all six substitutions. It never contacted the Mac. The fixture meter and scratch copies are separate from the actual campaign.

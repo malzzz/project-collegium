@@ -109,7 +109,11 @@ def verify(row, artifact, *, profiles=PROFILES):
         f"render mismatch {row['id']}",
     )
     counts = check_prompt(
-        json.loads(row["body"]), prompt, inkling=row["backend"] == "inkling"
+        json.loads(row["body"]),
+        prompt,
+        inkling=(
+            row["backend"] == "inkling" or m.get("architecture") == "inkling2_loop"
+        ),
     )
     return dict(
         entry=row["id"],

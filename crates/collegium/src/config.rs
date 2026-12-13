@@ -232,14 +232,15 @@ impl Config {
                             }
                         && llama.manifest_sha256.len() == 64
                         && llama.manifest_sha256.bytes().all(|x| x.is_ascii_hexdigit())
-                        && matches!(llama.effort.as_str(), "low" | "high" | "xhigh" | "off")
                         && if llama.inkling {
-                            crate::calibration::get(self).is_some_and(|c| c.backend == "inkling")
-                                && llama.thinking_tokens == 0
-                                && llama.effort == "high"
+                            crate::calibration::get(self).is_some_and(|c| {
+                                (c.backend == "inkling" && llama.effort == "high")
+                                    || crate::phase::swift::profile(&c.backend)
+                            }) && llama.thinking_tokens == 0
                                 && llama.preserve_thinking
                         } else {
-                            (llama.effort == "off") == (llama.thinking_tokens == 0)
+                            matches!(llama.effort.as_str(), "low" | "high" | "xhigh" | "off")
+                                && (llama.effort == "off") == (llama.thinking_tokens == 0)
                         }
                         && llama.thinking_tokens < m.output
                         && (0.01..=1.0).contains(&llama.top_p)

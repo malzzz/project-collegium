@@ -196,7 +196,8 @@ pub async fn preview(mut w: World, pi: &crate::runtime::Pi) -> Result<serde_json
                     && w.config
                         .study
                         .as_ref()
-                        .is_some_and(|s| crate::phase::inkling::arm(&s.stage).is_some()))),
+                        .is_some_and(|s| crate::phase::inkling::arm(&s.stage).is_some()
+                            || crate::phase::swift::inherited(&s.stage)))),
         "preview requires a fresh run or registered continuation"
     );
     reserve(&mut w, &mut Log::default());
