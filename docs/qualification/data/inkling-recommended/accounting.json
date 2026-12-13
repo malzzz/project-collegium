@@ -1,0 +1,154 @@
+{
+  "bills": {
+    "campaign": {
+      "attempts": 27,
+      "cache_unknown": 0,
+      "cached": 455724,
+      "fresh": 33920,
+      "logical": 489644,
+      "occupancy_ms": 2553932,
+      "output": 52724,
+      "output_charged": 52724,
+      "reasoning_bytes": 114850,
+      "reported_input": 489644,
+      "unknown": 0,
+      "visible_bytes": 10718
+    },
+    "inkling": {
+      "attempts": 27,
+      "cache_unknown": 0,
+      "cached": 455724,
+      "fresh": 33920,
+      "logical": 489644,
+      "occupancy_ms": 2553932,
+      "output": 52724,
+      "output_charged": 52724,
+      "reasoning_bytes": 114850,
+      "reported_input": 489644,
+      "unknown": 0,
+      "visible_bytes": 10718
+    }
+  },
+  "charged": [
+    27,
+    489644,
+    52724,
+    2553932
+  ],
+  "checks": {
+    "accepted": 21,
+    "calls": 59,
+    "different_system_from_initial": 0,
+    "dispatches": 26,
+    "injections": 0,
+    "malformed": 0,
+    "omitted_turns": 0,
+    "previous_receipts": 75,
+    "prior_turns": 133
+  },
+  "closed": true,
+  "elapsed_ms": 2596990,
+  "expected_spans": 713,
+  "gpu_audit": {
+    "integer_checked": 27,
+    "truncations": 0
+  },
+  "heldout": false,
+  "histories": {
+    "inkling-check": "48652ced77ee4899cbb560ba4b12d9a2ac400c440e0fd4491052327d7f6f4b2a",
+    "inkling-w660041": "91b0d5b2a355f756c8a0abd6dc28ea7b1d1693be4e40351214f1d984e90e5575",
+    "inkling-w660047": "5f34b3cbcf26cdc0ea258603615a747d73828a0f9850ca0d335929df0811d7c3"
+  },
+  "limits": [
+    360,
+    12000000,
+    800000,
+    21600000
+  ],
+  "maximum_booked": [
+    27,
+    489644,
+    56479,
+    2768922
+  ],
+  "observed": [
+    27,
+    489644,
+    52724
+  ],
+  "openings": [
+    {
+      "entry": 10,
+      "ids": "cb1ee99a2b07521419ee1ae9322cdf7f2664d49d9054675f080520782ef3851d",
+      "name": "inkling-w660041",
+      "render": "192c8f346edecd90d8eeab2bb3475c26b29da3a44b0a1316d38489bb76af4939",
+      "tokens": 1884
+    },
+    {
+      "entry": 4,
+      "ids": "cb1ee99a2b07521419ee1ae9322cdf7f2664d49d9054675f080520782ef3851d",
+      "name": "inkling-w660047",
+      "render": "192c8f346edecd90d8eeab2bb3475c26b29da3a44b0a1316d38489bb76af4939",
+      "tokens": 1884
+    }
+  ],
+  "peak": 1,
+  "readback": {
+    "branches": 4,
+    "delivery_attempts": 713,
+    "duplicates": 0,
+    "expected": 713,
+    "failed": 6,
+    "generations": 27,
+    "identities": 4,
+    "local_usage": [
+      489644,
+      52724
+    ],
+    "mismatch": 0,
+    "mismatch_fields": {},
+    "missing": 0,
+    "observation_digest": "77c340480d151d7e886deb0161a06238cb203d8a2c549621a7b05b725aeb4292",
+    "observed_usage": [
+      489644,
+      52724
+    ],
+    "seen": 713,
+    "sessions": 4,
+    "traces": 59,
+    "unexpected": 0,
+    "unknown": 0
+  },
+  "reproduced": 3,
+  "runtime": {
+    "binary": "d61e36540a884e6ef485ce15461eb2f894fbd4b4759b39aaf498e8e0bdaf7030",
+    "opening": "7762f5d48ea07576d9d6ad4b5bb124cf638b747bd2a542c69c35373ac211a179",
+    "pin": "ce444d21d1435ed2e50186088434e100be1aaec824dcb5555742a4484f192cfb",
+    "source": "9d090d8a4b38f73ece2ff5465e95581c22d8e7c5",
+    "worker": "f0b2769688801157363424a7d3280b152e441650b9d718b22d2f302b384677ab"
+  },
+  "same_environment": 3,
+  "same_output": 3,
+  "started": 1797170787562,
+  "tables": {
+    "activity.csv": "11bfcaf3392b9bcbf8bcee4a57dfd32267bdb70ab308741b683c091cd2db4357",
+    "availability.csv": "8737f42b6bef1903674827558f1d71c09bfddba98a7250648cec01fe7e6e96e3",
+    "candidates.csv": "3b5afb4f48b55677f237c3c9ad297fef9c23202fb3b583ccf75e607ca01a487f",
+    "claim_paths.csv": "83daa46525e706522a50cf629bc4414c9f78b2cbbc83586d623b696beac97d8a",
+    "compatibility.csv": "3cbd5c95d09470d70f2138b33a9edf362d7d008a7c4a19ff5cdafcda1e2812ea",
+    "curves.csv": "045fe875c72318c3c83102cccd62d4249c58fc4cac0eeb0c6ab47316312aab33",
+    "executions.csv": "e9b2fcc8ce6bb4d651353f73f15975cec0a53e7aa124cf02aecd34db9ef2b8ad",
+    "gaps.csv": "47711504a96a80be55051e93d608308ecb539c2c7ed8e15408c70e684624ec44",
+    "grants.csv": "ed6310e5fac44ca9d57f84bd6e2458ab61e4743cc23ba2b4446ff4ce532845ab",
+    "hardware.csv": "c453e6f233c22d60bda2c2c827e580856ce618e96f7d2069eb9191dfbfce8ff8",
+    "landmarks.csv": "18ecdfaf3ea48c6cfa77fa3506434db341b2208749ad66d294101abfb7063b6d",
+    "models.csv": "8d2609e71f8ad5c7e57cc4cb4e3ea5c43c613cbf5c5a76e51efea0cafe710964",
+    "proofs.csv": "8d953418c5aee56cb1348cb22e2c8094e33f4e5108f29483a8d7f1e44814a49b",
+    "renders.csv": "b5d9540a826fb8b548d0c164754ddc5a7e2bd76dc4110048edd0aba2964b307e",
+    "reproduction.csv": "67f7b470d8deac238d929f102507cc1931a635dc02548d07d5149a4728036e0f",
+    "service.csv": "d3f3708a04b505e40005b87ac0b8cbc6143e429275a1c76632a4ffd1a083d6b4",
+    "submissions.csv": "a211780c9ff92e2f1ebac0c0054e4168e85022d7b9bb6386ef96823e10e435cc",
+    "tool_schema.csv": "700aadd46e41a8bc35b54a0f2e643188ff51b749b5e8e0af4a1247c83aa24093",
+    "worlds.csv": "7d4d62d5e6a216f480aa9c746f47a0fa848b398134e4aab81cd41e658f5bdf78"
+  }
+}

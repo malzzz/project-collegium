@@ -2,6 +2,10 @@
 
 Collegium runs bounded experiments about how artificial research institutions produce knowledge. Each participant has a persistent Pi conversation, journal, workspace and budget. An external Rust process controls what the participant can spend, publish, retrieve and see. A run can be suspended and forked before a communication reaches another participant.
 
+## Inkling IQ4_NL sampler comparison
+
+The [recommended sampler](docs/qualification/inkling-recommended.md) reached the same supported scores as the earlier IQ4_NL pair on the two selected devices. Research output rose from 28,555 to 52,426 tokens. Use `python3 experiments/screen/inkling_pair.py --check` to compare the sealed releases offline.
+
 ## Inkling IQ4_NL follow-up
 
 The [separate Mac Pro rerun](docs/qualification/inkling-iq4.md) found 40 NVFP4 expert tensors in the earlier file. The IQ4_NL version reached 26.4 decode tokens/s on the receipt checks and filed all 16 transitions on 660041. The other world stopped at the completion limit. This follow-up used the original screen’s sampler. Run `python3 experiments/screen/verify.py --inkling-iq4` to verify its separate compact results.

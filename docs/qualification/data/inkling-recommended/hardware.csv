@@ -1,0 +1,2 @@
+load,model,gpu,ready_ms,started_ms,end_ms,weights_mib,mapped_mib,kv_mib,compute_mib,max_rss_mib,min_cohort_free_mib,max_swap_mib
+primary1,inkling,3,6010,1797170787662,1797173373402,16330.58,469.31,2282.25,2750.72,11529.1,11090.7,0.0

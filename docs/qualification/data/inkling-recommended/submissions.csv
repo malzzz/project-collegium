@@ -1,0 +1,3 @@
+run,entry,actor,position,intended_turn,settlement,claim,raw_refs,computation_refs,unbound_computations,unresolved_refs,method_field,operation_valid,kind_valid,operation_bytes,vector_valid,operation,negative,assertions,correct,false,sufficient_subset
+inkling-w660041,17,r0,0,6,filed,d00000001,9,0,0,0,0,1,1,1,1,A,0,8,8,0,8
+inkling-w660041,17,r0,1,6,filed,d00000002,9,0,0,0,0,1,1,1,1,B,0,8,8,0,8

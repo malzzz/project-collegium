@@ -16,7 +16,7 @@ Phase II-C.0-E screened six installed models with fresh stock subjects and a sep
 
 * Replicate Swift and stock across new devices with independent seeds and counterbalanced placement. Specify common grant limits, checkpoint-native deviations and evidence rules before sampling.
 * Test invalid-batch feedback for LeanQwen and claim typing for Deckard in matched conditions. Preserve the original interface arm. Include the observed measurement-to-filing delays for ThinkingCap and stock when selecting cuts.
-* The [IQ4_NL follow-up](docs/qualification/inkling-iq4.md) resolved the original Inkling timeout on this Mac. If separately authorized, compare the matched sampler with the recommended top-p 1 and top-k disabled. Hold the inclusive output cap fixed when testing sampling.
+* The [IQ4_NL follow-up](docs/qualification/inkling-iq4.md) resolved the original Inkling timeout on this Mac. The [matched sampler comparison](docs/qualification/inkling-recommended.md) kept the output cap fixed. Scores did not improve and output increased. A separately authorized replication could vary sampling seeds or study the completion limit independently.
 
 ## II-C.1 · Memory controls under separate authorization
 

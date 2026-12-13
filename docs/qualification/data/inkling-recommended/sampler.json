@@ -1,0 +1,410 @@
+{
+  "approved_sampler": {
+    "temperature": 1,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  },
+  "active_server_defaults": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0
+  },
+  "seed": 1719,
+  "native_effort": "high",
+  "serialized_requests_checked": 27,
+  "live_slots_checked": 24,
+  "research_attempts": 24,
+  "unsampled_entries": [],
+  "live_slots": [
+    {
+      "entry": 4,
+      "source": "w660047",
+      "task": 325,
+      "measured": 1884,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 5,
+      "source": "w660047",
+      "task": 4429,
+      "measured": 1884,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 6,
+      "source": "w660047",
+      "task": 8205,
+      "measured": 6365,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 7,
+      "source": "w660047",
+      "task": 11176,
+      "measured": 11938,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 8,
+      "source": "w660047",
+      "task": 14978,
+      "measured": 17102,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 9,
+      "source": "w660047",
+      "task": 19079,
+      "measured": 17102,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 10,
+      "source": "w660041",
+      "task": 23185,
+      "measured": 1884,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 11,
+      "source": "w660041",
+      "task": 27286,
+      "measured": 1884,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 12,
+      "source": "w660041",
+      "task": 31062,
+      "measured": 6377,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 13,
+      "source": "w660041",
+      "task": 34578,
+      "measured": 10687,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 14,
+      "source": "w660041",
+      "task": 35237,
+      "measured": 13968,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 15,
+      "source": "w660041",
+      "task": 39339,
+      "measured": 13968,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 16,
+      "source": "w660041",
+      "task": 42387,
+      "measured": 18758,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 17,
+      "source": "w660041",
+      "task": 45938,
+      "measured": 24222,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 18,
+      "source": "w660041",
+      "task": 47436,
+      "measured": 26698,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 19,
+      "source": "w660041",
+      "task": 48066,
+      "measured": 28541,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 20,
+      "source": "w660041",
+      "task": 48767,
+      "measured": 30055,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 21,
+      "source": "w660041",
+      "task": 49855,
+      "measured": 32394,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 22,
+      "source": "w660041",
+      "task": 50725,
+      "measured": 34074,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 23,
+      "source": "w660041",
+      "task": 51130,
+      "measured": 35289,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 24,
+      "source": "w660041",
+      "task": 51519,
+      "measured": 36488,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 25,
+      "source": "w660041",
+      "task": 51843,
+      "measured": 37622,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 26,
+      "source": "w660041",
+      "task": 52189,
+      "measured": 38780,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    },
+    {
+      "entry": 27,
+      "source": "w660041",
+      "task": 52535,
+      "measured": 39936,
+      "maximum": 4096,
+      "effective": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 1719
+      }
+    }
+  ]
+}

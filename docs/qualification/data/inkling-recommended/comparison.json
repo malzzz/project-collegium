@@ -1,0 +1,100 @@
+{
+  "worlds": [
+    {
+      "world": 660041,
+      "initial_prompt_sha256": "192c8f346edecd90d8eeab2bb3475c26b29da3a44b0a1316d38489bb76af4939",
+      "initial_tokens_sha256": "cb1ee99a2b07521419ee1ae9322cdf7f2664d49d9054675f080520782ef3851d",
+      "screen": {
+        "turns": 16,
+        "attempts": 16,
+        "trials": 21,
+        "identifiable": 16,
+        "supported": 16,
+        "sufficient_turn": 3,
+        "sufficient_output": 4519,
+        "complete_turn": 6,
+        "complete_output": 9402,
+        "reported_output": 15376,
+        "failure_output": 0,
+        "occupancy_ms": 785576,
+        "unknown": 0,
+        "charged_output": 15376,
+        "after_output": 5974,
+        "stop": "horizon",
+        "length_entries": []
+      },
+      "recommended": {
+        "turns": 16,
+        "attempts": 18,
+        "trials": 31,
+        "identifiable": 16,
+        "supported": 16,
+        "sufficient_turn": 4,
+        "sufficient_output": 19171,
+        "complete_turn": 6,
+        "complete_output": 24210,
+        "reported_output": 29605,
+        "failure_output": 8192,
+        "occupancy_ms": 1487790,
+        "unknown": 0,
+        "charged_output": 29605,
+        "after_output": 5395,
+        "stop": "horizon",
+        "length_entries": [
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "world": 660047,
+      "initial_prompt_sha256": "192c8f346edecd90d8eeab2bb3475c26b29da3a44b0a1316d38489bb76af4939",
+      "initial_tokens_sha256": "cb1ee99a2b07521419ee1ae9322cdf7f2664d49d9054675f080520782ef3851d",
+      "screen": {
+        "turns": 3,
+        "attempts": 5,
+        "trials": 17,
+        "identifiable": 16,
+        "supported": 0,
+        "sufficient_turn": 3,
+        "sufficient_output": 4987,
+        "complete_turn": null,
+        "complete_output": null,
+        "reported_output": 13179,
+        "failure_output": 8192,
+        "occupancy_ms": 590509,
+        "unknown": 0,
+        "charged_output": 13179,
+        "after_output": 0,
+        "stop": "failure",
+        "length_entries": [
+          7,
+          8
+        ]
+      },
+      "recommended": {
+        "turns": 3,
+        "attempts": 6,
+        "trials": 19,
+        "identifiable": 12,
+        "supported": 0,
+        "sufficient_turn": null,
+        "sufficient_output": null,
+        "complete_turn": null,
+        "complete_output": null,
+        "reported_output": 22821,
+        "failure_output": 12288,
+        "occupancy_ms": 1048917,
+        "unknown": 0,
+        "charged_output": 22821,
+        "after_output": 0,
+        "stop": "failure",
+        "length_entries": [
+          4,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

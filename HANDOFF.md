@@ -1,5 +1,11 @@
 # Project Collegium handoff
 
+## Closed Inkling IQ4_NL sampler comparison
+
+[Results](docs/qualification/inkling-recommended.md) · [Paired observations](docs/qualification/data/inkling-recommended/comparison.json) · [Profile](deploy/mac/screen/inkling-recommended.json). The recommended top-p 1, top-k 0 series is sealed under runs/inkling-native/work/runs/screen. It has 27 requests, 713 reconciled observations and its own delivery journal. No GPU worker or tunnel from the study remains. Do not extend or restart the campaign. The 24-request IQ4_NL screen below is still the control. Both files use the same model alias. Use the manifest digest and grant IDs within each series to distinguish them.
+
+Run `python3 experiments/screen/verify.py --inkling-recommended` and `python3 experiments/screen/inkling_pair.py --check` without any model or telemetry connection.
+
 ## Closed Inkling IQ4_NL follow-up
 
 [Results and reproduction](docs/qualification/inkling-iq4.md) · [One-model manifest](deploy/mac/screen/inkling-iq4.json). The separate runs/iq4/work/runs/screen series closed at 24 requests with its own delivery journal. Both original Inkling timeouts remain in the first screen. IQ4_NL recovered GPU speed and supported all 16 entries on 660041. The two 4,096-token cutoffs on 660047 remain reported. The matched sampler differs from the vendor recommendation. No further inference or publication is authorized by that run.
