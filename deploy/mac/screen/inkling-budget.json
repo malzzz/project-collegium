@@ -1,0 +1,122 @@
+{
+  "series": "II-C.0-E.1",
+  "profiles": {
+    "inkling": {
+      "gpu": "Radeon Pro Vega II Duo",
+      "system": "macOS 26.6.2 25G83 x86_64",
+      "compiler": "AppleClang 21.0.0.21000101",
+      "port": 19436,
+      "build": "b1-1579b02",
+      "engine": "llama.cpp-v1.1.1+local-tosh-port",
+      "engine_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+      "server_sha256": "6b849140157f208d04cda966c6cb997192874c402186efe0a2fbf1f2a38376a0",
+      "patch_sha256": "002737426547de953d206e75fc2385b0b526735b3ab0562a5015fdf9ae1e053b",
+      "kernel_list_sha256": "87cc59441d66d71e64dfbae93702e3ade9fd3e0521c816c30f1a151451482efd",
+      "transport": "ssh-unix",
+      "server_defaults": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repeat_penalty": 1,
+        "n_predict": 4096
+      },
+      "kv": "q8_0 K and V, separate, cache-ram=0, no shift",
+      "batch": 2048,
+      "ubatch": 128,
+      "threads": 4,
+      "checkpoints": 8,
+      "reasoning_format": "deepseek",
+      "workers": 1,
+      "slots": 1,
+      "slot_tokens": 131072,
+      "deadline_ms": 610000,
+      "gpu_index": 3,
+      "group": 1,
+      "first_world": 660047,
+      "alias": "collegium-inkling-dd18b159",
+      "shards": [
+        {
+          "file": "models/Inkling-2-Mini-IQ4_NL.gguf",
+          "bytes": 17627940768,
+          "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        }
+      ],
+      "weights_revision": "dd18b159a99144413f6ab6e752dc4033ac530db6ffefa71ee51a79987b9b94fd",
+      "architecture": "inkling2_loop",
+      "embedded_name": "Inkling 2 Mini",
+      "quant": "IQ4_NL",
+      "gguf_type": 25,
+      "tensor_types": {
+        "8": 186,
+        "0": 478,
+        "20": 40
+      },
+      "advertised": 1048576,
+      "blocks": 24,
+      "experts": 128,
+      "routed": 8,
+      "sampling_metadata": {
+        "top_k": 50,
+        "top_p": 1.0,
+        "min_p": 0.0,
+        "temp": 1.0
+      },
+      "template_sha256": "a04653367fbabaf38e91c426b8572ec18b1342dee6675caa8ce9564b6877da94",
+      "embedded_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "tokenizer_revision": "0df3aee7e318f655ba838b8cd4cfe885357a1e343a9dd8d693b4d673715f4ddf",
+      "tokenizer": {
+        "model": "gpt2",
+        "pre": "inkling2",
+        "vocab": 200058,
+        "add_bos": false,
+        "tokens": "7001e271d0169b04277f8bbc4c3c110948cf5580bfcdbda8f478bb01f4f401f5",
+        "merges": "235bc7afc99974dfd860577c4d891361c2e99dacd821a4a0b0374764ffebc146"
+      },
+      "reasoning": "native high, 0.9",
+      "parser": "Inkling native PEG, JSON blocks",
+      "loop": {
+        "start": 6,
+        "end": 18,
+        "count": 3,
+        "gate_rank": 64,
+        "varying": false
+      },
+      "log_verbosity": 5
+    }
+  },
+  "environment": "collegium-inkling-budget",
+  "parent": {
+    "trajectory": "inkling-w660047",
+    "manifest_sha256": "351643874590045a92b6a96d4fd2d12109f4d6c08c360f5e7bc64dc8df0f9a8c",
+    "sequence": 141,
+    "head": "e407ba5c213591f1e02f4f08ea7db6f87ad63cc22f1c479d4963e564e45a1121",
+    "state": "fe58f7e8e846887f5abcf8ef1e0e12857712f9100e1de5cf5dda8eb1122a92a8",
+    "completion": 4987,
+    "last_ledger_id": 24,
+    "opening_tokens_sha256": "c4b32bff97e8d55697fb192dd363f76896ed2dd6ef6408f81cec9fe82a747ba2"
+  },
+  "openings": {
+    "B0": {
+      "seed": 1719,
+      "maximum": 4096,
+      "sha256": "1e442c6fbd56eef28be9509655e7c11b5d1a4f3348d6afe51a1bcfdd26957633"
+    },
+    "B1": {
+      "seed": 1719,
+      "maximum": 8192,
+      "sha256": "7166653da21cdacb87bc65d08bef2a1218eecad09381337e3dfd66a576bce2aa"
+    },
+    "B1-R": {
+      "seed": 1721,
+      "maximum": 8192,
+      "sha256": "8d456512f80fbdc7c8dceed340166ef416c7ce431f1cb76a3bb512a88cf98a47"
+    },
+    "B0-R": {
+      "seed": 1721,
+      "maximum": 4096,
+      "sha256": "c5fa1c248256fb9af43c6b89f0df5e25ccb09a7b4fdaadd406c42ac261bfac00"
+    }
+  }
+}
