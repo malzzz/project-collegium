@@ -1,0 +1,45 @@
+{
+  "parent": "3d53ba724e44f6c3ba0a1c3c52e8b842617786b713ec49a80f87b1cc1d8417f5",
+  "input_ids": "867663b1eb91d142b6f918e3468c1d5cdfa579c1a09d56e9be46174d5aca3de8",
+  "normalized": "a4a385c55629145e13892017bdbcbe1769c723d2b2841a51e0cd82df8de94978",
+  "arms": [
+    {
+      "cap": 4096,
+      "entries": [
+        234
+      ],
+      "output": 2540,
+      "finishes": [
+        "tool_calls"
+      ],
+      "complete": 1,
+      "malformed": 0,
+      "valid_turns": 1,
+      "committed": 1,
+      "denied": 0,
+      "filings": 0,
+      "computation_status": [
+        "failed"
+      ]
+    },
+    {
+      "cap": 8192,
+      "entries": [
+        235
+      ],
+      "output": 2540,
+      "finishes": [
+        "tool_calls"
+      ],
+      "complete": 1,
+      "malformed": 0,
+      "valid_turns": 1,
+      "committed": 1,
+      "denied": 0,
+      "filings": 0,
+      "computation_status": [
+        "failed"
+      ]
+    }
+  ]
+}

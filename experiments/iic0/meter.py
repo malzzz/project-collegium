@@ -123,7 +123,7 @@ def controlled(row, text):
             == [("alpha", {"label": "violet"}), ("beta", {"label": "cobalt"})]
             and len({c["call"] for c in calls}) == 2
         )
-    elif label != "length":
+    elif label != "length" and not label.startswith("recall-"):
         expected = (
             {"values": [2, 13, 31]}
             if label == "unicode"
